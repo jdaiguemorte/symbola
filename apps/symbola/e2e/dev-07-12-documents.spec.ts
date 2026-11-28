@@ -57,7 +57,10 @@ test("DEV-07 à DEV-11 — régler le logo, l'apparence, les textes et l'IBAN de
   await details.getByLabel("E-mail de contact").fill("bonjour@atelier.example");
   await details.getByLabel("Numéro de TVA intracommunautaire").fill("FR40123456789");
   await details.getByRole("button", { name: "Enregistrer la fiche" }).click();
-  await expect(details.getByRole("status")).toHaveText("Fiche entreprise enregistrée.");
+  // Lot 74h (D7) : la barre d'enregistrement dit l'heure ; la fiche relue garde la saisie.
+  await expect(details.getByRole("region", { name: "Enregistrement de la page" }).getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
+  await page.reload();
+  await expect(details.getByLabel("Numéro de TVA intracommunautaire")).toHaveValue("FR40123456789");
   await expectNoAxeViolation(page);
 
   // DEV-08 : un fichier qui n'est pas une image est refusé, un PNG devient le logo.
