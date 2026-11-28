@@ -4648,9 +4648,6 @@
     "progressShort": "Tutorials {completed}/{total}",
     "resumeTutorial": "Resume: {title}",
     "collapse": "Collapse the help bar",
-    "inviteKicker": "Discover in {minutes} minutes",
-    "inviteStart": "Start the tutorial",
-    "inviteLater": "Later",
     "tours": "Tours seen: {seen} of {total}",
     "resumeLabel": "Pick up where you left off"
   },
@@ -6713,15 +6710,23 @@
     "panel": "Help: {screen}",
     "close": "Close help",
     "center": "Help center",
-    "replay": "Replay the tour",
+    "replay": "Replay this screen's tour",
+    "replayMeta": "{count, plural, one {# bubble} other {# bubbles}}, 1 minute",
+    "replayStart": "Start",
     "tour": {
       "dialog": "Tour: {screen}",
-      "progress": "{number} of {total}",
+      "progress": "Screen tour · {number} of {total}",
       "previous": "Previous",
       "next": "Next",
       "finish": "Finish",
-      "skip": "Skip the tour"
+      "close": "Close the tour"
     }
+  },
+  "TourLine": {
+    "label": "Suggested tour",
+    "lead": "First time on this screen? A one-minute tour shows the essentials.",
+    "start": "Discover this screen in 1 minute",
+    "close": "Stop suggesting this tour"
   },
   "AdminMenu": {
     "brand": "Operations",

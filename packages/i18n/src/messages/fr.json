@@ -4648,9 +4648,6 @@
     "progressShort": "Tutoriels {completed}/{total}",
     "resumeTutorial": "Reprendre : {title}",
     "collapse": "Replier la barre d'aide",
-    "inviteKicker": "Découvrir en {minutes} minutes",
-    "inviteStart": "Commencer le tutoriel",
-    "inviteLater": "Plus tard",
     "tours": "Visites vues : {seen} sur {total}",
     "resumeLabel": "Reprendre où vous en étiez"
   },
@@ -6713,15 +6710,23 @@
     "panel": "Aide : {screen}",
     "close": "Fermer l'aide",
     "center": "Centre d'aide",
-    "replay": "Revoir la visite",
+    "replay": "Revoir la visite de cet écran",
+    "replayMeta": "{count, plural, one {# bulle} other {# bulles}}, 1 minute",
+    "replayStart": "Lancer",
     "tour": {
       "dialog": "Visite : {screen}",
-      "progress": "{number} sur {total}",
+      "progress": "Visite de l'écran · {number} sur {total}",
       "previous": "Précédent",
       "next": "Suivant",
       "finish": "Terminer",
-      "skip": "Passer la visite"
+      "close": "Fermer la visite"
     }
+  },
+  "TourLine": {
+    "label": "Visite proposée",
+    "lead": "Première fois sur cet écran ? Une visite d'une minute en montre l'essentiel.",
+    "start": "Découvrir cet écran en 1 minute",
+    "close": "Ne plus proposer cette visite"
   },
   "AdminMenu": {
     "brand": "Exploitation",
