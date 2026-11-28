@@ -4,12 +4,18 @@
 // ligne (une seule à la fois), il s'enregistre à la sortie du champ ; « Monter », « Descendre » et « Retirer » sont des actions de ligne (le nom de l'étape est
 // dans leur nom accessible). Une étape qui contient des cartes ouvre la ligne, le temps de choisir
 // l'étape où elles passent. Une carte par étape et son bouton « Renommer » : plus maintenant.
+// Lot 74i (D7, G8 ; § 6.9) : une ligne, une cible : le nom de l'étape (un bouton) ouvre son renommage ;
+// « Monter », « Descendre », « Retirer… » passent au menu « ⋯ » de la ligne (LineMenu) ; « ✓ Enregistré »
+// s'écrit sur la ligne (AutosaveList `rowStatus`). Les mots du patron viennent du serveur (NFR-02).
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { AutosaveList, useAutosaveList, useAutosaveRow } from "@/app/ui/autosave-list";
+import { LineMenu } from "@/app/ui/line-menu";
+import { SavedIndicator, type SavedLabels } from "@/app/ui/saved-indicator";
 import { moveStageAction, removeStageAction, renameStageAction } from "./actions";
 
 export type StageLine = { id: string; label: string; cardCount: number };
+export type StageMenuLabels = { menu: string; rename: string; moveUp: string; moveDown: string; remove: string };
 
 function data(values: Record<string, string>): FormData {
   const form = new FormData();
@@ -17,10 +23,10 @@ function data(values: Record<string, string>): FormData {
   return form;
 }
 
-function StageRow({ stage, index, stages, removable, removing, onRemoving, renaming, onRenaming }: { stage: StageLine; index: number; stages: StageLine[]; removable: boolean; removing: boolean; onRemoving: (open: boolean) => void; renaming: boolean; onRenaming: (open: boolean) => void }) {
+function StageRow({ stage, index, stages, removable, removing, onRemoving, renaming, onRenaming, saved, menu }: { stage: StageLine; index: number; stages: StageLine[]; removable: boolean; removing: boolean; onRemoving: (open: boolean) => void; renaming: boolean; onRenaming: (open: boolean) => void; saved: SavedLabels; menu: StageMenuLabels }) {
   const t = useTranslations("Pipeline.settings");
   const { run } = useAutosaveList();
-  const { ref, rowProps } = useAutosaveRow((form) => renameStageAction(form), { label: stage.label });
+  const { ref, rowProps, status, stamp, rowId } = useAutosaveRow((form) => renameStageAction(form), { label: stage.label });
   const others = stages.filter((other) => other.id !== stage.id);
   const [destination, setDestination] = useState(others[0]?.id ?? "");
 
@@ -28,9 +34,9 @@ function StageRow({ stage, index, stages, removable, removing, onRemoving, renam
     void run({
       apply: () => moveStageAction(data({ stageId: stage.id, direction })),
       revert: () => moveStageAction(data({ stageId: stage.id, direction: direction === "up" ? "down" : "up" })),
-    });
+    }, rowId);
   const remove = (destinationId: string | null) =>
-    void run({ apply: () => removeStageAction(data({ stageId: stage.id, ...(destinationId ? { destinationId } : {}) })) }).then((done) => {
+    void run({ apply: () => removeStageAction(data({ stageId: stage.id, ...(destinationId ? { destinationId } : {}) })) }, rowId).then((done) => {
       if (done) onRemoving(false);
     });
 
@@ -63,27 +69,25 @@ function StageRow({ stage, index, stages, removable, removing, onRemoving, renam
         ) : (
           <span key="read" role="rowheader" className="edit-cell-name">
             <input type="hidden" name="label" value={stage.label} />
-            {stage.label}
+            <button type="button" className="button-ghost edit-cell-target" title={t("renameLabel", { stage: stage.label })} onClick={() => onRenaming(true)}>
+              {stage.label}
+            </button>
           </span>
         )}
         <span role="cell" className="edit-cell-meta">
           {t("cards", { count: stage.cardCount })}
+          <SavedIndicator status={status} stamp={stamp} labels={saved} />
         </span>
         <span role="cell" className="row-actions">
-          <button type="button" className="button-ghost" aria-label={t("renameLabel", { stage: stage.label })} onClick={() => onRenaming(true)}>
-            {t("rename")}
-          </button>
-          <button type="button" className="button-ghost" disabled={index === 0} aria-label={t("upLabel", { stage: stage.label })} onClick={() => move("up")}>
-            {t("up")}
-          </button>
-          <button type="button" className="button-ghost" disabled={index === stages.length - 1} aria-label={t("downLabel", { stage: stage.label })} onClick={() => move("down")}>
-            {t("down")}
-          </button>
-          {removable ? (
-            <button type="button" className="button-ghost" aria-label={t("removeLabel", { stage: stage.label })} aria-expanded={stage.cardCount > 0 ? removing : undefined} onClick={() => (stage.cardCount > 0 ? onRemoving(!removing) : remove(null))}>
-              {t("remove")}
-            </button>
-          ) : null}
+          <LineMenu
+            label={menu.menu.replace("{label}", stage.label)}
+            items={[
+              { label: menu.rename, onSelect: () => onRenaming(true) },
+              { label: menu.moveUp, disabled: index === 0, onSelect: () => move("up") },
+              { label: menu.moveDown, disabled: index === stages.length - 1, onSelect: () => move("down") },
+              ...(removable ? [{ label: menu.remove, onSelect: () => (stage.cardCount > 0 ? onRemoving(!removing) : remove(null)) }] : []),
+            ]}
+          />
         </span>
       </div>
       {removing ? (
@@ -112,13 +116,13 @@ function StageRow({ stage, index, stages, removable, removing, onRemoving, renam
   );
 }
 
-export function StageList({ stages, minimum }: { stages: StageLine[]; minimum: number }) {
+export function StageList({ stages, minimum, saved, menu }: { stages: StageLine[]; minimum: number; saved: SavedLabels; menu: StageMenuLabels }) {
   const t = useTranslations("Pipeline.settings");
   // Une seule ligne ouverte à la fois (renommer, ou choisir où passent les cartes).
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   return (
-    <AutosaveList hint={t("listHint")}>
+    <AutosaveList hint={t("listHint")} rowStatus={saved}>
       <div className="edit-list-scroll settings-list">
         <div className="edit-list pipeline-stages-list" role="table" aria-label={t("tableLabel")}>
           <div className="edit-list-head" role="row">
@@ -130,7 +134,7 @@ export function StageList({ stages, minimum }: { stages: StageLine[]; minimum: n
             </span>
           </div>
           {stages.map((stage, index) => (
-            <StageRow key={stage.id} stage={stage} index={index} stages={stages} removable={stages.length > minimum} removing={removingId === stage.id} onRemoving={(open) => setRemovingId(open ? stage.id : null)} renaming={renamingId === stage.id} onRenaming={(open) => setRenamingId(open ? stage.id : null)} />
+            <StageRow key={stage.id} stage={stage} index={index} stages={stages} removable={stages.length > minimum} removing={removingId === stage.id} onRemoving={(open) => setRemovingId(open ? stage.id : null)} renaming={renamingId === stage.id} onRenaming={(open) => setRenamingId(open ? stage.id : null)} saved={saved} menu={menu} />
           ))}
         </div>
       </div>

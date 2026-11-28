@@ -35,8 +35,9 @@ export function LoadStarterVendorSlotsForm() {
 
   return (
     <form action={formAction}>
-      {/* Lot 74g : sur « Budget : postes de départ et répartition », la cible garde 44 px au doigt. */}
-      <button type="submit" className="target-44" disabled={pending}>
+      {/* Lot 74g : sur « Budget : postes de départ et répartition », la cible garde 44 px au doigt. Lot 74i :
+          secondaire (le seul bouton plein de la rubrique est « Ajouter une ligne »). */}
+      <button type="submit" className="button-secondary target-44" disabled={pending}>
         {t("loadStarterVendorSlots")}
       </button>
       {state.error ? <p role="alert">{state.error}</p> : null}

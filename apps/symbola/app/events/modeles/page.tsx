@@ -2,13 +2,16 @@
 // décision 4) : comme le Programme du jour J, la liste des modèles ; un clic
 // ouvre le détail. « Nouveau modèle » demande le nom dans le panneau latéral,
 // puis ouvre le modèle créé.
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage, forme « modèles » (liste, puis le modèle dans
+// sa fenêtre ou son écran) : l'en-tête commun, sa portée ; enregistrement inchangé.
 import { ScreenMain } from "@/app/ui/screen-main";
 import Link from "next/link";
 import { EmptyState } from "@/app/ui/empty-state";
 import { ChevronRight, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { SidePanel } from "@/app/ui/side-panel";
 import { listTaskTemplates } from "@/modules/events/service";
 import { requirePlanner } from "@/lib/guards";
@@ -38,10 +41,13 @@ export default async function TaskTemplatesPage({ searchParams }: { searchParams
   const templates = await listTaskTemplates(organizationId);
   const creating = (await searchParams).nouveau === "1";
 
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
   return (
     <ScreenMain>
-      <PageHeader
+      <SettingsHeader
         title={tMenu("rubrics.retroplanning.label")}
+        hint={tPattern("headers.retroplanning")}
+        scope={scope}
         actions={
           <Link href={`${PATH}?nouveau=1`} scroll={false} className="button-link button-link-primary">
             <Plus aria-hidden="true" />

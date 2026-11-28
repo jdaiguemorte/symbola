@@ -25,10 +25,16 @@ export async function addDietaryOptionAction(_prev: DietaryOptionState, formData
   return { success: true };
 }
 
-export async function toggleDietaryOptionAction(formData: FormData): Promise<void> {
+// Lot 74i (D7, G8 ; § 6.9) — « Proposé aux invités » : un interrupteur par entrée, réglage isolé enregistré
+// seul (AutoSettingForm) ; la case cochée montre l'entrée aux invités, décochée la masque (rien n'est effacé).
+// Même garde que l'ancien bouton (session, organisation, modules Évènements et Invités) ; l'identifiant est
+// revérifié dans l'organisation par le service (RLS).
+export async function setDietaryOptionShownAction(_prev: DietaryOptionState, formData: FormData): Promise<DietaryOptionState> {
+  const t = await getTranslations("Guests.errors");
   const access = await guestsAccess();
   const optionId = String(formData.get("optionId") ?? "");
-  if (!access || !isValidId(optionId)) return;
-  await setDietaryOptionHidden(access.organizationId, optionId, formData.get("hidden") === "true");
+  if (!access || !isValidId(optionId)) return { error: t("denied") };
+  await setDietaryOptionHidden(access.organizationId, optionId, formData.get("shown") !== "1");
   revalidatePath("/events/parametres/regimes");
+  return { success: true };
 }

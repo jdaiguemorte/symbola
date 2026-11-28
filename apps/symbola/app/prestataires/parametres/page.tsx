@@ -4,6 +4,8 @@
 // type, nombre de fiches) ; le détail s'ouvre dans le panneau latéral (motif
 // du lot 13) : renommer, changer de famille, champs, fusionner, supprimer en
 // déplaçant les fiches. Les familles appartiennent à l'organisation.
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage, l'en-tête commun et sa portée. Le reste (tableaux
+// et panneau latéral, forme « liste, puis le détail dans son panneau ») ne change pas : écart déclaré.
 import { ScreenMain } from "@/app/ui/screen-main";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -17,6 +19,8 @@ import { AddFieldForm } from "./settings-forms";
 import { mergeVendorTypesAction, moveVendorFamilyAction, removeVendorFamilyAction, removeVendorTypeMovingAction } from "./type-actions";
 import { FamilyForm, NewTypeForm, TypeForm } from "./type-forms";
 import { ScreenHelp } from "@/app/screen-help";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { ListFilter } from "@/app/ui/list-filter";
 
 const BASE = "/prestataires/parametres";
@@ -84,9 +88,10 @@ export default async function VendorTypesPage({ searchParams }: { searchParams: 
   const error = ERRORS.find((value) => value === one(query, "erreur"));
   const openedCount = openedType ? (countOf.get(openedType.id) ?? 0) : 0;
 
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: false })]);
   return (
-    <ScreenMain>
-      <h1>{tMenu("rubrics.vendorTypes.label")}</h1>
+    <ScreenMain className="stack">
+      <SettingsHeader title={tMenu("rubrics.vendorTypes.label")} hint={tPattern("headers.vendorTypes")} scope={scope} />
       <ScreenHelp helpKey="vendorTypes" title={tHelp("vendorTypes.title")} body={tHelp("vendorTypes.body")} />
       <p>{t("settingsTypesIntro")}</p>
       {done ? (

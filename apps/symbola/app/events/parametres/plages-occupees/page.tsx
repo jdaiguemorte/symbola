@@ -1,6 +1,8 @@
 // Lot 64 (HUB-29, RDV-02 ; D1, D2 ; maquette M1) — rubrique « Plages occupées » des Paramètres : la
 // règle de chaque type d'évènement (et des évènements sans type), modifiable en fenêtre, et le réglage
 // « les options bloquent aussi mon agenda ». Liste de réglages (lot 61) : une carte, une ligne par type.
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage. L'en-tête commun ; chaque règle se change dans sa
+// fenêtre ; « Les options bloquent aussi mon agenda » est un interrupteur qui s'enregistre seul.
 import { getLocale, getTranslations } from "next-intl/server";
 import type { BusyRule } from "@symbola/contracts";
 import type { Locale } from "@symbola/i18n";
@@ -12,7 +14,10 @@ import { ensureEventTypes } from "@/lib/events/event-types";
 import { busyDayLabel, busyDuration, busyHour, capitalize, type BusyLocale } from "@/lib/events/busy-format";
 import { isEventsModuleEnabled } from "../../module-access";
 import { BusyRuleFields } from "../../busy-rule-fields";
-import { resetTypeBusyRuleAction, saveFallbackBusyRuleAction, saveTypeBusyRuleAction, setOptionsBlockAction } from "../../busy-actions";
+import { resetTypeBusyRuleAction, saveFallbackBusyRuleAction, saveTypeBusyRuleAction } from "../../busy-actions";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
+import { OptionsBlockSwitch } from "./options-block-switch";
 
 export default async function BusyRangesSettingsPage() {
   const auth = await requirePlanner();
@@ -32,7 +37,13 @@ export default async function BusyRangesSettingsPage() {
   const locale = (await getLocale()) as Locale;
   const busyLocale: BusyLocale = locale === "en" ? "en" : "fr";
   await ensureEventTypes(organizationId, locale);
-  const [types, settings] = await Promise.all([listEventTypeBusyRules(organizationId), getBusySettings(organizationId)]);
+  const [types, settings, saved, tPattern, scope] = await Promise.all([
+    listEventTypeBusyRules(organizationId),
+    getBusySettings(organizationId),
+    savedIndicatorLabels(),
+    getTranslations("SettingsPattern"),
+    settingsScopeLine({ scope: "agency", editors: "team", saving: "mixed", isOwner: auth.user.role === "owner" }),
+  ]);
   const words = { sameDay: t("sameDay"), dayBefore: (count: number) => t("dayBefore", { count }), dayAfter: (count: number) => t("dayAfter", { count }) };
   const ruleText = (rule: BusyRule) =>
     t("ruleText", {
@@ -77,8 +88,8 @@ export default async function BusyRangesSettingsPage() {
   );
 
   return (
-    <main>
-      <h1>{tMenu("rubrics.busyRanges.label")}</h1>
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.busyRanges.label")} hint={tPattern("headers.busyRanges")} scope={scope} />
       <ScreenHelp helpKey="busyRanges" title={tHelp("busyRanges.title")} body={tHelp("busyRanges.body")} />
       <p>{t("settingsIntro")}</p>
       <div className="list-table-wrap">
@@ -108,11 +119,7 @@ export default async function BusyRangesSettingsPage() {
             <p>{settings.optionsBlock ? t("optionsBlockOn") : t("optionsBlockOff")}</p>
           </div>
           <div className="setting-row-controls">
-            <form action={setOptionsBlockAction} className="busy-switch-form">
-              <input type="hidden" name="optionsBlock" value={settings.optionsBlock ? "false" : "true"} />
-              <button type="submit" role="switch" aria-checked={settings.optionsBlock} className="toggle-switch" aria-label={t("optionsBlockTitle")} />
-              <span aria-hidden="true">{settings.optionsBlock ? t("enabled") : t("disabled")}</span>
-            </form>
+            <OptionsBlockSwitch enabled={settings.optionsBlock} label={t("optionsBlockTitle")} saved={saved} />
           </div>
         </li>
       </ul>

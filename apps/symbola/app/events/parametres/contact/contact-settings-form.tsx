@@ -1,21 +1,25 @@
 "use client";
 
 // Lot 44 (CRM-01 ; D1 à D3, D7) — le formulaire des réglages du formulaire de contact.
+// Lot 74i (D7, G8, M1 ; § 6.9) : un formulaire à champs liés (l'adresse, la politique, les sites qui
+// l'encadrent vont ensemble), enregistré par sa barre collée en bas (SettingsSaveBar), qui nomme les champs
+// modifiés ; plus de bouton « Enregistrer » sous le pli.
 import { useActionState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { SettingsSaveBar } from "@/app/ui/settings-save-bar";
+import type { SaveBarLabels } from "@/lib/settings/settings-header-texts";
 import { CONTACT_FORM_FIELDS, type ContactFormField } from "@symbola/contracts";
 import { saveContactSettingsAction, type ContactSettingsState } from "./actions";
 
 type Settings = { active: boolean; slug: string; hiddenFields: ContactFormField[]; privacyPolicyUrl: string; allowedOrigins: string[]; notifyOwner: boolean; locale: "fr" | "en" };
 
-export function ContactSettingsForm({ settings }: { settings: Settings }) {
+export function ContactSettingsForm({ settings, pattern }: { settings: Settings; pattern: { bar: SaveBarLabels; fieldLabels: Record<string, string>; submitLabel: string } }) {
   const t = useTranslations("ContactForm.settings");
   const tFields = useTranslations("ContactForm.fields");
+  const locale = useLocale();
   const [state, action, pending] = useActionState<ContactSettingsState, FormData>(saveContactSettingsAction, {});
   return (
-    <form action={action} className="stack card">
-      {state.error ? <p role="alert">{state.error}</p> : null}
-      {state.saved ? <p role="status">{t("saved")}</p> : null}
+    <form action={action} className="stack card" aria-label={t("title")}>
       <label className="checkbox">
         <input type="checkbox" name="active" defaultChecked={settings.active} />
         {t("active")}
@@ -62,9 +66,17 @@ export function ContactSettingsForm({ settings }: { settings: Settings }) {
           <option value="en">{t("localeEn")}</option>
         </select>
       </label>
-      <button type="submit" className="primary" disabled={pending}>
-        {t("save")}
-      </button>
+      <SettingsSaveBar
+        formKey="contact-form-settings"
+        fieldLabels={pattern.fieldLabels}
+        labels={pattern.bar}
+        submitLabel={pattern.submitLabel}
+        pending={pending}
+        submission={state}
+        saved={state.saved === true}
+        error={state.error}
+        locale={locale}
+      />
     </form>
   );
 }

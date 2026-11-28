@@ -1,10 +1,13 @@
 // Lot 45 (HUB-21, POR-07 ; D6 ; ADR 0090) — Paramètres › Questionnaires : les modèles de l'organisation
 // (découverte, cérémonie, musiques, détails pratiques…), pour tous les évènements ou pour un type,
 // duplicables et versionnés ; un questionnaire déjà envoyé garde sa version.
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage, forme « modèles » (liste, puis le modèle dans
+// sa fenêtre ou son écran) : l'en-tête commun, sa portée ; enregistrement inchangé.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { ScreenHelp } from "@/app/screen-help";
 import { requirePlanner } from "@/lib/guards";
 import { listEventTypes, listQuestionnaireTemplates } from "@/modules/events/service";
@@ -20,9 +23,10 @@ export default async function QuestionnaireTemplatesPage() {
   const tHelp = await getTranslations("Help");
   const [templates, types] = await Promise.all([listQuestionnaireTemplates(organizationId), listEventTypes(organizationId)]);
   const typeLabel = (id: string | null) => (id ? (types.find((type) => type.id === id)?.label ?? t("allEvents")) : t("allEvents"));
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
   return (
     <main className="stack">
-      <PageHeader title={tMenu("rubrics.questionnaires.label")} />
+      <SettingsHeader title={tMenu("rubrics.questionnaires.label")} hint={tPattern("headers.questionnaires")} scope={scope} />
       <ScreenHelp helpKey="questionnaireTemplates" title={tHelp("questionnaireTemplates.title")} body={tHelp("questionnaireTemplates.body")} />
       <p>{t("intro")}</p>
       <StarterQuestionnairesButton />

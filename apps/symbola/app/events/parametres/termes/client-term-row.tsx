@@ -4,10 +4,14 @@
 // avec son genre et son nombre.
 // Lot 62b (UX-13, D1) : une ligne du tableau, enregistrée à la sortie du champ ; « Rétablir » revient
 // au terme du type. Plus de bouton « Enregistrer » par type et par langue (quatorze à l'écran).
+// Lot 74i (D7, G8) : « ✓ Enregistré » sur la ligne ; « Rétablir » au menu « ⋯ » de la ligne.
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import type { ClientTerm } from "@symbola/contracts";
 import { useAutosaveList, useAutosaveRow } from "@/app/ui/autosave-list";
+import { LineMenu } from "@/app/ui/line-menu";
+import { SavedIndicator, type SavedLabels } from "@/app/ui/saved-indicator";
+import type { RowMenuLabels } from "../event-type-forms";
 import { saveClientTermAction } from "./actions";
 
 function formData(values: Record<string, string>): FormData {
@@ -16,14 +20,14 @@ function formData(values: Record<string, string>): FormData {
   return data;
 }
 
-export function ClientTermRow({ eventTypeId, typeLabel, locale, current, fallback, listId }: { eventTypeId: string; typeLabel: string; locale: "fr" | "en"; current: ClientTerm | null; fallback: ClientTerm; listId: string }) {
+export function ClientTermRow({ eventTypeId, typeLabel, locale, current, fallback, listId, saved, menu }: { eventTypeId: string; typeLabel: string; locale: "fr" | "en"; current: ClientTerm | null; fallback: ClientTerm; listId: string; saved: SavedLabels; menu: RowMenuLabels }) {
   const t = useTranslations("ClientTerms");
   const { run } = useAutosaveList();
   // Annuler la première modification d'un terme resté par défaut le remet par défaut, pas « réglé ».
   const wasDefault = useRef(current === null);
   const isDefault = current === null;
   const value = current ?? fallback;
-  const { ref, rowProps, read } = useAutosaveRow(
+  const { ref, rowProps, read, status, stamp, rowId } = useAutosaveRow(
     (data, { revert }) => {
       if (revert && wasDefault.current) data.set("reset", "true");
       else if (!revert) wasDefault.current = isDefault;
@@ -38,7 +42,7 @@ export function ClientTermRow({ eventTypeId, typeLabel, locale, current, fallbac
     void run({
       apply: () => saveClientTermAction({}, formData({ ...before, reset: "true" })),
       revert: () => saveClientTermAction({}, formData(before)),
-    });
+    }, rowId);
   };
 
   return (
@@ -79,13 +83,9 @@ export function ClientTermRow({ eventTypeId, typeLabel, locale, current, fallbac
         </select>
       </span>
       <span role="cell" className="row-actions edit-cell-wide">
-        {current ? (
-          <button type="button" className="button-ghost" aria-label={t("resetFor", names)} onClick={reset}>
-            {t("resetShort")}
-          </button>
-        ) : (
-          <span className="muted">{t("defaultState")}</span>
-        )}
+        {!current ? <span className="muted">{t("defaultState")}</span> : null}
+        <SavedIndicator status={status} stamp={stamp} labels={saved} />
+        {current ? <LineMenu label={menu.menu.replace("{label}", `${typeLabel} (${names.locale})`)} items={[{ label: menu.reset, hint: t("resetFor", names), onSelect: reset }]} /> : null}
       </span>
     </div>
   );
