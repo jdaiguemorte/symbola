@@ -279,7 +279,8 @@ test.describe("lot 69 — mises en page mesurées", () => {
     await expect(table).toBeVisible();
     await expectNoHorizontalOverflow(page);
     const width = page.viewportSize()!.width;
-    for (const cell of await table.locator("td[data-label]").all()) {
+    // Lot 73e : la ligne de total n'est pas montrée sur téléphone (les totaux sont en tête, en deux nombres).
+    for (const cell of await table.locator("td[data-label]:visible").all()) {
       const rect = await box(cell);
       expect(rect.x + rect.width).toBeLessThanOrEqual(width);
     }

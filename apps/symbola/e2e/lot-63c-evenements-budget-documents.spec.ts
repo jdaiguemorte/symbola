@@ -156,7 +156,9 @@ test("BUD-01, BUD-03, BUD-04 — Budget et prestataires : réel, écart, réglé
   await page.keyboard.press("Escape");
   await expect(page.getByRole("main")).not.toContainText(/engagé/i);
   // Lot 67c (BUD-02 ; recette du 24/11/2026, R06) : les totaux se lisent aussi en tête de l'onglet.
-  await expect(page.getByLabel("Totaux du budget").getByText("Reste à payer")).toBeVisible();
+  // Lot 73e (page 21) : sur téléphone, les totaux tiennent en deux nombres (« … reste à payer »).
+  if (isPhone(page)) await expect(page.getByText(/reste à payer$/)).toBeVisible();
+  else await expect(page.getByLabel("Totaux du budget").getByText("Reste à payer")).toBeVisible();
 
   // « Ajouter… », l'action rapide de la ligne des fleurs (lot 73e ; lot 73c, panneau du poste) : le
   // fleuriste du carnet, sans rien taper ; « Mettre en comparaison » ne le retient pas.
