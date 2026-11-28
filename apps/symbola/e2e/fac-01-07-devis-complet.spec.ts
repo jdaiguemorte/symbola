@@ -160,7 +160,10 @@ test("FAC-07 / JUR-09 / JUR-08 — sans assurance ni médiateur, l'envoi est ref
   await form.getByLabel("Site du médiateur").fill("mediateur.example");
   await form.getByLabel("Conditions générales de vente").fill("Conditions générales de vente de l'atelier (à faire relire).");
   await form.getByRole("button", { name: "Enregistrer les informations" }).click();
-  await expect(form.getByRole("status")).toHaveText("Informations enregistrées.");
+  // Lot 74h (D7) : la barre d'enregistrement dit l'heure ; les informations relues sont gardées.
+  await expect(form.getByRole("region", { name: "Enregistrement de la page" }).getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
+  await page.reload();
+  await expect(form.getByLabel("Numéro de contrat")).toHaveValue("RCP-2027-001");
   await expectNoAxeViolation(page);
 
   await page.goto(`/devis/${setup.draftId}`);
