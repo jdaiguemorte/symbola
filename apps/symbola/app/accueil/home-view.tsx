@@ -19,7 +19,7 @@ import { contactParts, eventPointsWord, type HomeState, type TodayCard } from "@
 import { isActiveEvent } from "@/lib/today/load";
 import type { FirstStepsLine } from "@/lib/onboarding/first-steps";
 import { HOME_SCOPE_WORDS, type HomeScope } from "@/lib/today/agency";
-import { NoteReminderButton } from "./note-reminder";
+import { VendorReminderButton } from "@/app/ui/vendor-reminder-dialog";
 import { TodayCardFrame, WhenExpanded } from "./today-card-client";
 import { FirstStepsHideButton } from "./first-steps-hide";
 
@@ -168,7 +168,7 @@ async function HomeLine({ item, locale, today, soonDays, rest }: { item: RankedI
       </span>
       <span className="task-line-actions">
         {item.action?.kind === "remind_vendor" && item.actor.kind === "vendor" ? (
-          <NoteReminderButton eventId={item.action.eventId} candidateId={item.action.candidateId} vendorName={item.actor.name} />
+          <VendorReminderButton eventId={item.action.eventId} candidateId={item.action.candidateId} vendorName={item.actor.name} />
         ) : item.kind === "watch" ? (
           <Link href={item.href} className="button-link" aria-label={t("action.actLabel", { title: item.title })}>
             {t("action.act")}

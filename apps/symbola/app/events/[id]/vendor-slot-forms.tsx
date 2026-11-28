@@ -83,6 +83,27 @@ export function VendorSlotForm({ eventId, slot }: { eventId: string; slot: Event
   );
 }
 
+// Lot 73e (page 21) : « Ajouter un poste », l'action principale de l'onglet, mène au champ du nouveau poste
+// sous le tableau et y pose le curseur.
+export const NEW_VENDOR_SLOT_INPUT_ID = "new-vendor-slot-label";
+
+export function AddSlotShortcut({ label }: { label: string }) {
+  return (
+    <button
+      type="button"
+      className="button-primary"
+      aria-controls={NEW_VENDOR_SLOT_INPUT_ID}
+      onClick={() => {
+        const input = document.getElementById(NEW_VENDOR_SLOT_INPUT_ID);
+        input?.scrollIntoView({ block: "center" });
+        input?.focus();
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
 export function AddVendorSlotForm({ eventId }: { eventId: string }) {
   const t = useTranslations("Events");
   const initialState: VendorSlotFormState = {};
@@ -93,7 +114,7 @@ export function AddVendorSlotForm({ eventId }: { eventId: string }) {
       <input type="hidden" name="eventId" value={eventId} />
       <label>
         {t("newVendorSlotLabel")}
-        <input type="text" name="label" required />
+        <input id={NEW_VENDOR_SLOT_INPUT_ID} type="text" name="label" required />
       </label>
       <button type="submit" disabled={pending}>
         {t("addVendorSlot")}

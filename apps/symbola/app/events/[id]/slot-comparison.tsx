@@ -10,7 +10,7 @@ import { useCallback, useEffect, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { formatAmount, formatCalendarDate, type Locale } from "@symbola/i18n";
-import { NoteReminderButton } from "@/app/accueil/note-reminder";
+import { VendorReminderButton } from "@/app/ui/vendor-reminder-dialog";
 import { releaseSlotRetainedAction, retainSlotCandidateAction, setSlotCandidateDismissedAction, slotComparisonAction, type SlotComparisonColumn, type SlotVendorState } from "./budget-vendor-actions";
 
 export function SlotComparison({ eventId, slotId, slotLabel, locale, version, addVendor }: { eventId: string; slotId: string; slotLabel: string; locale: Locale; version: string | number; addVendor: React.ReactNode }) {
@@ -199,7 +199,7 @@ export function SlotComparison({ eventId, slotId, slotLabel, locale, version, ad
                       </>
                     )}
                     {/* Lot 65d (M16) : la relance d'un prestataire encore en lice ou retenu se note. */}
-                    {!column.dismissed ? <NoteReminderButton eventId={eventId} candidateId={column.candidateId} vendorName={column.vendorName} className="button-ghost" onSaved={() => void load()} /> : null}
+                    {!column.dismissed ? <VendorReminderButton eventId={eventId} candidateId={column.candidateId} vendorName={column.vendorName} className="button-ghost" onSaved={() => void load()} /> : null}
                     {confirm?.candidateId === column.candidateId ? (
                       <div className="notice notice-attention">
                         <p role="alert">{confirm.message}</p>

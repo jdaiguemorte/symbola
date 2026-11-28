@@ -1,0 +1,173 @@
+/* Lot 73e (PRE-02, BUD-01, BUD-04 ; spécification du lot 73, § 5.5 ; page 21 des maquettes du lot 68) — le
+   budget du mariage : la ligne d'état, les cinq totaux en mots, le tableau à sept colonnes (rien n'est coupé à
+   1 280 px), une carte par poste sous 640 px (quatre montants libellés sur deux colonnes, l'action rapide en
+   bouton de 44 px, le poste en retard d'un paiement en tête), et la fenêtre « Relancer… ». Jetons de
+   DESIGN.md seulement. */
+@layer components {
+  .budget-status-line {
+    @apply text-label text-ink-muted;
+  }
+  .budget-tab-menu .line-menu-panel {
+    @apply gap-0;
+  }
+  .budget-tab-menu .line-menu-panel > a {
+    @apply flex min-h-11 items-center rounded-sm px-3 text-ink no-underline hover:bg-ground;
+  }
+  .budget-totals-phone {
+    @apply hidden;
+  }
+
+  /* Le tableau. */
+  .list-table.budget-vendors-73e th[scope="row"] {
+    @apply min-w-64;
+  }
+  .budget-vendors-73e .budget-vendor-who {
+    @apply gap-2;
+  }
+  .budget-vendor-entry {
+    @apply flex flex-col gap-1;
+  }
+  .budget-vendor-name-line {
+    @apply flex flex-wrap items-baseline gap-x-2;
+  }
+  .budget-vendor-name {
+    @apply font-semibold;
+  }
+  .budget-state {
+    @apply text-label text-ink-muted;
+  }
+  .budget-state[data-contract="unsigned"] {
+    @apply text-attention;
+  }
+  .budget-state-signed {
+    @apply text-ink;
+  }
+  .budget-vendor-facts {
+    @apply flex flex-wrap gap-x-3 gap-y-1 text-label;
+  }
+  .list-table.budget-vendors-73e td.budget-quick {
+    @apply w-auto whitespace-nowrap align-top;
+  }
+  .list-table.budget-vendors-73e td {
+    @apply align-top;
+  }
+  .budget-amount {
+    @apply block;
+  }
+  .budget-under {
+    @apply block text-label font-normal text-ink-muted;
+  }
+  .budget-under.text-attention {
+    @apply text-attention;
+  }
+  .budget-under.text-overdue {
+    @apply text-critical;
+  }
+  .budget-late {
+    @apply font-semibold;
+  }
+  .budget-settled {
+    @apply text-label text-ink-muted;
+  }
+  .budget-next {
+    @apply flex-col items-start gap-0;
+  }
+  .budget-phone-remaining {
+    @apply hidden;
+  }
+  .list-table.budget-vendors-73e td.actions {
+    @apply w-12 align-top;
+  }
+  .budget-menu-documents {
+    @apply flex flex-col border-y border-line py-1;
+  }
+  .budget-menu-documents > .task-menu-hint {
+    @apply px-3 pt-1;
+  }
+  .budget-menu-empty {
+    @apply px-3 pb-1;
+  }
+
+  /* Sur téléphone : une carte par poste. */
+  @media (width < 640px) {
+    .budget-totals-73e {
+      @apply hidden;
+    }
+    .budget-totals-phone {
+      @apply flex flex-col gap-1;
+    }
+    .budget-totals-phone strong {
+      @apply text-heading;
+    }
+    .amount-round-cents {
+      @apply hidden;
+    }
+    .list-table.budget-vendors-73e tbody {
+      @apply flex flex-col;
+    }
+    .list-table.budget-vendors-73e tbody > tr[data-late] {
+      order: -1;
+    }
+    .list-table.budget-vendors-73e tfoot {
+      @apply hidden;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row {
+      @apply relative grid grid-cols-2 gap-x-4 gap-y-2;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row > th {
+      @apply col-span-2 min-w-0 pr-12;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row > td[data-label] {
+      @apply flex-col items-start justify-start gap-0;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row > td.num {
+      @apply text-left;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row > td.budget-next-cell {
+      @apply col-span-2;
+      order: 10;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row > td.budget-quick {
+      @apply col-span-2 whitespace-normal;
+      order: 11;
+    }
+    .list-table.budget-vendors-73e td.budget-quick:empty {
+      @apply hidden;
+    }
+    .list-table.budget-vendors-73e td.budget-quick :is(button, .menu-button, .today-action) {
+      @apply min-h-11 w-full justify-center;
+    }
+    .list-table.budget-vendors-73e tr.budget-vendor-row > td.actions {
+      @apply absolute right-2 top-2 w-auto;
+    }
+    .list-table.budget-vendors-73e td[data-label] .budget-under:not(.budget-next *) {
+      @apply hidden;
+    }
+    .budget-phone-remaining {
+      @apply flex;
+    }
+    .budget-vendor-name {
+      @apply inline-flex min-h-11 items-center;
+    }
+  }
+
+  /* La fenêtre « Relancer… ». */
+  .vendor-reminder-step {
+    @apply border-t border-line pt-4;
+  }
+  .vendor-reminder-step > h3 {
+    @apply flex items-center gap-2 text-heading;
+  }
+  .vendor-reminder-number {
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary-soft text-label font-semibold text-primary-strong;
+  }
+  .vendor-reminder-contact {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-1;
+  }
+  .vendor-reminder-contact a {
+    @apply inline-flex min-h-11 items-center;
+  }
+  .vendor-reminder-channel {
+    @apply inline-flex min-h-11 flex-row items-center gap-2;
+  }
+}

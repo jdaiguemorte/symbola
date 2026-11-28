@@ -10,7 +10,7 @@ import type { RankedItem, TodayGroup } from "@/lib/today/rank";
 import type { TodaySource, TodayWords } from "@/lib/today/load";
 import { completeTaskAction } from "./actions";
 import { completeStandaloneTaskAction } from "@/app/taches/standalone-actions";
-import { NoteReminderButton } from "./note-reminder";
+import { VendorReminderButton } from "@/app/ui/vendor-reminder-dialog";
 
 type TodayTranslator = Awaited<ReturnType<typeof getTranslations<"Today">>>;
 
@@ -105,7 +105,7 @@ export async function TodayItemLine({ item, locale, returnTo, taskLine }: { item
           </button>
         </form>
       ) : item.action?.kind === "remind_vendor" && item.actor.kind === "vendor" ? (
-        <NoteReminderButton eventId={item.action.eventId} candidateId={item.action.candidateId} vendorName={item.actor.name} />
+        <VendorReminderButton eventId={item.action.eventId} candidateId={item.action.candidateId} vendorName={item.actor.name} />
       ) : (
         <div className="today-action">
           <Link href={item.href} className="button-link" aria-label={t("action.openLabel", { title: item.title })}>

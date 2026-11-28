@@ -9,15 +9,13 @@ import { postponeFieldsSchema } from "@/lib/forms/postpone-fields";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { appDatabase } from "@symbola/db/client";
 import { formatCalendarDate, type Locale } from "@symbola/i18n";
 import { getPlannerAuthContext } from "@/lib/auth-context";
 import { isEventsModuleEnabled, isValidId } from "@/app/events/module-access";
 import { z } from "zod";
-import { ENGAGED_CANDIDATE_STATUSES } from "@symbola/contracts";
-import { DemoEventRestrictionError, eventNames, EventTaskNotFoundError, getEvent, listEventVendorSlots, listVendorCandidates, recordVendorReminder, updateEventTask, VendorCandidateNotFoundError } from "@/modules/events/service";
-import { getDocumentHeader, isModuleEnabled } from "@/modules/hub/service";
-import { getVendorContacts } from "@/modules/vendors/service";
+import { EventTaskNotFoundError, updateEventTask } from "@/modules/events/service";
+import { taskListViewer } from "@/lib/event-visibility";
+import { addDays, loadReminderContext, noteReminder, parisDayOf, undoReminder, type ReminderAccess } from "@/lib/vendors/vendor-reminder";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -97,42 +95,124 @@ export async function postponeTaskAction(_prev: PostponeState, formData: FormDat
 }
 
 // Lot 65d (PRE-02, HUB-08 ; M16) : « Noter une relance » remplace « Relancer ». Rien n'est envoyé ni
-// ouvert d'office : la planner déclare comment et quand elle a relancé, et quand y revenir ; le
-// message type se copie s'il lui sert. Le prestataire quitte « Aujourd'hui » jusqu'au rappel.
-export type ReminderDraft = { subject: string; body: string; email: string | null } | null;
+// ouvert d'office : la planner déclare comment et quand elle a relancé, et quand y revenir.
+// Lot 73e (V14, P10, P11 ; page 21) : « Relancer… », une fenêtre en deux temps — le joindre (contact,
+// téléphone, e-mail, message prêt, visible), puis noter ce qui a été fait. Ses textes, son contact et son
+// message arrivent ici en un appel (espace « VendorReminder », réservé au serveur : rien de plus dans le
+// poids de chaque page). La même fenêtre pour toutes les agences, même en « Symbola les envoie pour moi »
+// (ADR 0110) : aucun bouton d'envoi, rien ne part de Symbola.
+export type ReminderDialog = {
+  labels: Record<string, string>;
+  vendorName: string;
+  subtitle: string;
+  contactName: string | null;
+  phone: string | null;
+  email: string | null;
+  // Le message type : au 73f, le modèle de l'agence le remplacera (P10).
+  subject: string;
+  body: string;
+  today: string;
+};
+// Le nom du 65d, gardé pour les appels qui ne lisent que le message.
+export type ReminderDraft = ReminderDialog | null;
 
-async function reminderContext(organizationId: string, eventId: string, candidateId: string) {
-  const event = await getEvent(organizationId, eventId);
-  const candidate = event ? (await listVendorCandidates(organizationId, eventId)).find((entry) => entry.id === candidateId) : undefined;
-  if (!event || !candidate) return null;
-  const slot = (await listEventVendorSlots(organizationId, eventId)).find((entry) => entry.id === candidate.vendorSlotId);
-  return { event, candidate, slotLabel: slot?.label ?? "" };
+const REMINDER_LABEL_KEYS = [
+  "back",
+  "close",
+  "loading",
+  "unavailable",
+  "reach",
+  "noContact",
+  "callLabel",
+  "messageLabel",
+  "copy",
+  "copied",
+  "copyFailed",
+  "openMail",
+  "nothingSent",
+  "noteStep",
+  "how",
+  "channels.phone",
+  "channels.email",
+  "channels.sms",
+  "channels.in_person",
+  "chosenCopy",
+  "chosenMail",
+  "chosenPhone",
+  "channelMissing",
+  "on",
+  "recall",
+  "recallOptions.2",
+  "recallOptions.3",
+  "recallOptions.7",
+  "recallOptions.14",
+  "recallOptions.none",
+  "note",
+  "notePlaceholder",
+  "cancel",
+  "save",
+  "requiredLegend",
+  "undo",
+  "undone",
+  "undoFailed",
+] as const;
+
+async function reminderAccess(): Promise<ReminderAccess | null> {
+  const auth = await getPlannerAuthContext();
+  if (auth.status !== "authenticated" || !auth.user.organizationId) return null;
+  if (!(await isEventsModuleEnabled(auth.user.organizationId))) return null;
+  const viewer = await taskListViewer({ user: { id: auth.user.id, role: auth.user.role, organizationId: auth.user.organizationId } });
+  return { organizationId: auth.user.organizationId, userId: auth.user.id, viewer };
 }
 
-// Le message type, à copier : le contrat attendu d'un prestataire retenu, sinon son devis.
+// La fenêtre « Relancer… » : ses textes, le contact de la fiche, le message type (le contrat attendu d'un
+// prestataire retenu, sinon son devis). Rien pour un prestataire d'un autre évènement, d'une autre
+// organisation ou d'un mariage hors de l'équipe, sans dire pourquoi.
 export async function vendorReminderDraftAction(input: { eventId: string; candidateId: string }): Promise<ReminderDraft> {
-  const t = await getTranslations("Today");
-  const allowed = await access();
+  const allowed = await reminderAccess();
   if (!allowed || !isValidId(input.eventId) || !isValidId(input.candidateId)) return null;
-  const context = await reminderContext(allowed.organizationId, input.eventId, input.candidateId);
+  const context = await loadReminderContext(allowed, input);
   if (!context) return null;
-  const db = appDatabase();
-  const vendorsEnabled = context.candidate.vendorId ? await isModuleEnabled(db, allowed.organizationId, "vendors") : false;
-  const email = context.candidate.vendorId && vendorsEnabled ? ((await getVendorContacts(allowed.organizationId, [context.candidate.vendorId]))[0]?.email ?? null) : null;
+  const t = await getTranslations("Today");
+  const tReminder = await getTranslations("VendorReminder");
   const locale = (await getLocale()) as Locale;
-  const header = await getDocumentHeader(db, allowed.organizationId);
-  const names = eventNames(context.event.clients, context.event.name);
   const values = {
     slot: context.slotLabel,
-    names,
-    date: context.event.eventDate ? t("remind.dateSuffix", { date: formatCalendarDate(context.event.eventDate, locale) }) : "",
-    organization: header?.organizationName ?? "",
+    names: context.couple,
+    date: context.eventDate ? t("remind.dateSuffix", { date: formatCalendarDate(context.eventDate, locale) }) : "",
+    organization: context.organizationName,
   };
-  const contract = ENGAGED_CANDIDATE_STATUSES.includes(context.candidate.status);
-  return { subject: t(contract ? "remind.subject" : "remind.quoteSubject", { names }), body: t(contract ? "remind.body" : "remind.quoteBody", values), email };
+  const today = parisDayOf(new Date());
+  const last = context.lastReminder;
+  const short = (day: string) => formatShortDay(day, locale);
+  const parts = [
+    tReminder(context.contract ? "subtitleContract" : "subtitleQuote", { slot: context.slotLabel, couple: context.couple }),
+    ...(context.retainedOn ? [tReminder("retainedOn", { date: short(context.retainedOn) })] : []),
+    last ? tReminder("lastReminder", { when: last.remindedOn === today ? tReminder("todayWord") : short(last.remindedOn), channel: last.channel }) : tReminder("noReminderYet"),
+  ];
+  const labels: Record<string, string> = Object.fromEntries(REMINDER_LABEL_KEYS.map((key) => [key, tReminder(key)]));
+  labels.title = tReminder("title", { vendor: context.vendorName });
+  return {
+    labels,
+    vendorName: context.vendorName,
+    subtitle: parts.join(" · "),
+    contactName: context.contact?.contactName ?? null,
+    phone: context.contact?.phone ?? null,
+    email: context.contact?.email ?? null,
+    subject: t(context.contract ? "remind.subject" : "remind.quoteSubject", { names: context.couple }),
+    body: t(context.contract ? "remind.body" : "remind.quoteBody", values),
+    today,
+  };
 }
 
-export type NoteReminderState = { saved?: string; error?: string };
+// « mar. 18 nov. » : une date sans heure, lue en UTC.
+function formatShortDay(day: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${day}T00:00:00.000Z`));
+}
+
+// saved : le message de retour (« Relance de … notée. ») et son détail (« Rappel le … sur « Aujourd'hui » ») ;
+// reminderId : pour « Annuler » dix secondes ; channelError : l'erreur sous « Comment ? ».
+export type NoteReminderState = { saved?: string; savedDetail?: string; reminderId?: string; error?: string; channelError?: string };
 
 const reminderSchema = z.object({
   eventId: z.uuid(),
@@ -144,10 +224,12 @@ const reminderSchema = z.object({
 });
 
 export async function noteVendorReminderAction(_prev: NoteReminderState, formData: FormData): Promise<NoteReminderState> {
-  const t = await getTranslations("Today");
+  const t = await getTranslations("VendorReminder");
   const tEvents = await getTranslations("Events");
-  const allowed = await access();
+  const allowed = await reminderAccess();
   if (!allowed) return { error: tEvents("unauthenticated") };
+  // Sans moyen choisi, l'erreur s'écrit sous la question (critère 7) ; rien n'est coché d'avance.
+  if (!formData.get("channel")) return { channelError: t("channelMissing") };
   const parsed = reminderSchema.safeParse({
     eventId: formData.get("eventId"),
     candidateId: formData.get("candidateId"),
@@ -156,25 +238,29 @@ export async function noteVendorReminderAction(_prev: NoteReminderState, formDat
     recallDays: formData.get("recallDays"),
     note: formData.get("note") ?? "",
   });
-  if (!parsed.success) return { error: t("reminder.invalid") };
+  if (!parsed.success) return { error: t("invalid") };
   const { eventId, candidateId, channel, remindedOn, recallDays, note } = parsed.data;
-  const recallOn = recallDays === "none" ? null : addDaysTo(remindedOn, Number(recallDays));
-  try {
-    await recordVendorReminder({ organizationId: allowed.organizationId, eventId, candidateId, userId: allowed.userId, channel, remindedOn, recallOn, note });
-  } catch (error) {
-    if (error instanceof VendorCandidateNotFoundError) return { error: tEvents("eventNotFound") };
-    // Lot 33b (HUB-10) : rien ne part vers un tiers depuis un évènement fictif.
-    if (error instanceof DemoEventRestrictionError) return { error: tEvents("demoNoSend") };
-    if (error instanceof RangeError) return { error: t("reminder.invalid") };
-    throw error;
-  }
+  const recallOn = recallDays === "none" ? null : addDays(remindedOn, Number(recallDays));
+  const outcome = await noteReminder(allowed, { eventId, candidateId, channel, remindedOn, recallOn, note });
+  if (outcome.status === "not_found") return { error: tEvents("eventNotFound") };
+  // Lot 33b (HUB-10) : rien ne part vers un tiers depuis un évènement fictif.
+  if (outcome.status === "demo") return { error: tEvents("demoNoSend") };
+  if (outcome.status === "invalid") return { error: t("invalid") };
   refresh(eventId);
   const locale = (await getLocale()) as Locale;
-  return { saved: recallOn ? t("reminder.saved", { date: formatCalendarDate(recallOn, locale) }) : t("reminder.savedNoRecall") };
+  return {
+    saved: t("saved", { vendor: outcome.vendorName }),
+    ...(recallOn ? { savedDetail: t("savedRecall", { date: formatCalendarDate(recallOn, locale) }) } : {}),
+    reminderId: outcome.reminderId,
+  };
 }
 
-function addDaysTo(date: string, days: number): string {
-  const value = new Date(`${date}T00:00:00Z`);
-  value.setUTCDate(value.getUTCDate() + days);
-  return value.toISOString().slice(0, 10);
+// « Annuler » dix secondes après « Noter la relance » : la relance et sa note disparaissent.
+export async function undoVendorReminderAction(input: { eventId: string; reminderId: string }): Promise<{ ok: boolean; message: string }> {
+  const t = await getTranslations("VendorReminder");
+  const allowed = await reminderAccess();
+  if (!allowed || !isValidId(input.eventId) || !isValidId(input.reminderId)) return { ok: false, message: t("undoFailed") };
+  if (!(await undoReminder(allowed, { reminderId: input.reminderId }))) return { ok: false, message: t("undoFailed") };
+  refresh(input.eventId);
+  return { ok: true, message: t("undone") };
 }
