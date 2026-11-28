@@ -137,7 +137,8 @@ test.describe("UX-09 — Un réglage isolé s'enregistre seul (lot 74h, critère
       await name.press("Tab");
       await expect(page.getByRole("row").filter({ has: page.getByLabel("Nom de la catégorie Client") }).getByText("✓ Enregistré")).toBeVisible();
       await expect(page.getByRole("button", { name: /^Monter/ })).toHaveCount(0);
-      await page.getByLabel("Autres actions pour « Client »").click();
+      // Le nom du menu suit la catégorie : avant ou après le rafraîchissement, « Client » ou son nouveau nom.
+      await page.getByLabel(/^Autres actions pour « Client/).first().click();
       await expect(page.getByRole("button", { name: "Supprimer… Ses tâches restent, sans catégorie" })).toBeVisible();
       // Échap referme le menu et rend le focus au bouton « ⋯ ».
       await page.keyboard.press("Escape");

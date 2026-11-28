@@ -49,9 +49,9 @@ test("PRD-HUB-04-02 — choisir une langue dans le profil s'applique à toute l'
   const violations = await new AxeBuilder({ page }).analyze();
   expect(violations.violations, JSON.stringify(violations.violations, null, 2)).toEqual([]);
 
+  // Lot 74h (D7) : la langue est un réglage isolé, enregistré au changement de la liste, « ✓ Enregistré » à côté.
   await page.getByLabel("Langue").selectOption("en");
-  await page.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(page.getByText("Preferences saved.")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("status").filter({ hasText: /Enregistré|Saved/ })).toBeVisible();
 
   // Toute l'app suit désormais l'anglais — vérifié sur un autre écran.
   await page.goto("/");
