@@ -158,6 +158,8 @@ test.describe("UX-09 — Troisième vague : l'en-tête commun, un bouton plein a
       await page.goto("/rendez-vous/reglages");
       await page.getByRole("button", { name: "Ajouter les types de départ" }).click();
       await page.locator(".appointment-types a").first().click();
+      await page.waitForURL(/\/rendez-vous\/reglages\/types\//);
+      await expect(page.locator("header.settings-header h1")).toBeVisible();
       await expect(page.locator("header.settings-header .settings-header-scope")).toContainText("Pour toute l'agence");
       expect((await filledButtons(page)).length).toBeLessThanOrEqual(1);
       await expectNoAxeViolation(page);

@@ -93,8 +93,11 @@ test("JUR-01 / FAC-07 — conditions de paiement selon le client : deux textes, 
 
   await rate.selectOption({ label: "Trois fois le taux d'intérêt légal" });
   await individual.fill("Paiement par virement à l'échéance. Aucun escompte.");
-  await page.getByRole("button", { name: "Enregistrer les paramètres" }).click();
-  await expect(page.getByText("Paramètres enregistrés.")).toBeVisible();
+  // Lot 74j (D7) : le formulaire lié s'enregistre par sa barre, qui nomme les champs modifiés.
+  const settingsBar = page.getByRole("region", { name: "Enregistrement de la page" });
+  await expect(settingsBar.getByRole("status")).toHaveText("2 modifications à enregistrer : Conditions de paiement — particuliers et non-professionnels, Taux des pénalités de retard (clients professionnels)");
+  await settingsBar.getByRole("button", { name: "Enregistrer les paramètres" }).click();
+  await expect(settingsBar.getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
   await page.reload();
   await expect(rate).toHaveValue("three_times_legal");
   await expect(page.getByRole("note").filter({ hasText: "ancien modèle de départ" })).toHaveCount(0);

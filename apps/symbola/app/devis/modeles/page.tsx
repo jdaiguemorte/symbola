@@ -42,9 +42,6 @@ export default async function QuoteTemplatesPage() {
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.quoteTemplates.label")} hint={tPattern("wave3.headers.quoteTemplates")} scope={scope} />
       <ScreenHelp title={tHelp("quotesTemplates.title")} body={tHelp("quotesTemplates.body")} />
-      <p role="note" className="adapt-warning">
-        {t("templateAdaptWarning")}
-      </p>
       {templates.length === 0 ? (
         // Lot 39c (UX-08) : l'écran vide enseigne.
         // Lot 67c (UX-08 ; R08) : le bouton de l'écran vide fait la chose (il pointait une ancre visible).
@@ -97,6 +94,10 @@ export default async function QuoteTemplatesPage() {
           <button type="submit">{t("addStarterTemplates")}</button>
         </form>
       ) : null}
+      {/* Lot 74j (C-79) : l'avertissement sous la liste, pour que le premier modèle tienne dans le premier écran. */}
+      <p role="note" className="adapt-warning">
+        {t("templateAdaptWarning")}
+      </p>
       <p className="meta">
         {t("templatesFromQuoteHint")} <Link href="/devis">{t("quotesLink")}</Link>
       </p>

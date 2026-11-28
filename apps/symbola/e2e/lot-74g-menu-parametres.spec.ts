@@ -106,7 +106,6 @@ test.describe("74g (G1, G2) — L'accueil des Paramètres", () => {
 // noté dans la PR ; la liste ne peut que diminuer.
 const FIRST_SCREEN_PENDING: Record<string, { sizes: string[]; lot: string }> = {
   "/events/parametres/etapes": { sizes: ["911x512"], lot: "74i" },
-  "/parametres/adresse-envoi": { sizes: ["911x512", "375", "360"], lot: "74j" },
 };
 // Un écran sans aucune commande tant qu'il est vide (on crée un modèle d'évènement depuis la fiche d'un
 // évènement) : son message d'écran vide est son premier élément.

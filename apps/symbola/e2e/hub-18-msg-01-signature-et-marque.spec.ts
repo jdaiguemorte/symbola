@@ -81,8 +81,11 @@ test("HUB-18 / MSG-01 — ma signature, la marque des e-mails et le libellé du 
   await page.getByLabel("Ligne libre du pied (facultative)").fill("Wedding planner à Lyon depuis 2015");
   await expectNoAxeViolation(page);
   await expectNoHorizontalScroll(page);
-  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Marque des e-mails enregistrée." })).toBeVisible();
+  // Lot 74j (D7) : un formulaire lié, enregistré par sa barre, qui nomme les champs modifiés.
+  const brandBar = page.getByRole("region", { name: "Enregistrement de la page" });
+  await expect(brandBar.getByRole("status")).toHaveText("3 modifications à enregistrer : Police des e-mails, Nom affiché de l'expéditeur (facultatif), Ligne libre du pied (facultative)");
+  await brandBar.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(brandBar.getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
   const brandPreview = page.getByRole("region", { name: "Aperçu de l'e-mail" });
   await expect(brandPreview).toContainText("Camille — Atelier Lumière");
   await expect(brandPreview).toContainText("Wedding planner à Lyon depuis 2015");

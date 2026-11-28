@@ -94,7 +94,7 @@ export default async function MessageTemplatesPage({ searchParams }: { searchPar
           variables={messageTemplateVariables(locale).map((variable) => ({ key: variable.key, token: variable.token, description: t(`variables.${variable.key}`) }))}
           limits={{ name: MESSAGE_TEMPLATE_NAME_MAX, subject: EMAIL_SUBJECT_MAX, body: EMAIL_BODY_MAX }}
           locale={locale}
-          secondary={templates.length === 0}
+          secondary
         />
       </section>
     </main>

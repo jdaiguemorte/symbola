@@ -708,7 +708,7 @@
     },
     "quotesCatalog": {
       "title": "Catalogue des prestations",
-      "body": "Vos prestations réutilisables : intitulé, unité, prix HT, TVA et catégorie. Ajoutez un article en bas de page ; il est aussitôt proposé dans vos devis. Archivé, il n'est plus proposé mais reste sur les devis qui l'utilisent. Indiquez si l'article est une prestation de services ou une livraison de biens : la facture en déduit la catégorie de l'opération. « Modifier » ouvre un article dans sa ligne ; chaque modification s'enregistre quand vous quittez le champ, et « Annuler la dernière modification » la reprend.",
+      "body": "Vos prestations réutilisables : intitulé, unité, prix HT, TVA et catégorie. Ajoutez un article en bas de page ; il est aussitôt proposé dans vos devis. Archivé, il n'est plus proposé mais reste sur les devis qui l'utilisent. Indiquez si l'article est une prestation de services ou une livraison de biens : la facture en déduit la catégorie de l'opération. « Modifier » ouvre un article dans sa ligne ; chaque modification s'enregistre quand vous quittez le champ, et « Annuler la dernière modification » la reprend. « Archiver… » est dans le menu « ⋯ » de la ligne.",
       "faq": [
         {
           "q": "Changer un prix modifie-t-il les devis envoyés ?",
@@ -718,7 +718,7 @@
     },
     "quotesSettings": {
       "title": "Devis et factures",
-      "body": "La durée de validité par défaut de vos devis, les préfixes des séries de numérotation (devis, factures, avoirs, reçus d'arrhes), vos conditions de paiement et les modes de paiement que vous acceptez. Les conditions de paiement ont deux textes : l'un pour les particuliers et les non-professionnels, l'autre pour les professionnels, avec le taux des pénalités de retard que vous choisissez. Les numéros sont attribués par année, sans trou. Un mode désactivé n'est plus proposé quand vous enregistrez un paiement ; les paiements déjà enregistrés gardent le leur. Face à un professionnel, le délai de paiement (dans les limites légales) et l'escompte s'impriment sur le devis et la facture.",
+      "body": "La durée de validité par défaut de vos devis, les préfixes des séries de numérotation (devis, factures, avoirs, reçus d'arrhes), vos conditions de paiement et les modes de paiement que vous acceptez. Les conditions de paiement ont deux textes : l'un pour les particuliers et les non-professionnels, l'autre pour les professionnels, avec le taux des pénalités de retard que vous choisissez. Les numéros sont attribués par année, sans trou. Un mode désactivé n'est plus proposé quand vous enregistrez un paiement ; les paiements déjà enregistrés gardent le leur. Face à un professionnel, le délai de paiement (dans les limites légales) et l'escompte s'impriment sur le devis et la facture. Les délais, les mentions et les séries s'enregistrent ensemble par « Enregistrer les paramètres », en bas de l'écran ; chaque mode de paiement s'enregistre dès qu'il est coché ou décoché.",
       "faq": [
         {
           "q": "Puis-je reprendre ma numérotation actuelle ?",
@@ -955,7 +955,7 @@
     },
     "quotesDocuments": {
       "title": "Documents",
-      "body": "L'apparence de vos devis, factures et avoirs : logo, couleur, police, textes et IBAN. L'aperçu se met à jour pendant que vous réglez. Un document déjà émis garde son apparence ; vos réglages valent pour les suivants.",
+      "body": "L'apparence de vos devis, factures et avoirs : logo, couleur, police, textes et IBAN. L'aperçu se met à jour pendant que vous réglez. Un document déjà émis garde son apparence ; vos réglages valent pour les suivants. Les réglages s'enregistrent par « Enregistrer », en bas de l'écran ; le logo, dès qu'il est envoyé.",
       "faq": [
         {
           "q": "Pourquoi les titres paraissent-ils plus foncés que ma couleur ?",
@@ -989,7 +989,7 @@
     },
     "followUps": {
       "title": "Relances des prospects",
-      "body": "Au-delà de ces délais, l'accueil vous signale dans « À traiter » les devis envoyés restés sans signature et les prospects sans nouvelle. Raccourcissez-les si vous relancez vite, allongez-les si vos clients prennent leur temps."
+      "body": "Au-delà de ces délais, l'accueil vous signale dans « À traiter » les devis envoyés restés sans signature et les prospects sans nouvelle. Raccourcissez-les si vous relancez vite, allongez-les si vos clients prennent leur temps. Chaque délai s'enregistre quand vous quittez son champ."
     },
     "vendorTypes": {
       "title": "Familles et types de prestataires",
@@ -1249,7 +1249,7 @@
     },
     "appointmentSettings": {
       "title": "Types et page de réservation",
-      "body": "Un type se crée avec son nom et sa durée ; le reste a une valeur par défaut (visio, prévenance de 24 heures, réservable 60 jours, rappel 24 heures avant). L'adresse de la page est la vôtre (/reserver/votre-nom) ; la changer fait cesser l'ancienne. La mention d'information s'affiche sous le formulaire, à votre nom."
+      "body": "Un type se crée avec son nom et sa durée ; le reste a une valeur par défaut (visio, prévenance de 24 heures, réservable 60 jours, rappel 24 heures avant). L'adresse de la page est la vôtre (/reserver/votre-nom) ; la changer fait cesser l'ancienne. La mention d'information s'affiche sous le formulaire, à votre nom. L'adresse, l'ouverture et la mention de la page s'enregistrent seules, quand vous quittez le champ ou cochez la case."
     },
     "appointmentType": {
       "title": "Réglages d'un type",
@@ -1378,7 +1378,7 @@
     },
     "reminderSettings": {
       "title": "Relances de devis et de paiement",
-      "body": "Quand Symbola relance vos clients : quelques jours avant l'expiration d'une proposition, puis après une échéance impayée. Chaque relance part une seule fois, s'arrête dès que le client déclare son virement, et se suspend sur la fiche du devis."
+      "body": "Quand Symbola relance vos clients : quelques jours avant l'expiration d'une proposition, puis après une échéance impayée. Chaque relance part une seule fois, s'arrête dès que le client déclare son virement, et se suspend sur la fiche du devis. Chaque réglage s'enregistre quand vous quittez son champ."
     },
     "proposalPreview": {
       "title": "Aperçu de la proposition",
@@ -1520,7 +1520,7 @@
     },
     "senderAddress": {
       "title": "L'adresse d'envoi",
-      "body": "Vos e-mails partent d'une adresse à votre nom sur le domaine d'envoi de Symbola ; le nom affiché est celui de votre entreprise et les réponses arrivent à votre adresse de contact. La Propriétaire peut changer le début de l'adresse."
+      "body": "Vos e-mails partent d'une adresse à votre nom sur le domaine d'envoi de Symbola ; le nom affiché est celui de votre entreprise et les réponses arrivent à votre adresse de contact. La titulaire change le début de l'adresse, par « Enregistrer l'adresse » en bas de l'écran."
     },
     "emailDeliveries": {
       "title": "Le journal des envois",
@@ -15018,7 +15018,7 @@
       "headers": {
         "catalog": "Les prestations que vous reprenez dans un devis, avec leur prix et leur TVA.",
         "quoteSettings": "Comment vos devis et vos factures sont numérotés, leurs délais, et les moyens de paiement que vous acceptez.",
-        "quoteDocuments": "La couleur, la police, les textes et le RIB imprimés sur vos devis et vos factures, avec leur aperçu.",
+        "quoteDocuments": "La couleur, la police, les textes et le RIB imprimés sur vos devis et vos factures, avec leur aperçu. Les documents déjà émis ne changent pas.",
         "quoteTemplates": "Les devis types repris à chaque nouveau devis. Les changer ne touche aucun devis déjà fait.",
         "contractTemplates": "Les contrats types et leurs clauses. Les changer ne touche aucun contrat déjà généré.",
         "contractTemplate": "Les clauses de ce contrat type. Les changer ne touche aucun contrat déjà généré.",

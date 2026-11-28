@@ -28,9 +28,17 @@ export default async function SenderAddressPage() {
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.senderAddress.label")} hint={tPattern("wave3.headers.senderAddress")} scope={scope} />
       <ScreenHelp title={tHelp("senderAddress.title")} body={tHelp("senderAddress.body")} />
-      <p>{t("intro")}</p>
+      {/* Lot 74j (C-79) : le réglage d'abord, dans le premier écran à 911 × 512 et sur téléphone ; ce qu'il
+          change ensuite. */}
+      {isOwner ? (
+        <section className="card" aria-labelledby="sender-edit-title">
+          <h2 id="sender-edit-title">{t("editTitle")}</h2>
+          <SenderAddressForm localPart={sender.localPart} domain={sender.domain} bar={bar} />
+        </section>
+      ) : null}
       <section className="card stack" aria-labelledby="sender-current-title">
         <h2 id="sender-current-title">{t("currentTitle")}</h2>
+        <p>{t("intro")}</p>
         <p>
           <strong>{sender.address}</strong>
         </p>
@@ -40,12 +48,6 @@ export default async function SenderAddressPage() {
           <Link href="/parametres">{t("contactLink")}</Link>
         </p>
       </section>
-      {isOwner ? (
-        <section className="card" aria-labelledby="sender-edit-title">
-          <h2 id="sender-edit-title">{t("editTitle")}</h2>
-          <SenderAddressForm localPart={sender.localPart} domain={sender.domain} bar={bar} />
-        </section>
-      ) : null}
       <p>
         <Link href="/parametres/envois">{t("journalLink")}</Link>
       </p>

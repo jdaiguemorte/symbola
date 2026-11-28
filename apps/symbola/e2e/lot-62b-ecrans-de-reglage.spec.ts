@@ -260,8 +260,11 @@ test("UX-12 — Formulaires en grille des réglages : champs courts, un seul bou
   expect((await page.getByLabel("Préfixe des devis").boundingBox())!.width).toBeLessThan(160);
   await page.getByLabel("Validité d'un devis (jours)").fill("45");
   await page.getByLabel("Préfixe des factures").fill("FA");
-  await page.getByRole("button", { name: "Enregistrer les paramètres" }).click();
-  await expect(page.getByText("Paramètres enregistrés.")).toBeVisible();
+  // Lot 74j (D7) : formulaire lié, enregistré par sa barre, qui nomme les champs modifiés.
+  const quoteBar = page.getByRole("region", { name: "Enregistrement de la page" });
+  await expect(quoteBar.getByRole("status")).toHaveText("2 modifications à enregistrer : Validité d'un devis (jours), Préfixe des factures");
+  await quoteBar.getByRole("button", { name: "Enregistrer les paramètres" }).click();
+  await expect(quoteBar.getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
   await page.reload();
   await expect(page.getByLabel("Validité d'un devis (jours)")).toHaveValue("45");
   await expect(page.getByLabel("Préfixe des factures")).toHaveValue("FA");
@@ -292,9 +295,10 @@ test("UX-12 — Formulaires en grille des réglages : champs courts, un seul bou
   await page.goto("/parametres/relances");
   await page.waitForLoadState("networkidle");
   expect((await page.getByLabel("Relancer un devis envoyé après (jours)").boundingBox())!.width).toBeLessThan(140);
+  // Lot 74j (D7) : chaque délai s'enregistre seul, à la sortie du champ, « ✓ Enregistré » à côté.
   await page.getByLabel("Relancer un devis envoyé après (jours)").fill("5");
-  await page.getByRole("button", { name: "Enregistrer les délais" }).click();
-  await expect(page.getByText("✓ Délais enregistrés.")).toBeVisible();
+  await page.getByLabel("Relancer un devis envoyé après (jours)").press("Tab");
+  await expect(page.getByRole("form", { name: "Délais de relance" }).getByText("✓ Enregistré")).toBeVisible();
   await expectCommonCriteria(page, "/parametres/relances");
 
   // Modèles de budget : un pourcentage par ligne, en champs courts ; le modèle créé est une ligne.
@@ -463,7 +467,9 @@ test("UX-13 / UX-09 / UX-07 — Listes éditables : enregistrement à la sortie 
   const catalog = page.getByRole("table", { name: "Articles du catalogue" });
   // Le nom de l'article est dans le nom accessible de l'action, pas dans son libellé visible.
   await expect(catalog.getByRole("button", { name: "Modifier « Coordination du jour J »" })).toHaveText("Modifier");
-  await expect(catalog.getByRole("button", { name: "Archiver « Coordination du jour J »" })).toHaveText("Archiver");
+  // Lot 74j (C-75) : « Archiver… » passe au menu « ⋯ » de la ligne ; « Modifier » reste la cible de la ligne.
+  await expect(catalog.getByRole("button", { name: "Archiver « Coordination du jour J »" })).toHaveCount(0);
+  await expect(catalog.getByLabel("Autres actions pour « Coordination du jour J »")).toBeVisible();
   await catalog.getByRole("button", { name: "Modifier « Coordination du jour J »" }).click();
   const item = catalog.getByRole("group", { name: "Modifier « Coordination du jour J »" });
   await item.getByLabel("Prix unitaire HT (€)").fill("1800");
@@ -473,9 +479,11 @@ test("UX-13 / UX-09 / UX-07 — Listes éditables : enregistrement à la sortie 
   await page.getByRole("button", { name: UNDO }).click();
   await expect(catalog.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Coordination du jour J" }) })).toContainText("1 500,00 €");
   await catalog.getByRole("button", { name: "Modifier « Repérage du lieu »" }).click();
-  await expect(catalog.getByRole("group")).toHaveCount(1);
+  // Lot 74j : le menu « ⋯ » de chaque ligne est un <details> (role group) ; une seule ligne ouverte.
+  await expect(catalog.getByRole("group", { name: /^Modifier « / })).toHaveCount(1);
   await expect(catalog.getByRole("group", { name: "Modifier « Repérage du lieu »" })).toBeVisible();
-  await catalog.getByRole("button", { name: "Archiver « Repérage du lieu »" }).click();
+  await catalog.getByLabel("Autres actions pour « Repérage du lieu »").click();
+  await catalog.getByRole("button", { name: "Archiver…" }).click();
   await expect(catalog.getByRole("rowheader", { name: "Repérage du lieu" })).toHaveCount(0);
   expect((await expectCommonCriteria(page, "/devis/catalogue")).primary).toEqual(["Ajouter l'article"]);
 });

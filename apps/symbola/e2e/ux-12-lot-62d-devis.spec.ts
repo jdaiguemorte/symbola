@@ -427,11 +427,13 @@ test.describe("UX-12 — Modèles de contrat et relances en grille (lot 62d)", (
     const days = await reminders.getByLabel("Relance avant l'expiration d'une proposition (jours avant)").boundingBox();
     expect(days!.width).toBeLessThanOrEqual(260);
     await expectNoAxeViolation(page);
-    // Les réglages s'enregistrent toujours.
+    // Les réglages s'enregistrent toujours ; lot 74j (D7) : chacun seul, à la sortie de son champ.
     await reminders.getByLabel("Relance avant l'expiration d'une proposition (jours avant)").fill("5");
+    await reminders.getByLabel("Relance avant l'expiration d'une proposition (jours avant)").press("Tab");
+    await expect(reminders.getByRole("status").filter({ hasText: "✓ Enregistré" })).toHaveCount(1);
     await reminders.getByLabel("Relances d'une échéance impayée (jours après l'échéance)").fill("3, 10");
-    await reminders.getByRole("button", { name: "Enregistrer les réglages" }).click();
-    await expect(reminders.getByRole("status")).toHaveText("Réglages enregistrés.");
+    await reminders.getByLabel("Relances d'une échéance impayée (jours après l'échéance)").press("Tab");
+    await expect(reminders.getByRole("status").filter({ hasText: "✓ Enregistré" }).last()).toBeVisible();
     await page.reload();
     await expect(page.getByLabel("Relance avant l'expiration d'une proposition (jours avant)")).toHaveValue("5");
   });

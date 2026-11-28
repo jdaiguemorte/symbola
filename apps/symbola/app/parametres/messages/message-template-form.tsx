@@ -18,7 +18,8 @@ export function MessageTemplateForm({
   locale,
   secondary = false,
 }: {
-  // Lot 74j (D7, G8) : bouton secondaire quand l'écran a déjà son bouton plein (« Ajouter les modèles de départ »).
+  // Lot 74j (D7, G8) : bouton secondaire sur la liste des modèles, dont le seul bouton plein est « Ajouter les
+  // modèles de départ » (un style fixe : il ne change pas quand la liste se remplit).
   secondary?: boolean;
   // Absent : un modèle nouveau.
   template?: { id: string; name: string; eventTypeId: string | null; subject: string; body: string };
