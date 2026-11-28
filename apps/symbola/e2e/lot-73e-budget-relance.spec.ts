@@ -111,7 +111,10 @@ test.describe("PRE-02, BUD-01, BUD-04 — Le budget du mariage (lot 73e, critèr
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
       const quick = await caterer.getByRole("button", { name: "Relancer… — Maison Haddad" }).boundingBox();
       expect(quick!.height).toBeGreaterThanOrEqual(44);
-      expect(quick!.width).toBeGreaterThan(280);
+      // Le bouton prend toute la largeur de la carte (ses marges intérieures mises à part).
+      const card = (await caterer.boundingBox())!;
+      expect(quick!.width).toBeGreaterThan(card.width - 48);
+      await page.screenshot({ path: test.info().outputPath("budget-375.png"), fullPage: true });
     }
     // Critère 10 : le mot « engagé » ne paraît nulle part sur l'onglet.
     await expect(page.getByRole("main")).not.toContainText(/engagé/i);

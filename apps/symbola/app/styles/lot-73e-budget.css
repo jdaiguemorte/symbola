@@ -90,7 +90,7 @@
 
   /* Sur téléphone : une carte par poste. */
   @media (width < 640px) {
-    .budget-totals-73e {
+    dl.health-tiles.budget-totals.budget-totals-73e {
       @apply hidden;
     }
     .budget-totals-phone {
@@ -108,7 +108,7 @@
     .list-table.budget-vendors-73e tbody > tr[data-late] {
       order: -1;
     }
-    .list-table.budget-vendors-73e tfoot {
+    .list-table.budget-vendors.budget-vendors-73e tfoot {
       @apply hidden;
     }
     .list-table.budget-vendors-73e tr.budget-vendor-row {
