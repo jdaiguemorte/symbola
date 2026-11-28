@@ -469,6 +469,27 @@
     "home": {
       "title": "Today",
       "body": "What needs your attention, across all events, in the next fourteen days. An item is something to do or keep an eye on in the next fourteen days: each item is one line, and the number at the top (“7 items to handle in the next 14 days, 2 late”) counts them all. Late items come first, oldest first, then everything else by date, whoever has to act. Nothing comes before the list except an alert that blocks a sending or an obligation (email cap, stopped reminders, a GDPR request coming due). “Handle first” shows the first seven items, grouped by kind (follow-ups and messages, tasks, payments, decisions and signatures, prospects, “To watch” for the risk radar alerts); a group says “4 of 7” when it is not shown in full, and “Show all”, at the bottom of the card, opens the rest in place. Each line gives its wedding (a link to its page), its due date in words and who has to act: “You”, a colleague, “Waiting for the client” or the vendor awaited, with, under the title, the name and phone number of the person to call (on a phone, one tap calls). A task's title opens its panel over the home screen, and “Close” brings you back to the same line; “Done” ticks it, with “Undo” for ten seconds; “Log a reminder” records a reminder made to a vendor; “Review them” shows the tasks done today. Below, “My events”: each wedding in progress, its countdown and its items (“6 items, 2 late”, “No tasks yet”, “Up to date”). Then the calendar: your events, appointments, tasks in their category colour and unpaid vendor payment due dates; “‹”, “Today” and “›” page through it, “Month”, “Week” and “List” change the view, a click on a day shows its detail. On a phone, the current week. At the bottom, “Getting started” lists the steps left; “Hide” removes it for you, on all your devices. In an agency, “Me · The agency”, next to the title: “Me” (the default) keeps only what you handle, your tasks and the lines of the events you are lead planner of or that have none; “The agency” answers “who is behind in the team?” (one line per person: late, today, next 14 days, events followed, and “See their tasks”, which opens “Tasks” on them, grouped by event) and “which weddings are behind?” (lead planner, tasks done, delays, the oldest delay; up-to-date events are folded, “Show” shows them). Your last choice is kept on this device; you only see the events your rights open to you. In a new space, the screen offers one thing only: create your first wedding, or import a wedding in progress if you already track your weddings in a spreadsheet or other software. “To send”: a relationship message prepared by Symbola (reminder, brief…), to send from your own mailbox; one click opens the “Prepare the email” window. On a phone, the bottom bar leads to Today, Events, Tasks (with the number of late tasks) and Vendors; “More” opens the rest: Contacts, Appointments, Quotes and invoices, Payments, All modules, Settings, Tutorials, Help, then your account and “Log out”. It closes with Escape, a swipe down, a tap outside or the back button. A module you don't have leaves its place in the bar to the next entry of “More”. « Takeovers in progress » lists first the weddings you are taking over from another tool, with what is left; they do not count in the number of items.",
+      "onScreen": [
+        "What needs your attention within fourteen days, across all your weddings, overdue items first.",
+        "“Deal with first” groups items by kind; a task's title opens its panel.",
+        "“Done” ticks a task off, with “Undo” for ten seconds.",
+        "Below, “My events” and the calendar of your weddings, appointments and tasks."
+      ],
+      "start": {
+        "lead": "Your workspace is new. Two ways to start:",
+        "links": [
+          {
+            "label": "Create your first wedding",
+            "href": "/events/new",
+            "minutes": 2
+          },
+          {
+            "label": "Take over an ongoing wedding from a spreadsheet or software",
+            "href": "/reprise",
+            "minutes": 5
+          }
+        ]
+      },
       "faq": [
         {
           "q": "How do I change the follow-up delays for quotes and prospects?",
@@ -554,6 +575,27 @@
     "eventsList": {
       "title": "Event list",
       "body": "All your prospects and events, with where each one stands: the date and the countdown, the status in the words of the steps, the tasks done and those overdue. « 2 on the same day » flags two events on the same date. Click a column header to sort, once more to reverse. Filter by period (Upcoming, Finished, Archived), status, « Came through », origin, year and, in an agency, lead planner; the filters stay when you change view or come back from an event. « List », « Columns » or « Calendar », always in the same place; the load of the months that have an event is under the calendar. « New event » creates an ongoing enquiry or a signed event; « Take over and import » and the settings are in the « ⋯ » menu. To try the module safely, start the guided trial below. A wedding taken over shows « Taken over », with where its takeover stands, until it is completed.",
+      "onScreen": [
+        "All your leads and weddings, with their date, status, completed tasks and delays.",
+        "Click a column heading to sort; filters stay when you come back from an event page.",
+        "“List”, “Columns” or “Calendar” change the view, always in the same place.",
+        "“New event” creates an enquiry or a signed wedding; takeover and settings are in the “⋯” menu."
+      ],
+      "start": {
+        "lead": "No weddings yet. To start:",
+        "links": [
+          {
+            "label": "Create your first wedding",
+            "href": "/events/new",
+            "minutes": 2
+          },
+          {
+            "label": "Take over your ongoing weddings",
+            "href": "/reprise",
+            "minutes": 5
+          }
+        ]
+      },
       "faq": [
         {
           "q": "Where do I find a past event?",
@@ -593,6 +635,12 @@
     "eventsDetail": {
       "title": "Event page",
       "body": "The whole event, in tabs. The « Summary » opens on a single next step, depending on where the wedding stands: for an enquiry, the quote to send (or, once sent, its follow-up); for a signed wedding without tasks, « Create the task list » (start from the planning or import your spreadsheet list); in preparation, its items for the next fourteen days, the same lines and the same numbers as on « Today », whoever handles them, a step waiting (the schedule three months ahead, the couple's link, the budget simulation) being one more line; for a wedding taken over, « To complete after the takeover »; the day after the big day, « Close the event… ». « Everything is up to date » is never said while a step is waiting. Below, on the left, « Where the wedding stands » (tasks, committed budget, complete items and awaited contracts, the couple's decisions, and « Why these numbers? »), the highlights (« Manage » adds and edits them) and appointments; on the right, after the big day, the next-day report, then « Details » (couple, guests, venues, wanted budget, style, type, « Came through », team calendar, team, notes) and the activity feed. A missing value says « not provided » and « Fill in » opens its section. « Edit details », at the top of « Details » and in the « ⋯ » menu, opens a single window with five sections (Date and venues, Couple, Guests and budget, Style and notes, Type and origin) and one « Save »: everything is saved at once, an error saves nothing and takes you to the field, and « Close » with changes asks « Close without saving? ». A signed wedding's date is not changed there: that is a postponement, « Postpone the event… ». The time zone, shown as « Paris time », only opens on request; the team calendar follows the event type or is set for the event. At the top, the name, date and venue, one action (« Write to the couple », then « Open the big day » a few days before, as set in Settings › Big day checklists) and the « ⋯ » menu for the rest: Messages, View as, the big day screen, Change type…, then, apart, Postpone and Cancel the event. The steps show where the event stands, without being clickable: an ongoing enquiry, signed and in preparation, big day, closed. « The contract is signed… » turns an enquiry into signed, on the signing date, which can be in the past; « Big day » comes by itself on the event day, and « Close the event… » is offered from the next day. « Postpone the event… » asks for the new date: the event is « Postponed » until « Set the new date… », which first lists the tasks that would fall in the past; due dates then follow, except tasks already done and those whose date you set. « Cancel the event… » opens a window that says what will happen and asks for a reason: the data stays, links close, reminders and scheduled deposit invoices stop, and a credit note is offered for each issued invoice; « Keep the event » backs out. « Restore the event… » brings it back as an ongoing enquiry: links reopen, reminders resume. Tabs stay at the top as you scroll; on a narrow screen, those that do not fit are under « More ». Venues are managed in the « Schedule » tab (address, town, times, on-site contact), the first being the reception venue. In the same tab, each sequence of the schedule is a line: “Edit” opens it in place, “Add a sequence” creates one; nothing is sent until you click “Save the schedule”, which says how many lines are waiting, and “Discard changes” brings back the saved schedule. The « Tasks » tab shows the event's tasks, « To do » first, with their filters (who's doing it, period, category, state) and « New task », the event already chosen; under the title, the count and the date the planning's due dates are counted from. A task can be given to you, a colleague, the couple or a retained vendor, who ticks it in their space; its attachments, comments and note stay within the team. Its panel shows its « Place in the planning » (how many days before the big day, and whether it is a key step). Ticked by mistake, a task comes back with « Undo » for ten seconds, then with « Reopen task ». In « Budget and vendors », each row says where the choice stands (« Selected », « 2 being compared », « To find »); « + Add vendors » opens the item's panel: the book's records of the trade first, with the state of their documents, then « Compare » (the item stays open) or « Book » (it fills the item), never automatically; on an item already filled, « Replace » (the previous vendor goes back to the comparison) or « Book as well »; « Undo » reverses the addition for ten seconds. « Search the whole book » opens the book filtered by the item's trade. The item window compares vendors side by side (quote, availability, worked together before, last follow-up, note): « Select », « Set aside », then « Change vendor » or « Unselect », without deleting the line; « Next item » moves on. « Take over the selected vendors (PDF) » reads the vendors export from your previous software: each vendor is found in the directory or created, then selected on the line of their trade, after your check. Each tab has a « Settings » link to its templates. Overlap warnings leave out your clients, who attend every sequence, and are read day by day. PDFs separate the days of a multi-day schedule; the team version puts the internal note under each sequence. A wedding taken over from another tool says « Taken over on … » under its header, with the link to its takeover; while something is missing, « To complete after the takeover » is the Summary's next step: each item says what is missing, with its button, and moves to the bottom once done. « Where do these values come from? » shows the file of each value taken over.",
+      "onScreen": [
+        "The whole wedding, in tabs; the “Overview” opens on the next thing to do.",
+        "“Where the wedding stands”: tasks, committed budget, open lines and the couple's decisions.",
+        "“Edit details” opens a single window with a single “Save”.",
+        "The header's “⋯” menu: messages, the day, postponing and cancelling."
+      ],
       "faq": [
         {
           "q": "How do I mark an event as lost?",
@@ -681,7 +729,17 @@
     "budgetSettings": {
       "title": "Budget allocation",
       "body": "An allocation splits a total budget across your lines, in percentages adding up to 100 %. Create one to suggest estimated amounts when you simulate an event's budget. It is optional: an event has a budget from the start. The alert threshold (90 % by default) raises an alert when an event's committed spending would exceed that share of its envelope.",
+      "onScreen": [
+        "An allocation splits a total budget across your lines, in percentages that add up to 100%.",
+        "It suggests estimated amounts when you simulate a wedding's budget.",
+        "It is optional: a wedding has a budget as soon as it is created.",
+        "The alert threshold (90% by default) warns you before committed spending exceeds the envelope."
+      ],
       "faq": [
+        {
+          "q": "What happens when the alert threshold is reached?",
+          "a": "An alert warns you when a wedding's committed spending would exceed that share of its envelope (90% by default); nothing is blocked."
+        },
         {
           "q": "Do I need one allocation per type of wedding?",
           "a": "It helps if your weddings fall into price ranges: create several and choose the right one on each budget."
@@ -709,7 +767,17 @@
     "quotesCatalog": {
       "title": "Services catalogue",
       "body": "Your reusable services: label, unit, price excl. VAT, VAT rate and category. Add an item at the bottom of the page; it is offered in your quotes right away. Once archived, it is no longer offered but stays on the quotes that use it. State whether the item is a service or goods: the invoice derives the category of the transaction from it. “Edit” opens an item in its row; each change is saved when you leave the field, and “Undo the last change” takes it back.",
+      "onScreen": [
+        "Your reusable services: name, unit, price excl. VAT, VAT and category.",
+        "An item you add is offered in your quotes straight away.",
+        "“Edit” opens an item in its row; each field is saved when you leave it.",
+        "Once archived, an item is no longer offered but stays on the quotes that use it."
+      ],
       "faq": [
+        {
+          "q": "Does an archived item disappear from my quotes?",
+          "a": "No: it is no longer offered for new quotes, but stays as it is on those that use it."
+        },
         {
           "q": "Does changing a price affect quotes already sent?",
           "a": "No: the price is copied into the quote when you add the item."
@@ -853,7 +921,13 @@
     },
     "privacySettings": {
       "title": "GDPR settings",
-      "body": "Retention periods (based on the CNIL guidelines, to be checked by a lawyer) and the alert threshold for requests. They feed the monthly purge list, which you always approve."
+      "body": "Retention periods (based on the CNIL guidelines, to be checked by a lawyer) and the alert threshold for requests. They feed the monthly purge list, which you always approve.",
+      "faq": [
+        {
+          "q": "Do retention periods delete data on their own?",
+          "a": "No: they feed the monthly purge list, which you always approve."
+        }
+      ]
     },
     "privacyExport": {
       "title": "GDPR exports",
@@ -870,7 +944,29 @@
     "allTasks": {
       "title": "Tasks across all your events",
       "body": "The tasks of all your events and of your business, in one list: those of an event and those tied to none (VAT, insurance, accounting, \"No event\"). \"New task\", at the top, opens a task's panel, with or without an event; without an event, it can repeat, and the next one is created when it is done. Filter by Event, Who's doing it, Period (late, this week, next 15 days, this month, between two dates), Category and State (to do, done, all): each applied filter becomes a chip that \"×\" removes, and \"Clear filters\" removes them all. \"My tasks\" shows yours in one click. The count says how many tasks the list shows out of how many (\"4 tasks out of 11 to do · filtered\"). \"Group by\" sorts the list by month, by event or by person: with the \"Late\" period, you see each person's late tasks, with their count. Each line: the title (a click opens its panel), the event, the due date and its state in words, who's doing it, \"Done\" and the \"⋯\" menu (\"Change date…\", \"Assign to…\", \"Open event\", \"Delete\"). \"Select\" shows a box on each line and a bar at the bottom of the list: \"Done\", \"Change date…\" (shift by N days or all on the same day), \"Assign to…\", \"Category…\" and \"Delete\", each for the ticked tasks, with \"Undo\" for ten seconds; \"Done selecting\" or Esc leaves it. A task ticked by mistake is found with \"State: Done\", most recent first, with who ticked it and when, and \"Reopen\". An imported event with no tasks is flagged at the top, with a way to bring in its list. On a phone, \"Filters\" opens the filters at the bottom of the screen. \"Calendar\" places the same tasks on their due date, month by month, with the same filters.",
+      "onScreen": [
+        "The tasks of all your weddings and of the agency, overdue ones first.",
+        "“Done” in one tap, “Undo” for ten seconds.",
+        "The title opens the task; “⋯” to move it, assign it or delete it.",
+        "“Select” to act on several tasks."
+      ],
       "faq": [
+        {
+          "q": "Why is a task overdue?",
+          "a": "Its due date has passed and it is not done. “Change date…”, in its “⋯” menu, puts it back on time; “Select” moves several at once."
+        },
+        {
+          "q": "How do I move several tasks at once?",
+          "a": "“Select”, tick the tasks, then “Change date…” in the bottom bar: by N days, or all to the same day. “Undo” stays for ten seconds."
+        },
+        {
+          "q": "How do I assign a task to a colleague?",
+          "a": "“Assign to…”, in the task's “⋯” menu or in the selection bar: choose the person."
+        },
+        {
+          "q": "I ticked “Done” by mistake: where do I find it?",
+          "a": "“Undo” restores it for ten seconds. After that, filter on “Status: Done”: the latest is at the top, with “Reopen”."
+        },
         {
           "q": "Do the couple's tasks appear here?",
           "a": "Yes: they are marked \"for the couple\", and ticked as soon as the couple completes them in their portal, opened with their personal link."
@@ -916,7 +1012,36 @@
     "vendorBook": {
       "title": "The vendor book",
       "body": "Each vendor has a single record, reused from one wedding to the next. Families at the top, then the trades of the chosen family; the filter bar (Search, Where? and its radius, Documents, With you, Rating, Tag); each filter set becomes a chip you can remove. Each column header sorts. The name opens the record; “⋯” calls, emails, edits or archives (“Undo” for ten seconds). “Add to a wedding…” (on the row, the record or the selection) picks the wedding and the item, suggested from the trade, then “To compare” or “Booked”; “Undo” reverses it for ten seconds. “Select” acts on several records: add to a wedding (to compare), tag, export, archive. Records without a trade? “Sort the records” suggests a trade from the name, for you to confirm.",
+      "onScreen": [
+        "Each vendor has a single record, reused from one wedding to the next.",
+        "Families at the top, then trades; each filter you set becomes a removable chip.",
+        "The name opens the record; “⋯” calls, writes, edits or archives.",
+        "“Select” acts on several records: add to a wedding, tag, export, archive."
+      ],
+      "start": {
+        "lead": "Your book is empty. Two ways to fill it:",
+        "links": [
+          {
+            "label": "Add a vendor, one at a time",
+            "href": "/prestataires?nouveau=1",
+            "minutes": 1
+          },
+          {
+            "label": "Take over your book from a spreadsheet",
+            "href": "/reprise?ligne=vendor_book",
+            "minutes": 5
+          }
+        ]
+      },
       "faq": [
+        {
+          "q": "How do I bring in the vendors from my spreadsheet?",
+          "a": "“Take over your book” reads your file (Excel, CSV), recognises the columns and shows you each record before saving anything."
+        },
+        {
+          "q": "Can a vendor be used for several weddings?",
+          "a": "Yes: their record is unique and reused. “Add to a wedding…” puts them on a line of another wedding, without retyping anything."
+        },
         {
           "q": "How do I compare several quotes for a line?",
           "a": "“Add to a wedding…” from the book, or “+ Add vendors” on the budget item: put the vendors you consulted in the comparison, note their quotes in the item window, then book one."
@@ -951,7 +1076,13 @@
     },
     "eventTypes": {
       "title": "Event types",
-      "body": "Each event has a type: wedding, seminar, birthday… The type says who your clients are, the couple or a client, and the event page, the schedule and the client space follow its wording. Rename a type, choose who its clients are, add more; a type that has events can only be deleted by handing them to another type. Each change is saved when you leave the field; “Undo the last change” takes it back."
+      "body": "Each event has a type: wedding, seminar, birthday… The type says who your clients are, the couple or a client, and the event page, the schedule and the client space follow its wording. Rename a type, choose who its clients are, add more; a type that has events can only be deleted by handing them to another type. Each change is saved when you leave the field; “Undo the last change” takes it back.",
+      "faq": [
+        {
+          "q": "How do I delete a type that already has events?",
+          "a": "First move its events to another type: a type that has events can only be deleted that way."
+        }
+      ]
     },
     "quotesDocuments": {
       "title": "Documents",
@@ -989,7 +1120,13 @@
     },
     "followUps": {
       "title": "Prospect follow-ups",
-      "body": "Past these delays, the home screen lists under « To handle » the quotes sent and still unsigned, and the prospects you have not heard from. Shorten them if you follow up quickly, lengthen them if your clients take their time."
+      "body": "Past these delays, the home screen lists under « To handle » the quotes sent and still unsigned, and the prospects you have not heard from. Shorten them if you follow up quickly, lengthen them if your clients take their time.",
+      "faq": [
+        {
+          "q": "What happens after these delays?",
+          "a": "Today flags, under “To deal with”, quotes sent but still unsigned and leads you have not heard from. Nothing is sent on its own."
+        }
+      ]
     },
     "vendorTypes": {
       "title": "Supplier families and types",
@@ -1003,11 +1140,23 @@
     },
     "vendorTags": {
       "title": "Tags",
-      "body": "Tags to describe and find your vendors: a style, a facility, a capacity. Symbola suggests some, sorted by vendor family; your imported tags sort themselves in one click (families, tiers). Add one at the top of the page, put it in a group and choose its families. A “tier” group (capacity, surface…) accepts only one tag per vendor."
+      "body": "Tags to describe and find your vendors: a style, a facility, a capacity. Symbola suggests some, sorted by vendor family; your imported tags sort themselves in one click (families, tiers). Add one at the top of the page, put it in a group and choose its families. A “tier” group (capacity, surface…) accepts only one tag per vendor.",
+      "faq": [
+        {
+          "q": "What is a “tier” group?",
+          "a": "A group such as capacity or surface area: a vendor gets only one tag in it."
+        }
+      ]
     },
     "vendorTravel": {
       "title": "Travel estimate",
-      "body": "When you look for suppliers around a place, the book estimates each trip's distance and duration: straight-line distance times a detour factor, divided by an average speed. It is deliberately approximate, but instant and free. The example updates as you change a value."
+      "body": "When you look for suppliers around a place, the book estimates each trip's distance and duration: straight-line distance times a detour factor, divided by an average speed. It is deliberately approximate, but instant and free. The example updates as you change a value.",
+      "faq": [
+        {
+          "q": "Are the travel times accurate?",
+          "a": "No, on purpose: the straight-line distance, multiplied by a detour factor, then divided by an average speed. It is instant and free."
+        }
+      ]
     },
     "vendorDetail": {
       "title": "Supplier record",
@@ -1022,7 +1171,29 @@
     "vendorNew": {
       "title": "New supplier",
       "body": "One window, the same in the book and from a budget item: the name, the trade (required; \"To sort\" if you don't know it yet), the contact, phone, email and town. The rest (address, SIRET, website and social, tags, prices, note) is behind \"More details\", and can also be filled in later on the record. A name close to a record in the book is flagged, without preventing creation. From an item, choose how to add it: to compare, or booked. The address places the vendor on the map.",
-      "keywords": "add a vendor, new vendor, create a vendor record"
+      "onDialog": [
+        "A name and a trade are enough to create the record.",
+        "Everything else can be completed later, on the record."
+      ],
+      "keywords": "add a vendor, new vendor, create a vendor record",
+      "fields": [
+        {
+          "q": "What is the SIRET? Do I need to fill it in?",
+          "a": "The vendor's business identification number: 14 digits, printed on their quotes and invoices. It is optional. It helps check the business before paying it, and find its invoices."
+        },
+        {
+          "q": "Why is the trade required?",
+          "a": "It files the record in the book and suggests the vendor for the right line of a wedding. If you do not know it yet, choose “To sort”."
+        },
+        {
+          "q": "What goes in “Tags”?",
+          "a": "What helps you find them: a style, equipment, a capacity. The suggested tags follow their trade; they are set in Settings › Vendor tags."
+        },
+        {
+          "q": "Instagram, Pinterest, X: what for?",
+          "a": "Their networks show their work: one click from the record opens them, to show the couple. All are optional."
+        }
+      ]
     },
     "search": {
       "title": "Search",
@@ -1042,7 +1213,13 @@
     },
     "activityLog": {
       "title": "Activity log",
-      "body": "Every sensitive action leaves an entry here that nobody can change or delete: sign-ins, access rights, exports, sharing, invoices, payments and deletions. Any access to your data by the Symbola team appears too, with its reason. Filter by period, type or person."
+      "body": "Every sensitive action leaves an entry here that nobody can change or delete: sign-ins, access rights, exports, sharing, invoices, payments and deletions. Any access to your data by the Symbola team appears too, with its reason. Filter by period, type or person.",
+      "faq": [
+        {
+          "q": "Can a log line be edited or deleted?",
+          "a": "No: nobody can. Symbola staff access to your data is listed there too, with its reason."
+        }
+      ]
     },
     "ledgerArchive": {
       "title": "Accounting archive",
@@ -1120,11 +1297,23 @@
     },
     "quotesTemplates": {
       "title": "Quote templates",
-      "body": "One template per event type: sections, lines, options, standard schedule and deposit or earnest money. \"New quote\" on the event page starts from the template of its type; editing a template afterwards changes no quote already created, which keeps the version it came from. The starter template is to adapt: prices, terms, schedule."
+      "body": "One template per event type: sections, lines, options, standard schedule and deposit or earnest money. \"New quote\" on the event page starts from the template of its type; editing a template afterwards changes no quote already created, which keeps the version it came from. The starter template is to adapt: prices, terms, schedule.",
+      "faq": [
+        {
+          "q": "Does editing a template change quotes already created?",
+          "a": "No: each quote keeps the version of the template it came from."
+        }
+      ]
     },
     "contractTemplates": {
       "title": "Contract templates",
-      "body": "One template per event type: a title and ordered clauses, each mandatory or optional, with variables in braces and a legal role (pre-contractual information, withdrawal, deposit…). When generating, Symbola fills the variables from the quote, the event and your organisation, and names whatever is missing. Every change increases the version; contracts already generated keep their text. The starter template is a starting point to adapt, to be reviewed by a legal professional: enter the date of the last review."
+      "body": "One template per event type: a title and ordered clauses, each mandatory or optional, with variables in braces and a legal role (pre-contractual information, withdrawal, deposit…). When generating, Symbola fills the variables from the quote, the event and your organisation, and names whatever is missing. Every change increases the version; contracts already generated keep their text. The starter template is a starting point to adapt, to be reviewed by a legal professional: enter the date of the last review.",
+      "faq": [
+        {
+          "q": "Is the starter template enough?",
+          "a": "It is a base to adapt and have reviewed by a legal professional; enter the date of the last review."
+        }
+      ]
     },
     "signup": {
       "title": "Create your workspace",
@@ -1156,7 +1345,13 @@
     "contactsList": {
       "title": "Contacts",
       "body": "Each person exists only once in your space: a couple who comes back for a second event keeps their record, details and history. Search by name, address or phone; an email address belongs to one contact only. A household links people (a couple, a family); a company, its contact persons, with its SIREN and VAT number. “Add a contact” opens a blank record in a panel; “Import contacts” brings in your file (CSV or Excel). Trial contacts do not appear here.",
-      "keywords": "address book, clients, couples, households"
+      "keywords": "address book, clients, couples, households",
+      "faq": [
+        {
+          "q": "Does a returning couple get a new record?",
+          "a": "No: each person exists only once; their record keeps their details and history for the second event."
+        }
+      ]
     },
     "contactDetail": {
       "title": "Contact record",
@@ -1206,7 +1401,13 @@
     },
     "dietaryOptions": {
       "title": "Diets and allergies",
-      "body": "The closed list your guests tick, after their consent, on their reply page: common diets and the fourteen allergens that must be declared. Hide a useless entry, or add one with a short label. No religious diet is offered by default: it reveals a religious belief."
+      "body": "The closed list your guests tick, after their consent, on their reply page: common diets and the fourteen allergens that must be declared. Hide a useless entry, or add one with a short label. No religious diet is offered by default: it reveals a religious belief.",
+      "faq": [
+        {
+          "q": "Why is no religious diet offered?",
+          "a": "It reveals a religious belief, which is sensitive data: it is not offered by default. You can add an entry if your guests need it."
+        }
+      ]
     },
     "portalGuests": {
       "title": "Your guests",
@@ -1237,7 +1438,13 @@
     },
     "appointmentsList": {
       "title": "Appointments",
-      "body": "Appointments booked on your booking page, and those entered by the team (phone, fair). New, moved or cancelled ones also show in “Today”. Start by creating an appointment type (a name and a duration), then choose your page address and give it to your future clients. Nobody needs an account: each person gets a confirmation with the invitation for their calendar, and a link to reschedule or cancel."
+      "body": "Appointments booked on your booking page, and those entered by the team (phone, fair). New, moved or cancelled ones also show in “Today”. Start by creating an appointment type (a name and a duration), then choose your page address and give it to your future clients. Nobody needs an account: each person gets a confirmation with the invitation for their calendar, and a link to reschedule or cancel.",
+      "faq": [
+        {
+          "q": "Where do I start?",
+          "a": "Create an appointment type (a name and a duration), choose your page's address, then give it to your future clients. Nobody needs an account."
+        }
+      ]
     },
     "appointmentDetail": {
       "title": "An appointment",
@@ -1249,7 +1456,13 @@
     },
     "appointmentSettings": {
       "title": "Types and booking page",
-      "body": "A type is created with its name and duration; everything else has a default value (video call, 24 hours' notice, bookable 60 days ahead, reminder 24 hours before). The page address is yours (/reserver/your-name); changing it stops the old one. The privacy notice is shown under the form, in your name."
+      "body": "A type is created with its name and duration; everything else has a default value (video call, 24 hours' notice, bookable 60 days ahead, reminder 24 hours before). The page address is yours (/reserver/your-name); changing it stops the old one. The privacy notice is shown under the form, in your name.",
+      "faq": [
+        {
+          "q": "What happens to my page's old address if I change it?",
+          "a": "It stops working: give the new address to your future clients."
+        }
+      ]
     },
     "appointmentType": {
       "title": "Type settings",
@@ -1258,7 +1471,13 @@
     "appointmentAvailability": {
       "title": "My availability",
       "body": "My week: one row per day; the switch opens or closes the day, “+ Range” adds a second range, “Copy Monday to open days” copies Monday; a single “Save”. Then your closed days and calendars: connect your Google, Apple or Outlook calendar by its secret iCal address; only busy hours are read, every fifteen minutes, never the content. If a calendar can no longer be read, no slot is offered until it is read again.",
-      "keywords": "availability, appointment hours, linked calendar, closed days"
+      "keywords": "availability, appointment hours, linked calendar, closed days",
+      "faq": [
+        {
+          "q": "Does Symbola read the content of my calendar?",
+          "a": "No: only busy times are read, every fifteen minutes. If the calendar can no longer be read, no slot is offered until it is read again."
+        }
+      ]
     },
     "eventsPipeline": {
       "title": "Follow your requests in columns",
@@ -1354,7 +1573,13 @@
     },
     "dayChecklists": {
       "title": "Event-day checklists",
-      "body": "Your organisation's checklist templates (setup, teardown), copied at first from a few standard lists. Add a checklist to a key moment from the event-day screen (\"Prepare the checklists\"): it is copied, and editing the template afterwards does not change it. “Edit” opens a template in its row; each change is saved when you leave the field."
+      "body": "Your organisation's checklist templates (setup, teardown), copied at first from a few standard lists. Add a checklist to a key moment from the event-day screen (\"Prepare the checklists\"): it is copied, and editing the template afterwards does not change it. “Edit” opens a template in its row; each change is saved when you leave the field.",
+      "faq": [
+        {
+          "q": "Does editing a template change lists already added?",
+          "a": "No: a list added to a key moment is a copy; changing the template afterwards does not change it."
+        }
+      ]
     },
     "programImport": {
       "title": "Import a schedule",
@@ -1378,7 +1603,13 @@
     },
     "reminderSettings": {
       "title": "Quote and payment reminders",
-      "body": "When Symbola reminds your clients: a few days before a proposal expires, then after an unpaid instalment. Each reminder goes out once, stops as soon as the client reports their transfer, and can be suspended on the quote."
+      "body": "When Symbola reminds your clients: a few days before a proposal expires, then after an unpaid instalment. Each reminder goes out once, stops as soon as the client reports their transfer, and can be suspended on the quote.",
+      "faq": [
+        {
+          "q": "Can a reminder be sent twice?",
+          "a": "No: each reminder is sent only once, stops as soon as the client declares their transfer, and can be paused on the quote."
+        }
+      ]
     },
     "proposalPreview": {
       "title": "Proposal preview",
@@ -1394,7 +1625,13 @@
     },
     "vendorDocuments": {
       "title": "Vendor documents",
-      "body": "Insurance certificate, company registration, venue plan: each record in the book keeps its documents with their expiry date. Symbola warns you a few days before (the delay is set here) and flags a document that expires before the big day of a booked vendor. Each type has a short name (\"Insurance\"), shown in lists, and can be \"usually requested\": a new record then offers to request these documents in one button. The request reaches the vendor's personal link, where they upload it \"to check\"."
+      "body": "Insurance certificate, company registration, venue plan: each record in the book keeps its documents with their expiry date. Symbola warns you a few days before (the delay is set here) and flags a document that expires before the big day of a booked vendor. Each type has a short name (\"Insurance\"), shown in lists, and can be \"usually requested\": a new record then offers to request these documents in one button. The request reaches the vendor's personal link, where they upload it \"to check\".",
+      "faq": [
+        {
+          "q": "What does “usually requested” do?",
+          "a": "A new record offers to request these documents in one click; the request reaches the vendor's personal link, who uploads it “to be checked”."
+        }
+      ]
     },
     "plannerMoney": {
       "title": "Fees and commissions",
@@ -1426,7 +1663,13 @@
     },
     "notificationSettings": {
       "title": "My notification settings",
-      "body": "Turn a kind off on one channel without touching the others. The summary is sent every morning at the chosen time; during quiet hours nothing rings, except day-of alerts on the day of an event if you keep that option."
+      "body": "Turn a kind off on one channel without touching the others. The summary is sent every morning at the chosen time; during quiet hours nothing rings, except day-of alerts on the day of an event if you keep that option.",
+      "faq": [
+        {
+          "q": "Do quiet hours mute everything?",
+          "a": "Nothing rings during those hours, except on-the-day alerts on the day of an event, if you keep them."
+        }
+      ]
     },
     "dayReminder": {
       "title": "Day-of reminder",
@@ -1434,15 +1677,33 @@
     },
     "automations": {
       "title": "Automations",
-      "body": "Each row is an automation: what it does, its switch, its send time and its log. The default send time applies to every automation without its own; the email goes out at that time (within five minutes), in the event's time zone, and never at night. Appointment reminders keep their delay (24 h, 2 h before). Turning one off stops its next sends; nothing is caught up when it is turned back on. A paused automation says since when and by whom; only the account holder starts or pauses them. The GDPR purge and the document check cannot be turned off."
+      "body": "Each row is an automation: what it does, its switch, its send time and its log. The default send time applies to every automation without its own; the email goes out at that time (within five minutes), in the event's time zone, and never at night. Appointment reminders keep their delay (24 h, 2 h before). Turning one off stops its next sends; nothing is caught up when it is turned back on. A paused automation says since when and by whom; only the account holder starts or pauses them. The GDPR purge and the document check cannot be turned off.",
+      "faq": [
+        {
+          "q": "Does a paused automation catch up on its sends?",
+          "a": "No: pausing stops the next sends, and nothing is caught up when it restarts. Only the owner can turn them on or off."
+        }
+      ]
     },
     "riskRadar": {
       "title": "Risk radar",
-      "body": "The radar runs every morning. Each rule has a threshold in days; an alert becomes a “To watch” line in “Today”, which states the rule that triggered it and leads to the screen where you can act. Planning health is set here too. If the radar is paused, the screen says so at the top and the account holder can restart it."
+      "body": "The radar runs every morning. Each rule has a threshold in days; an alert becomes a “To watch” line in “Today”, which states the rule that triggered it and leads to the screen where you can act. Planning health is set here too. If the radar is paused, the screen says so at the top and the account holder can restart it.",
+      "faq": [
+        {
+          "q": "Where do the radar's alerts go?",
+          "a": "Every morning, an alert becomes a “To look at” line in Today, which names its rule and leads to the screen where you act."
+        }
+      ]
     },
     "clientTerms": {
       "title": "Client terms",
-      "body": "The term chosen for a type replaces “the couple” or “the clients” where Symbola names your clients, and slips into your e-mails and future documents. Each change is saved when you leave the field; “Undo the last change” takes it back."
+      "body": "The term chosen for a type replaces “the couple” or “the clients” where Symbola names your clients, and slips into your e-mails and future documents. Each change is saved when you leave the field; “Undo the last change” takes it back.",
+      "faq": [
+        {
+          "q": "Where does the chosen term appear?",
+          "a": "Wherever Symbola names your clients for that type, instead of “the couple” or “the clients”, and in your future e-mails and documents."
+        }
+      ]
     },
     "eventClosing": {
       "title": "Event closing",
@@ -1520,7 +1781,13 @@
     },
     "senderAddress": {
       "title": "The sending address",
-      "body": "Your emails are sent from an address in your name on Symbola's sending domain; the display name is your company's and replies go to your contact address. The Owner can change the start of the address."
+      "body": "Your emails are sent from an address in your name on Symbola's sending domain; the display name is your company's and replies go to your contact address. The Owner can change the start of the address.",
+      "faq": [
+        {
+          "q": "Where do replies to my e-mails go?",
+          "a": "To your contact address: the sending address stays on Symbola's domain, in your name."
+        }
+      ]
     },
     "emailDeliveries": {
       "title": "The email log",
@@ -1540,7 +1807,13 @@
     },
     "emailBranding": {
       "title": "E-mail branding and signature",
-      "body": "Your e-mails to clients, vendors and guests carry your logo, the colour of your documents, the font chosen here, your full contact details in the footer (with postcode and city) and a free line. The sender display name replaces the organisation name in “From:”; the address stays on the Symbola domain and replies reach your contact address. Each team member fills in their signature in My account › My signature; here you choose what signatures show, and the signature of automatic e-mails (yours by default). “Sent with Symbola” no longer appears on your e-mails: only Symbola’s own e-mails (account, security, codes, team notices) keep its branding."
+      "body": "Your e-mails to clients, vendors and guests carry your logo, the colour of your documents, the font chosen here, your full contact details in the footer (with postcode and city) and a free line. The sender display name replaces the organisation name in “From:”; the address stays on the Symbola domain and replies reach your contact address. Each team member fills in their signature in My account › My signature; here you choose what signatures show, and the signature of automatic e-mails (yours by default). “Sent with Symbola” no longer appears on your e-mails: only Symbola’s own e-mails (account, security, codes, team notices) keep its branding.",
+      "faq": [
+        {
+          "q": "Where does everyone fill in their signature?",
+          "a": "In My account › My signature; here, you choose which elements signatures show."
+        }
+      ]
     },
     "mySignature": {
       "title": "My signature",
@@ -2508,7 +2781,9 @@
     "loadConfirmed": "Confirmed",
     "loadOptions": "Options",
     "loadBar": "Month's workload",
-    "clear": "Clear"
+    "clear": "Clear",
+    "trialHelpTitle": "A sample wedding",
+    "trialHelpStart": "Open a sample wedding"
   },
   "Budget": {
     "title": "Budget",
@@ -5765,7 +6040,8 @@
       "tradeRequired": "Choose their trade, or \"To sort\" if you don't know it yet.",
       "emailInvalid": "Write a full email address, for example contact@example.com.",
       "modeRequired": "Choose how to add it to the item: to compare, or booked."
-    }
+    },
+    "helpToggle": "Help on this window"
   },
   "VendorSheet": {
     "back": "Vendors",
@@ -6707,7 +6983,7 @@
   },
   "HelpUi": {
     "toggle": "Help on this screen",
-    "panel": "Help: {screen}",
+    "panel": "Help · {screen}",
     "close": "Close help",
     "center": "Help center",
     "replay": "Replay this screen's tour",
@@ -15060,5 +15336,31 @@
       "noneTitle": "No article answers “{query}”",
       "noneHint": "Try a word from the menu (“Events”, “Vendors”…), or browse by topic."
     }
+  },
+  "ScreenHelpPanel": {
+    "loading": "Loading help…",
+    "onScreen": "On this screen",
+    "start": "To get started",
+    "onDialog": "On this form",
+    "faq": "Frequently asked questions",
+    "fields": "The fields",
+    "searchTitle": "Another question?",
+    "searchLabel": "Ask it in your own words",
+    "searchHint": "The answer comes from the help centre, without leaving this screen.",
+    "searchSubmit": "Search",
+    "searchPending": "Searching…",
+    "searchShort": "Type at least three letters.",
+    "searchNone": "No answer for “{query}”. Try other words, or open the help centre.",
+    "searchBest": "Best answer",
+    "searchOthers": "Other answers",
+    "searchOpenScreen": "Open the screen",
+    "searchReadArticle": "Read the article",
+    "searchCenter": "Open the help centre",
+    "links": "Links",
+    "article": "Read the article “{title}”",
+    "articleMeta": "{minutes} min read",
+    "tutorial": "Tutorial: {title}",
+    "minutes": "{minutes} min",
+    "dialogKept": "Your entry is kept: “Close help” gives you the form back as it was."
   }
 }
