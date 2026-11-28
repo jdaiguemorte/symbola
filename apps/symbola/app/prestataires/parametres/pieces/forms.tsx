@@ -1,26 +1,26 @@
 "use client";
 
 // Lot 48a (PRE-05) — formulaires des réglages des pièces.
+// Lot 74i (D7, G8 ; § 6.9) : le délai d'alerte, le nom court et « Demandée d'habitude » sont des réglages isolés,
+// enregistrés seuls avec « ✓ Enregistré » à côté (AutoSettingForm) ; plus de bouton « Enregistrer » ; l'ajout
+// d'une nature garde son bouton, secondaire.
 import { useActionState, useId } from "react";
 import { useTranslations } from "next-intl";
+import { AutoSettingForm, SettingStatus } from "@/app/ui/auto-setting-form";
+import type { SavedLabels } from "@/app/ui/saved-indicator";
 import type { VendorDocumentKind } from "@symbola/contracts";
 import { addDocumentKindAction, saveDocumentAlertDaysAction, saveDocumentKindUsageAction, type DocumentSettingsState } from "./actions";
 
-export function AlertDaysForm({ days }: { days: number }) {
+export function AlertDaysForm({ days, saved, invalid }: { days: number; saved: SavedLabels; invalid: string }) {
   const t = useTranslations("VendorDocumentSettings");
-  const [state, action, pending] = useActionState<DocumentSettingsState, FormData>(saveDocumentAlertDaysAction, {});
   return (
-    <form action={action} className="vendor-filters">
+    <AutoSettingForm action={saveDocumentAlertDaysAction} labels={saved} invalid={{ days: invalid }} className="form-inline">
       <label>
         {t("days")}
-        <input type="number" name="days" min={1} max={180} defaultValue={days} required />
+        <input className="field-short" type="number" name="days" min={1} max={180} step={1} defaultValue={days} required />
       </label>
-      <button type="submit" disabled={pending}>
-        {t("save")}
-      </button>
-      {state.error ? <p role="alert">{state.error}</p> : null}
-      {state.success ? <p role="status">{t("saved")}</p> : null}
-    </form>
+      <SettingStatus name="days" />
+    </AutoSettingForm>
   );
 }
 
@@ -37,7 +37,7 @@ export function AddKindForm() {
         <input type="checkbox" name="expires" defaultChecked />
         {t("kindExpires")}
       </label>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("kindAdd")}
       </button>
       {state.error ? <p role="alert">{state.error}</p> : null}
@@ -47,12 +47,11 @@ export function AddKindForm() {
 }
 
 // Lot 73d (P3, P4, D7) : le nom court et « Demandée d'habitude » d'une nature, enregistrés seuls.
-export function KindUsageForm({ kind }: { kind: VendorDocumentKind }) {
+export function KindUsageForm({ kind, saved }: { kind: VendorDocumentKind; saved: SavedLabels }) {
   const t = useTranslations("VendorDocumentSettings");
   const ids = { short: useId(), usual: useId() };
-  const [state, action, pending] = useActionState<DocumentSettingsState, FormData>(saveDocumentKindUsageAction, {});
   return (
-    <form action={action} className="vendor-filters" aria-label={t("usageFor", { kind: kind.label })}>
+    <AutoSettingForm action={saveDocumentKindUsageAction} labels={saved} className="vendor-filters" ariaLabel={t("usageFor", { kind: kind.label })}>
       <input type="hidden" name="kindId" value={kind.id} />
       <label>
         {t("shortLabel")}
@@ -61,18 +60,15 @@ export function KindUsageForm({ kind }: { kind: VendorDocumentKind }) {
           {t("shortLabelHint")}
         </span>
       </label>
+      <SettingStatus name="shortLabel" />
       <label className="checkbox">
         <input type="checkbox" name="requestedByDefault" defaultChecked={kind.requestedByDefault} aria-describedby={ids.usual} />
         {t("requestedByDefault")}
       </label>
+      <SettingStatus name="requestedByDefault" />
       <span id={ids.usual} className="field-hint">
         {t("requestedByDefaultHint")}
       </span>
-      <button type="submit" className="button-secondary" disabled={pending}>
-        {t("usageSave", { kind: kind.shortLabel ?? kind.label })}
-      </button>
-      {state.error ? <p role="alert">{state.error}</p> : null}
-      {state.success ? <p role="status">{t("usageSaved")}</p> : null}
-    </form>
+    </AutoSettingForm>
   );
 }

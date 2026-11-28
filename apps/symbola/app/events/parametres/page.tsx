@@ -3,7 +3,10 @@
 // modifier une ligne ouvre le panneau latéral (?ligne=nouvelle ou ?ligne=id).
 // Lot 74g (§ 7.1) : « Budget : postes de départ et répartition », une rubrique, deux blocs : les postes de
 // chaque nouveau mariage (module Évènements, la titulaire les change) et, avec le module Budget, leur
-// part dans l'enveloppe (#repartition), où mène /budget/parametres. Le patron vient au lot 74i.
+// part dans l'enveloppe (#repartition), où mène /budget/parametres.
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage. L'en-tête commun dit les deux portées (la titulaire
+// change les postes, l'équipe règle la répartition) ; le seuil s'enregistre seul. Les postes gardent leur
+// glisser-déposer et « Monter » / « Descendre » (enregistrés aussitôt et annoncés, lot 13).
 import { ScreenMain } from "@/app/ui/screen-main";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -20,6 +23,8 @@ import { loadPageTour } from "@/lib/help/page-tour";
 import { BUDGET_ALLOCATION_ANCHOR } from "@/app/settings-menu";
 import { isBudgetModuleEnabled } from "@/app/budget/module-access";
 import { AllocationBlock } from "@/app/budget/parametres/allocation-block";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 
 const BASE = "/events/parametres";
 
@@ -47,10 +52,11 @@ export default async function EventsSettingsPage({ searchParams }: { searchParam
   const isOwner = auth.user.role === "owner";
   const editing = isOwner && ligne && ligne !== "nouvelle" ? lines.find((line) => line.id === ligne) : undefined;
   const adding = ligne === "nouvelle";
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: budget ? "team" : "owner", saving: "mixed", isOwner })]);
 
   return (
-    <ScreenMain>
-      <h1>{title}</h1>
+    <ScreenMain className="stack">
+      <SettingsHeader title={title} hint={tPattern("headers.budget")} scope={budget ? `${scope} · ${tPattern("budget.linesOwner")}` : scope} />
       {/* Avec le module Budget, la visite guidée de la répartition (lot 63f) porte aussi l'aide de l'écran. */}
       {budget ? (
         <PageTour {...await loadPageTour(auth.user.id, "budget", visite)} helpTitle={title} helpBody={`${tHelp("eventsSettings.body")} ${tHelp("budgetSettings.body")}`} />

@@ -4,6 +4,7 @@
 // modifier (nom, installation ou démontage, une case par ligne), ajouter, retirer. Une liste déjà
 // copiée dans un évènement ne change pas (HUB-21).
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { DayChecklistInvalidError, DayChecklistNotFoundError, removeDayChecklistTemplate, saveDayChecklistTemplate, setDayOfLeadDays } from "@/modules/events/service";
 import { dayOfLeadDaysSchema } from "@symbola/contracts";
 import { requirePlanner } from "@/lib/guards";
@@ -57,4 +58,12 @@ export async function saveDayOfLeadDaysAction(_prev: DayOfLeadDaysState, formDat
   const days = await setDayOfLeadDays(auth.user.organizationId, parsed.data);
   revalidatePath("/events/parametres/listes-jour-j");
   return { saved: true, days, at: Date.now() };
+}
+
+// Lot 74i (D7, G8) — la même action, pour la ligne de réglage du patron (AutoSettingForm) : un refus rend son
+// message, écrit sous le champ.
+export async function saveDayOfLeadDaysSettingAction(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
+  const result = await saveDayOfLeadDaysAction({}, formData);
+  if (result.error) return { error: (await getTranslations("DayChecklists.lead"))("error") };
+  return {};
 }

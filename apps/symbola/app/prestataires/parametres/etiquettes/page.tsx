@@ -4,6 +4,8 @@
 // Décision 3 : ajout en tête, liste filtrable, modification dans un panneau.
 // Lot 21 (L21-PRE-18, L21-PRE-19, ADR 0050) : en tête, le rangement des étiquettes
 // importées et l'ajout des étiquettes proposées (TagSetup).
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage, l'en-tête commun et sa portée. Le reste (tableaux
+// et panneau latéral, forme « liste, puis le détail dans son panneau ») ne change pas : écart déclaré.
 import Link from "next/link";
 import { Pencil, Trash2 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -15,6 +17,8 @@ import { TagSetup } from "./tag-setup";
 import { vendorSettingsAccess } from "../guard";
 import { TagForm, TagGroupForm } from "../settings-forms";
 import { ScreenHelp } from "@/app/screen-help";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { ListFilter } from "@/app/ui/list-filter";
 import { SidePanel } from "@/app/ui/side-panel";
 
@@ -54,9 +58,10 @@ export default async function VendorTagsPage({ searchParams }: { searchParams: P
     { key: "other", label: t("tagGroupOther"), exclusive: false, tags: tags.filter((tag) => tag.groupId === null) },
   ].filter((section) => section.tags.length > 0);
 
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: false })]);
   return (
-    <main>
-      <h1>{tMenu("rubrics.vendorTags.label")}</h1>
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.vendorTags.label")} hint={tPattern("headers.vendorTags")} scope={scope} />
       <ScreenHelp title={tHelp("vendorTags.title")} body={tHelp("vendorTags.body")} />
       <p>{t("settingsTagsIntro")}</p>
 

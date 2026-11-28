@@ -14965,7 +14965,26 @@
       "taskCategories": "What sorts your tasks and tells what is coming up, in “Today”, “Tasks” and the timeline.",
       "automations": "What Symbola does on its own for you. Pausing an automation stops its next sends; when it restarts, nothing is caught up.",
       "riskRadar": "What the radar looks for each morning in upcoming events, and from when.",
-      "dayReminder": "The day before or that morning, a reminder to you, and to whoever you tick."
+      "dayReminder": "The day before or that morning, a reminder to you, and to whoever you tick.",
+      "eventTypes": "The kinds of events you organise, and the word for your clients in each, on your screens and documents.",
+      "sourcesReasons": "Where your enquiries come from and why some are lost: the lists offered on each enquiry.",
+      "pipeline": "The stages of an enquiry up to signing, and the form on your website that brings enquiries in.",
+      "eventTemplates": "Events kept as templates: a new wedding takes over their tasks, programme and budget lines.",
+      "questionnaires": "The questions sent to your clients; their answers fill in the event record.",
+      "questionnaireDetail": "The questions of this questionnaire, in the order your clients read them.",
+      "guestOptions": "What your guests tick when they reply (diets, allergies), and the meal types of the caterer summary.",
+      "busyRanges": "How long each event fills your calendar around its day; your appointments take it into account.",
+      "retroplanning": "The tasks set backwards from the date of a new wedding.",
+      "retroplanningDetail": "The tasks of this template and their due date, counted from the big day.",
+      "program": "The big-day running orders taken into the programme of a new wedding.",
+      "programDetail": "The moments of this running order, in the order of the day.",
+      "dayChecklists": "The lists ticked on the big day, at set-up and teardown, and when “Open the big day” appears.",
+      "budget": "The lines of every new wedding, and the share of the budget they receive.",
+      "vendorTypes": "The trades in your address book, sorted into families, and the fields of their records.",
+      "vendorTags": "The tags that sort your address book and filter its list.",
+      "vendorDocuments": "The documents asked of vendors, and when to warn before they expire.",
+      "vendorTravel": "How Symbola estimates the journey to a venue, on records and in the programme.",
+      "vendorCoordination": "What your vendors receive through their link: brief, run sheets, reminders and follow-up tasks."
     },
     "company": {
       "missing": "To complete before your first quote: {fields}.",
@@ -15013,6 +15032,39 @@
     },
     "notifications": {
       "thisPhone": "This phone"
+    },
+    "list": {
+      "rowMenu": "More actions for “{label}”",
+      "rename": "Rename…",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Delete…",
+      "reset": "Restore",
+      "hide": "Hide",
+      "show": "Show",
+      "edit": "Edit",
+      "removeStage": "Remove…"
+    },
+    "budget": {
+      "linesOwner": "Only the account holder changes the starting lines; the whole team sets the allocation.",
+      "thresholdInvalid": "Between 1 and 500%."
+    },
+    "guests": {
+      "shownFor": "Offer “{label}” to guests"
+    },
+    "contact": {
+      "save": "Save the form",
+      "shownField": "{group}: {field}"
+    },
+    "dayChecklists": {
+      "leadInvalid": "Between 1 and 30 days."
+    },
+    "vendors": {
+      "alertDaysInvalid": "Between 1 and 180 days.",
+      "speedInvalid": "Between 5 and 130 km/h."
+    },
+    "busy": {
+      "optionsBlockFor": "Options also block my calendar"
     }
   },
   "HelpHome": {

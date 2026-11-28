@@ -1,12 +1,15 @@
 // Lot 45 (HUB-21, POR-07 ; D6 à D8 ; ADR 0090) — un modèle de questionnaire : ses questions, ses
 // versions (la précédente se relit), l'éditeur.
+// Lot 74i (D7, G8 ; § 6.9) : au patron d'un écran de réglage, forme « modèles » (liste, puis le modèle dans
+// sa fenêtre ou son écran) : l'en-tête commun, sa portée ; enregistrement inchangé.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QUESTION_EVENT_FIELDS, type QuestionEventField, type QuestionNature } from "@symbola/contracts";
 import { questionnaireSensitiveWords } from "@symbola/starter-templates";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { ScreenHelp } from "@/app/screen-help";
 import { requirePlanner } from "@/lib/guards";
 import { getQuestionnaireTemplate, listEventTypes, naturesForField } from "@/modules/events/service";
@@ -27,13 +30,15 @@ export default async function QuestionnaireTemplatePage({ params, searchParams }
   const locale = (await getLocale()) === "en" ? "en" : "fr";
   const types = await listEventTypes(organizationId);
   const fieldNatures = Object.fromEntries(QUESTION_EVENT_FIELDS.map((field) => [field, naturesForField(field)])) as Record<QuestionEventField, QuestionNature[]>;
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
   return (
     <main className="stack">
       <Link href="/events/parametres/questionnaires" className="back-link">
         <ArrowLeft aria-hidden="true" />
         {t("back")}
       </Link>
-      <PageHeader title={template.name} subtitle={t("versionLabel", { version: template.version })} />
+      <SettingsHeader title={template.name} hint={tPattern("headers.questionnaireDetail")} scope={scope} />
+      <p className="meta">{t("versionLabel", { version: template.version })}</p>
       <ScreenHelp title={tHelp("questionnaireTemplates.title")} body={tHelp("questionnaireTemplates.body")} />
       {template.versions.length > 1 ? (
         <nav aria-label={t("versionsLabel")} className="row-wrap">

@@ -1,0 +1,11 @@
+/* Lot 74i (D7, G8 ; § 6.9 de la spécification du lot 74) — la deuxième vague du patron des réglages, sans
+   forme nouvelle : le nom d'une ligne éditable qui ouvre son renommage (une ligne, une cible : son nom),
+   et la ligne d'un régime proposé aux invités. Jetons de DESIGN.md seulement. */
+@layer components {
+  .edit-cell-target {
+    @apply -ml-3 max-w-full justify-start text-left !text-ink wrap-anywhere;
+  }
+  .setting-line .setting-line-text strong {
+    @apply font-medium;
+  }
+}

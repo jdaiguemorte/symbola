@@ -4,12 +4,17 @@
 // départ). Résultat annoncé (role="status"), erreur (role="alert").
 // Lot 62b (UX-13, D1) : la liste est un tableau éditable ; le libellé s'enregistre à la sortie du
 // champ, « Masquer », « Afficher » et « Rétablir » sont des actions de ligne.
+// Lot 74i (D7, G8 ; § 6.9) : une ligne, une cible : le nom ouvre son renommage ; « Rétablir », « Masquer »,
+// « Afficher » au menu « ⋯ » de la ligne ; « ✓ Enregistré » sur la ligne (AutosaveList `rowStatus`).
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AutosaveList, useAutosaveList, useAutosaveRow } from "@/app/ui/autosave-list";
+import { LineMenu } from "@/app/ui/line-menu";
+import { SavedIndicator, type SavedLabels } from "@/app/ui/saved-indicator";
 import { addMealTypeAction, renameMealTypeAction, toggleMealTypeAction, type MealTypeState } from "./actions";
 
 export type MealTypeLine = { id: string; label: string; hidden: boolean; starter: boolean };
+export type MealTypeMenuLabels = { menu: string; rename: string; reset: string; hide: string; show: string };
 
 function data(values: Record<string, string>): FormData {
   const form = new FormData();
@@ -35,22 +40,22 @@ export function AddMealTypeForm() {
   );
 }
 
-function MealTypeRow({ type, renaming, onRenaming }: { type: MealTypeLine; renaming: boolean; onRenaming: (open: boolean) => void }) {
+function MealTypeRow({ type, renaming, onRenaming, saved, menu }: { type: MealTypeLine; renaming: boolean; onRenaming: (open: boolean) => void; saved: SavedLabels; menu: MealTypeMenuLabels }) {
   const t = useTranslations("Guests.mealTypes");
   const { run } = useAutosaveList();
-  const { ref, rowProps, read } = useAutosaveRow((form) => renameMealTypeAction({}, form), { label: type.label });
+  const { ref, rowProps, read, status, stamp, rowId } = useAutosaveRow((form) => renameMealTypeAction({}, form), { label: type.label });
 
   const toggle = (hidden: boolean) =>
     void run({
       apply: () => toggleMealTypeAction(data({ mealTypeId: type.id, hidden: String(hidden) })),
       revert: () => toggleMealTypeAction(data({ mealTypeId: type.id, hidden: String(!hidden) })),
-    });
+    }, rowId);
   const reset = () => {
     const before = read();
     void run({
       apply: () => renameMealTypeAction({}, data({ mealTypeId: type.id, label: "", reset: "1" })),
       revert: () => renameMealTypeAction({}, data(before)),
-    });
+    }, rowId);
   };
 
   return (
@@ -77,35 +82,35 @@ function MealTypeRow({ type, renaming, onRenaming }: { type: MealTypeLine; renam
       ) : (
         <span key="read" role="rowheader" className="edit-cell-name">
           <input type="hidden" name="label" value={type.label} />
-          {type.label}
+          <button type="button" className="button-ghost edit-cell-target" title={t("renameFor", { label: type.label })} onClick={() => onRenaming(true)}>
+            {type.label}
+          </button>
         </span>
       )}
       <span role="cell" className="edit-cell-meta">
-        {type.hidden ? <span className="badge">{t("hiddenState")}</span> : t("shownState")}
+        {status !== "idle" ? null : type.hidden ? <span className="badge">{t("hiddenState")}</span> : t("shownState")}
+        <SavedIndicator status={status} stamp={stamp} labels={saved} />
       </span>
       <span role="cell" className="row-actions">
-        <button type="button" className="button-ghost" aria-label={t("renameFor", { label: type.label })} onClick={() => onRenaming(true)}>
-          {t("renameShort")}
-        </button>
-        {type.starter ? (
-          <button type="button" className="button-ghost" aria-label={t("resetFor", { label: type.label })} onClick={reset}>
-            {t("resetShort")}
-          </button>
-        ) : null}
-        <button type="button" className="button-ghost" aria-label={type.hidden ? t("show", { label: type.label }) : t("hide", { label: type.label })} onClick={() => toggle(!type.hidden)}>
-          {type.hidden ? t("showShort") : t("hideShort")}
-        </button>
+        <LineMenu
+          label={menu.menu.replace("{label}", type.label)}
+          items={[
+            { label: menu.rename, onSelect: () => onRenaming(true) },
+            ...(type.starter ? [{ label: menu.reset, hint: t("resetFor", { label: type.label }), onSelect: reset }] : []),
+            { label: type.hidden ? menu.show : menu.hide, onSelect: () => toggle(!type.hidden) },
+          ]}
+        />
       </span>
     </div>
   );
 }
 
-export function MealTypeList({ types }: { types: MealTypeLine[] }) {
+export function MealTypeList({ types, saved, menu }: { types: MealTypeLine[]; saved: SavedLabels; menu: MealTypeMenuLabels }) {
   const t = useTranslations("Guests.mealTypes");
   // Une seule ligne ouverte à la fois.
   const [renamingId, setRenamingId] = useState<string | null>(null);
   return (
-    <AutosaveList hint={t("listHint")}>
+    <AutosaveList hint={t("listHint")} rowStatus={saved}>
       <div className="edit-list-scroll settings-list">
         <div className="edit-list meal-types-list" role="table" aria-label={t("title")}>
           <div className="edit-list-head" role="row">
@@ -116,7 +121,7 @@ export function MealTypeList({ types }: { types: MealTypeLine[] }) {
             </span>
           </div>
           {types.map((type) => (
-            <MealTypeRow key={type.id} type={type} renaming={renamingId === type.id} onRenaming={(open) => setRenamingId(open ? type.id : null)} />
+            <MealTypeRow key={type.id} type={type} renaming={renamingId === type.id} onRenaming={(open) => setRenamingId(open ? type.id : null)} saved={saved} menu={menu} />
           ))}
         </div>
       </div>

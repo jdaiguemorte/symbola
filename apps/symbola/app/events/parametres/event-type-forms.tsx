@@ -4,10 +4,14 @@
 // Lot 62b (UX-13, D1) : la liste est un tableau éditable. Le nom et « vos clients sont » s'enregistrent
 // à la sortie du champ ; « Supprimer » est une action de ligne (un type qui a des évènements ouvre la
 // ligne, le temps de choisir le type qui les reprend). Plus de « Enregistrer » par ligne.
+// Lot 74i (D7, G8 ; § 6.9) : « ✓ Enregistré » sur la ligne (AutosaveList `rowStatus`) ; « Supprimer… » au
+// menu « ⋯ » de la ligne (LineMenu). Les mots du patron viennent du serveur (NFR-02).
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { EventType } from "@/modules/events/service";
 import { AutosaveList, useAutosaveList, useAutosaveRow } from "@/app/ui/autosave-list";
+import { LineMenu } from "@/app/ui/line-menu";
+import { SavedIndicator, type SavedLabels } from "@/app/ui/saved-indicator";
 import { createEventTypeAction, removeEventTypeAction, updateEventTypeAction, type EventTypeFormState } from "./event-type-actions";
 
 function Feedback({ state, success }: { state: EventTypeFormState; success: string }) {
@@ -15,17 +19,21 @@ function Feedback({ state, success }: { state: EventTypeFormState; success: stri
   return state.success ? <p role="status">{success}</p> : null;
 }
 
-function EventTypeRow({ type, eventCount, others, removing, onRemoving }: { type: EventType; eventCount: number; others: EventType[]; removing: boolean; onRemoving: (open: boolean) => void }) {
+// Les mots du menu « ⋯ » d'une ligne (espace « SettingsPattern », côté serveur) ; `menu` : « Autres
+// actions pour « {label} » ».
+export type RowMenuLabels = { menu: string; remove: string; reset: string };
+
+function EventTypeRow({ type, eventCount, others, removing, onRemoving, saved, menu }: { type: EventType; eventCount: number; others: EventType[]; removing: boolean; onRemoving: (open: boolean) => void; saved: SavedLabels; menu: RowMenuLabels }) {
   const t = useTranslations("EventTypes");
   const { run } = useAutosaveList();
-  const { ref, rowProps } = useAutosaveRow((data) => updateEventTypeAction({}, data), { label: type.label, audience: type.audience });
+  const { ref, rowProps, status, stamp, rowId } = useAutosaveRow((data) => updateEventTypeAction({}, data), { label: type.label, audience: type.audience });
   const [moveTo, setMoveTo] = useState("");
 
   const remove = (destination: string | null) => {
     const data = new FormData();
     data.set("eventTypeId", type.id);
     if (destination) data.set("moveTo", destination);
-    void run({ apply: () => removeEventTypeAction({}, data) }).then((done) => {
+    void run({ apply: () => removeEventTypeAction({}, data) }, rowId).then((done) => {
       if (done) onRemoving(false);
     });
   };
@@ -50,13 +58,12 @@ function EventTypeRow({ type, eventCount, others, removing, onRemoving }: { type
           </select>
         </span>
         <span role="cell" className="edit-cell-meta">
-          {t("eventsCount", { count: eventCount })}
+          {status === "idle" ? t("eventsCount", { count: eventCount }) : null}
+          <SavedIndicator status={status} stamp={stamp} labels={saved} />
         </span>
         <span role="cell" className="row-actions">
           {others.length > 0 ? (
-            <button type="button" className="button-ghost" aria-label={t("removeFor", { label: type.label })} aria-expanded={eventCount > 0 ? removing : undefined} onClick={() => (eventCount > 0 ? onRemoving(!removing) : remove(null))}>
-              {t("remove")}
-            </button>
+            <LineMenu label={menu.menu.replace("{label}", type.label)} items={[{ label: menu.remove, onSelect: () => (eventCount > 0 ? onRemoving(!removing) : remove(null)) }]} />
           ) : null}
         </span>
       </div>
@@ -89,12 +96,12 @@ function EventTypeRow({ type, eventCount, others, removing, onRemoving }: { type
   );
 }
 
-export function EventTypeList({ types, counts }: { types: EventType[]; counts: Record<string, number> }) {
+export function EventTypeList({ types, counts, saved, menu }: { types: EventType[]; counts: Record<string, number>; saved: SavedLabels; menu: RowMenuLabels }) {
   const t = useTranslations("EventTypes");
   // Une seule ligne ouverte à la fois.
   const [removingId, setRemovingId] = useState<string | null>(null);
   return (
-    <AutosaveList>
+    <AutosaveList rowStatus={saved}>
       <div className="edit-list-scroll settings-list" role="region" aria-label={t("tableLabel")}>
         <div className="edit-list event-types-list" role="table">
           <div className="edit-list-head" role="row">
@@ -113,6 +120,8 @@ export function EventTypeList({ types, counts }: { types: EventType[]; counts: R
               others={types.filter((other) => other.id !== type.id)}
               removing={removingId === type.id}
               onRemoving={(open) => setRemovingId(open ? type.id : null)}
+              saved={saved}
+              menu={menu}
             />
           ))}
         </div>
@@ -137,7 +146,7 @@ export function AddEventTypeForm() {
           <option value="clients">{t("audienceClients")}</option>
         </select>
       </label>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("add")}
       </button>
       <Feedback state={state} success={t("added")} />

@@ -1,8 +1,12 @@
 "use client";
 
 // Lot 11 (L11-PRE-02, L11-PRE-07) — formulaires des réglages du carnet.
+// Lot 74i (D7, G8 ; § 6.9) : le trajet estimé est une liste de réglages ; chaque valeur s'enregistre seule à
+// la sortie du champ, « ✓ Enregistré » à côté (AutoSettingForm) ; plus de bouton « Enregistrer ».
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { AutoSettingForm, SettingStatus } from "@/app/ui/auto-setting-form";
+import type { SavedLabels } from "@/app/ui/saved-indicator";
 import type { VendorFieldKind } from "@/modules/vendors/service";
 import {
   addVendorFieldAction,
@@ -153,31 +157,36 @@ function travelExample(detourText: string, speedText: string): { km: string; min
   return { km: String(Math.round(roadKm)), minutes: Math.max(1, Math.ceil((roadKm / speed) * 60)) };
 }
 
-export function TravelForm({ detour, speed }: { detour: string; speed: number }) {
+export function TravelForm({ detour, speed, saved, invalid }: { detour: string; speed: number; saved: SavedLabels; invalid: { speed: string } }) {
   const t = useTranslations("VendorBook");
-  const [state, action, pending] = useActionState(saveTravelSettingsAction, {});
   const [detourText, setDetourText] = useState(detour);
   const [speedText, setSpeedText] = useState(String(speed));
   const example = travelExample(detourText, speedText);
   return (
-    <form action={action} className="vendor-filters">
-      <label>
-        {t("travelDetour")}
-        <input type="text" inputMode="decimal" name="detour" value={detourText} onChange={(event) => setDetourText(event.target.value)} />
-      </label>
-      <label>
-        {t("travelSpeed")}
-        <input type="number" name="speed" min={5} max={130} value={speedText} onChange={(event) => setSpeedText(event.target.value)} />
-      </label>
+    <AutoSettingForm action={saveTravelSettingsAction} labels={saved} invalid={invalid} className="stack">
+      <div className="setting-line">
+        <div className="setting-line-control">
+          <label>
+            {t("travelDetour")}
+            <input className="field-short" type="text" inputMode="decimal" name="detour" value={detourText} onChange={(event) => setDetourText(event.target.value)} />
+          </label>
+          <SettingStatus name="detour" />
+        </div>
+      </div>
+      <div className="setting-line">
+        <div className="setting-line-control">
+          <label>
+            {t("travelSpeed")}
+            <input className="field-short" type="number" name="speed" min={5} max={130} value={speedText} onChange={(event) => setSpeedText(event.target.value)} />
+          </label>
+          <SettingStatus name="speed" />
+        </div>
+      </div>
       {example ? (
         <p className="meta" aria-live="polite">
           {t("settingsTravelExample", { crow: EXAMPLE_CROW_FLIES_KM, km: example.km, minutes: example.minutes })}
         </p>
       ) : null}
-      <button type="submit" disabled={pending}>
-        {t("travelSave")}
-      </button>
-      <Feedback state={state} success={t("travelSaved")} />
-    </form>
+    </AutoSettingForm>
   );
 }
