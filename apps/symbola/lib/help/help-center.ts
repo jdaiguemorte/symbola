@@ -9,7 +9,7 @@ import { isModuleEnabled } from "@/modules/hub/service";
 import type { HelpModule } from "./catalog";
 import { articlesFor, type HelpMessage } from "./articles";
 import type { HelpAudience, HelpViewer } from "./screens";
-import { indexArticles, searchHelp, type HelpArticle, type HelpLexicon, type HelpSearchResult } from "./search";
+import { indexArticles, searchHelp, type HelpArticle, type HelpLexicon, type HelpSearchOptions, type HelpSearchResult } from "./search";
 import lexicons from "./help-synonyms.json";
 
 export type HelpCenterUser = { organizationId: string | null; role: string };
@@ -67,7 +67,7 @@ async function helpIndex(viewer: HelpViewer): Promise<ReturnType<typeof indexArt
   return index;
 }
 
-export async function searchHelpCenter(viewer: HelpViewer, query: string): Promise<HelpSearchResult> {
+export async function searchHelpCenter(viewer: HelpViewer, query: string, options: HelpSearchOptions = {}): Promise<HelpSearchResult> {
   const [index, lexicon] = await Promise.all([helpIndex(viewer), helpLexicon()]);
-  return searchHelp(query, index, lexicon);
+  return searchHelp(query, index, lexicon, options);
 }

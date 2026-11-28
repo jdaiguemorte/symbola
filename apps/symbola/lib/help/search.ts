@@ -160,7 +160,7 @@ function field(text: string): Field {
 
 // Le vocabulaire des articles, et pour chaque mot cherché les mots du vocabulaire qui lui répondent :
 // calculé une fois par mot et par index (et non pour chaque article), il rend la recherche linéaire.
-type Vocabulary = { words: string[]; matches: Map<string, Set<string>> };
+type Vocabulary = { words: string[]; matches: Map<string, Set<string>>; strictMatches: Map<string, Set<string>> };
 const vocabularies = new WeakMap<readonly IndexedArticle[], Vocabulary>();
 
 function vocabularyOf(indexed: readonly IndexedArticle[]): Vocabulary {
@@ -168,17 +168,20 @@ function vocabularyOf(indexed: readonly IndexedArticle[]): Vocabulary {
   if (!vocabulary) {
     const words = new Set<string>();
     for (const entry of indexed) for (const name of ["title", "keywords", "body", "faq"] as const) for (const word of entry[name].unique) words.add(word);
-    vocabulary = { words: [...words], matches: new Map() };
+    vocabulary = { words: [...words], matches: new Map(), strictMatches: new Map() };
     vocabularies.set(indexed, vocabulary);
   }
   return vocabulary;
 }
 
-function matchingWords(vocabulary: Vocabulary, candidate: string): Set<string> {
-  let found = vocabulary.matches.get(candidate);
+// Le mode strict (recherche du haut) ne tolère aucune faute de frappe : un mot égal, ou l'un le début de
+// l'autre (« import », « importer »).
+function matchingWords(vocabulary: Vocabulary, candidate: string, strict = false): Set<string> {
+  const cache = strict ? vocabulary.strictMatches : vocabulary.matches;
+  let found = cache.get(candidate);
   if (!found) {
-    found = new Set(vocabulary.words.filter((word) => wordsMatch(candidate, word)));
-    vocabulary.matches.set(candidate, found);
+    found = new Set(vocabulary.words.filter((word) => (strict ? sameWord(candidate, word) : wordsMatch(candidate, word))));
+    cache.set(candidate, found);
   }
   return found;
 }
@@ -193,24 +196,27 @@ export function indexArticles(articles: readonly HelpArticle[]): IndexedArticle[
   }));
 }
 
-function fieldHas(target: Field, candidate: string, vocabulary: Vocabulary): boolean {
+function fieldHas(target: Field, candidate: string, vocabulary: Vocabulary, strict: boolean): boolean {
   if (candidate.includes(" ")) return target.text.includes(` ${candidate} `);
-  const matches = matchingWords(vocabulary, candidate);
+  const matches = matchingWords(vocabulary, candidate, strict);
   if (matches.size === 0) return false;
   for (const word of target.unique) if (matches.has(word)) return true;
   return false;
 }
 
+const ALL_FIELDS = ["title", "keywords", "body", "faq"] as const;
+const STRICT_FIELDS = ["title", "keywords"] as const;
+
 // Le poids d'une idée dans un article : le meilleur endroit où l'un de ses mots est dit.
-function conceptScore(concept: Concept, indexed: IndexedArticle, vocabulary: Vocabulary): number {
+function conceptScore(concept: Concept, indexed: IndexedArticle, vocabulary: Vocabulary, strict: boolean): number {
   let best = 0;
   for (const word of concept.words) {
     const candidate = word.text;
     if (!candidate) continue;
     const factor = word.direct ? 1 : SYNONYM_FACTOR;
-    for (const name of ["title", "keywords", "body", "faq"] as const) {
+    for (const name of strict ? STRICT_FIELDS : ALL_FIELDS) {
       if (FIELD_WEIGHT[name] * factor <= best) break;
-      if (fieldHas(indexed[name], candidate, vocabulary)) {
+      if (fieldHas(indexed[name], candidate, vocabulary, strict)) {
         best = FIELD_WEIGHT[name] * factor;
         break;
       }
@@ -230,17 +236,23 @@ function titleCoverage(concepts: Concept[], indexed: IndexedArticle, stop: Set<s
   return covered.length / words.length;
 }
 
-export function rankArticles(query: string, articles: readonly HelpArticle[] | readonly IndexedArticle[], lexicon: HelpLexicon): { concepts: Concept[]; hits: HelpSearchHit[] } {
+// `strict` (recherche du haut, HUB-12) : chaque idée de la phrase doit être dite dans le titre ou les mots-clés
+// de l'article, sans faute tolérée ; un mot cité en passant dans un texte n'y fait pas un résultat. La page
+// « Aide » et le « ? » gardent la lecture souple.
+export type HelpSearchOptions = { strict?: boolean };
+
+export function rankArticles(query: string, articles: readonly HelpArticle[] | readonly IndexedArticle[], lexicon: HelpLexicon, options: HelpSearchOptions = {}): { concepts: Concept[]; hits: HelpSearchHit[] } {
+  const strict = options.strict === true;
   const concepts = readQuery(query, lexicon);
   if (concepts.length === 0) return { concepts, hits: [] };
   const indexed = (articles.length > 0 && "keywords" in articles[0]! && typeof (articles[0] as IndexedArticle).keywords === "object" ? articles : indexArticles(articles as readonly HelpArticle[])) as IndexedArticle[];
   const stop = new Set(lexicon.stopWords.map((word) => foldSearchText(word)));
   // Une phrase de plusieurs idées : un article doit en couvrir au moins la moitié.
-  const needed = Math.max(1, Math.ceil(concepts.length / 2));
+  const needed = strict ? concepts.length : Math.max(1, Math.ceil(concepts.length / 2));
   const vocabulary = vocabularyOf(indexed);
   const hits: HelpSearchHit[] = [];
   for (const entry of indexed) {
-    const scores = concepts.map((concept) => conceptScore(concept, entry, vocabulary));
+    const scores = concepts.map((concept) => conceptScore(concept, entry, vocabulary, strict));
     const covered = scores.filter((score) => score > 0).length;
     if (covered < needed) continue;
     const score = covered * 10 + scores.reduce((sum, value) => sum + value, 0) + 4 * titleCoverage(concepts, entry, stop, vocabulary) + (entry.article.screenHref ? 1 : 0);
@@ -250,8 +262,8 @@ export function rankArticles(query: string, articles: readonly HelpArticle[] | r
   return { concepts, hits };
 }
 
-export function searchHelp(query: string, articles: readonly HelpArticle[] | readonly IndexedArticle[], lexicon: HelpLexicon): HelpSearchResult {
-  const { concepts, hits } = rankArticles(query, articles, lexicon);
+export function searchHelp(query: string, articles: readonly HelpArticle[] | readonly IndexedArticle[], lexicon: HelpLexicon, options: HelpSearchOptions = {}): HelpSearchResult {
+  const { concepts, hits } = rankArticles(query, articles, lexicon, options);
   const [best, ...others] = hits;
   return {
     understood: concepts.map((concept) => concept.label),
