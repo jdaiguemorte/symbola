@@ -69,7 +69,7 @@ export default async function TaskTemplatePage({
           </>
         }
       />
-      <ScreenHelp title={tHelp("eventsTemplates.title")} body={tHelp("eventsTemplates.body")} />
+      <ScreenHelp helpKey="eventsTemplates" title={tHelp("eventsTemplates.title")} body={tHelp("eventsTemplates.body")} />
       {/* Lot 34a (EVT-01, D8) : le modèle du type naît avec chaque évènement de ce type. */}
       <form action={setTemplateEventTypeAction} className="row-wrap">
         <input type="hidden" name="templateId" value={template.id} />

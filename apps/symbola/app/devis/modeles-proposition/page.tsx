@@ -33,7 +33,7 @@ export default async function ProposalTemplatesPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.proposalTemplates.label")}</h1>
-      <ScreenHelp title={tHelp("proposalTemplates.title")} body={tHelp("proposalTemplates.body")} />
+      <ScreenHelp helpKey="proposalTemplates" title={tHelp("proposalTemplates.title")} body={tHelp("proposalTemplates.body")} />
       {/* Lot 61 : un modèle par carte. Dans une « item-list », le formulaire passait en grille de trois
           colonnes et le mot d'accueil se retrouvait coincé dans la colonne du milieu. */}
       {templates.map((template) => {

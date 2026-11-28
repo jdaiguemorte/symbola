@@ -31,7 +31,7 @@ export default async function SourcesSettingsPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.sourcesReasons.label")}</h1>
-      <ScreenHelp title={tHelp("eventsSources.title")} body={tHelp("eventsSources.body")} />
+      <ScreenHelp helpKey="eventsSources" title={tHelp("eventsSources.title")} body={tHelp("eventsSources.body")} />
       {sources.length === 0 || reasons.length === 0 ? (
         <section aria-labelledby="starter-lists-title" className="card">
           <h2 id="starter-lists-title">{t("starterListsTitle")}</h2>

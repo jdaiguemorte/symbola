@@ -102,7 +102,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
       ) : null}
       <h1>{t("title")}</h1>
       <p className="meta">{t("intro")}</p>
-      <ScreenHelp title={tHelp("importFile.title")} body={tHelp("importFile.body")} />
+      <ScreenHelp helpKey="importFile" title={tHelp("importFile.title")} body={tHelp("importFile.body")} />
 
       {!takeover && eventsEnabled ? (
         <section className="notice import-wedding" aria-labelledby="import-wedding-title">

@@ -167,7 +167,7 @@ export async function BudgetDoublons({ view, wizard, abandon, remaining }: { vie
   return (
     <main className="import-assistant doublons">
       <ImportHeader wizard={wizard} current="matches" abandon={abandon} />
-      <ScreenHelp title={tHelp("importMatches.title")} body={tHelp("importMatches.body")} />
+      <ScreenHelp helpKey="importMatches" title={tHelp("importMatches.title")} body={tHelp("importMatches.body")} />
       {remaining && choiceCount > 0 ? (
         <div role="alert" className="doublons-remaining">
           <ScrollToChoice anchor={view.choices[0]!.anchor} />

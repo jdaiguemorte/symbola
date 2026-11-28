@@ -31,7 +31,7 @@ export default async function VendorCoordinationSettingsPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.vendorCoordination.label")}</h1>
-      <ScreenHelp title={tHelp("vendorCoordinationSettings.title")} body={tHelp("vendorCoordinationSettings.body")} />
+      <ScreenHelp helpKey="vendorCoordinationSettings" title={tHelp("vendorCoordinationSettings.title")} body={tHelp("vendorCoordinationSettings.body")} />
       <p>{t("settings.intro")}</p>
       <div>
         <VendorCoordinationSettingsForm settings={settings} editable={auth.user.role === "owner"} />

@@ -97,7 +97,7 @@ export default async function FloorplanLibraryPage({ searchParams }: { searchPar
   return (
     <main className="plans-page">
       <PageHeader title={t("title")} />
-      <ScreenHelp title={tHelp("floorplanLibrary.title")} body={tHelp("floorplanLibrary.body")} />
+      <ScreenHelp helpKey="floorplanLibrary" title={tHelp("floorplanLibrary.title")} body={tHelp("floorplanLibrary.body")} />
       <p className="meta">{t("intro")}</p>
       <Feedback query={await searchParams} />
       <ul className="item-list">

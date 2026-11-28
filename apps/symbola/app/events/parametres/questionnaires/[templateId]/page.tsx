@@ -34,7 +34,7 @@ export default async function QuestionnaireTemplatePage({ params, searchParams }
         {t("back")}
       </Link>
       <PageHeader title={template.name} subtitle={t("versionLabel", { version: template.version })} />
-      <ScreenHelp title={tHelp("questionnaireTemplates.title")} body={tHelp("questionnaireTemplates.body")} />
+      <ScreenHelp helpKey="questionnaireTemplates" title={tHelp("questionnaireTemplates.title")} body={tHelp("questionnaireTemplates.body")} />
       {template.versions.length > 1 ? (
         <nav aria-label={t("versionsLabel")} className="row-wrap">
           {template.versions.map((number) => (

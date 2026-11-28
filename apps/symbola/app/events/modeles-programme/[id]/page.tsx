@@ -67,7 +67,7 @@ export default async function ProgramTemplatePage({
           </>
         }
       />
-      <ScreenHelp title={tHelp("eventsProgramTemplates.title")} body={tHelp("eventsProgramTemplates.body")} />
+      <ScreenHelp helpKey="eventsProgramTemplates" title={tHelp("eventsProgramTemplates.title")} body={tHelp("eventsProgramTemplates.body")} />
 
       {template.items.length === 0 ? (
         <p>{t("noProgramTemplateItems")}</p>

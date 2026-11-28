@@ -57,7 +57,7 @@ export default async function ImportColumnsPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="columns" abandon={wantsAbandon(await searchParams)} />
-      <ScreenHelp title={tHelp("importColumns.title")} body={tHelp("importColumns.body")} />
+      <ScreenHelp helpKey="importColumns" title={tHelp("importColumns.title")} body={tHelp("importColumns.body")} />
       {/* IMP-01 : ce que l'app a reconnu du fichier, et un aperçu, à la demande. */}
       <details className="file-read">
         <summary>{t("fileRead", { format: t(`format.${draft.fileFormat}`), size: formatFileSize(draft.fileSizeBytes, locale), rows: draft.rowCount })}</summary>

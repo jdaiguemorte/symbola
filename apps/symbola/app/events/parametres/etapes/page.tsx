@@ -46,7 +46,7 @@ export default async function PipelineStagesSettingsPage({ searchParams }: { sea
   return (
     <main>
       <h1>{title}</h1>
-      <ScreenHelp title={tHelp("eventsPipelineStages.title")} body={`${tHelp("eventsPipelineStages.body")} ${tHelp("eventsContactForm.body")}`} />
+      <ScreenHelp helpKey="eventsPipelineStages" title={tHelp("eventsPipelineStages.title")} body={`${tHelp("eventsPipelineStages.body")} ${tHelp("eventsContactForm.body")}`} />
       <div className="settings-fused-block">
       <h2 id="stages-title">{t("title")}</h2>
       <p>{t("intro", { min: PIPELINE_MIN_STAGES, max: PIPELINE_MAX_STAGES })}</p>

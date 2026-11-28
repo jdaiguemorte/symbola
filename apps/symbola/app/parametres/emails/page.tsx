@@ -24,7 +24,7 @@ export default async function EmailTemplatesPage({ searchParams }: { searchParam
   return (
     <main>
       <PageHeader title={tMenu("rubrics.emailTemplates.label")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("emailTemplates.title")} body={tHelp("emailTemplates.body")} />
+      <ScreenHelp helpKey="emailTemplates" title={tHelp("emailTemplates.title")} body={tHelp("emailTemplates.body")} />
       {/* Lot 65d (MSG-01 ; ADR 0110) : qui envoie les messages de la relation. */}
       <section aria-labelledby="email-sender-title" className="card">
         <h2 id="email-sender-title">{t("sender.legend")}</h2>

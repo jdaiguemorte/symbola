@@ -32,7 +32,7 @@ export default async function PrivacySettingsPage() {
   return (
     <main>
       <h1>{t("settingsTitle")}</h1>
-      <ScreenHelp title={tHelp("privacySettings.title")} body={tHelp("privacySettings.body")} />
+      <ScreenHelp helpKey="privacySettings" title={tHelp("privacySettings.title")} body={tHelp("privacySettings.body")} />
       {/* Lot 18 (RGPD-07, décision A) : onglets de Données personnelles. */}
       <PrivacyTabs />
       <p>{t("settingsIntro")}</p>

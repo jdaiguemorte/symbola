@@ -38,7 +38,7 @@ export default async function OrganizationExportPage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("organizationExport.title")} body={tHelp("organizationExport.body")} />
+      <ScreenHelp helpKey="organizationExport" title={tHelp("organizationExport.title")} body={tHelp("organizationExport.body")} />
       <p>{t("intro")}</p>
 
       <section aria-labelledby="export-format">

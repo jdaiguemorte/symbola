@@ -204,7 +204,7 @@ export default async function VendorPage({ params, searchParams }: { params: Pro
         <div className="vendor-sheet-identity">
           <div className="title-with-badge">
             <h1 id="vendor-sheet-title">{vendor.name}</h1>
-            <ScreenHelp title={tHelp("vendorDetail.title")} body={tHelp("vendorDetail.body")} />
+            <ScreenHelp helpKey="vendorDetail" title={tHelp("vendorDetail.title")} body={tHelp("vendorDetail.body")} />
             {vendor.archived ? <span className="badge">{t("archived")}</span> : null}
           </div>
           <p className="meta vendor-sheet-facts">

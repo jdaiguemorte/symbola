@@ -83,7 +83,7 @@ export default async function ImportTypesPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="types" abandon={wantsAbandon(await searchParams)} />
-      <ScreenHelp title={tHelp("importTypes.title")} body={tHelp("importTypes.body")} />
+      <ScreenHelp helpKey="importTypes" title={tHelp("importTypes.title")} body={tHelp("importTypes.body")} />
       <p>{t("typesIntro", { count: view.choices.length })}</p>
       <form action={saveTypesAction} id="types-form">
         <input type="hidden" name="importId" value={view.importId} />

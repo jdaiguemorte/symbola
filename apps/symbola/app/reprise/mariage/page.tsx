@@ -36,7 +36,7 @@ export default async function TakeoverEventPage({ searchParams }: { searchParams
         <Link href={takeoverId ? `/reprise/${takeoverId}` : "/reprise"}>‹ {t("formBack")}</Link>
       </p>
       <h1>{t("formTitle")}</h1>
-      <ScreenHelp title={tHelp("takeover.title")} body={tHelp("takeover.body")} />
+      <ScreenHelp helpKey="takeover" title={tHelp("takeover.title")} body={tHelp("takeover.body")} />
       <p className="meta">{t("formIntro")}</p>
       <TakeoverEventForm takeoverId={takeoverId} eventTypes={eventTypes.map(({ id, label, audience }) => ({ id, label, audience }))} clientLabels={clientFieldLabelsByAudience(locale)} />
     </main>

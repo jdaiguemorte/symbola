@@ -36,7 +36,7 @@ export default async function AppointmentTypePage({ params, searchParams }: { pa
   return (
     <main>
       <PageHeader title={type.name} subtitle={t("typeEditSubtitle")} actions={<Link href="/rendez-vous/reglages#types">{t("backToSettings")}</Link>} />
-      <ScreenHelp title={tHelp("appointmentType.title")} body={tHelp("appointmentType.body")} />
+      <ScreenHelp helpKey="appointmentType" title={tHelp("appointmentType.title")} body={tHelp("appointmentType.body")} />
       <Notice ok={query.ok} error={query.erreur} />
       {/* Lot 64 (maquette M7) : formulaire en grille (lot 62), en trois cartes ; questions en liste
           éditable, une ligne par question posée. */}

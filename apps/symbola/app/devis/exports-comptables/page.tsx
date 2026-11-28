@@ -56,7 +56,7 @@ export default async function AccountingExportsPage({ searchParams }: { searchPa
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("accountingExports.title")} body={tHelp("accountingExports.body")} />
+      <ScreenHelp helpKey="accountingExports" title={tHelp("accountingExports.title")} body={tHelp("accountingExports.body")} />
       {auth.readOnly ? (
         <p>
           <span className="badge">{t("readOnly")}</span>

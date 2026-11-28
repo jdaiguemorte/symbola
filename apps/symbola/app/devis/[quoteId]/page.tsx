@@ -155,7 +155,7 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
         header
       )}
       {quote.isDemo ? <p role="status">{t("demoQuote")}</p> : null}
-      <ScreenHelp title={tHelp("quotesDetail.title")} body={tHelp("quotesDetail.body")} />
+      <ScreenHelp helpKey="quotesDetail" title={tHelp("quotesDetail.title")} body={tHelp("quotesDetail.body")} />
       {/* Après l'envoi, la version est figée : l'état est annoncé ici, sur chaque rubrique. */}
       {current.sentAt || current.validUntil ? (
         <div className="quote-status">

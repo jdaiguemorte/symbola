@@ -27,7 +27,7 @@ export default async function ClosingDashboardPage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("closingDashboard.title")} body={tHelp("closingDashboard.body")} />
+      <ScreenHelp helpKey="closingDashboard" title={tHelp("closingDashboard.title")} body={tHelp("closingDashboard.body")} />
       {rows.length === 0 ? (
         <p>{t("empty")}</p>
       ) : (

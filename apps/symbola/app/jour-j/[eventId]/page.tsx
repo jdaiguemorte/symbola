@@ -142,7 +142,7 @@ export default async function DayOfPage({ params }: { params: Promise<{ eventId:
               <a href={`/events/${eventId}`}>{t("backToEvent")}</a>
             </p>
           )}
-          <ScreenHelp title={tHelp("dayOf.title")} body={tHelp("dayOf.body")} />
+          <ScreenHelp helpKey="dayOf" title={tHelp("dayOf.title")} body={tHelp("dayOf.body")} />
         </div>
         <h1>{title}</h1>
         <p className="meta">

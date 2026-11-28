@@ -12,7 +12,7 @@ export default async function SignupPage() {
   return (
     <main>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("signup.title")} body={tHelp("signup.body")} />
+      <ScreenHelp helpKey="signup" title={tHelp("signup.title")} body={tHelp("signup.body")} />
       <p>{t("intro")}</p>
       <LinkRequestForm namespace="Signup" />
       <p>

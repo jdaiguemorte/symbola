@@ -57,7 +57,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Pro
       {/* Lot 63c (EVT-07, CRM-02, UX-13 ; M7) : le même en-tête que la liste et le calendrier. */}
       {/* Lot 72f (critère 5) : les filtres de la liste suivent d'une vue à l'autre. */}
       <EventsHeader view="pipeline" keep={keptQuery(await searchParams)} />
-      <ScreenHelp title={tHelp("eventsPipeline.title")} body={tHelp("eventsPipeline.body")} />
+      <ScreenHelp helpKey="eventsPipeline" title={tHelp("eventsPipeline.title")} body={tHelp("eventsPipeline.body")} />
       {auth.user.role === "owner" ? (
         <nav className="row-wrap" aria-label={t("viewsLabel")}>
           <Link href="/events/parametres/etapes">{t("stagesSettings")}</Link>

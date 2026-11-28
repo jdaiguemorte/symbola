@@ -17,7 +17,7 @@ export default async function SenderAddressPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.senderAddress.label")}</h1>
-      <ScreenHelp title={tHelp("senderAddress.title")} body={tHelp("senderAddress.body")} />
+      <ScreenHelp helpKey="senderAddress" title={tHelp("senderAddress.title")} body={tHelp("senderAddress.body")} />
       <p>{t("intro")}</p>
       <section className="card stack" aria-labelledby="sender-current-title">
         <h2 id="sender-current-title">{t("currentTitle")}</h2>

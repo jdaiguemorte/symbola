@@ -63,7 +63,7 @@ export default async function EventFloorplanPage({ params, searchParams }: { par
         {t("event.backToEvent")}
       </Link>
       <PageHeader title={t("event.title")} subtitle={eventNames(event.clients, event.name)} />
-      <ScreenHelp title={tHelp("floorplanEvent.title")} body={tHelp("floorplanEvent.body")} />
+      <ScreenHelp helpKey="floorplanEvent" title={tHelp("floorplanEvent.title")} body={tHelp("floorplanEvent.body")} />
       <p className="meta">{t("event.intro")}</p>
       <Feedback query={await searchParams} />
 

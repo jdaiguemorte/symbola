@@ -54,7 +54,7 @@ export default async function QuotesListPage({ searchParams }: { searchParams: P
         subtitle={<span>{t("allQuotesIntro")}</span>}
         actions={<SettingsLink href="/devis/parametres" back="quotes" label={t("settingsTitle")} />}
       />
-      <ScreenHelp title={tHelp("allQuotes.title")} body={tHelp("allQuotes.body")} />
+      <ScreenHelp helpKey="allQuotes" title={tHelp("allQuotes.title")} body={tHelp("allQuotes.body")} />
       {/* Lot 32a (FAC-12, D8) : signé, facturé, encaissé, sur l'année civile. */}
       <RevenueTiles organizationId={organizationId} locale={locale} basePath="/devis" yearParam={query.annee} preserve={filter === "tous" ? {} : { statut: filter }} />
       {/* Lot 32a : sans nom, la section n'est plus un repère ; le tableau défilant garde le sien (axe landmark-unique). */}

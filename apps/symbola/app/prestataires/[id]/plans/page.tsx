@@ -47,7 +47,7 @@ export default async function VenuePlansPage({ params, searchParams }: { params:
         {t("venue.back", { venue: vendor.name })}
       </Link>
       <PageHeader title={t("venue.title")} subtitle={vendor.name} actions={<Link href="/plans-de-salle/bibliotheque">{t("library.link")}</Link>} />
-      <ScreenHelp title={tHelp("floorplanVenue.title")} body={tHelp("floorplanVenue.body")} />
+      <ScreenHelp helpKey="floorplanVenue" title={tHelp("floorplanVenue.title")} body={tHelp("floorplanVenue.body")} />
       <p className="meta">{t("venue.intro")}</p>
       <Feedback query={await searchParams} />
       {spaces.length === 0 ? <p>{t("venue.empty")}</p> : null}

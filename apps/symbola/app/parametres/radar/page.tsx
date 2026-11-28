@@ -52,7 +52,7 @@ export default async function RiskRadarSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.riskRadar.label")} hint={tPattern("headers.riskRadar")} scope={scope} notice={notice} />
-      <ScreenHelp title={tHelp("riskRadar.title")} body={tHelp("riskRadar.body")} />
+      <ScreenHelp helpKey="riskRadar" title={tHelp("riskRadar.title")} body={tHelp("riskRadar.body")} />
       <ul className="setting-list">
         {radar.rules.map((rule) => {
           const label = t(`rules.${rule.rule}.label`);

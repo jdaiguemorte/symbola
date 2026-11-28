@@ -18,7 +18,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <main>
       <h1>{term ? t("resultsFor", { term }) : t("title")}</h1>
-      <ScreenHelp title={tHelp("search.title")} body={tHelp("search.body")} />
+      <ScreenHelp helpKey="search" title={tHelp("search.title")} body={tHelp("search.body")} />
       <p>{t("onlyYourOrganization")}</p>
       {term.length > 0 && term.length < 2 ? <p role="status">{t("tooShort")}</p> : null}
       {term.length >= 2 && groups.length === 0 ? <p role="status">{t("noResults", { term })}</p> : null}

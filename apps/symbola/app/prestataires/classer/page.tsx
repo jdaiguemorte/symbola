@@ -55,7 +55,7 @@ export default async function ClassifyVendorsPage({ searchParams }: { searchPara
       </p>
       <h1>{reviewing ? t("classify.reviewTitle", { count: result.rows.length }) : t("classify.title", { count: result.rows.length })}</h1>
       <p className="meta">{t("classify.intro")}</p>
-      <ScreenHelp title={tHelp("vendorClassify.title")} body={tHelp("vendorClassify.body")} />
+      <ScreenHelp helpKey="vendorClassify" title={tHelp("vendorClassify.title")} body={tHelp("vendorClassify.body")} />
       {result.rows.length === 0 ? (
         <p>
           {t("classify.nothing")} <Link href="/prestataires">{t("backToBook")}</Link>

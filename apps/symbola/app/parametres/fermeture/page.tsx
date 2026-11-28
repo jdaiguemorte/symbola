@@ -42,7 +42,7 @@ export default async function OrganizationClosurePage() {
     return (
       <main>
         <PageHeader title={t("closedTitle")} subtitle={t("subtitle")} />
-        <ScreenHelp title={tHelp("organizationClosure.title")} body={tHelp("organizationClosure.body")} />
+        <ScreenHelp helpKey="organizationClosure" title={tHelp("organizationClosure.title")} body={tHelp("organizationClosure.body")} />
         <p role="note">{t("closedSince", { closed: formatDateTime(closure.closedAt, locale), date: formatDateTime(closure.deletionDueAt, locale) })}</p>
         <p>{t("daysLeft", { days: daysBeforeDeletion(closure.deletionDueAt, new Date()) })}</p>
         <section aria-labelledby="closure-export">
@@ -63,7 +63,7 @@ export default async function OrganizationClosurePage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("organizationClosure.title")} body={tHelp("organizationClosure.body")} />
+      <ScreenHelp helpKey="organizationClosure" title={tHelp("organizationClosure.title")} body={tHelp("organizationClosure.body")} />
       <p>{t("intro")}</p>
       <section aria-labelledby="closure-export">
         <h2 id="closure-export">{t("exportFirstTitle")}</h2>

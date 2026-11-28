@@ -40,7 +40,7 @@ export default async function ActivityLogPage({ searchParams }: { searchParams: 
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("activityLog.title")} body={tHelp("activityLog.body")} />
+      <ScreenHelp helpKey="activityLog" title={tHelp("activityLog.title")} body={tHelp("activityLog.body")} />
 
       <FilterBar label={t("filtersLabel")} applyLabel={t("apply")} even>
         <label>

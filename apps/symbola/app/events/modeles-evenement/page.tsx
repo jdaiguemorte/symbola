@@ -25,7 +25,7 @@ export default async function EventTemplatesPage() {
   return (
     <main>
       <PageHeader title={tMenu("rubrics.eventTemplates.label")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("eventTemplatesList.title")} body={tHelp("eventTemplatesList.body")} />
+      <ScreenHelp helpKey="eventTemplatesList" title={tHelp("eventTemplatesList.title")} body={tHelp("eventTemplatesList.body")} />
       {templates.length === 0 ? <p>{t("empty")}</p> : null}
       <ul className="plain-list stack" aria-label={t("listLabel")}>
         {templates.map((template) => (

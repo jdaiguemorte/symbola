@@ -117,7 +117,7 @@ export default async function ImportMatchesPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="matches" abandon={wantsAbandon(query)} />
-      <ScreenHelp title={tHelp("importMatches.title")} body={tHelp("importMatches.body")} />
+      <ScreenHelp helpKey="importMatches" title={tHelp("importMatches.title")} body={tHelp("importMatches.body")} />
       <p>{t("matchesIntro")}</p>
       {rejectedCount > 0 ? <p className="muted">{t("matchesRejectedNotice", { count: rejectedCount })}</p> : null}
 

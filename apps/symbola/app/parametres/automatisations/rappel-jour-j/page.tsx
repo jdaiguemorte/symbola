@@ -25,7 +25,7 @@ export default async function DayReminderSettingsPage() {
         <Link href="/parametres/automatisations">‹ {t("back")}</Link>
       </p>
       <SettingsHeader title={t("title")} hint={t("intro")} scope={await settingsScopeLine({ scope: "agency", editors: "owner", saving: "none", isOwner })} />
-      <ScreenHelp title={tHelp("dayReminder.title")} body={tHelp("dayReminder.body")} />
+      <ScreenHelp helpKey="dayReminder" title={tHelp("dayReminder.title")} body={tHelp("dayReminder.body")} />
       <DayReminderForm settings={settings} disabled={!isOwner} action={saveDayReminderAction} submitLabel={t("save")} />
       <p>
         <Link href="/parametres/emails#email-templates-dayOf">{t("templatesLink")} ›</Link>

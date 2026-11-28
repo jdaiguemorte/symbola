@@ -66,7 +66,7 @@ export default async function AppointmentPage({ params, searchParams }: { params
         subtitle={formatDateTime(new Date(appointment.startsAt), locale)}
         actions={<Link href="/rendez-vous">{t("backToList")}</Link>}
       />
-      <ScreenHelp title={tHelp("appointmentDetail.title")} body={tHelp("appointmentDetail.body")} />
+      <ScreenHelp helpKey="appointmentDetail" title={tHelp("appointmentDetail.title")} body={tHelp("appointmentDetail.body")} />
       <Notice ok={query.ok} error={query.erreur} />
 
       <section className="card" aria-labelledby="details-title">

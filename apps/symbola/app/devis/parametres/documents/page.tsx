@@ -49,7 +49,7 @@ export default async function DocumentsSettingsPage() {
   return (
     <main>
       <PageHeader title={tMenu("rubrics.quoteDocuments.label")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("quotesDocuments.title")} body={tHelp("quotesDocuments.body")} />
+      <ScreenHelp helpKey="quotesDocuments" title={tHelp("quotesDocuments.title")} body={tHelp("quotesDocuments.body")} />
 
       <section aria-labelledby="documents-logo-title" className="settings-block">
         <h2 id="documents-logo-title">{t("logoTitle")}</h2>

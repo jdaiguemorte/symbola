@@ -30,7 +30,7 @@ export default async function PortalQuestionnairePage({ params }: { params: Prom
         <Link href="/portail/questionnaires">{t("backToList")}</Link>
       </p>
       <h1>{view?.name ?? t("title")}</h1>
-      <ScreenHelp title={tHelp("portalQuestionnaires.title")} body={tHelp("portalQuestionnaires.body")} />
+      <ScreenHelp helpKey="portalQuestionnaires" title={tHelp("portalQuestionnaires.title")} body={tHelp("portalQuestionnaires.body")} />
       {view ? <QuestionnaireAnswerer questionnaireId={view.id} questions={view.questions} finished={view.finishedAt !== null} /> : <p>{t("unavailable")}</p>}
       <LinkPrivacyNotice organizationId={link.organizationId} />
     </main>

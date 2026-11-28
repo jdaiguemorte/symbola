@@ -49,7 +49,7 @@ export default async function TaskTemplatesPage({ searchParams }: { searchParams
           </Link>
         }
       />
-      <ScreenHelp title={tHelp("eventsTemplates.title")} body={tHelp("eventsTemplates.body")} />
+      <ScreenHelp helpKey="eventsTemplates" title={tHelp("eventsTemplates.title")} body={tHelp("eventsTemplates.body")} />
       <p>{t("taskTemplatesIntro")}</p>
 
       {templates.length === 0 ? (

@@ -21,7 +21,7 @@ export default async function VendorMessagesPage() {
         <Link href="/prestataire">{t("backVendor")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
+      <ScreenHelp helpKey="portalMessages" title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
       {!open ? <p>{t("unavailable")}</p> : topics.length === 0 ? <p>{t("noneVendor")}</p> : null}
       <ul className="plain-list stack">
         {topics.map((topic) => (

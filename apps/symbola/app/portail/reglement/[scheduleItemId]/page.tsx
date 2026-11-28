@@ -39,7 +39,7 @@ export default async function SettlementPage({ params }: { params: Promise<{ sch
     <main className="portal settlement">
       <p className="muted">{t("quoteLine", { number: view.quoteNumber })}</p>
       <h1>{t("title", { label: view.label })}</h1>
-      <ScreenHelp title={tHelp("settlement.title")} body={tHelp("settlement.body")} />
+      <ScreenHelp helpKey="settlement" title={tHelp("settlement.title")} body={tHelp("settlement.body")} />
       <p className="settlement-amount">
         <strong>{formatAmount(view.amountCents, locale)}</strong>
         <span className="meta"> — {t("dueOn", { date: formatCalendarDate(view.dueDate, locale) })}</span>

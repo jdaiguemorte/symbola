@@ -30,7 +30,7 @@ export default async function FollowUpSettingsPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.followUp.label")}</h1>
-      <ScreenHelp title={tHelp("followUps.title")} body={tHelp("followUps.body")} />
+      <ScreenHelp helpKey="followUps" title={tHelp("followUps.title")} body={tHelp("followUps.body")} />
       <p>{t("followUpIntro")}</p>
       {/* Lot 61 : deux rubriques parlent de relances ; chacune renvoie à l'autre. */}
       {quotesOn ? (

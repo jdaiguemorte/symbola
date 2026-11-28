@@ -13,7 +13,7 @@ export default async function OwnershipPage() {
   return (
     <main>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("ownership.title")} body={tHelp("ownership.body")} />
+      <ScreenHelp helpKey="ownership" title={tHelp("ownership.title")} body={tHelp("ownership.body")} />
       <p>{t("body")}</p>
       {auth ? (
         auth.user.mfaEnabled ? (

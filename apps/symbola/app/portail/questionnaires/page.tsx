@@ -20,7 +20,7 @@ export default async function PortalQuestionnairesPage() {
         <Link href="/portail">{t("back")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("portalQuestionnaires.title")} body={tHelp("portalQuestionnaires.body")} />
+      <ScreenHelp helpKey="portalQuestionnaires" title={tHelp("portalQuestionnaires.title")} body={tHelp("portalQuestionnaires.body")} />
       {!access ? (
         <p>{t("unavailable")}</p>
       ) : questionnaires.length === 0 ? (

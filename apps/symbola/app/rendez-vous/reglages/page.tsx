@@ -38,7 +38,7 @@ export default async function AppointmentSettingsPage({ searchParams }: { search
   return (
     <main>
       <PageHeader title={tMenu("rubrics.appointmentTypes.label")} subtitle={t("settingsSubtitle")} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
-      <ScreenHelp title={tHelp("appointmentSettings.title")} body={tHelp("appointmentSettings.body")} />
+      <ScreenHelp helpKey="appointmentSettings" title={tHelp("appointmentSettings.title")} body={tHelp("appointmentSettings.body")} />
       <Notice ok={query.ok} error={query.erreur} />
 
       <section className="card" aria-labelledby="types">

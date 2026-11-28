@@ -22,7 +22,7 @@ export default async function VendorTravelPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.vendorTravel.label")}</h1>
-      <ScreenHelp title={tHelp("vendorTravel.title")} body={tHelp("vendorTravel.body")} />
+      <ScreenHelp helpKey="vendorTravel" title={tHelp("vendorTravel.title")} body={tHelp("vendorTravel.body")} />
       {/* Lot 18 (L18-PRE-16) : où l'estimation apparaît, et comment elle se calcule. */}
       <p>{t("settingsTravelIntro")}</p>
       <p className="meta">{t("settingsTravelHow")}</p>

@@ -11,7 +11,7 @@ export default async function OfflinePage() {
   const tHelp = await getTranslations("Help");
   return (
     <main className="day-of">
-      <ScreenHelp title={tHelp("offline.title")} body={tHelp("offline.body")} />
+      <ScreenHelp helpKey="offline" title={tHelp("offline.title")} body={tHelp("offline.body")} />
       <h1>{t("title")}</h1>
       <p>{t("intro")}</p>
       <OfflineDays />

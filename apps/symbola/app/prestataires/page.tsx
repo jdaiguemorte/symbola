@@ -270,7 +270,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
           </>
         }
       />
-      <PageTour {...onEmptyScreen(tour, bookIsEmpty)} helpTitle={tHelp("vendorBook.title")} helpBody={tHelp("vendorBook.body")} />
+      <PageTour {...onEmptyScreen(tour, bookIsEmpty)} helpKey="vendorBook" helpTitle={tHelp("vendorBook.title")} helpBody={tHelp("vendorBook.body")} />
 
       {bookIsEmpty ? (
         // Lot 73b (critère 10 ; maquette 18, « Vide ») : le gabarit d'aujourd'hui, sans filtres ni carte.

@@ -30,7 +30,7 @@ export default async function MySignaturePage() {
         {t("back")}
       </Link>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("mySignature.title")} body={tHelp("mySignature.body")} />
+      <ScreenHelp helpKey="mySignature" title={tHelp("mySignature.title")} body={tHelp("mySignature.body")} />
       {hidden.length > 0 ? <p className="notice">{t("hiddenNote", { elements: hidden.map((element) => tBranding(`elements.${element}`)).join(", ") })}</p> : null}
       <SignatureForm
         signature={signature}

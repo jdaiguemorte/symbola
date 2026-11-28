@@ -49,7 +49,7 @@ export default async function PortalGuestsPage() {
         <Link href="/portail">{t("back")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("portalGuests.title")} body={tHelp("portalGuests.body")} />
+      <ScreenHelp helpKey="portalGuests" title={tHelp("portalGuests.title")} body={tHelp("portalGuests.body")} />
       <section aria-labelledby="portal-guests-summary" className="stack">
         <h2 id="portal-guests-summary">{tTab("summaryTitle")}</h2>
         <p>{tTab("summaryLine", { households: summary.households, people: summary.people, answered: summary.answered, confirmed: summary.confirmed })}</p>

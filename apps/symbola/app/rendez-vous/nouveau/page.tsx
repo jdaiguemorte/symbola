@@ -31,7 +31,7 @@ export default async function NewAppointmentPage({ searchParams }: { searchParam
   return (
     <main>
       <PageHeader title={t("newManual")} subtitle={t("newManualSubtitle")} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
-      <ScreenHelp title={tHelp("appointmentNew.title")} body={tHelp("appointmentNew.body")} />
+      <ScreenHelp helpKey="appointmentNew" title={tHelp("appointmentNew.title")} body={tHelp("appointmentNew.body")} />
       <Notice error={query.erreur} />
       {types.length === 0 ? (
         <p>

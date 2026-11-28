@@ -31,7 +31,7 @@ export default async function NotificationsPage() {
           {t("center.settings")}
         </Link>
       </div>
-      <ScreenHelp title={tHelp("notifications.title")} body={tHelp("notifications.body")} />
+      <ScreenHelp helpKey="notifications" title={tHelp("notifications.title")} body={tHelp("notifications.body")} />
       <p>{t("center.intro")}</p>
       {unread ? (
         <form action={markAllReadAction}>

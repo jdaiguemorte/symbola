@@ -43,7 +43,7 @@ export default async function QuoteCatalogPage({ searchParams }: { searchParams:
       <h1>{tMenu("rubrics.catalog.label")}</h1>
       <PageTour
         {...onEmptyScreen(await loadPageTour(auth.user.id, "quotes", (await searchParams).visite), items.length === 0)}
-        helpTitle={tHelp("quotesCatalog.title")}
+        helpKey="quotesCatalog" helpTitle={tHelp("quotesCatalog.title")}
         helpBody={tHelp("quotesCatalog.body")}
       />
       {profile.vatRegime === "franchise" ? <p role="status">{t("franchiseRatesIgnored")}</p> : null}

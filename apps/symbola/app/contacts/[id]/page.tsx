@@ -93,7 +93,7 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
           </>
         }
       />
-      <ScreenHelp title={tHelp("contactDetail.title")} body={tHelp("contactDetail.body")} />
+      <ScreenHelp helpKey="contactDetail" title={tHelp("contactDetail.title")} body={tHelp("contactDetail.body")} />
       {deliveryAlert ? (
         <div className="delivery-alert" role="alert">
           <p>

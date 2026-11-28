@@ -33,7 +33,7 @@ export default async function VendorMessageTopicPage({ params }: { params: Promi
         <Link href="/prestataire/messages">{t("backToTopics")}</Link>
       </p>
       <h1>{thread.name}</h1>
-      <ScreenHelp title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
+      <ScreenHelp helpKey="portalMessages" title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
       <section aria-labelledby="vendor-thread-title" className="stack">
         <h2 id="vendor-thread-title">{t("threadTitle")}</h2>
         <MessageThread messages={thread.messages} labelledBy="vendor-thread-title" attachmentHref={(attachmentId) => `/prestataire/messages/pieces/${attachmentId}`} />

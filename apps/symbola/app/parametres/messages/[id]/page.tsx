@@ -35,7 +35,7 @@ export default async function MessageTemplatePage({ params, searchParams }: { pa
         {t("back")}
       </Link>
       <PageHeader title={template.name} subtitle={t("summary", { type: typeLabel, language: t(`language.${template.locale}`), version: template.version })} />
-      <ScreenHelp title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
+      <ScreenHelp helpKey="messageTemplates" title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
       {restored ? <p role="status">{t("restored")}</p> : null}
       <MessageTemplateForm
         key={restored ?? "modele"}

@@ -84,7 +84,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
           </Link>
         }
       />
-      <ScreenHelp title={tHelp("subscription.title")} body={tHelp("subscription.body")} />
+      <ScreenHelp helpKey="subscription" title={tHelp("subscription.title")} body={tHelp("subscription.body")} />
     </>
   );
   if (!(await isFeatureEnabled(db, organizationId, "subscription_self_service"))) {

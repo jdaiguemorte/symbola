@@ -32,7 +32,7 @@ export default async function ImportRowsPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="rows" abandon={wantsAbandon(query)} />
-      <ScreenHelp title={tHelp("importRows.title")} body={tHelp("importRows.body")} />
+      <ScreenHelp helpKey="importRows" title={tHelp("importRows.title")} body={tHelp("importRows.body")} />
       <p>{t("rowsIntro")}</p>
       {error ? <p role="alert">{error}</p> : null}
 

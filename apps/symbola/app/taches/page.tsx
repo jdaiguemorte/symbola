@@ -226,7 +226,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
         }
       />
       {/* Lot 74d (B17, C-06) : « Tâches » a sa visite, proposée par la ligne, jamais sur l'écran vide. */}
-      <PageTour {...tour} helpTitle={tHelp("allTasks.title")} helpBody={tHelp("allTasks.body")} />
+      <PageTour {...tour} helpKey="allTasks" helpTitle={tHelp("allTasks.title")} helpBody={tHelp("allTasks.body")} />
       {toCheck.map((event) => (
         <section key={event.id} className="notice task-to-check" aria-label={t("toCheckLabel", { event: eventNames(event.clients, event.name) })}>
           <p>

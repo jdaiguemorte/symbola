@@ -49,7 +49,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
           </>
         }
       />
-      <ScreenHelp title={tHelp("contactsList.title")} body={tHelp("contactsList.body")} />
+      <ScreenHelp helpKey="contactsList" title={tHelp("contactsList.title")} body={tHelp("contactsList.body")} />
       {duplicates > 0 ? (
         <p className="notice">
           <Link href="/contacts/doublons">{t("duplicatesLink", { count: duplicates })}</Link>

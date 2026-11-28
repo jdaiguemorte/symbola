@@ -36,7 +36,7 @@ export default async function QuoteTemplatesPage() {
   return (
     <main>
       <h1>{tMenu("rubrics.quoteTemplates.label")}</h1>
-      <ScreenHelp title={tHelp("quotesTemplates.title")} body={tHelp("quotesTemplates.body")} />
+      <ScreenHelp helpKey="quotesTemplates" title={tHelp("quotesTemplates.title")} body={tHelp("quotesTemplates.body")} />
       <p role="note" className="adapt-warning">
         {t("templateAdaptWarning")}
       </p>

@@ -39,7 +39,7 @@ export default async function EventMessageTopicPage({ params }: { params: Promis
         {t("backToTopics")}
       </Link>
       <PageHeader title={thread.name} subtitle={eventNames(event.clients, event.name)} />
-      <ScreenHelp title={tHelp("eventMessages.title")} body={tHelp("eventMessages.body")} />
+      <ScreenHelp helpKey="eventMessages" title={tHelp("eventMessages.title")} body={tHelp("eventMessages.body")} />
       <section aria-labelledby="thread-title" className="stack">
         <h2 id="thread-title">{t("threadTitle")}</h2>
         <MessageThread messages={thread.messages} labelledBy="thread-title" attachmentHref={(attachmentId) => `/events/${id}/messages/pieces/${attachmentId}`} />

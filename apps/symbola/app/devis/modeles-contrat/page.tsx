@@ -38,7 +38,7 @@ export default async function ContractTemplatesPage() {
   return (
     <main className="quote-screen">
       <h1>{tMenu("rubrics.contractTemplates.label")}</h1>
-      <ScreenHelp title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
+      <ScreenHelp helpKey="contractTemplates" title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
       <p role="note" className="adapt-warning">
         {contractTemplateWarning(locale)}
       </p>

@@ -27,7 +27,7 @@ export default async function EmailDeliveriesPage({ searchParams }: { searchPara
   return (
     <main>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("emailDeliveries.title")} body={tHelp("emailDeliveries.body")} />
+      <ScreenHelp helpKey="emailDeliveries" title={tHelp("emailDeliveries.title")} body={tHelp("emailDeliveries.body")} />
       <p>{t("intro")}</p>
       <form method="get" className="form-inline" aria-label={t("filterLabel")}>
         {eventId ? <input type="hidden" name="evenement" value={eventId} /> : null}

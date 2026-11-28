@@ -46,7 +46,7 @@ export default async function EmailBrandingPage() {
         {t("back")}
       </Link>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("emailBranding.title")} body={tHelp("emailBranding.body")} />
+      <ScreenHelp helpKey="emailBranding" title={tHelp("emailBranding.title")} body={tHelp("emailBranding.body")} />
       <div className="email-template-editor">
         <section aria-labelledby="email-branding-title" className="card">
           <h2 id="email-branding-title">{t("brandTitle")}</h2>

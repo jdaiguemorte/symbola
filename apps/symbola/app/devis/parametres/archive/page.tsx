@@ -45,7 +45,7 @@ export default async function LedgerArchivePage({ searchParams }: { searchParams
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("ledgerArchive.title")} body={tHelp("ledgerArchive.body")} />
+      <ScreenHelp helpKey="ledgerArchive" title={tHelp("ledgerArchive.title")} body={tHelp("ledgerArchive.body")} />
 
       <section aria-labelledby="integrity-title" className="settings-block">
         <h2 id="integrity-title">{t("integrityTitle")}</h2>

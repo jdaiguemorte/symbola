@@ -54,7 +54,7 @@ export default async function EmailTemplatePage({ params, searchParams }: { para
         badge={<span className={template.customized ? "badge badge-sauge" : "badge"}>{template.customized ? t("customized") : t("starter")}</span>}
         subtitle={t(`kinds.${kind}.description`)}
       />
-      <ScreenHelp title={tHelp("emailTemplates.title")} body={tHelp("emailTemplates.body")} />
+      <ScreenHelp helpKey="emailTemplates" title={tHelp("emailTemplates.title")} body={tHelp("emailTemplates.body")} />
       {query.retabli ? <p role="status">{t("resetDone")}</p> : null}
       <EmailTemplateForm
         key={query.retabli ?? "modele"}

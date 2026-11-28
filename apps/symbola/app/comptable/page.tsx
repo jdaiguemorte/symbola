@@ -43,7 +43,7 @@ export default async function AccountingPage({ searchParams }: { searchParams: P
   return (
     <main>
       {header}
-      <ScreenHelp title={tHelp("accounting.title")} body={tHelp("accounting.body")} />
+      <ScreenHelp helpKey="accounting" title={tHelp("accounting.title")} body={tHelp("accounting.body")} />
       <p>
         <span className="badge">{t("readOnly")}</span>
       </p>

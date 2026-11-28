@@ -42,7 +42,7 @@ export default async function EReportingPage({ searchParams }: { searchParams: P
   return (
     <main>
       <h1>{t("eReportingTitle")}</h1>
-      <ScreenHelp title={tHelp("quotesEReporting.title")} body={tHelp("quotesEReporting.body")} />
+      <ScreenHelp helpKey="quotesEReporting" title={tHelp("quotesEReporting.title")} body={tHelp("quotesEReporting.body")} />
       <p>{t("eReportingIntro")}</p>
       <nav aria-label={t("eReportingPeriods", { year })}>
         <ul>

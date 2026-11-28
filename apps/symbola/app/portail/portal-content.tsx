@@ -173,7 +173,7 @@ export async function PortalContent({ access, preview = false, banner }: { acces
       {banner}
       <p className="muted">{tLink("greeting", { name: access.personName })}</p>
       <h1>{view.event.clients.map((client) => client.firstName).join(" & ")}</h1>
-      <ScreenHelp title={tHelp("clientEvent.title")} body={tHelp("clientEvent.body")} />
+      <ScreenHelp helpKey="clientEvent" title={tHelp("clientEvent.title")} body={tHelp("clientEvent.body")} />
       {/* Lot 49 (INV-02, D5) : la rubrique « Invités », si la planner l'a ouverte à ce lien. */}
       {guestsOpen ? (
         <p>

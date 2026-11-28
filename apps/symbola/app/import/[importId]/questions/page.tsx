@@ -131,7 +131,7 @@ export default async function ImportQuestionsPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="questions" abandon={wantsAbandon(await searchParams)} />
-      <ScreenHelp title={tHelp("importQuestions.title")} body={tHelp("importQuestions.body")} />
+      <ScreenHelp helpKey="importQuestions" title={tHelp("importQuestions.title")} body={tHelp("importQuestions.body")} />
       {fixed ? <p className="import-fixed-event">{fixed}</p> : null}
       <div className="import-questions">
         <QuestionsForm model={model} />

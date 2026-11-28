@@ -30,7 +30,7 @@ export default async function LinkPreviewPage({ params }: { params: Promise<{ id
         <strong>{t("linkPreviewBanner", { name: link.personName })}</strong>
       </p>
       <p>{t("linkPreviewNote")}</p>
-      <ScreenHelp title={tHelp("linkPreview.title")} body={tHelp("linkPreview.body")} />
+      <ScreenHelp helpKey="linkPreview" title={tHelp("linkPreview.title")} body={tHelp("linkPreview.body")} />
       <p>
         <Link href={`/events/${id}?onglet=maries`}>{t("linkPreviewBack")}</Link>
       </p>

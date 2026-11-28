@@ -73,7 +73,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
           </>
         }
       />
-      <ScreenHelp title={tHelp("appointmentsList.title")} body={tHelp("appointmentsList.body")} />
+      <ScreenHelp helpKey="appointmentsList" title={tHelp("appointmentsList.title")} body={tHelp("appointmentsList.body")} />
       <Notice ok={query.ok} error={query.erreur} />
 
       {types.length === 0 || !page ? (

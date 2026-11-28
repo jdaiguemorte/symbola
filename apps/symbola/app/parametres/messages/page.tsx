@@ -37,7 +37,7 @@ export default async function MessageTemplatesPage({ searchParams }: { searchPar
   return (
     <main>
       <PageHeader title={tMenu("rubrics.messageTemplates.label")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
+      <ScreenHelp helpKey="messageTemplates" title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
       {added !== undefined && /^\d+$/.test(added) ? <p role="status">{t("startersAdded", { count: Number(added) })}</p> : null}
       {/* Lot 39c (UX-08) : l'écran vide enseigne. */}
       {/* Lot 67c (UX-08 ; R08) : le bouton de l'écran vide ajoute les modèles de départ ; un lien mène au formulaire. */}

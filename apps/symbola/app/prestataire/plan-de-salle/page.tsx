@@ -23,7 +23,7 @@ export default async function VendorFloorplanPage() {
         <Link href="/prestataire">{t("backVendor")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("floorplanShared.title")} body={tHelp("floorplanShared.body")} />
+      <ScreenHelp helpKey="floorplanShared" title={tHelp("floorplanShared.title")} body={tHelp("floorplanShared.body")} />
       {plans.length === 0 ? <p>{t("none")}</p> : null}
       {plans.map((plan) => (
         <SharedFloorplanView key={plan.layoutId} plan={plan} basePath="/prestataire/plan-de-salle" audience="vendor" />

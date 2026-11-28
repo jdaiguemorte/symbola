@@ -87,7 +87,7 @@ export default async function VendorTypesPage({ searchParams }: { searchParams: 
   return (
     <ScreenMain>
       <h1>{tMenu("rubrics.vendorTypes.label")}</h1>
-      <ScreenHelp title={tHelp("vendorTypes.title")} body={tHelp("vendorTypes.body")} />
+      <ScreenHelp helpKey="vendorTypes" title={tHelp("vendorTypes.title")} body={tHelp("vendorTypes.body")} />
       <p>{t("settingsTypesIntro")}</p>
       {done ? (
         <p role="status" className="notice">

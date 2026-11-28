@@ -37,7 +37,7 @@ export default async function PrivacyPage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("requestsSubtitle")} />
-      <ScreenHelp title={tHelp("privacyRequests.title")} body={tHelp("privacyRequests.body")} />
+      <ScreenHelp helpKey="privacyRequests" title={tHelp("privacyRequests.title")} body={tHelp("privacyRequests.body")} />
       <PrivacyTabs alerts={alerts} />
 
       <section aria-labelledby="requests-list" className="settings-block">
