@@ -6,6 +6,8 @@ import { getTranslations } from "next-intl/server";
 import { ScreenHelp } from "@/app/screen-help";
 import { requirePlanner } from "@/lib/guards";
 import { getSenderAddress } from "@/modules/hub/service";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { saveBarLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { SenderAddressForm } from "./sender-address-form";
 
 export default async function SenderAddressPage() {
@@ -14,9 +16,17 @@ export default async function SenderAddressPage() {
   const tMenu = await getTranslations("SettingsMenu");
   const tHelp = await getTranslations("Help");
   const sender = await getSenderAddress(auth.user.organizationId);
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h. Réglage de la titulaire : l'équipe lit l'adresse, et
+  // l'en-tête lui dit « Seule la titulaire la change » ; la titulaire l'enregistre par la barre.
+  const isOwner = auth.user.role === "owner";
+  const [tPattern, bar, scope] = await Promise.all([
+    getTranslations("SettingsPattern"),
+    saveBarLabels(),
+    settingsScopeLine({ scope: "agency", editors: "owner", saving: "bar", isOwner, submitLabel: t("save") }),
+  ]);
   return (
-    <main>
-      <h1>{tMenu("rubrics.senderAddress.label")}</h1>
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.senderAddress.label")} hint={tPattern("wave3.headers.senderAddress")} scope={scope} />
       <ScreenHelp title={tHelp("senderAddress.title")} body={tHelp("senderAddress.body")} />
       <p>{t("intro")}</p>
       <section className="card stack" aria-labelledby="sender-current-title">
@@ -30,14 +40,12 @@ export default async function SenderAddressPage() {
           <Link href="/parametres">{t("contactLink")}</Link>
         </p>
       </section>
-      {auth.user.role === "owner" ? (
+      {isOwner ? (
         <section className="card" aria-labelledby="sender-edit-title">
           <h2 id="sender-edit-title">{t("editTitle")}</h2>
-          <SenderAddressForm localPart={sender.localPart} domain={sender.domain} />
+          <SenderAddressForm localPart={sender.localPart} domain={sender.domain} bar={bar} />
         </section>
-      ) : (
-        <p>{t("ownerOnly")}</p>
-      )}
+      ) : null}
       <p>
         <Link href="/parametres/envois">{t("journalLink")}</Link>
       </p>

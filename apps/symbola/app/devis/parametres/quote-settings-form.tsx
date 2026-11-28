@@ -1,7 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { SettingsSaveBar } from "@/app/ui/settings-save-bar";
+import type { SaveBarLabels } from "@/lib/settings/settings-header-texts";
 import type { QuoteSettings } from "@/modules/quotes/service";
 import { updateQuoteSettingsAction, type QuoteSettingsFormState } from "./actions";
 
@@ -13,7 +15,11 @@ import { updateQuoteSettingsAction, type QuoteSettingsFormState } from "./action
 // Lot 62b (UX-12) : formulaire en grille, par cartes (délais, conditions de paiement, clients
 // professionnels, numérotation) ; les nombres de jours et les préfixes sont des champs courts ; un
 // seul « Enregistrer les paramètres ». Les noms des champs ne changent pas.
+// Lot 74j (D7, G8, M1 ; page 30) : formulaire à champs liés (délais, mentions, séries), enregistré par sa
+// barre collée en bas (SettingsSaveBar), qui nomme les champs modifiés. Aucune règle de numérotation, de
+// délai ni de mention ne change : seule la forme de l'écran.
 export function QuoteSettingsForm({
+  pattern,
   settings,
   defaultMentions,
   defaultProfessionalMentions,
@@ -25,6 +31,7 @@ export function QuoteSettingsForm({
   // Lot 41 (JUR-12, D11) : bornes légales des données, escompte de départ (« Néant »).
   professionalBounds: { maxDaysAfterIssue: number; maxDaysEndOfMonth: number };
   defaultDiscountTerms: string;
+  pattern: { bar: SaveBarLabels; fieldLabels: Record<string, string> };
   settings: QuoteSettings;
   defaultMentions: string;
   defaultProfessionalMentions: string;
@@ -32,6 +39,7 @@ export function QuoteSettingsForm({
   previousStarterText: boolean;
 }) {
   const t = useTranslations("Quotes");
+  const locale = useLocale();
   const initialState: QuoteSettingsFormState = {};
   const [state, formAction, pending] = useActionState(updateQuoteSettingsAction, initialState);
 
@@ -202,13 +210,17 @@ export function QuoteSettingsForm({
         </div>
       </section>
 
-      <div className="form-foot">
-        <button type="submit" disabled={pending}>
-          {t("saveSettings")}
-        </button>
-        {state.error ? <p role="alert">{state.error}</p> : null}
-        {state.success ? <p role="status">{t("settingsSaved")}</p> : null}
-      </div>
+      <SettingsSaveBar
+        formKey="quote-settings"
+        fieldLabels={pattern.fieldLabels}
+        labels={pattern.bar}
+        submitLabel={t("saveSettings")}
+        pending={pending}
+        submission={state}
+        saved={state.success === true}
+        error={state.error}
+        locale={locale}
+      />
     </form>
   );
 }

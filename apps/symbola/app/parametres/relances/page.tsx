@@ -10,6 +10,8 @@ import { ScreenHelp } from "@/app/screen-help";
 import { isEventsModuleEnabled } from "@/app/events/module-access";
 import { getProspectFollowUpSettings } from "@/modules/events/service";
 import { listMessageTemplates } from "@/modules/hub/service";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { BrochureForm, ProspectFollowUpForm } from "./prospect-follow-up-form";
 
 export default async function FollowUpSettingsPage() {
@@ -27,9 +29,11 @@ export default async function FollowUpSettingsPage() {
   const eventsOn = await isEventsModuleEnabled(auth.user.organizationId);
   const quotesOn = await isModuleEnabled(db, auth.user.organizationId, "quotes");
   const [prospectSettings, messageTemplates] = eventsOn ? await Promise.all([getProspectFollowUpSettings(auth.user.organizationId), listMessageTemplates(auth.user.organizationId)]) : [null, []];
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h ; une liste de réglages, chacun enregistré seul.
+  const [tPattern, saved, scope] = await Promise.all([getTranslations("SettingsPattern"), savedIndicatorLabels(), settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: auth.user.role === "owner" })]);
   return (
-    <main>
-      <h1>{tMenu("rubrics.followUp.label")}</h1>
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.followUp.label")} hint={tPattern("wave3.headers.followUp")} scope={scope} />
       <ScreenHelp title={tHelp("followUps.title")} body={tHelp("followUps.body")} />
       <p>{t("followUpIntro")}</p>
       {/* Lot 61 : deux rubriques parlent de relances ; chacune renvoie à l'autre. */}
@@ -40,12 +44,12 @@ export default async function FollowUpSettingsPage() {
       ) : null}
       <section className="card" aria-labelledby="follow-up-delays">
         <h2 id="follow-up-delays">{t("followUpDelaysTitle")}</h2>
-        <FollowUpForm quoteDays={delays.quoteFollowUpDays} prospectDays={delays.prospectFollowUpDays} />
+        <FollowUpForm quoteDays={delays.quoteFollowUpDays} prospectDays={delays.prospectFollowUpDays} saved={saved} invalid={tPattern("wave3.invalidDays", { min: 1, max: 365 })} />
       </section>
       {prospectSettings ? (
         <>
           <section className="card">
-            <ProspectFollowUpForm settings={prospectSettings} templates={messageTemplates.map((template) => ({ id: template.id, name: template.name }))} />
+            <ProspectFollowUpForm settings={prospectSettings} templates={messageTemplates.map((template) => ({ id: template.id, name: template.name }))} saved={saved} invalid={tPattern("wave3.invalidDays", { min: 1, max: 60 })} />
           </section>
           <section className="card">
             <BrochureForm brochure={prospectSettings.brochure} />

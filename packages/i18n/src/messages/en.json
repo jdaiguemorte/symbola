@@ -15013,6 +15013,33 @@
     },
     "notifications": {
       "thisPhone": "This phone"
+    },
+    "wave3": {
+      "headers": {
+        "catalog": "The services you add to a quote, with their price and VAT.",
+        "quoteSettings": "How your quotes and invoices are numbered, their deadlines, and the payment methods you accept.",
+        "quoteDocuments": "The colour, font, texts and bank details printed on your quotes and invoices, with their preview.",
+        "quoteTemplates": "The standard quotes used for each new quote. Changing them leaves existing quotes untouched.",
+        "contractTemplates": "The standard contracts and their clauses. Changing them leaves contracts already generated untouched.",
+        "contractTemplate": "The clauses of this standard contract. Changing them leaves contracts already generated untouched.",
+        "proposalTemplates": "The page sent with a quote: a text and photos, by event type.",
+        "messageTemplates": "The messages you prepare from a record, then send yourself.",
+        "messageTemplate": "This standard message. Each save keeps a version you can restore.",
+        "emailTemplates": "The emails Symbola sends on its own: access, signature, appointments, reminders.",
+        "emailTemplate": "The text of this email. The next ones go out with it; those already sent do not change.",
+        "emailBranding": "The signature and branding at the foot of the emails Symbola sends for you.",
+        "senderAddress": "The address your emails are sent from, and where your clients' replies arrive.",
+        "followUp": "When an enquiry or a quote without news is flagged to you, and the follow-ups sent to prospects.",
+        "paymentReminders": "The reminders sent to the client before a proposal ends and after an unpaid instalment.",
+        "appointmentTypes": "The appointments your clients book, and the page where they do it.",
+        "appointmentType": "The length, place, availability and questions of this appointment type.",
+        "appointmentAvailability": "Your appointment hours, closed days and linked calendars. Each team member has their own."
+      },
+      "rowMenu": "More actions for “{label}”",
+      "rename": "Rename…",
+      "renameDialog": "Rename “{name}”",
+      "invalidDays": "Between {min} and {max} days.",
+      "paymentMethodsHint": "Each method is saved as soon as you tick or untick it."
     }
   },
   "HelpHome": {

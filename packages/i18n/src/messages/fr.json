@@ -15013,6 +15013,33 @@
     },
     "notifications": {
       "thisPhone": "Ce téléphone"
+    },
+    "wave3": {
+      "headers": {
+        "catalog": "Les prestations que vous reprenez dans un devis, avec leur prix et leur TVA.",
+        "quoteSettings": "Comment vos devis et vos factures sont numérotés, leurs délais, et les moyens de paiement que vous acceptez.",
+        "quoteDocuments": "La couleur, la police, les textes et le RIB imprimés sur vos devis et vos factures, avec leur aperçu.",
+        "quoteTemplates": "Les devis types repris à chaque nouveau devis. Les changer ne touche aucun devis déjà fait.",
+        "contractTemplates": "Les contrats types et leurs clauses. Les changer ne touche aucun contrat déjà généré.",
+        "contractTemplate": "Les clauses de ce contrat type. Les changer ne touche aucun contrat déjà généré.",
+        "proposalTemplates": "La page envoyée avec un devis : un texte et des photos, par type d'évènement.",
+        "messageTemplates": "Les messages que vous préparez depuis une fiche, puis envoyez vous-même.",
+        "messageTemplate": "Ce message type. Chaque enregistrement en garde une version, que vous pouvez rétablir.",
+        "emailTemplates": "Les e-mails que Symbola envoie seul : accès, signature, rendez-vous, rappels.",
+        "emailTemplate": "Le texte de cet e-mail. Les prochains partiront avec lui ; ceux déjà partis ne changent pas.",
+        "emailBranding": "La signature et la marque écrites au bas des e-mails que Symbola envoie pour vous.",
+        "senderAddress": "L'adresse d'où partent vos e-mails, et celle où arrivent les réponses de vos clients.",
+        "followUp": "Quand une demande ou un devis sans nouvelle vous est signalé, et les relances envoyées aux prospects.",
+        "paymentReminders": "Les relances envoyées au client avant la fin d'une proposition et après une échéance impayée.",
+        "appointmentTypes": "Les rendez-vous que vos clients réservent, et la page où ils le font.",
+        "appointmentType": "La durée, le lieu, l'ouverture et les questions de ce type de rendez-vous.",
+        "appointmentAvailability": "Vos heures de rendez-vous, vos jours fermés et vos agendas reliés. Chaque personne de l'équipe a les siens."
+      },
+      "rowMenu": "Autres actions pour « {label} »",
+      "rename": "Renommer…",
+      "renameDialog": "Renommer « {name} »",
+      "invalidDays": "Entre {min} et {max} jours.",
+      "paymentMethodsHint": "Chaque mode s'enregistre dès que vous le cochez ou le décochez."
     }
   },
   "HelpHome": {

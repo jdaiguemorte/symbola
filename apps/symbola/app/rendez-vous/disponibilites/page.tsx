@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatCalendarDate, formatDateTime, type Locale } from "@symbola/i18n";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { getAvailability, listMyCalendarSources } from "@/modules/appointments/service";
 import { appointmentsPlanner } from "../access";
 import { WeekEditor } from "./week-editor";
@@ -30,10 +31,14 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
   const query = await searchParams;
   const { organizationId, id: userId } = auth.user;
   const [availability, sources] = await Promise.all([getAvailability(organizationId, userId), listMyCalendarSources(organizationId, userId)]);
-  
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h. Pour vous seule (chaque personne a sa semaine et ses
+  // agendas) ; la semaine garde son « Enregistrer » qui compte les jours modifiés (lot 64, maquette M6) ; un
+  // seul bouton plein.
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "personal", editors: "self", saving: "none", isOwner: auth.user.role === "owner" })]);
+
   return (
-    <main>
-      <PageHeader title={tMenu("rubrics.appointmentAvailability.label")} subtitle={t("availabilitySubtitle")} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.appointmentAvailability.label")} hint={tPattern("wave3.headers.appointmentAvailability")} scope={scope} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
       <ScreenHelp title={tHelp("appointmentAvailability.title")} body={tHelp("appointmentAvailability.body")} />
       <Notice ok={query.ok} error={query.erreur} />
 
@@ -121,11 +126,13 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
                 <div className="row-wrap">
                   <form action={refreshCalendarSourceAction}>
                     <input type="hidden" name="id" value={source.id} />
-                    <button type="submit">{t("sourceRefresh")}</button>
+                    <button type="submit" className="button-secondary">
+                      {t("sourceRefresh")}
+                    </button>
                   </form>
                   <form action={removeCalendarSourceAction}>
                     <input type="hidden" name="id" value={source.id} />
-                    <button type="submit" aria-label={t("sourceRemoveLabel", { label: source.label })}>
+                    <button type="submit" className="button-ghost" aria-label={t("sourceRemoveLabel", { label: source.label })}>
                       {t("remove")}
                     </button>
                   </form>
@@ -157,7 +164,9 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
               <input type="text" inputMode="url" name="url" required maxLength={2000} autoComplete="off" spellCheck={false} aria-describedby="source-url-hint" />
             </label>
           </div>
-          <button type="submit">{t("sourceAdd")}</button>
+          <button type="submit" className="button-secondary">
+            {t("sourceAdd")}
+          </button>
         </form>
         <p className="field-hint">{t("sourcesPrivacy")}</p>
       </section>

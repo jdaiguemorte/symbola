@@ -11,7 +11,9 @@ import { requirePlanner } from "@/lib/guards";
 import { ensureEventTypes } from "@/lib/events/event-types";
 import { isQuotesModuleEnabled } from "../module-access";
 import { addStarterTemplatesAction, removeTemplateAction } from "./actions";
-import { DuplicateTemplateForm, RenameTemplateForm } from "./template-forms";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
+import { DuplicateTemplateForm, RenameTemplateDialog } from "./template-forms";
 
 export default async function QuoteTemplatesPage() {
   const auth = await requirePlanner();
@@ -32,10 +34,13 @@ export default async function QuoteTemplatesPage() {
 
   const [templates, eventTypes] = await Promise.all([listQuoteTemplates(organizationId), ensureEventTypes(organizationId, locale)]);
   const typeLabel = new Map(eventTypes.map((type) => [type.id, type.label]));
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : au patron du 74h. Un modèle par ligne ; « Renommer… »
+  // ouvre sa fenêtre ; un seul bouton plein, « Ajouter le modèle de départ ».
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
-      <h1>{tMenu("rubrics.quoteTemplates.label")}</h1>
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.quoteTemplates.label")} hint={tPattern("wave3.headers.quoteTemplates")} scope={scope} />
       <ScreenHelp title={tHelp("quotesTemplates.title")} body={tHelp("quotesTemplates.body")} />
       <p role="note" className="adapt-warning">
         {t("templateAdaptWarning")}
@@ -69,15 +74,20 @@ export default async function QuoteTemplatesPage() {
               <p>
                 {t("templateCounts", { sections: template.sectionCount, lines: template.lineCount, options: template.optionCount, schedule: template.scheduleCount })}
               </p>
-              <details>
-                <summary>{t("renameTemplateNamed", { name: template.name })}</summary>
-                <RenameTemplateForm template={template} eventTypes={eventTypes.map((type) => ({ id: type.id, label: type.label }))} />
-              </details>
-              <DuplicateTemplateForm template={template} />
-              <form action={removeTemplateAction}>
-                <input type="hidden" name="templateId" value={template.id} />
-                <button type="submit">{t("removeTemplate", { name: template.name })}</button>
-              </form>
+              <div className="row-wrap">
+                <RenameTemplateDialog
+                  template={template}
+                  eventTypes={eventTypes.map((type) => ({ id: type.id, label: type.label }))}
+                  labels={{ trigger: tPattern("wave3.rename"), title: tPattern("wave3.renameDialog", { name: template.name }) }}
+                />
+                <DuplicateTemplateForm template={template} />
+                <form action={removeTemplateAction}>
+                  <input type="hidden" name="templateId" value={template.id} />
+                  <button type="submit" className="button-ghost">
+                    {t("removeTemplate", { name: template.name })}
+                  </button>
+                </form>
+              </div>
             </li>
           ))}
         </ul>

@@ -8,7 +8,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { appDatabase } from "@symbola/db/client";
 import { ScreenHelp } from "@/app/screen-help";
 import { ConfirmDialog } from "@/app/ui/confirm-dialog";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { requirePlanner } from "@/lib/guards";
 import {
   defaultButtonLabel,
@@ -42,18 +43,20 @@ export default async function EmailTemplatePage({ params, searchParams }: { para
   // Partie opaque de la clé du logo : change à chaque remplacement (comme l'écran des documents).
   const logoVersion = profile.logoKey ? (profile.logoKey.split("/").pop() ?? null) : null;
   const title = t(`kinds.${kind}.title`);
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : la page d'un modèle, sous l'en-tête commun ; son état
+  // (« Personnalisé » ou « Texte de départ ») et ce qu'il est restent dessous.
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
+    <main className="stack">
       <Link href={`/parametres/emails?langue=${locale}`} className="back-link">
         <ArrowLeft aria-hidden="true" />
         {t("back")}
       </Link>
-      <PageHeader
-        title={t("editorTitle", { title, language: t(`language.${locale}`) })}
-        badge={<span className={template.customized ? "badge badge-sauge" : "badge"}>{template.customized ? t("customized") : t("starter")}</span>}
-        subtitle={t(`kinds.${kind}.description`)}
-      />
+      <SettingsHeader title={t("editorTitle", { title, language: t(`language.${locale}`) })} hint={tPattern("wave3.headers.emailTemplate")} scope={scope} />
+      <p className="meta">
+        <span className={template.customized ? "badge badge-sauge" : "badge"}>{template.customized ? t("customized") : t("starter")}</span> {t(`kinds.${kind}.description`)}
+      </p>
       <ScreenHelp title={tHelp("emailTemplates.title")} body={tHelp("emailTemplates.body")} />
       {query.retabli ? <p role="status">{t("resetDone")}</p> : null}
       <EmailTemplateForm
