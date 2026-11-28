@@ -83,7 +83,7 @@ export function ClientTermRow({ eventTypeId, typeLabel, locale, current, fallbac
         </select>
       </span>
       <span role="cell" className="row-actions edit-cell-wide">
-        {status === "idle" && !current ? <span className="muted">{t("defaultState")}</span> : null}
+        {!current ? <span className="muted">{t("defaultState")}</span> : null}
         <SavedIndicator status={status} stamp={stamp} labels={saved} />
         {current ? <LineMenu label={menu.menu.replace("{label}", `${typeLabel} (${names.locale})`)} items={[{ label: menu.reset, hint: t("resetFor", names), onSelect: reset }]} /> : null}
       </span>

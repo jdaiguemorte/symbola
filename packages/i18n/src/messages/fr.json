@@ -10383,9 +10383,6 @@
       "intro": "La liste que vos invités cochent sur leur page de réponse, après leur accord. Aucun champ libre : masquez une entrée inutile, ou ajoutez-en une avec un libellé court.",
       "diets": "Régimes",
       "allergens": "Allergènes à déclaration obligatoire (règlement européen INCO)",
-      "hidden": "masqué",
-      "show": "Proposer « {label} »",
-      "hide": "Masquer « {label} »",
       "addTitle": "Ajouter une entrée",
       "religiousWarning": "Un régime à caractère religieux (halal, casher, sans porc…) révèle une conviction religieuse, donnée protégée par le RGPD : il n'est pas proposé par défaut. Ne l'ajoutez que sous votre responsabilité, après avis de votre DPO.",
       "label": "Libellé (court)",
@@ -15042,7 +15039,6 @@
       "reset": "Rétablir",
       "hide": "Masquer",
       "show": "Afficher",
-      "edit": "Modifier",
       "removeStage": "Retirer…"
     },
     "budget": {
@@ -15062,9 +15058,6 @@
     "vendors": {
       "alertDaysInvalid": "Entre 1 et 180 jours.",
       "speedInvalid": "Entre 5 et 130 km/h."
-    },
-    "busy": {
-      "optionsBlockFor": "Les options bloquent aussi mon agenda"
     }
   },
   "HelpHome": {

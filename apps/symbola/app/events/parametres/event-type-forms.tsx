@@ -58,7 +58,7 @@ function EventTypeRow({ type, eventCount, others, removing, onRemoving, saved, m
           </select>
         </span>
         <span role="cell" className="edit-cell-meta">
-          {status === "idle" ? t("eventsCount", { count: eventCount }) : null}
+          {t("eventsCount", { count: eventCount })}
           <SavedIndicator status={status} stamp={stamp} labels={saved} />
         </span>
         <span role="cell" className="row-actions">

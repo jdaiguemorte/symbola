@@ -88,7 +88,7 @@ function MealTypeRow({ type, renaming, onRenaming, saved, menu }: { type: MealTy
         </span>
       )}
       <span role="cell" className="edit-cell-meta">
-        {status !== "idle" ? null : type.hidden ? <span className="badge">{t("hiddenState")}</span> : t("shownState")}
+        {type.hidden ? <span className="badge">{t("hiddenState")}</span> : t("shownState")}
         <SavedIndicator status={status} stamp={stamp} labels={saved} />
       </span>
       <span role="cell" className="row-actions">

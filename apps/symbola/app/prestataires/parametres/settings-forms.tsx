@@ -113,7 +113,7 @@ export function TagForm({
           ))}
         </fieldset>
       ) : null}
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {tag ? t("tagSave") : t("tagAdd")}
       </button>
       <Feedback state={state} success={t("tagAdded")} />
@@ -137,7 +137,7 @@ export function TagGroupForm({ group = null }: { group?: { id: string; label: st
         <input type="checkbox" name="exclusive" defaultChecked={group?.exclusive ?? false} />
         {t("tagGroupExclusive")}
       </label>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {group ? t("tagGroupSave") : t("tagGroupAdd")}
       </button>
       <Feedback state={state} success={group ? t("tagGroupSaved") : t("tagGroupAdded")} />

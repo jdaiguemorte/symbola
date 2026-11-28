@@ -10383,9 +10383,6 @@
       "intro": "The list your guests tick on their reply page, after their consent. No free text: hide a useless entry, or add one with a short label.",
       "diets": "Diets",
       "allergens": "Allergens that must be declared (EU INCO regulation)",
-      "hidden": "hidden",
-      "show": "Offer “{label}”",
-      "hide": "Hide “{label}”",
       "addTitle": "Add an entry",
       "religiousWarning": "A religious diet (halal, kosher, no pork…) reveals a religious belief, data protected by the GDPR: it is not offered by default. Add it only under your responsibility, after your DPO's advice.",
       "label": "Label (short)",
@@ -15042,7 +15039,6 @@
       "reset": "Restore",
       "hide": "Hide",
       "show": "Show",
-      "edit": "Edit",
       "removeStage": "Remove…"
     },
     "budget": {
@@ -15062,9 +15058,6 @@
     "vendors": {
       "alertDaysInvalid": "Between 1 and 180 days.",
       "speedInvalid": "Between 5 and 130 km/h."
-    },
-    "busy": {
-      "optionsBlockFor": "Options also block my calendar"
     }
   },
   "HelpHome": {

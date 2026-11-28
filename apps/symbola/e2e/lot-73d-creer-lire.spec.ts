@@ -254,9 +254,9 @@ test.describe("PRE-05 — Les deux réglages des pièces (lot 73d ; P3, P4)", ()
     const kbis = page.getByRole("form", { name: "Réglages de « Extrait Kbis ou avis de situation Insee »" });
     await expect(kbis.getByLabel("Nom court")).toHaveValue("Kbis");
     await expect(kbis.getByLabel("Demandée d'habitude")).toBeChecked();
+    // Lot 74i (D7) : la case s'enregistre seule, « ✓ Enregistré » à côté d'elle.
     await kbis.getByLabel("Demandée d'habitude").uncheck();
-    await kbis.getByRole("button", { name: "Enregistrer « Kbis »" }).click();
-    await expect(kbis.getByText("Enregistré")).toBeVisible();
+    await expect(kbis.getByRole("status").filter({ hasText: "✓ Enregistré" })).toBeVisible();
     const fresh = (await createVendor(setup.organizationId, { name: "Studio Lumière" })).vendor;
     await page.goto(`/prestataires/${fresh.id}`);
     await expect(page.locator("main.vendor-sheet")).toContainText("Votre agence demande d'habitude : Assurance.");

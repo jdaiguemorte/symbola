@@ -75,7 +75,7 @@ function StageRow({ stage, index, stages, removable, removing, onRemoving, renam
           </span>
         )}
         <span role="cell" className="edit-cell-meta">
-          {status === "idle" ? t("cards", { count: stage.cardCount }) : null}
+          {t("cards", { count: stage.cardCount })}
           <SavedIndicator status={status} stamp={stamp} labels={saved} />
         </span>
         <span role="cell" className="row-actions">

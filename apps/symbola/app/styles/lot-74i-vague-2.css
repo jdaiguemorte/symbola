@@ -5,6 +5,11 @@
   .edit-cell-target {
     @apply -ml-3 max-w-full justify-start text-left !text-ink wrap-anywhere;
   }
+  /* « ✓ Enregistré » à côté de l'état ou du compte de la ligne, sans le remplacer. */
+  .edit-cell-meta > .saved-indicator,
+  .row-actions > .saved-indicator {
+    @apply ml-2;
+  }
   .setting-line .setting-line-text strong {
     @apply font-medium;
   }
