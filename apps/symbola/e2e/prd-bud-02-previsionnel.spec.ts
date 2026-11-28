@@ -6,7 +6,7 @@ import AxeBuilder from "./axe";
 import { createAppConnection } from "@symbola/db/client";
 import { createUser } from "@symbola/auth";
 import { expect, test, type Page } from "@playwright/test";
-import { openEventTab, readyOrganization, changeEventStatus, signIn as signInByLink } from "./helpers";
+import { changeEventStatus, openBudgetTabMenu, openEventTab, readyOrganization, signIn as signInByLink } from "./helpers";
 import { createEventByForm } from "./new-event";
 
 async function loginAndSetupMfa(page: Page, email: string, _password: string) {
@@ -60,6 +60,8 @@ test("PRD-BUD-02 — confirmer la simulation en budget estimé, puis suivre esti
   // Lot 12 (L12-EVT-17) : le budget est un onglet de la fiche ; le module
   // Budget s'ouvre depuis son lien.
   await openEventTab(page, "Budget");
+  // Lot 73e : le détail du budget est dans le menu « ⋯ » de l'onglet.
+  await openBudgetTabMenu(page);
   await page.getByRole("link", { name: "Détail du budget (simulation, HT, exports)" }).click();
   await page.getByLabel("Budget total (€)").fill("10000");
   await page.getByLabel("Nombre d'invités").fill("40");

@@ -12,7 +12,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { addDefaultVendorSlots, addVendorCandidate, createEventType, createProspect, createProspectSource, createTaskTemplate, listEventTasks, listEventVendorSlots, listEvents } from "../modules/events/service";
 import { addVendorPayment, listBudgetLines, updateBudgetLine } from "../modules/budget/service";
 import { createVendor, createVendorType } from "../modules/vendors/service";
-import { closeSlotWindow, openSlotWindow, readyOrganization, signIn } from "./helpers";
+import { closeSlotWindow, openBudgetRowMenu, openSlotWindow, readyOrganization, signIn } from "./helpers";
 import { submitNewEvent } from "./new-event";
 
 const TINY_PDF = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n", "latin1");
@@ -137,15 +137,16 @@ test("BUD-01, BUD-03, BUD-04 — Budget et prestataires : réel, écart, réglé
   await expectNoAxeViolation(page);
   await expectNoHorizontalScroll(page);
 
-  // L'échéancier se déplie ; « Marquer payée » l'acompte.
-  await caterer.getByRole("button", { name: "Voir l'échéancier de « Traiteur »" }).click();
+  // L'échéancier se déplie en place depuis le menu « ⋯ » de la ligne (lot 73e) ; « Marquer payée » l'acompte.
+  const menu = await openBudgetRowMenu(page, "Traiteur");
+  await menu.getByRole("menuitem", { name: "Voir l'échéancier" }).click();
   const schedule = page.getByRole("region", { name: "Échéancier de « Traiteur »" });
   await schedule.getByRole("button", { name: "Marquer payée Acompte" }).click();
   await expect(schedule.getByText(/payée le/i)).toBeVisible({ timeout: 20_000 });
   await expect(caterer).not.toContainText("En retard");
 
-  // « Ouvrir » ouvre la fenêtre du poste (lot 65b, M14) ; rubrique « Montants » : l'engagé se pose,
-  // « Engagé » s'affiche et le sous-total suit.
+  // Le nom du poste ouvre sa fenêtre (lot 65b, M14) ; rubrique « Montants » : l'engagé se pose. Lot 73e
+  // (P14) : il reste calculé, mais le mot « engagé » ne paraît plus sur l'onglet.
   const window = await openSlotWindow(page, "Traiteur", "Montants");
   await expect(window).toHaveAccessibleName(/Traiteur · poste 1 sur 2/);
   await window.getByLabel("Engagé", { exact: true }).fill("8400");
@@ -153,17 +154,14 @@ test("BUD-01, BUD-03, BUD-04 — Budget et prestataires : réel, écart, réglé
   await window.getByRole("button", { name: "Enregistrer, poste suivant : Fleurs ›" }).click();
   await expect(page.getByRole("dialog", { name: /Fleurs · poste 2 sur 2/ })).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(caterer.getByText("Engagé", { exact: true })).toBeVisible();
-  await expect(table.getByRole("row", { name: /dont engagé/ })).toContainText("8 400,00 €");
+  await expect(page.getByRole("main")).not.toContainText(/engagé/i);
   // Lot 67c (BUD-02 ; recette du 24/11/2026, R06) : les totaux se lisent aussi en tête de l'onglet.
-  const totals = page.getByRole("definition").filter({ hasText: "dont engagé : 8 400,00 €" });
-  await expect(totals).toBeVisible();
   await expect(page.getByLabel("Totaux du budget").getByText("Reste à payer")).toBeVisible();
 
-  // « + Ajouter des prestataires » sur la ligne des fleurs (lot 65b, M14 C ; lot 73c, panneau du poste) :
-  // le fleuriste du carnet, sans rien taper ; « Mettre en comparaison » ne le retient pas.
+  // « Ajouter… », l'action rapide de la ligne des fleurs (lot 73e ; lot 73c, panneau du poste) : le
+  // fleuriste du carnet, sans rien taper ; « Mettre en comparaison » ne le retient pas.
   const flowers = table.getByRole("row").filter({ hasText: "Fleurs" }).first();
-  await flowers.getByRole("button", { name: /\+ Ajouter des prestataires/ }).click();
+  await flowers.getByRole("button", { name: /^Ajouter… pour « Fleurs »/ }).click();
   const results = page.getByRole("group", { name: "Ajouter un prestataire à « Fleurs »" });
   await expect(results.getByRole("listitem").first()).toContainText("Atelier Floréal");
   await expect(results.getByRole("link", { name: /Chercher dans tout le carnet \(\d+ fiches?\)/ })).toBeVisible();

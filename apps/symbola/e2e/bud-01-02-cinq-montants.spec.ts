@@ -128,8 +128,9 @@ test("BUD-02 — l'alerte précède l'engagement : le dépassement chiffré du s
   await expect(candidates.getByRole("listitem", { name: "Les Tables de Flandre" }).getByLabel("Statut")).toHaveValue("retained");
   await expect(candidates.getByRole("listitem", { name: "Maison Verdier" }).getByLabel("Statut")).toHaveValue("dismissed");
 
-  // L'engagé suit (évènement interne traité en différé) ; le bandeau rappelle le dépassement.
-  const banner = page.getByRole("alert").filter({ hasText: "L'engagé dépasse de 2 480,00 € le seuil d'alerte (90 % de l'enveloppe)." });
+  // L'engagé suit (évènement interne traité en différé) ; le bandeau « À vérifier » rappelle le dépassement
+  // (lot 73e, P14 : le mot « engagé » ne paraît plus sur l'onglet).
+  const banner = page.getByRole("alert").filter({ hasText: "À vérifier : les prestataires retenus dépassent de 2 480,00 € le seuil d'alerte (90 % de l'enveloppe)." });
   await expect(async () => {
     await page.goto(`/events/${wedding.eventId}?onglet=budget`);
     await expect(banner).toBeVisible({ timeout: 2_000 });

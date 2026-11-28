@@ -239,7 +239,6 @@ export default async function EventDetailPage({
     : [];
   const tQuotes = await getTranslations("Quotes");
   const tCandidates = await getTranslations("VendorCandidates");
-  const tBudget = await getTranslations("Budget");
 
   const today = parisToday();
   // Lot 34a (ARC-17, D9) : les heures de l'évènement dans son fuseau, nommé s'il n'est pas celui de Paris.
@@ -1190,7 +1189,7 @@ export default async function EventDetailPage({
             {/* Lot 28a (BUD-02) : le dépassement du seuil d'alerte, en haut du budget, en bandeau « À vérifier » (pas en rouge). */}
             {budgetView.envelope?.exceeded ? (
               <p role="alert" className="notice notice-attention">
-                {tBudget("envelopeExceeded", {
+                {tBudgetTab("envelopeExceeded", {
                   amount: formatAmount(budgetView.totalCommittedCents - budgetView.envelope.thresholdCents, locale),
                   percent: budgetView.envelope.thresholdPercent,
                 })}

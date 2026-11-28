@@ -304,8 +304,11 @@ test.describe("lot 69 — mises en page mesurées", () => {
   }) => {
     test.setTimeout(90_000);
     await page.goto(`/events/${setup.eventId}?onglet=budget`);
+    // Lot 73e : le nom du premier poste ouvre sa fenêtre.
     await page
-      .getByRole("button", { name: /^Ouvrir/ })
+      .getByRole("region", { name: "Budget et prestataires, par poste" })
+      .getByRole("rowheader")
+      .getByRole("button")
       .first()
       .click();
     const comparison = page.getByRole("table", {
@@ -316,9 +319,9 @@ test.describe("lot 69 — mises en page mesurées", () => {
       comparison.getByRole("row", { name: /Dernière relance/ }),
     ).toContainText("—");
     await comparison
-      .getByRole("button", { name: /^Noter une relance/ })
+      .getByRole("button", { name: /^Relancer…/ })
       .click();
-    const dialog = page.getByRole("dialog", { name: /^Relance de/ });
+    const dialog = page.getByRole("dialog", { name: /^Relancer / });
     await dialog.getByRole("radio", { name: "E-mail" }).check();
     await dialog.getByRole("button", { name: "Noter la relance" }).click();
     await expect(dialog).toBeHidden({ timeout: 15_000 });
