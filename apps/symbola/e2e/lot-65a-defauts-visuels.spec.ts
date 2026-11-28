@@ -81,7 +81,7 @@ test("UX-13 — Dans le panneau des réglages, l'aide se déplie en tête du pan
   await help.locator("summary").click();
   await expect(help).toHaveAttribute("open", "");
   // Un seul panneau à droite : pas de tiroir d'aide par-dessus.
-  await expect(page.getByRole("complementary", { name: /^Aide : / })).toHaveCount(0);
+  await expect(page.getByRole("complementary", { name: /^Aide · / })).toHaveCount(0);
   expect(await gridDefects(page)).toEqual([]);
   const result = await new AxeBuilder({ page }).analyze();
   expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);

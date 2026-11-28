@@ -89,7 +89,7 @@ test("AIDE-02 — essai guidé du module Devis : devis fictif signé et facturé
   await page.goto("/events");
   // Lot 20 (décision 2) : l'essai se lance depuis l'aide de l'écran.
   await page.getByRole("button", { name: "Aide sur cet écran" }).click();
-  await helpPanel(page, "Liste des évènements").getByRole("button", { name: "Démarrer l'essai" }).click();
+  await helpPanel(page, "Liste des évènements").getByRole("button", { name: "Ouvrir un mariage d'exemple" }).click();
   await expect(page).toHaveURL(/\/events\/[0-9a-f-]{36}$/);
   const trialUrl = page.url();
   await expect(page.getByText(/Composez un devis fictif/)).toBeVisible();

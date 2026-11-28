@@ -55,7 +55,8 @@ test("L16-HUB-19 — le « ? » au même endroit sur tous les écrans, un tiroir
   const panel = helpPanel(page, "Les tâches de tous vos évènements");
   await expect(panel).toBeVisible();
   const viewport = page.viewportSize()!;
-  if (viewport.width >= 1024) {
+  // Lot 74e : rangé à droite à partir de 1 100 px ; en dessous, posé par-dessus.
+  if (viewport.width >= 1100) {
     const panelBox = (await panel.boundingBox())!;
     const mainBox = (await page.locator(".app-main").boundingBox())!;
     expect(mainBox.x + mainBox.width).toBeLessThanOrEqual(panelBox.x + 1);

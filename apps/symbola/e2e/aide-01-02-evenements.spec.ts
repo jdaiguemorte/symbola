@@ -52,7 +52,7 @@ test("HUB-11 / AIDE-02 — visite du module évènements, puis essai guidé supp
   // AIDE-02 : l'essai ouvre un mariage fictif complet, marqué comme tel.
   // Lot 20 (décision 2) : l'essai se lance depuis l'aide de l'écran.
   await page.getByRole("button", { name: "Aide sur cet écran" }).click();
-  await panel.getByRole("button", { name: "Démarrer l'essai" }).click();
+  await panel.getByRole("button", { name: "Ouvrir un mariage d'exemple" }).click();
   await expect(page).toHaveURL(/\/events\/[0-9a-f-]{36}$/);
   // Lot 74d (D2) : la fiche ne lance plus sa visite d'elle-même.
   await expect(tourDialog(page, "Fiche de l'évènement")).toHaveCount(0);

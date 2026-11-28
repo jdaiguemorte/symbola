@@ -99,7 +99,7 @@ test("HUB-11 / AIDE-03 — visite guidée de l'accueil, aide consultable", async
   await page.goto("/contacts");
   await help.click();
   await expect(help).toHaveAttribute("aria-expanded", "true");
-  const contactsPanel = page.getByRole("complementary", { name: /^Aide : / });
+  const contactsPanel = page.getByRole("complementary", { name: /^Aide · / });
   await expect(contactsPanel).toBeVisible();
   await expect(contactsPanel).not.toContainText("Revoir la visite");
   await expect(contactsPanel.getByRole("button", { name: "Lancer" })).toHaveCount(0);
