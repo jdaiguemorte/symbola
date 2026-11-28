@@ -142,7 +142,9 @@ test.describe("HUB-11 — L'aide de l'écran : un panneau à droite, ses blocs d
     await expect(help(page)).toHaveAttribute("aria-expanded", "false");
   });
 
-  // Critère 5 : chaque libellé cité par « Sur cet écran » est à l'écran (écrans à visite).
+  // Critère 5 : chaque libellé cité par « Sur cet écran » est à l'écran (écrans à visite). « Annuler » ne
+  // paraît qu'après « Fait » (dix secondes) : c'est la suite d'un geste, pas un élément de l'écran au repos.
+  const AFTER_A_GESTURE = new Set(["Annuler"]);
   test("aucune ligne ne parle d'un élément absent de l'écran", async ({ page }) => {
     const { email } = await agency();
     await signIn(page, email);
@@ -156,7 +158,7 @@ test.describe("HUB-11 — L'aide de l'écran : un panneau à droite, ses blocs d
       await expect(panel.getByRole("heading", { name: "Sur cet écran", level: 3 })).toBeVisible();
       const screenText = await page.locator(".app-main").evaluate((element) => (element as HTMLElement).innerText + " " + [...element.querySelectorAll("[aria-label]")].map((node) => node.getAttribute("aria-label")).join(" "));
       for (const line of fr.Help[key].onScreen) {
-        for (const [, label] of line.matchAll(/« ([^»]+) »/g)) expect(screenText, `${key} : « ${label} »`).toContain(label!.trim());
+        for (const [, label] of line.matchAll(/« ([^»]+) »/g)) if (!AFTER_A_GESTURE.has(label!.trim())) expect(screenText, `${key} : « ${label} »`).toContain(label!.trim());
       }
       await page.keyboard.press("Escape");
     }

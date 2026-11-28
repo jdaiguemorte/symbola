@@ -138,7 +138,9 @@ test("JRJ-01 / JRJ-03 / SC-08 étapes 1 et 2 — à 17:20 le jour J : Maintenant
   await expect(page.locator(".help-drawer")).toBeVisible();
   await expectTouchTargets(page, 56);
   await expectNoAxeViolation(page);
-  await page.getByRole("button", { name: "Aide sur cet écran" }).click();
+  // Lot 74e : le panneau, de toute la hauteur, se ferme par « Fermer l'aide », en haut.
+  await page.locator(".help-drawer").getByRole("button", { name: "Fermer l'aide" }).click();
+  await expect(page.locator(".help-drawer")).toHaveCount(0);
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("article", { name: "Maintenant" }).locator(".field-now")).toHaveText("Cocktail");

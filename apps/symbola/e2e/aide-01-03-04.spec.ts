@@ -105,7 +105,9 @@ test("HUB-11 / AIDE-03 — visite guidée de l'accueil, aide consultable", async
   await expect(contactsPanel.getByRole("button", { name: "Lancer" })).toHaveCount(0);
   violations = await new AxeBuilder({ page }).analyze();
   expect(violations.violations, JSON.stringify(violations.violations, null, 2)).toEqual([]);
-  await help.click();
+  // Lot 74e : sur téléphone, l'aide prend tout l'écran (« ? » compris) et se ferme par « Fermer l'aide », en haut.
+  if ((page.viewportSize()?.width ?? 1280) < 768) await contactsPanel.getByRole("button", { name: "Fermer l'aide" }).click();
+  else await help.click();
   await expect(contactsPanel).toHaveCount(0);
   await page.goto("/");
 
