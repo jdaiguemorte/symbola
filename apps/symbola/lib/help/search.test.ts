@@ -120,6 +120,21 @@ describe("HUB-12 — Recherche de l'aide : une phrase comprise, une meilleure r�
   });
 });
 
+describe("HUB-12 — La recherche du haut lit l'aide en mode strict (correctif du lot 74f)", () => {
+  it("un prénom ou un mot inconnu ne rend aucun article par une faute tolérée", () => {
+    expect(searchHelp("Zélie", frArticles, lexicons.fr, { strict: true }).best).toBeNull();
+    expect(searchHelp("importr mes contacs", frArticles, lexicons.fr, { strict: true }).best).toBeNull();
+  });
+
+  it("chaque idée de la phrase doit être dite ; les mots voisins comptent toujours", () => {
+    expect(searchHelp("importer mes contacts", frArticles, lexicons.fr, { strict: true }).best?.key).toBe("importFile");
+    expect(searchHelp("plan de table", frArticles, lexicons.fr, { strict: true }).best?.key).toBe("seatingPlan");
+    expect(searchHelp("parrainer un mariage", frArticles, lexicons.fr, { strict: true }).best).toBeNull();
+    // Un mot cité en passant dans un texte (« Paramètres » parle de la corbeille) n'y fait pas un résultat.
+    expect(searchHelp("corbeille", frArticles, lexicons.fr, { strict: true }).best?.key).not.toBe("settingsHome");
+  });
+});
+
 describe("ARC-06 — Un article d'un module non souscrit n'est jamais rendu par la recherche (lot 74f)", () => {
   it("sans le module Invités, « plan de table » ne rend aucun article des invités", () => {
     const viewer: HelpViewer = { audience: "team", isOwner: true, modules: { ...ALL, guests: false } };

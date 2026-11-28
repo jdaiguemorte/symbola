@@ -25,6 +25,9 @@ const QUOTE_STATUS_KEYS: Record<string, string> = {
 
 // Lot 70e (HUB-12 ; M9) : l'ordre des groupes, chacun compté à l'écran : tâches, évènements, contacts,
 // prestataires, devis et factures, aide.
+// Au plus trois articles de l'aide dans le groupe « Aide », après les tutoriels et les écrans.
+const HELP_ARTICLES_IN_SEARCH = 3;
+
 export type SearchGroupKey = "tasks" | "events" | "contacts" | "vendors" | "documents" | "help";
 export type SearchItem = { title: string; detail: string; href: string };
 export type SearchGroup = { key: SearchGroupKey; label: string; items: SearchItem[] };
@@ -140,15 +143,6 @@ export async function runSearch(input: { organizationId: string; role: string; t
     return words.every((word) => folded.includes(word));
   };
   const help: SearchItem[] = [];
-  // Lot 74f (HUB-12 ; § 6.6) : d'abord les articles de l'aide, par le moteur du centre d'aide (une phrase
-  // comprise, les mots voisins), pour les modules et le rôle de la personne ; puis tutoriels et écrans.
-  const answer = await searchHelpCenter(
-    { audience: "team", isOwner: input.role === "owner", modules: { hub: true, ...modules, guests: false, floorplans: false } },
-    input.term,
-  );
-  for (const article of [answer.best, ...answer.others]) {
-    if (article) help.push({ title: article.title, detail: t("articleDetail"), href: articleHref(article) });
-  }
   for (const tutorial of TUTORIALS) {
     if (!available(tutorial.module)) continue;
     const title = tHelpCenter(`items.${tutorial.key}.title`);
@@ -161,6 +155,20 @@ export async function runSearch(input: { organizationId: string; role: string; t
     const title = tHelp(`${screen.help}.title`);
     const body = tHelp(`${screen.help}.body`);
     if (matches(`${label} ${title} ${body}`)) help.push({ title: label, detail: t("screenDetail"), href: screen.path });
+  }
+  // Lot 74f (HUB-12 ; § 6.6) : puis les articles de l'aide, par le moteur du centre d'aide (mots voisins
+  // compris), pour les modules et le rôle de la personne. Ici en lecture stricte (chaque mot de la phrase dit,
+  // sans faute tolérée) et après les écrans : une recherche sans résultat le reste, et les écrans et actions
+  // gardent leur place (correctif du 28/11 : « Reprendre un mariage », « Zélie »).
+  const answer = await searchHelpCenter(
+    { audience: "team", isOwner: input.role === "owner", modules: { hub: true, ...modules, guests: false, floorplans: false } },
+    input.term,
+    { strict: true },
+  );
+  const listed = new Set(help.map((item) => item.href));
+  for (const article of [answer.best, ...answer.others].slice(0, HELP_ARTICLES_IN_SEARCH)) {
+    const href = article ? articleHref(article) : null;
+    if (article && href && !listed.has(href)) help.push({ title: article.title, detail: t("articleDetail"), href });
   }
   groups.push({ key: "help", label: t("groupHelp"), items: help.slice(0, 8) });
 
