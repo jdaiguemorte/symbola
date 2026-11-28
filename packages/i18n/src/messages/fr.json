@@ -10332,9 +10332,6 @@
       "intro": "La liste que vos invités cochent sur leur page de réponse, après leur accord. Aucun champ libre : masquez une entrée inutile, ou ajoutez-en une avec un libellé court.",
       "diets": "Régimes",
       "allergens": "Allergènes à déclaration obligatoire (règlement européen INCO)",
-      "hidden": "masqué",
-      "show": "Proposer « {label} »",
-      "hide": "Masquer « {label} »",
       "addTitle": "Ajouter une entrée",
       "religiousWarning": "Un régime à caractère religieux (halal, casher, sans porc…) révèle une conviction religieuse, donnée protégée par le RGPD : il n'est pas proposé par défaut. Ne l'ajoutez que sous votre responsabilité, après avis de votre DPO.",
       "label": "Libellé (court)",
@@ -15109,7 +15106,26 @@
       "taskCategories": "Ce qui range vos tâches et dit ce qui approche, dans « Aujourd'hui », « Tâches » et le rétroplanning.",
       "automations": "Ce que Symbola fait seul pour vous. Couper un automatisme arrête ses prochains envois ; à la remise en marche, rien n'est rattrapé.",
       "riskRadar": "Ce que le radar cherche chaque matin dans les évènements à venir, et à partir de quand.",
-      "dayReminder": "La veille ou le matin même, un rappel à vous, et à qui vous cochez."
+      "dayReminder": "La veille ou le matin même, un rappel à vous, et à qui vous cochez.",
+      "eventTypes": "Les sortes d'évènements que vous organisez, et le mot qui désigne vos clients dans chacune, sur vos écrans et vos documents.",
+      "sourcesReasons": "D'où viennent vos demandes et pourquoi certaines sont perdues : les listes proposées sur chaque demande.",
+      "pipeline": "Les étapes d'une demande jusqu'à la signature, et le formulaire de votre site qui les fait entrer.",
+      "eventTemplates": "Les évènements gardés comme modèles : un nouveau mariage en reprend les tâches, le programme et les postes.",
+      "questionnaires": "Les questions envoyées à vos clients ; leurs réponses remplissent la fiche de l'évènement.",
+      "questionnaireDetail": "Les questions de ce questionnaire, dans l'ordre où vos clients les lisent.",
+      "guestOptions": "Ce que vos invités cochent en répondant (régimes, allergies), et les types de repas de la synthèse pour le traiteur.",
+      "busyRanges": "Combien de temps chaque évènement occupe votre agenda autour de son jour ; vos rendez-vous en tiennent compte.",
+      "retroplanning": "Les tâches posées à rebours de la date d'un nouveau mariage.",
+      "retroplanningDetail": "Les tâches de ce modèle et leur échéance, comptée depuis le jour J.",
+      "program": "Les déroulés du jour J repris dans le programme d'un nouveau mariage.",
+      "programDetail": "Les moments de ce déroulé, dans l'ordre de la journée.",
+      "dayChecklists": "Les listes cochées le jour J, à l'installation et au démontage, et quand « Ouvrir le Jour J » apparaît.",
+      "budget": "Les postes de chaque nouveau mariage, et la part de l'enveloppe qu'ils reçoivent.",
+      "vendorTypes": "Les métiers de votre carnet, rangés en familles, et les champs de leurs fiches.",
+      "vendorTags": "Les étiquettes qui classent votre carnet et filtrent sa liste.",
+      "vendorDocuments": "Les pièces demandées aux prestataires, et quand prévenir avant leur fin de validité.",
+      "vendorTravel": "Comment Symbola estime le trajet jusqu'à un lieu, sur les fiches et dans le programme.",
+      "vendorCoordination": "Ce que reçoivent vos prestataires par leur lien : brief, feuilles de route, relances et tâches de suivi."
     },
     "company": {
       "missing": "À compléter avant votre premier devis : {fields}.",
@@ -15157,6 +15173,35 @@
     },
     "notifications": {
       "thisPhone": "Ce téléphone"
+    },
+    "list": {
+      "rowMenu": "Autres actions pour « {label} »",
+      "rename": "Renommer…",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "remove": "Supprimer…",
+      "reset": "Rétablir",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "removeStage": "Retirer…"
+    },
+    "budget": {
+      "linesOwner": "Seule la titulaire change les postes de départ ; toute l'équipe règle la répartition.",
+      "thresholdInvalid": "Entre 1 et 500 %."
+    },
+    "guests": {
+      "shownFor": "Proposer « {label} » aux invités"
+    },
+    "contact": {
+      "save": "Enregistrer le formulaire",
+      "shownField": "{group} : {field}"
+    },
+    "dayChecklists": {
+      "leadInvalid": "Entre 1 et 30 jours."
+    },
+    "vendors": {
+      "alertDaysInvalid": "Entre 1 et 180 jours.",
+      "speedInvalid": "Entre 5 et 130 km/h."
     }
   },
   "HelpHome": {

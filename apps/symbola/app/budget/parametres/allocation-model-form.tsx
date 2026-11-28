@@ -34,7 +34,7 @@ export function AllocationModelForm({ vendorSlots }: { vendorSlots: DefaultVendo
           ))}
         </div>
       </fieldset>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("createModel")}
       </button>
       {state.error ? <p role="alert">{state.error}</p> : null}

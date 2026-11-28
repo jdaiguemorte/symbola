@@ -10,12 +10,12 @@ export function ProspectSourceForm() {
   const [state, formAction, pending] = useActionState(createProspectSourceAction, initialState);
 
   return (
-    <form action={formAction}>
+    <form action={formAction} className="form-inline">
       <label>
         {t("newSourceLabel")}
         <input type="text" name="label" required />
       </label>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("addSource")}
       </button>
       {state.error ? <p role="alert">{state.error}</p> : null}
