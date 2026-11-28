@@ -3473,6 +3473,10 @@
   .day-shell .help-drawer {
     @apply border-night-line bg-night-surface text-night-ink;
   }
+  /* Lot 74e : l'en-tête collant du panneau, lui aussi de nuit. */
+  .day-shell .help-drawer-head {
+    @apply border-night-line bg-night-surface;
+  }
   .day-shell .help-drawer-close {
     @apply !h-14 !w-14 !text-night-ink;
   }
