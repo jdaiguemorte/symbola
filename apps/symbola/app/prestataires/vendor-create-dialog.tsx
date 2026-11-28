@@ -20,6 +20,7 @@ import { useEffect, useId, useRef, useState, useTransition, type FormEvent } fro
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { VENDOR_SOCIAL_NETWORKS } from "@symbola/contracts";
+import { DialogHelp } from "@/app/ui/dialog-help";
 import { DraftKeeper } from "@/app/ui/draft-keeper";
 import { ErrorSummary } from "@/app/ui/error-summary";
 import { FieldError } from "@/app/ui/field-error";
@@ -206,6 +207,8 @@ export function VendorCreateDialog({
           ‹ {tBook("windowBack")}
         </button>
         <h2 id={ids.title}>{title}</h2>
+        {/* Lot 74e (maquette 26) : l'aide de la fenêtre, champ par champ ; la saisie reste. */}
+        <DialogHelp helpKey="vendorNew" title={title} toggleLabel={t("helpToggle")} />
         <button type="button" className="button-ghost window-close" onClick={close}>
           {t("close")}
         </button>

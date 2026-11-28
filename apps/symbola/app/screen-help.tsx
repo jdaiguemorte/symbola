@@ -11,7 +11,8 @@ import { useTranslations } from "next-intl";
 import { useHelpContext } from "./help-context";
 import { useInSettingsPanel } from "./ui/screen-main";
 
-export function ScreenHelp({ title, body }: { title: string; body: string }) {
+// Lot 74e : `helpKey`, la clé de l'article de l'écran (« Help.<clé> ») ; le « ? » en lit les blocs à l'ouverture.
+export function ScreenHelp({ title, body, helpKey }: { title: string; body: string; helpKey?: string }) {
   const t = useTranslations("HelpUi");
   const help = useHelpContext();
   const declare = help?.declare;
@@ -22,9 +23,9 @@ export function ScreenHelp({ title, body }: { title: string; body: string }) {
 
   useEffect(() => {
     if (!declare || !withdraw) return;
-    declare(id, { title, body });
+    declare(id, { title, body, helpKey });
     return () => withdraw(id);
-  }, [declare, withdraw, id, title, body]);
+  }, [declare, withdraw, id, title, body, helpKey]);
 
   if (help) return null;
   // Lot 65 (recette du 22/11) : dans le panneau latéral des réglages, l'aide se déplie dans le panneau

@@ -1,0 +1,111 @@
+/* Lot 74e (HUB-11, UX-08, UX-14 ; spécification du lot 74, § 6.5 ; maquette 26 ; C-05, C-06) — les blocs du
+   « ? » d'un écran ou d'une fenêtre : « Sur cet écran » en lignes courtes, les questions qui s'ouvrent en
+   place, « Une autre question ? » et sa réponse, les liens. Aucun bouton plein dans l'aide. */
+@layer components {
+  .help-panel-blocks {
+    @apply flex flex-col gap-6;
+  }
+  .help-panel-section {
+    @apply flex flex-col gap-2;
+  }
+  .help-panel-section > h3 {
+    @apply m-0 text-label font-semibold tracking-wide text-ink-muted uppercase;
+  }
+  .help-panel-lines {
+    @apply m-0 flex list-disc flex-col gap-1 pl-6 text-body;
+  }
+  .help-panel-start,
+  .help-panel-links,
+  .help-panel-others {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+  .help-panel-start > li,
+  .help-panel-links > li {
+    @apply flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1;
+  }
+  .help-panel-faq {
+    @apply m-0 flex list-none flex-col p-0;
+  }
+  .help-panel-faq > li {
+    @apply border-b border-line;
+  }
+  .help-panel-faq > li:first-child {
+    @apply border-t;
+  }
+  /* La question est une ligne entière qui s'ouvre en place ; sa réponse, juste dessous. */
+  .help-panel-question {
+    @apply flex !min-h-11 w-full items-center justify-between gap-3 rounded-none border-0 !bg-transparent !px-0 !py-2 text-left text-body font-medium !text-ink hover:!text-primary;
+  }
+  .help-panel-question::after {
+    content: "+";
+    @apply flex-none text-title text-ink-muted;
+  }
+  .help-panel-question[aria-expanded="true"]::after {
+    content: "−";
+  }
+  .help-panel-answer {
+    @apply m-0 pb-3 text-body text-ink-muted;
+  }
+  .help-panel-search-form {
+    @apply m-0 flex flex-col items-start gap-2;
+  }
+  .help-panel-search-form > label {
+    @apply flex w-full flex-col gap-1;
+  }
+  .help-panel-search-form input {
+    @apply w-full;
+  }
+  .help-panel-search-form > .meta {
+    @apply m-0;
+  }
+  .help-panel-answers {
+    @apply flex flex-col gap-2;
+  }
+  .help-panel-answers > p {
+    @apply m-0;
+  }
+  .help-panel-best {
+    @apply flex flex-col gap-2 rounded-md border border-line p-3;
+  }
+  .help-panel-best > h4 {
+    @apply m-0 text-body font-semibold;
+  }
+  .help-panel-best > :is(p, ol) {
+    @apply m-0;
+  }
+  .help-panel-best > ol {
+    @apply flex flex-col gap-1 pl-6;
+  }
+  .help-panel-best-links {
+    @apply flex flex-wrap gap-x-4 gap-y-1;
+  }
+  .help-panel-kept,
+  .help-panel-center {
+    @apply m-0;
+  }
+
+  /* Le « ? » d'une fenêtre, à côté de la croix ; ouvert, il passe en encre (M8). */
+  .window-head > .window-help {
+    @apply ml-auto;
+  }
+  .window-help {
+    @apply inline-flex !h-11 !min-h-0 !w-11 !min-w-0 flex-none items-center justify-center rounded-full border border-line-strong !bg-surface !p-0 font-semibold !text-ink;
+  }
+  .window-help[aria-expanded="true"] {
+    @apply border-ink !bg-ink !text-on-primary;
+  }
+  /* Le panneau d'une fenêtre se pose à droite, au-dessus du fond assombri ; la fenêtre reste à côté. */
+  .help-drawer.help-drawer-dialog {
+    @apply z-10 text-left;
+  }
+
+  /* Sur téléphone, « Fermer » se dit en toutes lettres, toujours en haut. */
+  @media (max-width: 767px) {
+    .help-drawer-close-icon {
+      @apply hidden;
+    }
+    .help-drawer-close-text {
+      @apply inline text-label font-semibold;
+    }
+  }
+}
