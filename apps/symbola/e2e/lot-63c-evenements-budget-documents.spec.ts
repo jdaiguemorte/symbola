@@ -79,6 +79,13 @@ test("EVT-01, EVT-07, CHR-01 — « Nouvel évènement » sur les trois vues ; u
     await page.goto(path);
     if (phone && view !== "Colonnes") continue;
     await expect(page.getByRole("heading", { level: 1, name: "Évènements" })).toBeVisible();
+    // Lot 74c (C-69) : la liste vide n'a ni vues ni bouton plein d'en-tête ; « Nouvel évènement » est l'action de
+    // son état vide (et reste au menu « ⋯ »).
+    if (view === "Liste") {
+      await expect(page.getByRole("navigation", { name: "Affichage" })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "Nouvel évènement", exact: true })).toBeVisible();
+      continue;
+    }
     await expect(page.getByRole("navigation", { name: "Affichage" }).getByRole("link", { name: view })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("link", { name: "Nouvel évènement", exact: true })).toBeVisible();
   }

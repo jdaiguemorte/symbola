@@ -213,7 +213,9 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
     const word = statusWord(value);
     return word.from === "frise" ? tHeader(word.key) : t(word.key);
   };
-  const empty = counts.upcoming + counts.past === 0;
+  // Lot 74c : l'écran vide est celui de la liste ; le calendrier demandé reste le calendrier (il porte aussi les
+  // rendez-vous).
+  const empty = counts.upcoming + counts.past === 0 && !calendarView;
   // Lot 74c (critère 2) : trois textes. Rien encore ; rien avec ces filtres (« 0 évènement sur N ») ; tout est
   // passé (aucun évènement à venir, des évènements terminés).
   const clearHref = period === "upcoming" ? "/events" : period === "past" ? "/events?tab=termines" : "/events?tab=archives";
@@ -432,7 +434,7 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
         <p>{t("noResults")}</p>
       ) : null}
       {/* Lot 32a (D3), 32b (D11), 72f (E8) : l'agenda des mois à venir, puis la charge des mois qui ont un évènement. */}
-      {calendarView && !empty ? (
+      {calendarView ? (
         <>
           <AgendaBlock organizationId={organizationId} scope={scope} locale={locale} today={today} query={{ agenda, debut }} params={{ affichage: "calendrier" }} />
           <MonthlyLoad load={monthlyLoad(allEvents, today.slice(0, 7)).filter((entry) => entry.confirmed + entry.options > 0)} locale={locale} />
