@@ -89,7 +89,7 @@ export function CompanySheetForm({ profile, details, pattern }: { profile: Organ
 
       {/* Lot 74h (C-75) : l'adresse et les coordonnées dans un même bloc, comme sur l'en-tête des documents.
           Lot 41 (FAC-10, D7) : adresse structurée, exigée par la facture électronique. */}
-      <section className="card" aria-labelledby={ids.address}>
+      <section className="card" id="reglage-adresse" aria-labelledby={ids.address}>
         <h2 id={ids.address}>{t("sheetAddressTitle")}</h2>
         <p className="field-hint" id={ids.contact}>
           {t("documentDetailsHint")}
@@ -134,7 +134,7 @@ export function CompanySheetForm({ profile, details, pattern }: { profile: Organ
 
       {/* Lot 74h (G15, L74-D5) : l'activité, réponses de l'assistant de démarrage ; « Mariages par an » n'y
           est plus demandé et se change ici. */}
-      <section className="card" aria-labelledby={ids.activity}>
+      <section className="card" id="reglage-activite" aria-labelledby={ids.activity}>
         <h2 id={ids.activity}>{pattern.activityTitle}</h2>
         <p className="field-hint">{pattern.activityHint}</p>
         <div className="form-grid form-grid-3">
