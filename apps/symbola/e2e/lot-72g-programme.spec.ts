@@ -42,7 +42,10 @@ async function wedding(page: Page): Promise<string> {
     await addProgramItem(organization.id, event.id, line("19:00", "Soirée de la veille", { endTime: "23:00", location: "Manoir des Aulnes", keyMomentId: eve.id }));
     await addProgramItem(organization.id, event.id, line("16:15", "Vin d'honneur", { endTime: "17:30", location: "Terrasse", keyMomentId: day.id }));
     await addProgramItem(organization.id, event.id, line("18:45", "Photos de groupe", { endTime: "19:15", location: "Jardin", keyMomentId: day.id }));
+    // Le navigateur reste en anglais ; Symbola, dans la langue choisie (le français), dès la page de connexion.
+    await page.context().addCookies([{ name: "symbola_locale", value: "fr", domain: "localhost", path: "/", sameSite: "Lax" }]);
     await signIn(page, email);
+    await expect.poll(() => page.evaluate(() => navigator.language)).toBe("en-US");
     return event.id;
   } finally {
     await sql.end();
