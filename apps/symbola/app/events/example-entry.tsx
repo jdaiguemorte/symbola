@@ -12,13 +12,13 @@ export async function ExampleEntry({ example, look = "link", to }: { example: { 
   const label = to === "devis" ? t("quotes.openExample") : t(example ? "reopenExample" : "openExample");
   if (href) {
     return (
-      <Link href={href} className={look === "button" ? "button-link" : undefined}>
+      <Link href={href} className={look === "button" ? "button-link" : undefined} data-closes-help="">
         {label}
       </Link>
     );
   }
   return (
-    <form action={exploreExampleAction} className="example-entry">
+    <form action={exploreExampleAction} className="example-entry" data-closes-help="">
       {to ? <input type="hidden" name="to" value={to} /> : null}
       <button type="submit" className={look === "button" ? "button-secondary" : "link-button"}>
         {label}
