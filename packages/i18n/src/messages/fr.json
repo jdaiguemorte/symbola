@@ -2132,7 +2132,7 @@
     "demoNoSend": "Depuis un exemple, rien ne part vers personne : les relances et les envois se font sur un vrai évènement.",
     "trialBannerTitle": "Exemple — données fictives",
     "trialBannerBody": "Cet évènement est un exemple fictif : il n'apparaît ni dans vos statistiques, ni dans les exports, ni dans les recherches RGPD, et il ne contacte personne. Il sera supprimé seul le {date}. À essayer :",
-    "trialStepStatus": "passer le statut à « Confirmé » ;",
+    "trialStepStatus": "regarder dans la synthèse où en est ce mariage signé, puis ouvrir son budget ;",
     "trialStepVendor": "retenir un prestataire et saisir son montant ;",
     "trialStepTask": "cocher une tâche du rétroplanning, puis changer la date pour voir le recalcul proposé ;",
     "trialStepProgram": "ajouter une ligne au programme et télécharger le PDF (filigrane « Document fictif »).",
@@ -10223,14 +10223,14 @@
       "title": "Aucun modèle de rétroplanning",
       "help": "Un modèle de rétroplanning crée d'un geste les tâches d'un évènement, chacune à un nombre de jours de la date.",
       "example": "Par exemple : « Mariage », de J-365 à J+7.",
-      "action": "Créer un modèle",
+      "action": "Nouveau modèle",
       "heading": "Vos rétroplannings types arriveront ici"
     },
     "programTemplates": {
       "title": "Aucun modèle de programme",
       "help": "Un modèle de programme pose d'un geste les séquences du jour J d'un évènement ; vous les ajustez ensuite.",
       "example": "Par exemple : « Mariage laïque », de la cérémonie à la soirée.",
-      "action": "Créer un modèle",
+      "action": "Nouveau modèle",
       "heading": "Vos programmes types arriveront ici"
     },
     "quoteTemplates": {

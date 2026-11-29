@@ -2132,7 +2132,7 @@
     "demoNoSend": "Nothing is sent to anyone from an example: reminders and messages are sent from a real event.",
     "trialBannerTitle": "Example — fictional data",
     "trialBannerBody": "This event is a fictional example: it does not appear in your statistics, exports or GDPR searches, and it contacts no one. It will be deleted on its own on {date}. Things to try:",
-    "trialStepStatus": "set the status to “Confirmed”;",
+    "trialStepStatus": "see in the summary where this signed wedding stands, then open its budget;",
     "trialStepVendor": "retain a vendor and enter its amount;",
     "trialStepTask": "check a planning timeline task, then change the date to see the proposed recalculation;",
     "trialStepProgram": "add a schedule line and download the PDF (“Fictional document” watermark).",
@@ -10223,14 +10223,14 @@
       "title": "No planning template",
       "help": "A planning template creates an event's tasks in one go, each a number of days from the date.",
       "example": "For example: \"Wedding\", from D-365 to D+7.",
-      "action": "Create a template",
+      "action": "New template",
       "heading": "Your planning templates will appear here"
     },
     "programTemplates": {
       "title": "No programme template",
       "help": "A programme template lays out the sequences of an event's day in one go; you adjust them afterwards.",
       "example": "For example: \"Civil wedding\", from the ceremony to the party.",
-      "action": "Create a template",
+      "action": "New template",
       "heading": "Your programme templates will appear here"
     },
     "quoteTemplates": {

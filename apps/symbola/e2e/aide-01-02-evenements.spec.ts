@@ -7,7 +7,7 @@ import AxeBuilder from "./axe";
 import { createAppConnection } from "@symbola/db/client";
 import { createUser } from "@symbola/auth";
 import { expect, test, type Page } from "@playwright/test";
-import { changeEventStatus, helpPanel, openEventTab, readyOrganization, signIn as signInByLink, tourDialog } from "./helpers";
+import { expectEventStep, helpPanel, openEventTab, readyOrganization, signIn as signInByLink, tourDialog } from "./helpers";
 
 async function loginAndSetupMfa(page: Page, email: string, _password: string) {
   // Lot 33 : lien magique et fournisseur d'identité (e2e/helpers.ts).
@@ -22,7 +22,8 @@ async function expectNoAxeViolation(page: Page) {
 // Visite lancée d'office (sans la préférence posée par la configuration des autres parcours).
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test("HUB-11 / AIDE-02 — visite du module évènements, puis essai guidé supprimé à la fin", async ({ page }) => {
+// Lot 74c (HUB-10 ; B13) : l'essai guidé de 24 h est fondu dans le seul mariage d'exemple (30 jours, confirmé).
+test("HUB-11 / AIDE-02 — visite du module évènements, puis mariage d'exemple supprimé à la fin", async ({ page }) => {
   test.setTimeout(90_000);
   const email = `planner-aide-evt-${randomUUID()}@symbola.test`;
   const password = "mot-de-passe-aide-evt-e2e";
@@ -49,8 +50,8 @@ test("HUB-11 / AIDE-02 — visite du module évènements, puis essai guidé supp
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
 
-  // AIDE-02 : l'essai ouvre un mariage fictif complet, marqué comme tel.
-  // Lot 20 (décision 2) : l'essai se lance depuis l'aide de l'écran.
+  // AIDE-02 : l'exemple ouvre un mariage fictif complet, marqué comme tel.
+  // Lot 20 (décision 2) : il se lance depuis l'aide de l'écran ; lot 74c, aussi depuis l'écran vide.
   await page.getByRole("button", { name: "Aide sur cet écran" }).click();
   await panel.getByRole("button", { name: "Ouvrir un mariage d'exemple" }).click();
   await expect(page).toHaveURL(/\/events\/[0-9a-f-]{36}$/);
@@ -59,33 +60,35 @@ test("HUB-11 / AIDE-02 — visite du module évènements, puis essai guidé supp
   const trialUrl = page.url();
   const trialId = trialUrl.split("/").pop()!;
   await expect(page.getByRole("heading", { name: "Exemple — données fictives" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Camille & Sacha");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Léa & Maxime");
   await openEventTab(page, "Mariés");
-  await expect(page.getByText("Pendant l'essai, aucun lien n'est envoyé")).toBeVisible();
+  await expect(page.getByText("Sur le mariage d'exemple, aucun lien n'est envoyé")).toBeVisible();
   await expect(page.getByRole("button", { name: "Créer le lien et l'envoyer" })).toHaveCount(0);
   await expectNoAxeViolation(page);
 
-  // Une vraie opération sur les données fictives.
+  // Une vraie opération sur les données fictives : l'exemple est un mariage signé, son programme se télécharge.
   await openEventTab(page, "Synthèse");
   await page.waitForLoadState("networkidle");
-  await changeEventStatus(page, "Confirmé");
+  await expectEventStep(page, "Signé, en préparation");
   const pdf = await page.request.get(`/events/${trialId}/programme/pdf?variant=couple`);
   expect(pdf.status()).toBe(200);
 
   await page.goto("/events");
-  await expect(page.getByRole("row", { name: /Camille & Sacha/ })).toContainText("Exemple");
+  await expect(page.getByRole("row", { name: /Léa & Maxime/ })).toContainText("Exemple");
   await page.getByRole("button", { name: "Aide sur cet écran" }).click();
-  await expect(panel.getByRole("link", { name: "Reprendre l'essai en cours" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Revoir le mariage d'exemple" })).toBeVisible();
   await page.keyboard.press("Escape");
 
-  // Fin de l'essai : toutes ses données disparaissent.
+  // Fin de l'exemple : toutes ses données disparaissent.
   await page.goto(trialUrl);
   await page.getByRole("button", { name: "Supprimer l'exemple et ses données" }).click();
   await expect(page).toHaveURL(/\/events\?essai=termine$/);
-  await expect(page.getByText("Essai terminé : ses données fictives ont été supprimées.")).toBeVisible();
-  await expect(page.getByRole("row", { name: /Camille & Sacha/ })).toHaveCount(0);
-  // Plus aucun évènement : l'essai est aussi proposé dans la page.
-  await expect(page.getByRole("region", { name: "Essai guidé" }).getByRole("button", { name: "Démarrer l'essai" })).toBeVisible();
+  await expect(page.getByText("Mariage d'exemple supprimé, avec toutes ses données fictives.")).toBeVisible();
+  await expect(page.getByRole("row", { name: /Léa & Maxime/ })).toHaveCount(0);
+  // Plus aucun évènement : l'écran vide propose l'exemple, en ligne d'aide ; « Essai guidé » n'existe plus.
+  const empty = page.getByRole("region", { name: "Vos mariages et vos évènements arriveront ici" });
+  await expect(empty.getByRole("button", { name: "Ouvrir un mariage d'exemple" })).toBeVisible();
+  await expect(page.getByText(/Essai guidé/)).toHaveCount(0);
   await page.goto(trialUrl);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page introuvable");
   await expectNoAxeViolation(page);
