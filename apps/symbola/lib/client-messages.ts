@@ -79,6 +79,10 @@ export const SERVER_ONLY_NAMESPACES = [
   // Lot 74d : la ligne « Découvrir cet écran », rendue côté serveur et passée en propriétés aux seuls
   // écrans qui la proposent.
   "TourLine",
+  // Lot 73e : la ligne du budget se compose côté serveur ; la fenêtre « Relancer… » reçoit ses textes avec
+  // son message (vendorReminderDraftAction).
+  "BudgetTab",
+  "VendorReminder",
 ] as const;
 
 // Lot 74f (consigne du 28/11 sur le poids des pages) : dans « Tutorials », le panneau client ne lit que les

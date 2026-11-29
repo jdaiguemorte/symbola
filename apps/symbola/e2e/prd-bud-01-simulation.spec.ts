@@ -7,7 +7,7 @@ import AxeBuilder from "./axe";
 import { createAppConnection } from "@symbola/db/client";
 import { createUser } from "@symbola/auth";
 import { expect, test, type Page } from "@playwright/test";
-import { openEventTab, readyOrganization, signIn as signInByLink } from "./helpers";
+import { openBudgetTabMenu, openEventTab, readyOrganization, signIn as signInByLink } from "./helpers";
 import { createEventByForm } from "./new-event";
 
 async function loginAndSetupMfa(page: Page, email: string, _password: string) {
@@ -68,6 +68,8 @@ test("PRD-BUD-01 — modèle de répartition, simulation et ajustement d'une lig
   // Lot 12 (L12-EVT-17) : le budget est un onglet de la fiche ; le module
   // Budget s'ouvre depuis son lien.
   await openEventTab(page, "Budget");
+  // Lot 73e : le détail du budget est dans le menu « ⋯ » de l'onglet.
+  await openBudgetTabMenu(page);
   await page.getByRole("link", { name: "Détail du budget (simulation, HT, exports)" }).click();
   await expect(page).toHaveURL(/\/budget\//);
   await expectNoAxeViolation(page);

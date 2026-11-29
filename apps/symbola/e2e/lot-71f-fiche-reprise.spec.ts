@@ -167,7 +167,8 @@ test.describe("EVT-02 — La fiche d'un mariage repris (lot 71f)", () => {
     const banner = page.locator(".takeover-unallocated");
     await expect(banner).toContainText(/À compléter : 21\s650,50\s€ de réel selon votre fichier, dont 3\s200,00\s€ réglés\./);
     await expect(page.getByRole("main")).toContainText("Aucun poste complet sur 3");
-    await expect(page.getByRole("row", { name: /^Domaine/ })).toContainText("contrat signé");
+    // Lot 73e (P5, P8) : l'état du contrat en mots, sous le prestataire.
+    await expect(page.getByRole("row", { name: /^Domaine/ })).toContainText("Contrat signé");
     await expect(page.getByRole("row", { name: /^Baby-sitting/ })).toContainText("contrat non signé");
     await expect(page.getByRole("row", { name: /^Voiture des mariés/ })).toContainText("contrat non renseigné");
     await expect(page.getByRole("row", { name: /^Baby-sitting/ })).toContainText("non renseigné");

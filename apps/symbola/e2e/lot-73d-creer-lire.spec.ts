@@ -131,7 +131,7 @@ test.describe("PRE-02 — La même fenêtre depuis un poste (lot 73d, critères 
     await page.goto(`/events/${setup.eventId}?onglet=budget`);
     const table = page.getByRole("region", { name: "Budget et prestataires, par poste" });
     const transport = table.getByRole("row").filter({ hasText: "Transport" }).first();
-    await transport.getByRole("button", { name: /\+ Ajouter des prestataires/ }).click();
+    await transport.getByRole("button", { name: /^Ajouter… pour/ }).click();
     const panel = page.getByRole("group", { name: "Ajouter un prestataire à « Transport »" });
     await panel.getByRole("searchbox").fill("Les Calèches du Lac");
     await panel.getByRole("button", { name: "+ Nouveau prestataire « Les Calèches du Lac »" }).click();
@@ -166,7 +166,7 @@ test.describe("PRE-02 — La même fenêtre depuis un poste (lot 73d, critères 
     await signIn(page, setup.email, /\/$/);
     await page.goto(`/events/${setup.eventId}?onglet=budget`);
     const table = page.getByRole("region", { name: "Budget et prestataires, par poste" });
-    await table.getByRole("row").filter({ hasText: "Photographe" }).first().getByRole("button", { name: /\+ Ajouter des prestataires/ }).click();
+    await table.getByRole("row").filter({ hasText: "Photographe" }).first().getByRole("button", { name: /^Ajouter… pour/ }).click();
     await page.getByRole("group", { name: "Ajouter un prestataire à « Photographe »" }).getByRole("button", { name: /^\+ Nouveau prestataire/ }).click();
     const dialog = page.getByRole("dialog", { name: "Nouveau prestataire" });
     await expect(dialog.getByRole("combobox", { name: /^Métier/ })).toHaveValue(photographer.id);

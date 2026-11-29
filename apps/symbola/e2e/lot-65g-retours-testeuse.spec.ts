@@ -12,7 +12,7 @@ import { createAppConnection } from "@symbola/db/client";
 import { addDefaultVendorSlots, createProspect, createProspectSource } from "../modules/events/service";
 import { updateBudgetLine } from "../modules/budget/service";
 import { listEventVendorSlots } from "../modules/events/service";
-import { readyOrganization, signIn } from "./helpers";
+import { openBudgetRowMenu, openBudgetTabMenu, readyOrganization, signIn } from "./helpers";
 
 async function expectNoAxeViolation(page: Page) {
   const result = await new AxeBuilder({ page }).analyze();
@@ -41,7 +41,9 @@ test("HUB-14, BUD-04 — Lot 65g : le budget de la testeuse s'importe depuis l'�
   const setup = await wedding();
   await signIn(page, setup.email);
   await page.goto(`/events/${setup.eventId}?onglet=budget`);
-  await page.getByRole("link", { name: "Importer", exact: true }).click();
+  // Lot 73e : « Reprendre et importer » est dans le menu « ⋯ » de l'onglet.
+  await openBudgetTabMenu(page);
+  await page.getByRole("link", { name: "Reprendre et importer", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/import\\?type=budget_lines&evenement=${setup.eventId}`));
   await expect(page.getByText("Les lignes iront dans l'évènement « Mélanie & Valentin »", { exact: false })).toBeVisible();
   await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
@@ -75,8 +77,13 @@ test("PRE-02 — Lot 65g : un poste vide se supprime depuis sa ligne, après con
   await signIn(page, setup.email);
   await page.goto(`/events/${setup.eventId}?onglet=budget`);
   const table = page.getByRole("region", { name: "Budget et prestataires, par poste" });
-  await expect(table.getByRole("button", { name: "Supprimer le poste « Traiteur »" })).toHaveCount(0);
-  await table.getByRole("button", { name: "Supprimer le poste « Pièce montée / gâteau »" }).click();
+  // Lot 73e (critère 4) : « Supprimer le poste… » est à part, au bas du menu « ⋯ » de la ligne, pour un poste
+  // vide seulement ; Échap referme le menu.
+  const caterer = await openBudgetRowMenu(page, "Traiteur");
+  await expect(caterer.getByRole("menuitem", { name: /^Supprimer le poste…/ })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  const cake = await openBudgetRowMenu(page, "Pièce montée / gâteau");
+  await cake.getByRole("menuitem", { name: /^Supprimer le poste…/ }).click();
   const confirm = page.getByRole("dialog", { name: "Supprimer le poste « Pièce montée / gâteau » ?" });
   await expect(confirm).toContainText("Non requis");
   await confirm.getByRole("button", { name: "Supprimer le poste" }).click();

@@ -7,13 +7,12 @@ import { ImportedFields } from "../../imported-fields";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { dateInTimeZone, formatAmount, formatCalendarDate, formatDate, formatDateTimeIn, parisToday, type Locale } from "@symbola/i18n";
-import { ENGAGED_CANDIDATE_STATUSES } from "@symbola/contracts";
 import { listTeam } from "@symbola/auth";
 import { EventAppointments } from "./event-appointments";
 import { isFloorplansAvailable } from "@/app/plans-de-salle/access";
 import { ProspectExchanges } from "./prospect-exchanges";
 import { appDatabase } from "@symbola/db/client";
-import { clientTermForEvent, getEvent, getEventProgram, getEventProgramPublication, listProgramRecipients, proposeProgramShift, getEventStatusDates, closingDue, eventNames, getTaskRecalculation, previewTaskRecalculation, getActiveEventsTrial, listEventActivity, getEventProspectRequest, listEventDecisions, listEventDocuments, listEventDayContacts, listDayDocumentChoices, listEventLinks, listLinkProfiles, listEventTasks, periodRange, listEventVendorSlots, listVendorCandidates, listVendorFollowUps, listEventPlaces, listTaskTemplates, countTemplatePastDue, listLossReasons, listProgramTemplates, listProspectSources, summarizeVendorSlots, type EventVendorSlot, getEventIdentityState, getDayOfLeadDays, canPostpone, getEventBusy, listEventTeam, listDayHelpers } from "@/modules/events/service";
+import { clientTermForEvent, getEvent, getEventProgram, getEventProgramPublication, listProgramRecipients, proposeProgramShift, getEventStatusDates, closingDue, eventNames, getTaskRecalculation, previewTaskRecalculation, getActiveEventsTrial, listEventActivity, getEventProspectRequest, listEventDecisions, listEventDocuments, listEventDayContacts, listDayDocumentChoices, listEventLinks, listLinkProfiles, listEventTasks, periodRange, listEventVendorSlots, listVendorCandidates, listVendorFollowUps, listLastVendorReminders, listEventPlaces, listTaskTemplates, countTemplatePastDue, listLossReasons, listProgramTemplates, listProspectSources, summarizeVendorSlots, type EventVendorSlot, getEventIdentityState, getDayOfLeadDays, canPostpone, getEventBusy, listEventTeam, listDayHelpers } from "@/modules/events/service";
 import { getEventBudget, getUnallocatedTotals, listBudgetLines } from "@/modules/budget/service";
 import { getEventSignedOn } from "@/modules/events/service";
 import { missingEndItems, programAwaitsEnds } from "@/modules/events/service";
@@ -78,14 +77,16 @@ import { ensureTaskCategories } from "@/lib/events/task-categories";
 import { PageTour } from "../../page-tour";
 import { loadPageTour } from "@/lib/help/page-tour";
 import { SettingsLink } from "@/app/settings-link";
+import { settingsPanelHref } from "@/app/reglages/panels";
 import { removeVendorSlotAction } from "./vendor-slot-actions";
-import { AddVendorSlotForm, VendorSlotForm } from "./vendor-slot-forms";
+import { AddSlotShortcut, AddVendorSlotForm, VendorSlotForm } from "./vendor-slot-forms";
 import { VendorCandidates } from "./vendor-candidates";
 import { BudgetLineIcon } from "@/app/budget-line-icon";
 import { isBudgetModuleEnabled } from "@/app/budget/module-access";
 import { PlannedAmountForm, SlotIconForm } from "./budget-line-forms";
 import { buildBudgetVendorRows, signedAmount } from "./budget-vendor-rows";
 import { BudgetVendorsTable } from "./budget-vendors-table";
+import { budgetRowTexts } from "./budget-row-texts";
 import { AddPlaceForm, EditPlaceForm } from "./place-forms";
 import { AddDayContactForm } from "./day-contact-forms";
 import { removeDayContactAction } from "./day-contact-actions";
@@ -241,8 +242,6 @@ export default async function EventDetailPage({
     : [];
   const tQuotes = await getTranslations("Quotes");
   const tCandidates = await getTranslations("VendorCandidates");
-  const tBudget = await getTranslations("Budget");
-  const tBudgetVendors = await getTranslations("BudgetVendors");
 
   const today = parisToday();
   // Lot 34a (ARC-17, D9) : les heures de l'évènement dans son fuseau, nommé s'il n'est pas celui de Paris.
@@ -368,7 +367,7 @@ export default async function EventDetailPage({
   const [budgetAvailable, candidates, vendorsAvailable] =
     tab === "budget" ? await Promise.all([isBudgetModuleEnabled(organizationId), listVendorCandidates(organizationId, id), isVendorsModuleEnabled(organizationId)]) : [false, [], false];
   const bookOptionsWanted = (selectedSlot || (tab === "budget" && budgetAvailable)) && vendorsAvailable;
-  const [budgetView, catalogVendors, budgetFollowUps, vendorTypes, slotBooks] = await Promise.all([
+  const [budgetView, catalogVendors, budgetFollowUps, vendorTypes, slotBooks, lastReminders] = await Promise.all([
     budgetAvailable ? listBudgetLines(organizationId, id) : null,
     bookOptionsWanted ? findVendors({ organizationId }) : [],
     // Lot 65b (M14 B) : les relances du détail des prestataires, montré dans la fenêtre du poste.
@@ -376,6 +375,8 @@ export default async function EventDetailPage({
     tab === "budget" && budgetAvailable && vendorsAvailable ? listVendorTypes(organizationId) : [],
     // Lot 73c (critère 8) : le carnet ouvert depuis un poste, filtré par son métier ou sa famille.
     tab === "budget" && budgetAvailable && vendorsAvailable ? slotBookQueries(organizationId, vendorSlots) : ({} as Awaited<ReturnType<typeof slotBookQueries>>),
+    // Lot 73e (critère 8) : la dernière relance de chaque prestataire, dite sur sa ligne.
+    tab === "budget" && budgetAvailable ? listLastVendorReminders(organizationId, id) : new Map<string, never>(),
   ]);
   // Lot 28b (Q33) : chaque poste est une catégorie du budget, avec ses lignes.
   const categoryOf = (slotId: string) => budgetView?.categories.find((category) => category.eventVendorSlotId === slotId) ?? null;
@@ -384,7 +385,35 @@ export default async function EventDetailPage({
   const candidatesBySlot = (slotId: string) => candidates.filter((candidate) => candidate.vendorSlotId === slotId);
   // Lot 63c (BUD-01, BUD-03, BUD-04 ; M9) : les lignes de « Budget et prestataires », et les métiers du
   // catalogue pour « + Nouveau prestataire ».
-  const budgetRows = budgetView ? buildBudgetVendorRows(vendorSlots, budgetView.categories, today) : null;
+  // Lot 73e (P5, P8, P14) : l'état de chaque retenu, depuis quand et sa dernière relance ; les mots de la
+  // ligne composés ici (espace « BudgetTab », réservé au serveur).
+  const budgetRows = budgetView ? buildBudgetVendorRows(vendorSlots, budgetView.categories, today, { candidates, reminders: lastReminders }) : null;
+  const tBudgetTab = tab === "budget" && budgetView ? await getTranslations("BudgetTab") : null;
+  const tBook = tab === "budget" && budgetView ? await getTranslations("VendorBook") : null;
+  const vendorDocuments = new Map(catalogVendors.map((vendor) => [vendor.id, vendor.documentState]));
+  const budgetTexts =
+    budgetRows && tBudgetTab && tBook
+      ? Object.fromEntries(
+          budgetRows.rows.map((row) => [
+            row.slotId,
+            budgetRowTexts(row, {
+              t: (key, values) => tBudgetTab(key as Parameters<typeof tBudgetTab>[0], values),
+              tBook: (key, values) => tBook(key as Parameters<typeof tBook>[0], values),
+              locale,
+              today,
+              vendorsAvailable,
+              documents: vendorDocuments,
+            }),
+          ]),
+        )
+      : {};
+  const BUDGET_TABLE_LABELS = ["caption", "columnSlot", "columnQuick", "columnPlanned", "columnActual", "columnPaid", "columnNext", "columnMenu", "total", "quickAdd", "quickAddFor", "menuFor", "openSlot", "documents", "documentsEmpty", "documentOpens", "showSchedule", "hideSchedule", "change", "release", "setNotRequired", "setNotRequiredHint", "remove", "removeHint", "late", "settled", "varianceSr", "remainingShort", "legend"] as const;
+  // Les modèles à « {slot} » restent à remplir dans le tableau : la valeur est rendue telle quelle.
+  const budgetLabels: Record<string, string> = tBudgetTab
+    ? Object.fromEntries(BUDGET_TABLE_LABELS.map((key) => [key, key === "quickAddFor" || key === "menuFor" ? tBudgetTab.raw(key) : tBudgetTab(key)]))
+    : {};
+  // La ligne d'état : contrats non signés et pièces à renouveler des prestataires retenus.
+  const toRenew = budgetTexts ? Object.values(budgetTexts).reduce((sum, row) => sum + row.vendors.filter((vendor) => vendor.documents?.tone === "late").length, 0) : 0;
   // Lot 65b (M14 B) : les réglages et le détail des prestataires de chaque poste, rendus ici et montrés
   // dans la fenêtre du poste.
   const slotPanels = budgetView
@@ -1082,24 +1111,43 @@ export default async function EventDetailPage({
           (prévu, réel, écart, réglé, reste, prochaine échéance, échéancier). Lot 65b (M14, ADR 0111) :
           tout le poste (prestataires, montants, échéancier, documents, réglages) est dans sa fenêtre ;
           plus de bloc en bas de page. */}
-      {tab === "budget" && budgetView ? (
+      {tab === "budget" && budgetView && tBudgetTab ? (
         <>
           <section className="card" aria-labelledby="vendor-slots-title">
+            {/* Lot 73e (§ 5.5 ; page 21) : une action principale, « Ajouter un poste » ; le reste au menu « ⋯ »
+                de l'onglet (détail du budget, reprendre et importer, reprendre les prestataires retenus,
+                paramètres des postes par défaut). */}
             <div className="section-head">
               <h2 id="vendor-slots-title">{t("vendorSlotsTitle")}</h2>
               <div className="row-wrap">
-                <Link href={`/budget/${event.id}/detail`} className="button-link">
-                  {tBudgetVendors("detailLink")}
-                </Link>
-                {/* Lot 63b (HUB-14) : importer un budget depuis l'écran. */}
-                {budgetAvailable ? (
-                  <Link className="button-link" href={`/import?type=budget_lines&evenement=${event.id}#import-form`}>
-                    {t("importHere")}
-                  </Link>
-                ) : null}
-                <SettingsLink href="/events/parametres" back="event" label={t("vendorSlotsSettings")} />
+                <AddSlotShortcut label={tBudgetTab("addSlot")} />
+                <details className="line-menu budget-tab-menu">
+                  <summary aria-label={tBudgetTab("tabMenu")} title={tBudgetTab("tabMenu")}>
+                    <span aria-hidden="true">⋯</span>
+                  </summary>
+                  <div className="line-menu-panel">
+                    <Link href={`/budget/${event.id}/detail`}>{tBudgetTab("tabDetail")}</Link>
+                    {/* Lot 63b (HUB-14) : importer un budget depuis l'écran. */}
+                    <Link href={`/import?type=budget_lines&evenement=${event.id}#import-form`}>{tBudgetTab("tabImport")}</Link>
+                    {/* Lot 71e : par l'assistant commun des imports (journal, bilan, retrait d'ensemble). */}
+                    {vendorsAvailable && !event.isDemo ? <Link href={`/import?type=event_vendors&evenement=${event.id}#import-form`}>{tBudgetTab("tabTakeover")}</Link> : null}
+                    <Link href={settingsPanelHref("/events/parametres", "event")} scroll={false}>
+                      {tBudgetTab("tabSettings")}
+                    </Link>
+                  </div>
+                </details>
               </div>
             </div>
+            {/* La ligne d'état : les postes complets (décision I7 du lot 71), les contrats non signés, les pièces à
+                renouveler, le budget souhaité. */}
+            <p id="vendor-progress-label" className="budget-status-line">
+              {[
+                tBudgetTab("statusComplete", slotCompletion),
+                ...(budgetRows && budgetRows.totals.unsignedCount > 0 ? [tBudgetTab("statusUnsigned", { count: budgetRows.totals.unsignedCount })] : []),
+                ...(toRenew > 0 ? [tBudgetTab("statusToRenew", { count: toRenew })] : []),
+                ...(event.wantedBudgetCents !== null ? [tBudgetTab("statusWanted", { amount: formatAmount(event.wantedBudgetCents, locale) })] : []),
+              ].join(" · ")}
+            </p>
             {/* Lot 71f (C-56, P-06) : le total du fichier, en tête, « à répartir », là où le calcul s'affiche ;
                 le bandeau disparaît quand tout est réparti. */}
             {unallocated && unallocated.remainingCents > 0 ? (
@@ -1132,55 +1180,51 @@ export default async function EventDetailPage({
                 </dl>
               </>
             ) : null}
-            {/* Lot 67c (BUD-02 ; recette du 24/11/2026, R06) : les totaux en tête, sans descendre au pied
-                d'un tableau de vingt lignes (qui les garde). */}
-            {/* Lot 71f : tant que le total du fichier reste à répartir, ses tuiles tiennent lieu de totaux (pas
-                de « 0,00 € » pour ce qui n'est pas encore réparti). */}
+            {/* Lot 67c (BUD-02 ; R06) : les totaux en tête. Lot 73e (critère 3 ; P14) : cinq nombres en mots ; le réel
+                « tout signé » ou « dont … signés », jamais « engagé » ; l'écart dit sur combien de postes. Sur
+                téléphone, deux nombres. Lot 71f : tant que le total du fichier reste à répartir, ses tuiles en
+                tiennent lieu. */}
             {budgetRows && vendorSlots.length > 0 && !(unallocated && unallocated.remainingCents > 0) ? (
-              <dl className="health-tiles budget-totals" aria-label={tBudgetVendors("totalsLabel")}>
-                <div>
-                  <dt>{tBudgetVendors("columnPlanned")}</dt>
-                  <dd>{formatAmount(budgetRows.totals.plannedCents, locale)}</dd>
-                </div>
-                <div>
-                  <dt>{tBudgetVendors("columnActual")}</dt>
-                  <dd>{formatAmount(budgetRows.totals.actualCents, locale)}</dd>
-                  <dd className="health-detail">{tBudgetVendors("engagedDetail", { amount: formatAmount(budgetRows.totals.engagedCents, locale) })}</dd>
-                </div>
-                <div>
-                  <dt>{tBudgetVendors("columnVariance")}</dt>
-                  <dd>{signedAmount(budgetRows.totals.varianceCents, (cents) => formatAmount(cents, locale))}</dd>
-                </div>
-                <div>
-                  <dt>{tBudgetVendors("columnPaid")}</dt>
-                  <dd>{formatAmount(budgetRows.totals.paidCents, locale)}</dd>
-                </div>
-                <div>
-                  <dt>{tBudgetVendors("columnRemaining")}</dt>
-                  <dd>{formatAmount(budgetRows.totals.remainingCents, locale)}</dd>
-                </div>
-              </dl>
+              <>
+                <dl className="health-tiles budget-totals budget-totals-73e" aria-label={tBudgetTab("totalsLabel")}>
+                  <div>
+                    <dt>{tBudgetTab("planned")}</dt>
+                    <dd>{formatAmount(budgetRows.totals.plannedCents, locale)}</dd>
+                  </div>
+                  <div>
+                    <dt>{budgetRows.totals.allSigned ? tBudgetTab("actualAllSigned") : tBudgetTab("actual")}</dt>
+                    <dd>{formatAmount(budgetRows.totals.actualCents, locale)}</dd>
+                    {!budgetRows.totals.allSigned ? <dd className="health-detail">{tBudgetTab("signedPart", { amount: formatAmount(budgetRows.totals.signedCents, locale) })}</dd> : null}
+                  </div>
+                  <div>
+                    <dt>{budgetRows.totals.varianceCount > 0 ? tBudgetTab("variance", { count: budgetRows.totals.varianceCount }) : tBudgetTab("varianceNone")}</dt>
+                    <dd>{signedAmount(budgetRows.totals.varianceCents, (cents) => formatAmount(cents, locale))}</dd>
+                  </div>
+                  <div>
+                    <dt>{tBudgetTab("paid")}</dt>
+                    <dd>{formatAmount(budgetRows.totals.paidCents, locale)}</dd>
+                  </div>
+                  <div>
+                    <dt>{tBudgetTab("remaining")}</dt>
+                    <dd>{formatAmount(budgetRows.totals.remainingCents, locale)}</dd>
+                  </div>
+                </dl>
+                <p className="budget-totals-phone">
+                  <strong>{tBudgetTab("phoneActual", { actual: roundAmount(budgetRows.totals.actualCents, locale), planned: roundAmount(budgetRows.totals.plannedCents, locale) })}</strong>
+                  <span>{tBudgetTab("phoneRemaining", { amount: roundAmount(budgetRows.totals.remainingCents, locale) })}</span>
+                </p>
+              </>
             ) : null}
-            <p id="vendor-progress-label">{tSheet("vendorCompletion", slotCompletion)}</p>
-            {/* Lot 28a (BUD-02) : le dépassement du seuil d'alerte, en haut du budget. */}
+            {/* Lot 28a (BUD-02) : le dépassement du seuil d'alerte, en haut du budget, en bandeau « À vérifier » (pas en rouge). */}
             {budgetView.envelope?.exceeded ? (
               <p role="alert" className="notice notice-attention">
-                {tBudget("envelopeExceeded", {
+                {tBudgetTab("envelopeExceeded", {
                   amount: formatAmount(budgetView.totalCommittedCents - budgetView.envelope.thresholdCents, locale),
                   percent: budgetView.envelope.thresholdPercent,
                 })}
               </p>
             ) : null}
             <progress aria-labelledby="vendor-progress-label" value={slotCompletion.complete} max={Math.max(slotCompletion.total, 1)} />
-            {/* Lot 67e (HUB-14, PRE-02 ; R07), lot 71e : reprendre d'un PDF les prestataires retenus, par
-                l'assistant commun des imports (journal, bilan, retrait d'ensemble). */}
-            {vendorsAvailable && !event.isDemo ? (
-              <p>
-                <Link className="button-link" href={`/import?type=event_vendors&evenement=${event.id}#import-form`}>
-                  {tImportPdf("fromEvent.vendors")}
-                </Link>
-              </p>
-            ) : null}
             {vendorSlots.length === 0 ? <p>{t("noVendorSlots")}</p> : null}
             {vendorSlots.length > 0 ? (
               <BudgetVendorsTable
@@ -1190,21 +1234,21 @@ export default async function EventDetailPage({
                 locale={locale}
                 initialSlotId={selectedSlot?.id ?? null}
                 slotPanels={slotPanels}
-                choices={Object.fromEntries(
-                  vendorSlots.map((slot) => {
-                    const inTheRunning = candidatesBySlot(slot.id).filter((candidate) => candidate.status !== "dismissed" && !ENGAGED_CANDIDATE_STATUSES.includes(candidate.status));
-                    // La comparaison de la fenêtre se relit quand un prestataire du poste change (statut, devis).
-                    const signature = candidatesBySlot(slot.id).map((candidate) => `${candidate.id}:${candidate.status}:${candidate.quoteAmountCents ?? ""}:${candidate.hasQuoteFile ? 1 : 0}:${candidate.notes.length}`).join("|");
-                    return [slot.id, { comparing: inTheRunning.length, quotes: inTheRunning.filter((candidate) => candidate.quoteAmountCents !== null || candidate.hasQuoteFile).length, signature }];
-                  }),
+                signatures={Object.fromEntries(
+                  vendorSlots.map((slot) => [
+                    slot.id,
+                    candidatesBySlot(slot.id)
+                      .map((candidate) => `${candidate.id}:${candidate.status}:${candidate.quoteAmountCents ?? ""}:${candidate.hasQuoteFile ? 1 : 0}:${candidate.notes.length}`)
+                      .join("|"),
+                  ]),
                 )}
                 catalogHrefs={Object.fromEntries(vendorSlots.map((slot) => [slot.id, slotBookHref(event.id, slot.id, slotBooks[slot.id])]))}
                 consultationHrefs={Object.fromEntries(vendorSlots.map((slot) => [slot.id, `/events/${event.id}/consultation/${slot.id}`]))}
                 vendorsAvailable={vendorsAvailable}
                 vendorTypes={budgetVendorTypes}
                 slotVendors={Object.fromEntries(vendorSlots.map((slot) => [slot.id, candidatesBySlot(slot.id).filter((candidate) => candidate.status !== "dismissed").map((candidate) => ({ id: candidate.id, name: candidate.vendorName }))]))}
-                statusLabels={Object.fromEntries(Object.entries(VENDOR_STATUS_LABEL_KEYS).map(([status, key]) => [status, t(key)]))}
-                statusClasses={VENDOR_STATUS_CLASSES}
+                texts={budgetTexts}
+                labels={budgetLabels}
                 takenOver={checklist !== null}
               />
             ) : null}
@@ -1938,4 +1982,10 @@ export default async function EventDetailPage({
       </div>
     </main>
   );
+}
+
+// Lot 73e (page 21) : sur téléphone, un montant rond sans centimes (« 31 200 € »).
+function roundAmount(cents: number, locale: Locale): string {
+  if (cents % 100 !== 0) return formatAmount(cents, locale);
+  return new Intl.NumberFormat(locale === "en" ? "en-US" : "fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(cents / 100);
 }
