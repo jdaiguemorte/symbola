@@ -4,13 +4,15 @@
 // de la recherche instantanée.
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatCalendarDate, parisToday, type Locale } from "@symbola/i18n";
-import { appDatabase } from "@symbola/db/client";
 import { foldSearchText, searchWords } from "@symbola/db/search";
-import { globalSearch, isModuleEnabled } from "@/modules/hub/service";
+import { globalSearch } from "@/modules/hub/service";
+import { loadSettingsFlags } from "@/app/settings-flags";
 import { TUTORIALS, tutorialHref } from "@/lib/help/catalog";
 import { articleHref } from "@/lib/help/articles";
 import { searchHelpCenter } from "@/lib/help/help-center";
 import { SCREENS } from "./screens";
+import { searchSettingsFor } from "./settings-search";
+import { settingsHitHref } from "./settings-index";
 import { STATUS_LABEL_KEYS } from "@/app/events/event-status";
 import { dayDistance, dayPhrase } from "./search-day";
 import type { EventStatus } from "@/modules/events/service";
@@ -28,31 +30,38 @@ const QUOTE_STATUS_KEYS: Record<string, string> = {
 // Au plus trois articles de l'aide dans le groupe « Aide », après les tutoriels et les écrans.
 const HELP_ARTICLES_IN_SEARCH = 3;
 
-export type SearchGroupKey = "tasks" | "events" | "contacts" | "vendors" | "documents" | "help";
-export type SearchItem = { title: string; detail: string; href: string };
+// Lot 74k (HUB-12, § 6.10) : le groupe « Réglages », en dernier. Il ne prend la place de rien : les fiches, l'aide
+// et les écrans gardent leur ordre et leur nombre, et les actions de ⌘K passent avant lui (search-box.tsx) ; sur
+// une page des Paramètres, la boîte de recherche le met en tête (maquette 32).
+export type SearchGroupKey = "tasks" | "events" | "contacts" | "vendors" | "documents" | "help" | "settings";
+// `line` : pour un réglage, la ligne de l'écran qui répond (ou la phrase de la rubrique).
+export type SearchItem = { title: string; detail: string; href: string; line?: string };
 export type SearchGroup = { key: SearchGroupKey; label: string; items: SearchItem[] };
+// La réponse entière : les groupes, ce que la phrase a laissé (« Compris : … ») et, sans aucun résultat, les mots
+// voisins des réglages (« Essayez : … »).
+export type SearchAnswer = { groups: SearchGroup[]; understood: string[]; neighbors: string[] };
 
 // Lot 52 (EVT-06, D2) : scope, les évènements visibles de la personne (null : tous) ; un résultat
 // rattaché à un évènement hors de vue n'est pas montré.
 export async function runSearch(input: { organizationId: string; role: string; term: string; scope?: Set<string> | null }): Promise<SearchGroup[]> {
+  return (await runSearchAnswer(input)).groups;
+}
+
+export async function runSearchAnswer(input: { organizationId: string; role: string; term: string; scope?: Set<string> | null }): Promise<SearchAnswer> {
   const words = searchWords(input.term);
-  if (words.length === 0) return [];
+  if (words.length === 0) return { groups: [], understood: [], neighbors: [] };
   const t = await getTranslations("Search");
   const tHome = await getTranslations("Home");
   const tHelp = await getTranslations("Help");
   const tHelpCenter = await getTranslations("HelpCenter");
   const tEvents = await getTranslations("Events");
   const tQuotes = await getTranslations("Quotes");
+  const tMenu = await getTranslations("SettingsMenu");
   const locale = (await getLocale()) as Locale;
 
-  const db = appDatabase();
-  const [events, budget, quotes, vendors, appointments] = await Promise.all([
-    isModuleEnabled(db, input.organizationId, "events"),
-    isModuleEnabled(db, input.organizationId, "budget"),
-    isModuleEnabled(db, input.organizationId, "quotes"),
-    isModuleEnabled(db, input.organizationId, "vendors"),
-    isModuleEnabled(db, input.organizationId, "appointments"),
-  ]);
+  // Lot 74k : les modules et le rôle, lus comme pour le menu des Paramètres (mêmes rubriques visibles).
+  const flags = await loadSettingsFlags(input.organizationId, input.role);
+  const { events, budget, quotes, vendors, appointments } = flags;
   const modules = { events, budget, quotes, vendors, appointments };
   const raw = await globalSearch({ organizationId: input.organizationId, term: input.term, modules: { events: modules.events, quotes: modules.quotes, vendors: modules.vendors } });
   const visible = (eventId: string | null | undefined) => !input.scope || !eventId || input.scope.has(eventId);
@@ -172,5 +181,23 @@ export async function runSearch(input: { organizationId: string; role: string; t
   }
   groups.push({ key: "help", label: t("groupHelp"), items: help.slice(0, 8) });
 
-  return groups.filter((group) => group.items.length > 0);
+  // Lot 74k (HUB-12, C-74, M9) : les réglages, chacun avec son chemin (« Paramètres › Budget et prestataires »)
+  // et la ligne qui répond ; « titulaire » pour l'équipe sur ce que seule la titulaire change.
+  const settings = await searchSettingsFor(input.term, flags);
+  groups.push({
+    key: "settings",
+    label: t("groupSettings"),
+    items: settings.hits.map((hit) => {
+      const path = hit.placement.group ? t("settingsPath", { group: tMenu(`groups.${hit.placement.group}.label`) }) : t("yourDataPath");
+      return {
+        title: hit.entry.title,
+        detail: hit.placement.owner && !flags.isOwner ? `${path} · ${tMenu("ownerTag")}` : path,
+        line: hit.line?.text ?? hit.entry.hint,
+        href: settingsHitHref(hit),
+      };
+    }),
+  });
+
+  const shown = groups.filter((group) => group.items.length > 0);
+  return { groups: shown, understood: shown.length > 0 ? settings.understood : [], neighbors: shown.length === 0 ? settings.neighbors : [] };
 }

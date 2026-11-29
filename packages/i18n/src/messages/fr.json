@@ -4993,7 +4993,15 @@
     "dayPast": "il y a {days, plural, one {# jour} other {# jours}}",
     "openFullScreen": "Rechercher",
     "closeFullScreen": "Fermer la recherche",
-    "articleDetail": "Article de l'aide"
+    "articleDetail": "Article de l'aide",
+    "groupSettings": "Réglages",
+    "settingsPath": "Paramètres › {group}",
+    "yourDataPath": "Vos données",
+    "understood": "Compris : {words}",
+    "neighbors": "Essayez :",
+    "browseSettings": "Ou parcourez les rubriques des Paramètres :",
+    "allSettings": "Tous les paramètres",
+    "quoted": "« {word} »"
   },
   "AdminOnboarding": {
     "title": "Prise en main des organisations",
