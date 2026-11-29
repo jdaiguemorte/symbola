@@ -574,7 +574,7 @@
     },
     "eventsList": {
       "title": "Liste des évènements",
-      "body": "Tous vos prospects et évènements, avec où en est chacun : la date et le compte à rebours, le statut avec les mots des étapes, les tâches faites et les retards. « 2 le même jour » signale deux évènements à la même date. Cliquez sur un en-tête de colonne pour trier, une seconde fois pour inverser. Filtrez par période (À venir, Terminés, Archivés), statut, « Venu par », origine, année et, dans une agence, planner principal ; les filtres restent quand vous changez de vue ou revenez d'une fiche. « Liste », « Colonnes » ou « Calendrier », toujours au même endroit ; la charge des mois qui ont un évènement est sous le calendrier. « Nouvel évènement » crée une demande en cours ou un évènement signé ; « Reprendre et importer » et les réglages sont au menu « ⋯ ». Pour découvrir le module sans risque, lancez l'essai guidé ci-dessous. Un mariage repris porte « Repris », avec où en est sa reprise, jusqu'à ce qu'elle soit complétée.",
+      "body": "Tous vos prospects et évènements, avec où en est chacun : la date et le compte à rebours, le statut avec les mots des étapes, les tâches faites et les retards. « 2 le même jour » signale deux évènements à la même date. Cliquez sur un en-tête de colonne pour trier, une seconde fois pour inverser. Filtrez par période (À venir, Terminés, Archivés), statut, « Venu par », origine, année et, dans une agence, planner principal ; les filtres restent quand vous changez de vue ou revenez d'une fiche. « Liste », « Colonnes » ou « Calendrier », toujours au même endroit ; la charge des mois qui ont un évènement est sous le calendrier. « Nouvel évènement » crée une demande en cours ou un évènement signé ; « Reprendre et importer » et les réglages sont au menu « ⋯ ». Pour découvrir le module sans risque, ouvrez le mariage d'exemple ci-dessous. Un mariage repris porte « Repris », avec où en est sa reprise, jusqu'à ce qu'elle soit complétée.",
       "onScreen": [
         "Tous vos prospects et mariages, avec leur date, leur statut, leurs tâches faites et leurs retards.",
         "Un clic sur un en-tête de colonne trie ; les filtres restent quand vous revenez d'une fiche.",
@@ -606,8 +606,8 @@
           "a": "Le filtre ne propose que les années où vous avez des évènements, plus l'année en cours et la suivante."
         },
         {
-          "q": "L'essai guidé laisse-t-il des traces ?",
-          "a": "Non : le mariage fictif est marqué « essai », exclu des statistiques et des exports, et supprimé à la fin de l'essai."
+          "q": "Le mariage d'exemple laisse-t-il des traces ?",
+          "a": "Non : le mariage d'exemple est marqué « Exemple », exclu des statistiques, des exports et des recherches RGPD ; il se supprime d'un clic, ou seul au bout de 30 jours."
         }
       ]
     },
@@ -849,7 +849,7 @@
       "body": "Les trois chiffres de l'année (signé, facturé, encaissé), puis les échéances non payées de vos devis, triées par date avec un total par mois. Marquez une échéance payée depuis son devis. Une échéance dépassée est signalée « En retard » et remonte dans « Aujourd'hui ».",
       "faq": [
         {
-          "q": "Les essais guidés comptent-ils ?",
+          "q": "Les mariages d'exemple comptent-ils ?",
           "a": "Non, leurs échéances n'apparaissent jamais ici."
         }
       ]
@@ -995,7 +995,7 @@
     },
     "adminActivity": {
       "title": "Activité des organisations",
-      "body": "Des statistiques d'usage : comptes, comptes connectés sur 30 jours, dernière connexion, nombre d'évènements, de devis et de factures créés chaque mois, et le dernier relevé du stockage (nombre de fichiers et volume). Jamais un nom, un montant, un nom de fichier ni un contenu ; les essais guidés ne comptent pas."
+      "body": "Des statistiques d'usage : comptes, comptes connectés sur 30 jours, dernière connexion, nombre d'évènements, de devis et de factures créés chaque mois, et le dernier relevé du stockage (nombre de fichiers et volume). Jamais un nom, un montant, un nom de fichier ni un contenu ; les mariages d'exemple ne comptent pas."
     },
     "adminClosures": {
       "title": "Espaces fermés",
@@ -1363,7 +1363,7 @@
     },
     "storage": {
       "title": "Stockage",
-      "body": "Le premier de chaque mois, Symbola relève les fichiers de votre entreprise, par nature : originaux légaux (factures et avoirs émis), documents signés (devis et contrats signés, dossiers de preuve), dépôts (documents des évènements, pièces jointes, devis des prestataires, fichiers du carnet) et images (logo, images déposées). Chaque relevé donne le nombre de fichiers et leur volume ; il est gardé d'un mois sur l'autre. Les exports, temporaires, et les essais guidés ne comptent pas. Réservé à la titulaire du compte."
+      "body": "Le premier de chaque mois, Symbola relève les fichiers de votre entreprise, par nature : originaux légaux (factures et avoirs émis), documents signés (devis et contrats signés, dossiers de preuve), dépôts (documents des évènements, pièces jointes, devis des prestataires, fichiers du carnet) et images (logo, images déposées). Chaque relevé donne le nombre de fichiers et leur volume ; il est gardé d'un mois sur l'autre. Les exports, temporaires, et les mariages d'exemple ne comptent pas. Réservé à la titulaire du compte."
     },
     "emailTemplates": {
       "title": "Modèles d'e-mails",
@@ -2123,11 +2123,11 @@
     "activityTaskDone": "{actor} a coché « {task} ».",
     "activityTaskUndone": "{actor} a décoché « {task} ».",
     "activityFormerClient": "Un marié",
-    "trialTitle": "Essai guidé",
-    "trialIntro": "Découvrez le module sur un mariage fictif déjà préparé (budget, rétroplanning, programme du jour J) : changez son statut, retenez un prestataire, cochez des tâches, exportez le programme. Rien ne touche vos vrais évènements, et tout est supprimé à la fin de l'essai (ou au bout de 24 h).",
-    "trialStart": "Démarrer l'essai",
-    "trialResume": "Reprendre l'essai en cours",
-    "trialEnded": "Essai terminé : ses données fictives ont été supprimées.",
+    "trialTitle": "Mariage d'exemple",
+    "trialIntro": "Découvrez le module sur un mariage fictif déjà préparé (budget, rétroplanning, programme du jour J) : changez son statut, retenez un prestataire, cochez des tâches, exportez le programme. Rien ne touche vos vrais évènements ; l'exemple se supprime d'un clic, ou seul au bout de 30 jours.",
+    "trialStart": "Ouvrir un mariage d'exemple",
+    "trialResume": "Revoir le mariage d'exemple",
+    "trialEnded": "Mariage d'exemple supprimé, avec toutes ses données fictives.",
     "demoTag": "Exemple",
     "demoNoSend": "Depuis un exemple, rien ne part vers personne : les relances et les envois se font sur un vrai évènement.",
     "trialBannerTitle": "Exemple — données fictives",
@@ -2142,11 +2142,11 @@
     "exampleRemove": "Supprimer l'exemple",
     "exampleKeep": "Le garder pour l'instant",
     "exampleRemoved": "L'exemple et ses données fictives ont été supprimés.",
-    "trialNoInvite": "Pendant l'essai, aucun lien n'est envoyé : les liens ne se créent que sur un vrai évènement.",
+    "trialNoInvite": "Sur le mariage d'exemple, aucun lien n'est envoyé : les liens ne se créent que sur un vrai évènement.",
     "demoWatermark": "Document fictif",
     "budgetLink": "Budget",
     "confirmAsPlanned": "En faire le budget estimé",
-    "trialStepQuote": "Composez un devis fictif, faites-le signer par le marié fictif sur la page de signature d'essai, puis émettez ses factures (série DEMO, en filigrane).",
+    "trialStepQuote": "Composez un devis fictif, faites-le signer par les mariés fictifs sur la page de signature fictive, puis émettez ses factures (série DEMO, en filigrane).",
     "trialStartQuote": "Essayer un devis fictif",
     "loadStarterLists": "Charger les sources et motifs de perte courants",
     "starterListsLoaded": "{sources, plural, =0 {Aucune source ajoutée} one {# source ajoutée} other {# sources ajoutées}}, {reasons, plural, =0 {aucun motif ajouté} one {# motif ajouté} other {# motifs ajoutés}}.",
@@ -2477,7 +2477,7 @@
     "programNotifyNoVersion": "Aucune version n'est diffusée : diffusez d'abord le programme.",
     "programNotifyAlready": "Cette version est déjà partie par e-mail.",
     "programNotifyNoRecipients": "Personne à prévenir par e-mail : aucun lien actif de client avec la rubrique Programme, ni de prestataire.",
-    "programNotifyTrial": "Pendant l'essai, aucun e-mail ne part.",
+    "programNotifyTrial": "Sur le mariage d'exemple, aucun e-mail ne part.",
     "programNotifyFailed": "Les e-mails n'ont pas pu partir : la messagerie ne répond pas. Réessayez plus tard.",
     "tabGuests": "Invités",
     "keyMomentsTitle": "Temps forts",
@@ -4850,7 +4850,7 @@
   },
   "AdminActivity": {
     "title": "Activité des organisations",
-    "intro": "Statistiques d'usage, sans aucune donnée des clients : des nombres seulement, essais guidés exclus, sur les 6 derniers mois.",
+    "intro": "Statistiques d'usage, sans aucune donnée des clients : des nombres seulement, mariages d'exemple exclus, sur les 6 derniers mois.",
     "empty": "Aucune organisation.",
     "summaryOf": "Résumé de {organization}",
     "teamAccounts": "{count, plural, =0 {Aucun compte d'équipe} one {# compte d'équipe} other {# comptes d'équipe}}",
@@ -9011,7 +9011,7 @@
     "historyTitle": "Relevés des mois précédents",
     "historyTable": "Relevés par mois",
     "month": "Mois",
-    "notCounted": "Ne comptent pas : les exports (complet et RGPD), effacés après leur téléchargement, et les fichiers des essais guidés.",
+    "notCounted": "Ne comptent pas : les exports (complet et RGPD), effacés après leur téléchargement, et les fichiers des mariages d'exemple.",
     "zeroVolume": "0 Ko"
   },
   "Emails": {
@@ -10143,79 +10143,131 @@
     "empty": "(vide)"
   },
   "EmptyStates": {
-    "moreHelp": "Lire l'aide",
+    "moreHelp": "Lire l'aide de cet écran",
     "events": {
       "title": "Aucun évènement pour l'instant",
-      "help": "Un évènement commence en prospect : ses clients, sa date si elle est connue, son type. Son rétroplanning et son budget se préparent d'eux-mêmes, selon le type.",
-      "example": "Par exemple : le mariage de Léa et Maxime, le 12 juin 2027, au Domaine des Tilleuls.",
-      "action": "Créer un évènement"
+      "help": "Chacun avec sa date, son statut et ses tâches faites : la liste vous dit d'un coup d'œil lequel avance et lequel attend.",
+      "example": "Par exemple : le mariage de Léa et Maxime, le 12 juin 2027, au Manoir des Aulnes.",
+      "action": "Nouvel évènement",
+      "heading": "Vos mariages et vos évènements arriveront ici",
+      "otherQuestion": "Vous suivez déjà vos mariages dans un autre logiciel ou un tableur ?",
+      "otherLink": "Reprendre ses fichiers",
+      "filtered": {
+        "title": "0 évènement sur {total} avec ces filtres",
+        "body": "Aucun évènement ne répond à tous les filtres posés ; effacez-les pour revoir toute la liste."
+      },
+      "done": {
+        "title": "Aucun évènement à venir",
+        "body": "{count, plural, one {Votre évènement est terminé} other {Vos # évènements sont terminés}} ; le prochain commencera par une demande.",
+        "action": "Voir les terminés"
+      }
     },
     "tasks": {
       "title": "Aucune tâche pour l'instant",
       "help": "Les tâches naissent avec le rétroplanning d'un évènement, ou s'ajoutent depuis sa fiche. Chacune a son échéance, comptée depuis la date de l'évènement.",
       "example": "Par exemple : « Envoyer les faire-part », six semaines avant le jour J.",
-      "action": "Voir les évènements"
+      "action": "Voir les évènements",
+      "heading": "Les tâches de vos mariages arriveront ici"
     },
     "contacts": {
       "title": "Aucun contact pour l'instant",
-      "help": "Un contact n'existe qu'une fois dans l'organisation : clients des évènements, foyers, entreprises. Ajoutez-le ici, ou importez votre fichier de contacts.",
+      "help": "Un contact n'existe qu'une fois dans votre espace : les clients de vos évènements, leurs foyers, les entreprises. Il revient avec son historique pour un second évènement.",
       "example": "Par exemple : Léa Martin, ou la Maison Haddad.",
-      "action": "Ajouter un contact"
+      "action": "Ajouter un contact",
+      "heading": "Vos clients et leurs proches arriveront ici",
+      "otherQuestion": "Vos contacts sont déjà dans un tableur ?",
+      "otherLink": "Reprendre vos contacts (tableur)",
+      "filtered": {
+        "title": "0 contact sur {total} pour « {search} »",
+        "body": "Aucun nom, adresse ou téléphone ne contient ce que vous cherchez ; effacez la recherche pour revoir tous les contacts.",
+        "action": "Effacer la recherche"
+      }
     },
     "vendors": {
       "title": "Aucun prestataire dans le carnet",
       "help": "Le carnet garde vos prestataires de confiance : coordonnées, tarifs, notes. Vous les proposez ensuite sur chaque évènement, poste par poste.",
       "example": "Par exemple : le traiteur Maison Haddad, à Lille.",
-      "action": "Ajouter un prestataire"
+      "action": "Ajouter un prestataire",
+      "heading": "Votre carnet arrivera ici"
     },
     "quotes": {
       "title": "Aucun devis pour l'instant",
-      "help": "Un devis part d'un évènement : ouvrez sa fiche, onglet Devis, et partez d'un modèle ou du catalogue. Il reste un brouillon tant que vous ne l'envoyez pas.",
+      "help": "Un devis part de votre catalogue et d'un évènement ; signé, il donne la facture d'acompte, puis celle du solde.",
       "example": "Par exemple : « Coordination du jour J », un forfait.",
-      "action": "Voir les évènements"
+      "action": "Nouveau devis",
+      "heading": "Vos devis, puis vos factures, arriveront ici",
+      "missing": "Avant le premier devis, votre fiche entreprise. Il y manque {items} ; un devis ne part pas sans eux.",
+      "missingItem": {
+        "organizationName": "le nom de votre entreprise",
+        "address": "votre adresse",
+        "siret": "votre SIRET",
+        "vatRegime": "votre réponse sur la TVA"
+      },
+      "completeProfile": "Compléter votre fiche entreprise",
+      "quoteNow": "Un devis peut se préparer tout de suite ; il partira une fois la fiche complète.",
+      "openExample": "Ouvrir un devis d'exemple",
+      "filtered": {
+        "title": "0 devis sur {total} avec ce statut",
+        "body": "Aucun de vos devis n'a ce statut aujourd'hui.",
+        "action": "Voir tous les devis"
+      }
     },
     "documents": {
       "title": "Aucun document pour cet évènement",
       "help": "Plan de table, plans d'accès, plan B : déposez-les ici, rangez-les dans des dossiers, partagez-les avec les clients ou les prestataires.",
       "example": "Par exemple : le plan de table, en PDF.",
-      "action": "Déposer un document"
+      "action": "Déposer un document",
+      "heading": "Les documents de cet évènement arriveront ici"
     },
     "taskTemplates": {
       "title": "Aucun modèle de rétroplanning",
       "help": "Un modèle de rétroplanning crée d'un geste les tâches d'un évènement, chacune à un nombre de jours de la date.",
       "example": "Par exemple : « Mariage », de J-365 à J+7.",
-      "action": "Créer un modèle"
+      "action": "Créer un modèle",
+      "heading": "Vos rétroplannings types arriveront ici"
     },
     "programTemplates": {
       "title": "Aucun modèle de programme",
       "help": "Un modèle de programme pose d'un geste les séquences du jour J d'un évènement ; vous les ajustez ensuite.",
       "example": "Par exemple : « Mariage laïque », de la cérémonie à la soirée.",
-      "action": "Créer un modèle"
+      "action": "Créer un modèle",
+      "heading": "Vos programmes types arriveront ici"
     },
     "quoteTemplates": {
       "title": "Aucun modèle de devis",
       "help": "Un modèle de devis garde vos lignes, sections et échéances habituelles : un nouveau devis part de lui.",
       "example": "Par exemple : « Coordination complète », trois sections.",
-      "action": "Créer un modèle"
+      "action": "Créer un modèle",
+      "heading": "Vos devis types arriveront ici"
     },
     "messageTemplates": {
       "title": "Aucun modèle de message",
       "help": "Vos messages types aux clients, remplis depuis la fiche de l'évènement : vous relisez, puis votre messagerie les envoie.",
       "example": "Par exemple : « Proposer un rendez-vous ».",
-      "action": "Ajouter les modèles de départ"
+      "action": "Ajouter les modèles de départ",
+      "heading": "Vos messages types arriveront ici"
     },
     "payments": {
       "title": "Aucune échéance à encaisser",
       "help": "Les échéances naissent avec l'échéancier d'un devis signé : acompte, solde, ou paiements en plusieurs fois. Les retards passent en tête, les autres se regroupent par mois.",
       "example": "Par exemple : l'acompte de 30 % du devis de Léa et Maxime, dû à la signature.",
-      "action": "Voir les devis"
+      "action": "Voir les devis",
+      "heading": "Les paiements de vos clients arriveront ici",
+      "otherQuestion": "Un encaissement naît d'une facture, elle-même née d'un devis signé."
     },
     "trash": {
       "title": "La corbeille est vide",
       "help": "Ce que vous supprimez reste ici 30 jours, prêt à revenir tel qu'il était.",
       "example": "Par exemple : un évènement supprimé par erreur, avec tout son contenu.",
-      "action": "Revenir à l'accueil"
-    }
+      "action": "Revenir à l'accueil",
+      "heading": "Ce que vous supprimerez attendra ici"
+    },
+    "seeFirst": "Envie de voir avant ?",
+    "clearFilters": "Effacer les filtres",
+    "openExample": "Ouvrir un mariage d'exemple",
+    "reopenExample": "Revoir le mariage d'exemple",
+    "menuLabel": "Autres actions : {screen}",
+    "menuSettings": "Réglages"
   },
   "FreeText": {
     "notice": "Ne notez ici ni donnée de santé, ni opinion, ni religion : ce champ peut être lu par votre équipe et exporté."
@@ -13388,7 +13440,7 @@
     "storageUnlimited": "{used} utilisés, sans quota",
     "storageGauge": "Stockage utilisé",
     "storageNotMeasured": "Le stockage n'a pas encore été mesuré.",
-    "storageMeasuredAt": "Mesuré le {date}. Les essais guidés ne comptent pas.",
+    "storageMeasuredAt": "Mesuré le {date}. Les mariages d'exemple ne comptent pas.",
     "storageByModule": "Détail par module",
     "storageModule": "Module",
     "storageVolume": "Volume",

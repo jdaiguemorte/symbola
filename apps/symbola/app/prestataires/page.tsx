@@ -54,6 +54,7 @@ import { FamilyIcon } from "./family-icon";
 import { documentStateView, shortDayMonth, unclassifiedNotice } from "./book-row";
 import { latestBookImport } from "./book-import";
 import { BookBoard, SelectToggle, type BookRowData, type BookRowLabels } from "./book-board";
+import { ScreenMenu } from "@/app/ui/screen-menu";
 import { BookHeaderMenu, FiltersPanel } from "./book-controls";
 import { VendorCreateDialog } from "./vendor-create-dialog";
 import { vendorCreateLabels } from "./vendor-create-labels";
@@ -262,11 +263,26 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
                 {view === "liste" && results.length > 0 ? <SelectToggle /> : null}
               </>
             )}
-            {/* Lot 73d (critère 1) : la fenêtre unique de création, ouverte sur le carnet. */}
-            <Link className={`button-link${notice ? "" : " button-link-primary"}`} href={`/prestataires${queryString(query, { nouveau: "1" })}`} scroll={false} data-tour="vendor-new">
-              {t("newVendor")}
-            </Link>
-            <BookHeaderMenu importHref="/import?type=vendors#import-form" csvHref={exportHref("csv")} pdfHref={exportHref("pdf")} settingsHref={settingsPanelHref("/prestataires/parametres", "vendors")} />
+            {/* Lot 74c (UX-08 ; C-69, P-05) : carnet vide, le seul bouton plein est celui de l'état vide ; « Nouveau
+                prestataire », la reprise et les réglages passent au menu « ⋯ » commun ; pas d'export d'un carnet vide. */}
+            {bookIsEmpty ? (
+              <ScreenMenu
+                label={t("headerMenu")}
+                items={[
+                  { label: t("newVendor"), href: `/prestataires${queryString(query, { nouveau: "1" })}`, keepScroll: true },
+                  { label: t("importAndTakeOver"), href: "/import?type=vendors#import-form" },
+                ]}
+                sections={[{ title: t("headerMenuSettings"), items: [{ label: t("settingsLink"), href: settingsPanelHref("/prestataires/parametres", "vendors"), keepScroll: true }] }]}
+              />
+            ) : (
+              <>
+                {/* Lot 73d (critère 1) : la fenêtre unique de création, ouverte sur le carnet. */}
+                <Link className={`button-link${notice ? "" : " button-link-primary"}`} href={`/prestataires${queryString(query, { nouveau: "1" })}`} scroll={false} data-tour="vendor-new">
+                  {t("newVendor")}
+                </Link>
+                <BookHeaderMenu importHref="/import?type=vendors#import-form" csvHref={exportHref("csv")} pdfHref={exportHref("pdf")} settingsHref={settingsPanelHref("/prestataires/parametres", "vendors")} />
+              </>
+            )}
           </>
         }
       />
@@ -281,11 +297,14 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
             <Link href="/prestataires?nouveau=1" scroll={false} className="button-link button-link-primary">
               {t("newVendor")}
             </Link>
-            <Link href="/reprise?ligne=vendor_book" className="button-link">
+          </div>
+          {/* Lot 74c (gabarit) : l'autre voie, la reprise, en ligne à part ; puis l'aide de l'écran. */}
+          <p className="empty-state-other">
+            <Link href="/reprise?ligne=vendor_book">
               <span className="vendor-empty-long">{t("emptyScreen.takeOver")}</span>
               <span className="vendor-empty-short">{t("emptyScreen.takeOverShort")}</span>
             </Link>
-          </div>
+          </p>
           <p className="meta">
             {t("emptyScreen.fromBudget")} <Link href="/aide/ecrans/vendorBook">{t("emptyScreen.help")}</Link>
           </p>

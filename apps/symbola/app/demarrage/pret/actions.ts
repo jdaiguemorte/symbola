@@ -18,7 +18,9 @@ async function team() {
   return { organizationId: auth.user.organizationId, userId: auth.user.id };
 }
 
-export async function exploreExampleAction(): Promise<void> {
+// Lot 74c (HUB-10 ; C-10, B13) : le seul mariage d'exemple, ouvert depuis « Votre espace est prêt », l'aide,
+// les écrans vides (« Évènements », « Devis et factures » : `to=devis` ouvre son onglet Devis).
+export async function exploreExampleAction(formData?: FormData): Promise<void> {
   const access = await team();
   if (!access) redirect("/");
   const example = await startExampleEvent({
@@ -26,5 +28,5 @@ export async function exploreExampleAction(): Promise<void> {
     userId: access.userId,
     locale: (await getLocale()) === "en" ? "en" : "fr",
   });
-  redirect(`/events/${example.eventId}`);
+  redirect(`/events/${example.eventId}${formData?.get("to") === "devis" ? "?onglet=devis" : ""}`);
 }

@@ -3,7 +3,6 @@
 // charge si elle le souhaite (ONB-01 : « partir d'un modèle de départ,
 // partir de zéro, ou importer un fichier ») ; rien n'est créé d'office.
 import { z } from "zod";
-import demoEventFile from "./demo-event.json";
 import exampleEventFile from "./example-event.json";
 import demoQuoteFile from "./demo-quote.json";
 import importSynonymsFile from "./import-synonyms.json";
@@ -454,8 +453,8 @@ const demoEventSchema = z.object({
   venueCity: translatedLabelSchema,
 });
 
-const demoEvent = demoEventSchema.parse(demoEventFile);
-// Lot 33b (HUB-10, PAR-01 ; D10) : le mariage de référence de « Explorer avec un exemple ».
+// Lot 33b (HUB-10, PAR-01 ; D10) : le mariage de référence de « Ouvrir un mariage d'exemple ». Lot 74c (HUB-10,
+// B13) : le seul évènement fictif de départ ; demo-event.json (l'essai guidé) y est fondu.
 const exampleEvent = demoEventSchema.parse(exampleEventFile);
 
 export type StarterDemoEvent = {
@@ -475,12 +474,6 @@ function localizedDemoEvent(event: z.infer<typeof demoEventSchema>, locale: Star
     venueName: event.venueName[locale],
     venueCity: event.venueCity[locale],
   };
-}
-
-// AIDE-02 : couple et lieu fictifs de l'essai guidé du module événements,
-// dans la langue demandée.
-export function starterDemoEvent(locale: StarterLocale): StarterDemoEvent {
-  return localizedDemoEvent(demoEvent, locale);
 }
 
 // Lot 33b (HUB-10, D10) : couple et lieu fictifs de l'exemple du démarrage, étiquetés « exemple ».

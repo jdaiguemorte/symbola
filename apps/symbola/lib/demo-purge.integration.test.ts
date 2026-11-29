@@ -34,6 +34,8 @@ import { appendAudit } from "@symbola/db/audit";
 import { auditEntries } from "@symbola/db/schema/core";
 
 const HOUR = 60 * 60 * 1000;
+// Lot 74c (HUB-10, B13) : un seul évènement fictif, le mariage d'exemple, purgé au bout de 30 jours.
+const DAY = 24 * HOUR;
 const plannerId = randomUUID();
 const TINY_PDF = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n", "latin1");
 
@@ -155,13 +157,13 @@ describe("AIDE-02 — Fin de l'essai guidé, tous modules confondus", () => {
     expect((await listBudgetLines(organizationId, eventId)).lines).toHaveLength(1);
   });
 
-  it("un essai abandonné depuis plus de 24 h disparaît avec son budget, pas un essai récent", async () => {
+  it("un exemple abandonné depuis plus de 30 jours disparaît avec son budget ; ni la veille, ni un exemple récent", async () => {
     const organizationId = await createOrganizationId();
     const now = new Date();
-    const old = await trialWithBudget(organizationId, new Date(now.getTime() - 25 * HOUR));
+    const old = await trialWithBudget(organizationId, new Date(now.getTime() - 30 * DAY - HOUR));
 
     const otherOrganizationId = await createOrganizationId();
-    const recent = await trialWithBudget(otherOrganizationId, now);
+    const recent = await trialWithBudget(otherOrganizationId, new Date(now.getTime() - 29 * DAY));
 
     await purgeOrganizationsDemoData([organizationId, otherOrganizationId], now);
 
@@ -176,7 +178,7 @@ describe("AIDE-02 — Fin de l'essai guidé, tous modules confondus", () => {
 
 describe("AIDE-02 — Purge planifiée des essais abandonnés", () => {
   // Parcourt toutes les organisations de la base de test (nombreuses en local).
-  it("supprime les essais de plus de 24 h dans chaque organisation, garde les plus récents", { timeout: 60_000 }, async () => {
+  it("supprime les exemples de plus de 30 jours dans chaque organisation, garde les plus récents", { timeout: 60_000 }, async () => {
     const first = await createOrganizationId();
     const second = await createOrganizationId();
     const now = new Date();
@@ -184,7 +186,7 @@ describe("AIDE-02 — Purge planifiée des essais abandonnés", () => {
       organizationId: first,
       userId: randomUUID(),
       locale: "fr",
-      now: new Date(now.getTime() - 25 * HOUR),
+      now: new Date(now.getTime() - 30 * DAY - HOUR),
     });
     const recent = await startEventsTrial({ organizationId: second, userId: randomUUID(), locale: "fr", now });
 
