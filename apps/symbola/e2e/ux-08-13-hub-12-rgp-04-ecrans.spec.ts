@@ -71,7 +71,7 @@ test("UX-15 — un écran qui tarde laisse place à son squelette, puis à l'éc
     await new Promise((resolve) => setTimeout(resolve, 1_500));
     await route.continue();
   });
-  await page.getByRole("region", { name: "Aucun évènement pour l'instant" }).getByRole("link", { name: "Créer un évènement" }).click();
+  await page.getByRole("region", { name: "Vos mariages et vos évènements arriveront ici" }).getByRole("link", { name: "Nouvel évènement" }).click();
   const skeleton = page.locator("main[aria-busy='true']");
   await expect(skeleton).toBeVisible();
   await expect(skeleton.getByRole("status")).toHaveText("Chargement de la page…");

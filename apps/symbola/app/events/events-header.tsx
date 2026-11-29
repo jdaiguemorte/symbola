@@ -51,6 +51,8 @@ export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(
       <PageHeader
         title={t("title")}
         actions={
+          // La classe du menu de la liste : sur téléphone, l'en-tête n'y garde que lui (lot-72f-liste.css).
+          <span className="events-header-menu">
           <ScreenMenu
             label={tEmpty("menuLabel", { screen: t("title") })}
             items={[
@@ -59,6 +61,7 @@ export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(
             ]}
             sections={[{ title: tEmpty("menuSettings"), items: [{ label: t("settingsLink"), href: settingsPanelHref("/events/parametres", "events"), keepScroll: true }] }]}
           />
+          </span>
         }
       />
     );

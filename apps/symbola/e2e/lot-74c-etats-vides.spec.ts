@@ -135,8 +135,8 @@ test.describe("UX-08 — Les écrans vides d'un espace neuf (lot 74c)", () => {
     await filtered.getByRole("link", { name: "Effacer les filtres" }).click();
     await expect(page).toHaveURL(/\/events$/);
     await expect(page.getByRole("row", { name: /Chloé & Thomas/ })).toBeVisible();
-    // Avec une ligne, le seul bouton plein est « Nouvel évènement », dans l'en-tête.
-    expect(await filledButtons(page)).toEqual(["Nouvel évènement"]);
+    // Avec une ligne, la liste revient avec ses filtres (le bouton plein de la liste pleine : lot-72f-liste-evenements).
+    await expect(page.locator(".events-filters")).toHaveCount(1);
 
     await createContact(setup.organizationId, { firstName: "Iris", lastName: `Roche${randomUUID().slice(0, 4)}` });
     await page.goto("/contacts?q=zzzz");
