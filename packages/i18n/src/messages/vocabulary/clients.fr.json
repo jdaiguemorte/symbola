@@ -69,7 +69,6 @@
     "client2LastName": "Nom du second contact (facultatif)",
     "missingFirstName": "Le prénom du premier contact est obligatoire.",
     "responsibleClients": "Clients",
-    "programExportCouple": "Télécharger le PDF « clients »",
     "programPdfCouple": "Version clients",
     "noActivity": "Aucune activité des clients pour l'instant.",
     "activityFormerClient": "Un client",
@@ -150,5 +149,10 @@
     },
     "dateLocked": "Le contrat est signé : changer la date, c'est reporter l'évènement.",
     "wantedBudgetHint": "Ce que les clients ont dit vouloir dépenser ; l'enveloppe du budget se règle dans l'onglet Budget."
+  },
+  "ProgramTab": {
+    "pdfCouple": "Version des clients",
+    "pdfCoupleHint": "Sans note interne ni moment caché des clients",
+    "menuPdfHint": "Version des clients, ou version de l'équipe avec les notes internes"
   }
 }
