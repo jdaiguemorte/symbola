@@ -85,7 +85,7 @@ export type EmailLocale = (typeof EMAIL_LOCALES)[number];
 // « digest » (les lignes du récapitulatif) et « alert » (la phrase d'une alerte).
 // Lot 66b (JRJ-01) : « program » (les lignes du programme du jour, ou celles du poste du prestataire),
 // « day_contacts » (les contacts du jour) et « open_items » (ce qui reste ouvert, pour la planner).
-export const EMAIL_VARIABLES = ["first_name", "organization", "event", "event_date", "clients", "link", "valid_until", "tasks", "quote_number", "version", "place", "appointment", "appointment_date", "slot", "deadline", "link_available", "link_unavailable", "amount", "due_date", "reference", "iban", "bic", "penalties", "brochure", "booking_link", "questionnaire", "valid_from", "device", "date_time", "change", "client_term", "digest", "alert", "topic", "program", "day_contacts", "open_items"] as const;
+export const EMAIL_VARIABLES = ["first_name", "organization", "event", "event_date", "clients", "link", "valid_until", "tasks", "quote_number", "version", "place", "appointment", "appointment_date", "slot", "deadline", "link_available", "link_unavailable", "amount", "due_date", "reference", "iban", "bic", "penalties", "brochure", "booking_link", "questionnaire", "valid_from", "device", "date_time", "change", "client_term", "digest", "alert", "topic", "program", "day_contacts", "open_items", "vendor"] as const;
 export type EmailVariable = (typeof EMAIL_VARIABLES)[number];
 export type EmailValues = Partial<Record<EmailVariable, string>>;
 
@@ -114,6 +114,11 @@ export type RecipientsReview = { count: number; recipients: EmailRecipient[]; di
 // Lot 45 (CRM-05) : « brochure » (remplie à l'envoi : son lien n'existe qu'une fois le message envoyé ou
 // préparé) et « booking_link » (la page de réservation, ou des créneaux à compléter dans le texte).
 export const MESSAGE_VARIABLES = ["first_name", "clients", "event", "event_date", "place", "organization", "brochure", "booking_link"] as const satisfies readonly EmailVariable[];
+// Lot 73f (PRE-02, HUB-21 ; P10) : les deux modèles de relance d'un prestataire, retrouvés par leur clé de
+// départ même renommés, et leurs variables (le prestataire et son poste n'existent que pour eux).
+export const VENDOR_REMINDER_STARTER_KEYS = ["vendor_contract_reminder", "vendor_quote_reminder"] as const;
+export type VendorReminderStarterKey = (typeof VENDOR_REMINDER_STARTER_KEYS)[number];
+export const VENDOR_REMINDER_VARIABLES = ["first_name", "vendor", "slot", "clients", "event_date", "organization"] as const satisfies readonly EmailVariable[];
 // Les variables qu'un message garde telles quelles jusqu'à l'envoi.
 export const MESSAGE_SEND_TIME_VARIABLES = ["brochure"] as const satisfies readonly EmailVariable[];
 
@@ -125,6 +130,8 @@ export type MessageTemplateSummary = {
   // Numéro de la version en cours.
   version: number;
   updatedAt: string;
+  // Lot 73f (P10) : la clé du modèle de départ dont il vient (relances d'un prestataire), sinon null.
+  starterKey: string | null;
 };
 
 export type MessageTemplateVersionView = EmailTemplateText & { version: number; createdAt: string };

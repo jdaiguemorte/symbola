@@ -60,6 +60,7 @@ export {
   RecipientsNotConfirmedError,
   reviewRecipients,
   messageTemplateVariables,
+  isVendorReminderStarterKey,
   renderMessageTemplate,
   validateEmailTemplate,
   variableToken,
@@ -81,6 +82,10 @@ export {
   renderMessageForTemplate,
   restoreMessageTemplateVersion,
   saveMessageTemplate,
+  // Lot 73f (PRE-02 ; P10) : les modèles de relance d'un prestataire.
+  ensureVendorReminderTemplates,
+  messageTemplateByStarterKey,
+  resetMessageTemplateToStarter,
 } from "./message-templates";
 // Lot 38b (HUB-29 ; D11, D12 ; ADR 0072) : adresses secrètes des flux de calendrier.
 export { issueCalendarFeed, listCalendarFeeds, resolveCalendarFeed, revokeCalendarFeed, type CalendarFeedAccess, type CalendarFeedView } from "./calendar-feeds";

@@ -1371,7 +1371,7 @@
     },
     "messageTemplates": {
       "title": "Message templates",
-      "body": "Your standard messages to clients (reply to a first enquiry, meeting suggestion…), for all events or for one type. On the record, “Write to the client” offers the event type's templates, fills in their variables from the record, shows the preview and recipients, then opens your mailbox: you review and send yourself. Each change makes a version: earlier ones can be read and restored."
+      "body": "Your standard messages to clients (reply to a first enquiry, meeting suggestion…), for all events or for one type. On the record, “Write to the client” offers the event type's templates, fills in their variables from the record, shows the preview and recipients, then opens your mailbox: you review and send yourself. Each change makes a version: earlier ones can be read and restored. “Contract follow-up” and “Quote follow-up” are used by a vendor's “Follow up…” window: they use '{{vendor}}' and '{{slot}}', keep their role even when renamed, and “Back to the starter text” restores their original text; if deleted, the window uses the starter text."
     },
     "calendar": {
       "title": "My calendar",
@@ -8494,13 +8494,6 @@
       "taskReopened": "Task back to do: {label}",
       "action": "Undo"
     },
-    "remind": {
-      "subject": "Contract to sign — {names}",
-      "body": "Hello,\n\nWe are waiting for your signed contract for “{slot}” ({names}{date}). Could you send it back to us?\n\nThank you,\n{organization}",
-      "dateSuffix": ", on {date}",
-      "quoteSubject": "Your quote — {names}",
-      "quoteBody": "Hello,\n\nWe are waiting for your quote for “{slot}” ({names}{date}). Could you send it to us?\n\nThank you,\n{organization}"
-    },
     "cockpit": {
       "postponed": "Task postponed to {date}."
     },
@@ -10005,6 +9998,16 @@
     "errorSubjectTooLong": "The subject is longer than {max} characters.",
     "errorBodyTooLong": "The text is longer than {max} characters.",
     "unavailable": "Message templates are used on an event's record: they need the Events module."
+  },
+  "ReminderTemplates": {
+    "note": "This template is used by a vendor's \"Follow up…\" window: Symbola fills it in from the vendor's and the wedding's records; you send it yourself.",
+    "reset": "Back to the starter text",
+    "resetDone": "Starter text restored: it becomes the current version.",
+    "variables": {
+      "first_name": "The contact on the vendor's record",
+      "vendor": "The name of the vendor you're following up",
+      "slot": "The budget item: \"Caterer\", \"Florist\"…"
+    }
   },
   "WriteToClient": {
     "title": "Write to the client",
@@ -15572,6 +15575,7 @@
     "noContact": "The record has no contact, phone or email: complete it in the vendor book.",
     "callLabel": "Call",
     "messageLabel": "Message, ready to copy",
+    "missingValues": "To fill in before you send it: {variables}.",
     "copy": "Copy the message",
     "copied": "Message copied",
     "copyFailed": "Copying didn't work: select the message text.",

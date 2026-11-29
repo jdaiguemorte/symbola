@@ -4,6 +4,8 @@
 // Lot 74j (D7, G8 ; règle des modèles du lot 63) : au patron du 74h. Un modèle par ligne, ouvert dans sa
 // page ; la liste reçoit les modèles de chaque sorte sans rien supposer de leur nombre (le lot 73f y
 // ajoutera les relances d'un contrat et d'un devis) ; un seul bouton plein.
+// Lot 73f (PRE-02, HUB-21 ; P10, critère 1) : « Relance d'un contrat » et « Relance d'un devis » sont là dès la
+// première visite, dans la langue de l'écran ; elles se modifient comme les autres modèles.
 import Link from "next/link";
 import { EmptyState } from "@/app/ui/empty-state";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -13,7 +15,7 @@ import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { requirePlanner } from "@/lib/guards";
 import { ensureEventTypes } from "@/lib/events/event-types";
 import { isEventsModuleEnabled } from "@/app/events/module-access";
-import { EMAIL_BODY_MAX, EMAIL_SUBJECT_MAX, listMessageTemplates, MESSAGE_TEMPLATE_NAME_MAX, messageTemplateVariables } from "@/modules/hub/service";
+import { EMAIL_BODY_MAX, EMAIL_SUBJECT_MAX, ensureVendorReminderTemplates, listMessageTemplates, MESSAGE_TEMPLATE_NAME_MAX, messageTemplateVariables } from "@/modules/hub/service";
 import { addStarterMessageTemplatesAction } from "./actions";
 import { MessageTemplateForm } from "./message-template-form";
 
@@ -34,6 +36,7 @@ export default async function MessageTemplatesPage({ searchParams }: { searchPar
     );
   }
 
+  await ensureVendorReminderTemplates(organizationId, locale);
   const [templates, eventTypes] = await Promise.all([listMessageTemplates(organizationId), ensureEventTypes(organizationId, locale)]);
   const typeLabel = new Map(eventTypes.map((type) => [type.id, type.label]));
   const added = (await searchParams).ajoutes;
