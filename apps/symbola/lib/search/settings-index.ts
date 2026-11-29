@@ -244,9 +244,12 @@ function has(target: Field, candidate: string, direct: boolean): boolean {
   return false;
 }
 
-function conceptIn(target: Field, concept: Concept, weight: number): number {
+// Les mots voisins ne comptent que dans le nom de la rubrique et les mots de la planner : dans une phrase ou
+// une ligne d'écran, « retirer un accès » ne répond pas à « corbeille » (voisin de « retirer »).
+function conceptIn(target: Field, concept: Concept, weight: number, neighbors = true): number {
   let best = 0;
   for (const word of concept.words) {
+    if (!word.direct && !neighbors) continue;
     const score = weight * (word.direct ? 1 : NEIGHBOR_FACTOR);
     if (score > best && has(target, word.text, word.direct)) best = score;
   }
@@ -277,11 +280,14 @@ export function searchSettings(query: string, index: readonly IndexedSettingsEnt
     let covered = true;
     const lineHits = new Array<number>(lines.length).fill(0);
     for (const concept of concepts) {
-      const lineScores = lines.map((line) => conceptIn(line.field, concept, WEIGHT.line));
-      lineScores.forEach((score, position) => {
-        if (score > 0) lineHits[position]! += 1;
-      });
-      const best = Math.max(conceptIn(indexed.title, concept, WEIGHT.title), conceptIn(indexed.synonyms, concept, WEIGHT.synonyms), conceptIn(indexed.hint, concept, WEIGHT.hint), ...lineScores, 0);
+      const inTitle = conceptIn(indexed.title, concept, WEIGHT.title);
+      const lineScores = lines.map((line) => conceptIn(line.field, concept, WEIGHT.line, false));
+      // La ligne qui répond dit ce que le nom de la rubrique ne dit pas.
+      if (inTitle === 0)
+        lineScores.forEach((score, position) => {
+          if (score > 0) lineHits[position]! += 1;
+        });
+      const best = Math.max(inTitle, conceptIn(indexed.synonyms, concept, WEIGHT.synonyms), conceptIn(indexed.hint, concept, WEIGHT.hint, false), ...lineScores, 0);
       // Mode strict (HUB-12) : chaque idée de la phrase doit être dite par la rubrique.
       if (best === 0) {
         covered = false;
@@ -295,7 +301,8 @@ export function searchSettings(query: string, index: readonly IndexedSettingsEnt
     const titleWords = indexed.titleWords.filter((word) => !stop.has(word));
     const titleCovered = titleWords.filter((word) => concepts.some((concept) => concept.words.some((candidate) => !candidate.text.includes(" ") && sameWord(candidate.text, word)))).length;
     const score = total + (titleWords.length > 0 ? (4 * titleCovered) / titleWords.length : 0);
-    // La ligne qui répond : celle qui dit le plus d'idées de la phrase.
+    // La ligne qui répond : celle qui dit le plus d'idées de la phrase que le nom ne dit pas ; aucune, la
+    // rubrique s'ouvre en haut et sa phrase se lit sous son chemin.
     let line: SettingsLine | null = null;
     let lineBest = 0;
     lineHits.forEach((count, position) => {

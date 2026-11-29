@@ -218,7 +218,7 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
         onBlur={closeUnlessInside}
         onKeyDown={onKeyDown}
         role="combobox"
-        aria-expanded={expanded}
+        aria-expanded={expanded && !notice && shownGroups.length > 0}
         aria-controls={`${listId}-list`}
         aria-autocomplete="list"
         aria-activedescendant={expanded && active >= 0 && flat.length > 0 ? `${listId}-option-${active}` : undefined}

@@ -88,6 +88,8 @@ describe("HUB-12 — La recherche des réglages (lot 74k, PC-07)", () => {
     // Deux rubriques répondent à « message » (demande 12) : la plus probable d'abord, l'autre ensuite.
     expect(keys("message").slice(0, 2)).toEqual(["messageTemplates", "emailTemplates"]);
     expect(keys("logo").slice(0, 2).sort()).toEqual(["companyMentions", "quoteDocuments"]);
+    // Un mot voisin ne répond pas par une phrase en passant : « corbeille » n'est pas « retirer un accès ».
+    expect(keys("corbeille")).toEqual(["trash"]);
   });
 
   it("le nom d'un réglage, un synonyme, un mot du contenu de l'écran", () => {
@@ -129,6 +131,13 @@ describe("HUB-12 — La recherche des réglages (lot 74k, PC-07)", () => {
     // Une ligne qui a sa page : un e-mail automatique.
     const [mail] = search("rappel du rendez-vous").hits;
     expect(settingsHitHref(mail!)).toMatch(/^\/parametres\/emails\/appointment_/);
+    // La ligne dit ce que le nom ne dit pas : « alerte » pour « Prestataires : assurances et pièces ».
+    const [alert] = search("alerte d'assurance").hits;
+    expect(alert!.line?.text).toBe("Alerte avant la fin de validité");
+    expect(settingsHitHref(alert!)).toBe("/prestataires/parametres/pieces#alert-days-title");
+    expect(search("assurance").hits[0]!.line).toBeNull();
+    const [activity] = search("activité de l'entreprise").hits;
+    expect(settingsHitHref(activity!)).toBe("/parametres/entreprise#reglage-activite");
     // Sans ligne trouvée : la rubrique.
     expect(settingsHitHref(search("corbeille").hits[0]!)).toBe("/parametres/corbeille");
   });

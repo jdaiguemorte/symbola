@@ -57,6 +57,7 @@ export async function runSearchAnswer(input: { organizationId: string; role: str
   const tEvents = await getTranslations("Events");
   const tQuotes = await getTranslations("Quotes");
   const tMenu = await getTranslations("SettingsMenu");
+  const tSettingsSearch = await getTranslations("SettingsSearch");
   const locale = (await getLocale()) as Locale;
 
   // Lot 74k : les modules et le rôle, lus comme pour le menu des Paramètres (mêmes rubriques visibles).
@@ -191,7 +192,7 @@ export async function runSearchAnswer(input: { organizationId: string; role: str
       const path = hit.placement.group ? t("settingsPath", { group: tMenu(`groups.${hit.placement.group}.label`) }) : t("yourDataPath");
       return {
         title: hit.entry.title,
-        detail: hit.placement.owner && !flags.isOwner ? `${path} · ${tMenu("ownerTag")}` : path,
+        detail: hit.placement.owner && !flags.isOwner ? `${path} · ${tSettingsSearch("ownerTag")}` : path,
         line: hit.line?.text ?? hit.entry.hint,
         href: settingsHitHref(hit),
       };

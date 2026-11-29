@@ -59,8 +59,8 @@ test.describe("HUB-12 — La recherche des réglages (lot 74k)", () => {
     const setup = await atelier();
     await signIn(page, setup.email);
     await page.goto("/");
-    await type(page, "assurance");
-    await expect(page.getByText("Compris : « assurance »")).toBeVisible();
+    await type(page, "alerte d'assurance");
+    await expect(page.getByText("Compris : « alerte », « assurance »")).toBeVisible();
     const settings = page.getByRole("group", { name: "Réglages", exact: true });
     const first = settings.getByRole("option").first();
     await expect(first).toContainText("Prestataires : assurances et pièces");
@@ -100,7 +100,8 @@ test.describe("HUB-12 — La recherche des réglages (lot 74k)", () => {
     await expect(page.locator("#tva-debits")).toHaveClass(/setting-found/);
     // Depuis l'écran ouvert, une autre ligne du même écran : l'écran la montre aussi.
     await type(page, "activité de l'entreprise");
-    await expect(page.getByRole("option").first()).toContainText("Fiche de l'entreprise");
+    // Attendre la réponse à la nouvelle phrase (la liste de la précédente reste affichée jusque-là).
+    await expect(page.getByRole("option").first()).toContainText("Activité");
     await box(page).press("Enter");
     await expect(page).toHaveURL(/\/parametres\/entreprise#reglage-activite$/);
     await expect(page.locator("#reglage-activite")).toBeFocused();
