@@ -1197,7 +1197,7 @@
     },
     "search": {
       "title": "Search",
-      "body": "The top bar searches your whole organisation: events and clients, quotes and invoices, tasks and help pages. Type a name, a quote number or a word like « VAT ». The ⌘K shortcut (Ctrl K on PC) puts the cursor in it from any screen. On a phone, the magnifier in the top bar opens search full screen; “Close search” or Escape closes it."
+      "body": "The top bar searches your whole organisation: events and clients, quotes and invoices, tasks and help pages. Type a name, a quote number or a word like « VAT ». It also finds settings, in your own words (“copy of my data”, “insurance”): each setting says where it sits in Settings and opens at the line that answers. The ⌘K shortcut (Ctrl K on PC) puts the cursor in it from any screen. On a phone, the magnifier in the top bar opens search full screen; “Close search” or Escape closes it."
     },
     "tutorials": {
       "title": "Tutorials",
@@ -4993,7 +4993,15 @@
     "dayPast": "{days, plural, one {# day} other {# days}} ago",
     "openFullScreen": "Search",
     "closeFullScreen": "Close search",
-    "articleDetail": "Help article"
+    "articleDetail": "Help article",
+    "groupSettings": "Settings",
+    "settingsPath": "Settings › {group}",
+    "yourDataPath": "Your data",
+    "understood": "Understood: {words}",
+    "neighbors": "Try:",
+    "browseSettings": "Or browse the sections of Settings:",
+    "allSettings": "All settings",
+    "quoted": "“{word}”"
   },
   "AdminOnboarding": {
     "title": "Organisations getting started",

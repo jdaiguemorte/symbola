@@ -5,7 +5,7 @@ import { visibleEventScope } from "@/lib/event-visibility";
 import { z } from "zod";
 import { getPlannerAuthContext } from "@/lib/auth-context";
 import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
-import { runSearch } from "@/lib/search/run-search";
+import { runSearchAnswer } from "@/lib/search/run-search";
 
 const querySchema = z.string().trim().min(2).max(100);
 
@@ -16,7 +16,8 @@ export async function GET(request: Request): Promise<Response> {
   const limited = await checkRateLimit("search", { account: auth.user.id, headers: request.headers });
   if (!limited.allowed) return rateLimitedResponse(limited);
   const parsed = querySchema.safeParse(new URL(request.url).searchParams.get("q") ?? "");
-  if (!parsed.success) return Response.json({ groups: [] }, { headers: { "Cache-Control": "private, no-store" } });
-  const groups = await runSearch({ organizationId: auth.user.organizationId, role: auth.user.role, scope: auth.user.role === "member" ? await visibleEventScope({ user: { id: auth.user.id, role: auth.user.role, organizationId: auth.user.organizationId } }) : null, term: parsed.data });
-  return Response.json({ groups }, { headers: { "Cache-Control": "private, no-store" } });
+  if (!parsed.success) return Response.json({ groups: [], understood: [], neighbors: [] }, { headers: { "Cache-Control": "private, no-store" } });
+  // Lot 74k : avec les groupes, ce que la phrase a laissé (« Compris : … ») et, sans résultat, les mots voisins.
+  const answer = await runSearchAnswer({ organizationId: auth.user.organizationId, role: auth.user.role, scope: auth.user.role === "member" ? await visibleEventScope({ user: { id: auth.user.id, role: auth.user.role, organizationId: auth.user.organizationId } }) : null, term: parsed.data });
+  return Response.json(answer, { headers: { "Cache-Control": "private, no-store" } });
 }

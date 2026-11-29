@@ -10,7 +10,9 @@
 //   coupé) ; `actions` (facultatif) : un bouton secondaire, ou le seul bouton plein de l'écran quand une
 //   action est l'objet de l'écran (« Inviter une personne »).
 // Le « ? » de la barre du haut donne l'aide de l'écran : l'en-tête n'en porte pas.
+// Lot 74k : l'en-tête pose aussi l'ouverture à la ligne trouvée par la recherche (setting-line-focus.tsx).
 import type { ReactNode } from "react";
+import { SettingLineFocus } from "./setting-line-focus";
 
 export function SettingsHeader({ title, hint, scope, notice, actions }: { title: string; hint: string; scope: string; notice?: ReactNode; actions?: ReactNode }) {
   return (
@@ -22,6 +24,7 @@ export function SettingsHeader({ title, hint, scope, notice, actions }: { title:
       </div>
       {actions ? <div className="settings-header-actions">{actions}</div> : null}
       {notice ? <div className="settings-header-notice">{notice}</div> : null}
+      <SettingLineFocus />
     </header>
   );
 }

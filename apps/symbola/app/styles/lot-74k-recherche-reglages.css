@@ -1,0 +1,19 @@
+/* Lot 74k (HUB-12, § 6.10 de la spécification du lot 74 ; maquette 32) — la recherche des réglages : la ligne
+   qui répond sous le chemin d'un réglage, « Compris : … », les mots voisins quand rien ne répond, et la ligne
+   trouvée mise en évidence quelques secondes à l'ouverture de l'écran. Jetons de DESIGN.md seulement. */
+@layer components {
+  .search-box-option .search-box-line {
+    @apply text-ink;
+  }
+  .search-box-understood,
+  .search-box-neighbors {
+    @apply mx-2 my-2 text-label text-ink-muted;
+  }
+  .search-box-neighbors .button-link {
+    @apply mr-2 min-h-11 px-1;
+  }
+  /* La ligne trouvée : un fond doux et un trait, retirés après quelques secondes (setting-line-focus.tsx). */
+  .setting-found {
+    @apply rounded-md bg-primary-soft outline-2 outline-offset-4 outline-primary transition-colors;
+  }
+}
