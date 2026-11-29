@@ -28,7 +28,7 @@ export function ChecklistTemplateForm() {
         <textarea name="items" rows={6} />
       </label>
       <div className="span-all form-foot">
-        <button type="submit" disabled={pending}>
+        <button type="submit" className="button-secondary" disabled={pending}>
           {t("add")}
         </button>
         {state.error ? <p role="alert">{t("invalid")}</p> : null}

@@ -68,8 +68,9 @@ export function AutoSettingForm({
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const prefix = useId();
-  // La valeur enregistrée de chaque champ (celle à rendre si le serveur refuse).
-  const savedValues = useRef(new Map<string, string>());
+  // La valeur enregistrée de chaque champ (celle à rendre si le serveur refuse). Lot 74i : par champ, pas par
+  // nom, pour les lignes répétées d'un même nom (les tâches de suivi des prestataires par lien).
+  const savedValues = useRef(new WeakMap<Field, string>());
   const [states, setStates] = useState<Record<string, FieldState>>({});
   const queue = useRef(Promise.resolve());
 
@@ -95,7 +96,7 @@ export function AutoSettingForm({
     const form = formRef.current;
     if (!form || !field.name || field.disabled) return;
     // La valeur d'avant : retenue au focus ; à défaut, celle du rendu serveur.
-    const before = savedValues.current.get(field.name) ?? initialOf(field);
+    const before = savedValues.current.get(field) ?? initialOf(field);
     const now = valueOf(field);
     if (now === before && !isToggle(field)) return;
     if (!field.checkValidity()) {
@@ -122,7 +123,7 @@ export function AutoSettingForm({
         mark(field, error);
         setState(key, { status: "idle", error });
       } else {
-        savedValues.current.set(field.name, now);
+        savedValues.current.set(field, now);
         setState(key, { status: "saved" });
       }
     });
@@ -144,7 +145,7 @@ export function AutoSettingForm({
         }}
         onFocus={(event) => {
           const field = event.target as unknown as Field;
-          if (field.name && !savedValues.current.has(field.name)) savedValues.current.set(field.name, valueOf(field));
+          if (field.name && !savedValues.current.has(field)) savedValues.current.set(field, valueOf(field));
         }}
         onChange={(event) => {
           const field = event.target as unknown as Field;

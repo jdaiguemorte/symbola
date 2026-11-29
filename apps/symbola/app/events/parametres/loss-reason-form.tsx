@@ -10,7 +10,7 @@ export function LossReasonForm() {
   const [state, formAction, pending] = useActionState(createLossReasonAction, initialState);
 
   return (
-    <form action={formAction}>
+    <form action={formAction} className="form-inline">
       <label>
         {t("newReasonLabel")}
         <input type="text" name="label" required />
@@ -19,7 +19,7 @@ export function LossReasonForm() {
         <input type="checkbox" name="isFreeText" />
         {t("reasonFreeText")}
       </label>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("addReason")}
       </button>
       {state.error ? <p role="alert">{state.error}</p> : null}
