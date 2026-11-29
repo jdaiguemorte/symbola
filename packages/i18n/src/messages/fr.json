@@ -1197,7 +1197,7 @@
     },
     "search": {
       "title": "Recherche",
-      "body": "La barre du haut cherche dans toute votre organisation : évènements et clients, devis et factures, tâches et fiches d'aide. Tapez un nom, un numéro de devis ou un mot comme « TVA ». Le raccourci ⌘K (Ctrl K sur PC) y place le curseur depuis n'importe quel écran. Sur téléphone, la loupe de la barre du haut ouvre la recherche en page entière ; « Fermer la recherche » ou Échap la referme."
+      "body": "La barre du haut cherche dans toute votre organisation : évènements et clients, devis et factures, tâches et fiches d'aide. Tapez un nom, un numéro de devis ou un mot comme « TVA ». Elle trouve aussi les réglages, avec vos mots (« copie de mes données », « assurance ») : chaque réglage dit où il se trouve dans les Paramètres et s'ouvre à la ligne qui répond. Le raccourci ⌘K (Ctrl K sur PC) y place le curseur depuis n'importe quel écran. Sur téléphone, la loupe de la barre du haut ouvre la recherche en page entière ; « Fermer la recherche » ou Échap la referme."
     },
     "tutorials": {
       "title": "Tutoriels",

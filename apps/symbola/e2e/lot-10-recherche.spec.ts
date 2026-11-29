@@ -65,7 +65,8 @@ test("AIDE-08 — rechercher un évènement par le nom du client, et une aide pa
   await page.getByRole("option", { name: /Tous les résultats pour « TVA »/ }).click();
   await expect(page).toHaveURL(/\/recherche\?q=TVA$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Résultats pour « TVA »");
-  await expect(page.getByRole("region", { name: /^Aide · \d+$/ })).toContainText("Mon organisation");
+  // Lot 74k : l'écran des réglages qui parle de la TVA est dans le groupe « Réglages », sous son nom d'aujourd'hui.
+  await expect(page.getByRole("region", { name: /^Réglages · \d+$/ })).toContainText("Fiche de l'entreprise");
   await expectNoAxeViolation(page);
 
   await page.goto("/recherche?q=xyzintrouvable");
