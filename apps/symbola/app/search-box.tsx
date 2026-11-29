@@ -8,7 +8,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { SearchGroup } from "@/lib/search/run-search";
+import type { SearchAnswer, SearchGroup } from "@/lib/search/run-search";
+import { isSettingsPath } from "./settings-paths";
 
 // Lot 39c (HUB-12 ; D12) — palette de commandes : ⌘K propose aussi des actions (créer, aller à…),
 // filtrées par les modules souscrits (le gabarit ne passe que celles-là).
@@ -20,6 +21,11 @@ import type { SearchGroup } from "@/lib/search/run-search";
 // de 44 px : elle ouvre la même recherche en page entière (le champ reçoit le focus) ; « Fermer la
 // recherche », ou Échap champ vide et liste fermée, la referme et rend le focus à la loupe. Ni « ⌘K » ni
 // texte coupé sur téléphone.
+// Lot 74k (HUB-12, § 6.10 ; maquette 32) — les réglages : leur groupe vient après les fiches, l'aide et les actions
+// (rien n'est déplacé), en tête sur une page des Paramètres ; un réglage dit son chemin et la ligne qui répond,
+// et s'ouvre à cette ligne ; une action de ⌘K qui mène au même écran passe avant lui et le remplace. « Compris : … »
+// dit les mots gardés de la phrase ; sans résultat, « Aucun résultat » reste, suivi des mots voisins et de « Tous
+// les paramètres ».
 export type PaletteAction = { label: string; href: string };
 
 function fold(text: string): string {
@@ -46,6 +52,9 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
   const searchParams = useSearchParams();
   const [term, setTerm] = useState(() => (pathname === "/recherche" ? (searchParams.get("q") ?? "") : ""));
   const [groups, setGroups] = useState<SearchGroup[]>([]);
+  const [understood, setUnderstood] = useState<string[]>([]);
+  const [neighbors, setNeighbors] = useState<string[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   // Lot 70f : la recherche en page entière du téléphone.
@@ -57,7 +66,12 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
   const [notice, setNotice] = useState<string | null>(null);
 
   const actionItems = term.trim().length >= 2 ? actions.filter((action) => matches(action.label, term.trim())).map((action) => ({ title: action.label, detail: tPalette("detail"), href: action.href })) : [];
-  const shownGroups: { key: string; label: string; items: { title: string; detail: string; href: string }[] }[] = [...groups, ...(actionItems.length > 0 ? [{ key: "actions", label: tPalette("group"), items: actionItems }] : [])];
+  const actionHrefs = new Set(actionItems.map((action) => action.href));
+  const settingsItems = (groups.find((group) => group.key === "settings")?.items ?? []).filter((item) => !actionHrefs.has(item.href.split("#")[0]!));
+  const settingsGroup = settingsItems.length > 0 ? [{ key: "settings", label: t("groupSettings"), items: settingsItems }] : [];
+  const actionGroup = actionItems.length > 0 ? [{ key: "actions", label: tPalette("group"), items: actionItems }] : [];
+  const others = groups.filter((group) => group.key !== "settings");
+  const shownGroups: { key: string; label: string; items: { title: string; detail: string; href: string; line?: string }[] }[] = isSettingsPath(pathname) ? [...settingsGroup, ...others, ...actionGroup] : [...others, ...actionGroup, ...settingsGroup];
   const trimmed = term.trim();
   const flat = [
     ...shownGroups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.key }))),
@@ -89,6 +103,8 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
     const query = term.trim();
     if (query.length < 2) {
       setGroups([]);
+      setUnderstood([]);
+      setNeighbors([]);
       return;
     }
     const controller = new AbortController();
@@ -101,9 +117,11 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
           return;
         }
         if (!response.ok) return;
-        const body = (await response.json()) as { groups: SearchGroup[] };
+        const body = (await response.json()) as Partial<SearchAnswer> & { groups: SearchGroup[] };
         setNotice(null);
         setGroups(body.groups);
+        setUnderstood(body.understood ?? []);
+        setNeighbors(body.neighbors ?? []);
         setActive(0);
         // La liste ne s'ouvre que si l'on est dans le champ (pas au chargement
         // de la page de résultats, qui reprend la recherche).
@@ -125,6 +143,21 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
   useEffect(() => {
     if (fullScreen) inputRef.current?.focus();
   }, [fullScreen]);
+
+  // Un réglage s'ouvre à sa ligne : sur l'écran déjà ouvert, l'adresse change sans recharger la page, et l'écran
+  // apprend ainsi qu'il doit montrer la ligne (setting-line-focus.tsx).
+  function go(href: string) {
+    setOpen(false);
+    router.push(href);
+    const [path, hash] = href.split("#");
+    if (hash && path === pathname) setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 50);
+  }
+
+  // La liste reste ouverte quand le focus passe sur un de ses liens (mots voisins, « Tous les paramètres »).
+  function closeUnlessInside(event: React.FocusEvent) {
+    if (event.relatedTarget instanceof Node && formRef.current?.contains(event.relatedTarget)) return;
+    setTimeout(() => setOpen(false), 150);
+  }
 
   function closeFullScreen() {
     setFullScreen(false);
@@ -148,8 +181,7 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
       setActive((index) => (index <= 0 ? flat.length - 1 : index - 1));
     } else if (event.key === "Enter" && active >= 0 && flat[active]) {
       event.preventDefault();
-      setOpen(false);
-      router.push(flat[active]!.href);
+      go(flat[active]!.href);
     }
   }
 
@@ -161,7 +193,7 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
     <button ref={openerRef} type="button" className="search-box-open" aria-label={t("openFullScreen")} aria-expanded={fullScreen} onClick={() => setFullScreen(true)}>
       <Search size={22} aria-hidden="true" strokeWidth={1.75} />
     </button>
-    <form action="/recherche" role="search" aria-label={t("globalLabel")} className="search-box" data-full-screen={fullScreen ? "true" : undefined} data-tour="global-search" onSubmit={() => setOpen(false)}>
+    <form ref={formRef} action="/recherche" role="search" aria-label={t("globalLabel")} className="search-box" data-full-screen={fullScreen ? "true" : undefined} data-tour="global-search" onSubmit={() => setOpen(false)}>
       {fullScreen ? (
         <button type="button" className="search-box-close" aria-label={t("closeFullScreen")} onClick={closeFullScreen}>
           <X size={22} aria-hidden="true" strokeWidth={1.75} />
@@ -183,10 +215,10 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
           setActive(0);
         }}
         onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onBlur={closeUnlessInside}
         onKeyDown={onKeyDown}
         role="combobox"
-        aria-expanded={expanded}
+        aria-expanded={expanded && !notice && shownGroups.length > 0}
         aria-controls={`${listId}-list`}
         aria-autocomplete="list"
         aria-activedescendant={expanded && active >= 0 && flat.length > 0 ? `${listId}-option-${active}` : undefined}
@@ -199,8 +231,47 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
           {notice ? (
             <p role="status">{notice}</p>
           ) : shownGroups.length === 0 ? (
-            <p role="status">{t("noResults", { term: term.trim() })}</p>
+            <>
+              <p role="status">{t("noResults", { term: term.trim() })}</p>
+              {neighbors.length > 0 ? (
+                <p className="search-box-neighbors">
+                  {t("neighbors")}{" "}
+                  {neighbors.map((word) => (
+                    <button
+                      key={word}
+                      type="button"
+                      className="button-link"
+                      onBlur={closeUnlessInside}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => {
+                        setTerm(word);
+                        inputRef.current?.focus();
+                      }}
+                    >
+                      {t("quoted", { word })}
+                    </button>
+                  ))}
+                </p>
+              ) : null}
+              <p className="search-box-neighbors">
+                {t("browseSettings")}{" "}
+                <a
+                  href="/parametres"
+                  onBlur={closeUnlessInside}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    go("/parametres");
+                  }}
+                >
+                  {t("allSettings")}
+                </a>
+              </p>
+            </>
           ) : (
+            <>
+            {understood.length > 0 ? (
+              <p className="search-box-understood">{t("understood", { words: understood.map((word) => t("quoted", { word })).join(", ") })}</p>
+            ) : null}
             <ul id={`${listId}-list`} role="listbox" aria-label={t("label")}>
               {shownGroups.map((group) => (
                 <li key={group.key} role="presentation">
@@ -220,12 +291,12 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
                           className="search-box-option"
                           onMouseDown={(event) => {
                             event.preventDefault();
-                            setOpen(false);
-                            router.push(item.href);
+                            go(item.href);
                           }}
                         >
                           <strong>{item.title}</strong>
                           <span>{item.detail}</span>
+                          {item.line ? <span className="search-box-line">{item.line}</span> : null}
                         </li>
                       );
                     })}
@@ -241,8 +312,7 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
                     className="search-box-option search-box-all"
                     onMouseDown={(event) => {
                       event.preventDefault();
-                      setOpen(false);
-                      router.push(flat[flat.length - 1]!.href);
+                      go(flat[flat.length - 1]!.href);
                     }}
                   >
                     <strong>{t("allResults", { term: trimmed })}</strong>
@@ -250,6 +320,7 @@ export function SearchBox({ actions = [] }: { actions?: PaletteAction[] }) {
                 </ul>
               </li>
             </ul>
+            </>
           )}
           <p className="search-box-hint">{t("hint")}</p>
         </div>
