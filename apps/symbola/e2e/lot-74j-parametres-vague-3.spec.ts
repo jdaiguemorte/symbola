@@ -14,7 +14,6 @@ import { organizationModules } from "@symbola/db/schema/hub";
 import { signedInAccount } from "../lib/test-fixtures/session";
 import { addStarterMessageTemplates, listMessageTemplates } from "../modules/hub/service";
 import { addStarterContractTemplates, createCatalogItem } from "../modules/quotes/service";
-import { addStarterAppointmentTypes } from "../modules/appointments/service";
 import { readyOrganization } from "./helpers";
 
 const SIZES = [
