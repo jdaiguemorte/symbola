@@ -215,7 +215,8 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
   };
   // Lot 74c : l'écran vide est celui de la liste ; le calendrier demandé reste le calendrier (il porte aussi les
   // rendez-vous).
-  const empty = counts.upcoming + counts.past === 0 && !calendarView;
+  // Un espace qui n'a que des évènements archivés n'est pas vide : « Archivés » reste à portée.
+  const empty = counts.upcoming + counts.past === 0 && !calendarView && withinScope(scope, await listEvents({ organizationId, archived: "only" }), (event) => event.id).length === 0;
   // Lot 74c (critère 2) : trois textes. Rien encore ; rien avec ces filtres (« 0 évènement sur N ») ; tout est
   // passé (aucun évènement à venir, des évènements terminés).
   const clearHref = period === "upcoming" ? "/events" : period === "past" ? "/events?tab=termines" : "/events?tab=archives";
