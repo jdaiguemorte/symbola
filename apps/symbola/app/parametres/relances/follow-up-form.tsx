@@ -1,34 +1,32 @@
 "use client";
 
 // Lot 13 (L13-HUB-15) — délais de relance du bloc « À traiter » de l'accueil.
-import { useActionState, useState } from "react";
+// Lot 74j (D7, G8 ; page 30) : deux réglages isolés, chacun enregistré à la sortie de son champ, « ✓ Enregistré »
+// à côté (AutoSettingForm) ; plus de bouton « Enregistrer les délais ». Une valeur hors de 1 à 365 jours
+// s'écrit sous le champ et n'est pas envoyée.
 import { useTranslations } from "next-intl";
-import { saveFollowUpDelaysAction, type FollowUpFormState } from "../actions";
+import { AutoSettingForm, SettingStatus } from "@/app/ui/auto-setting-form";
+import type { SavedLabels } from "@/app/ui/saved-indicator";
+import { saveFollowUpDelaysAction } from "../actions";
 
-export function FollowUpForm({ quoteDays, prospectDays }: { quoteDays: number; prospectDays: number }) {
+export function FollowUpForm({ quoteDays, prospectDays, saved, invalid }: { quoteDays: number; prospectDays: number; saved: SavedLabels; invalid: string }) {
   const t = useTranslations("Settings");
-  const initialState: FollowUpFormState = {};
-  const [state, formAction, pending] = useActionState(saveFollowUpDelaysAction, initialState);
-  const [quote, setQuote] = useState(String(quoteDays));
-  const [prospect, setProspect] = useState(String(prospectDays));
-
   return (
-    <form action={formAction} className="form-grid" aria-label={t("followUpDelaysTitle")}>
-      <label>
-        {t("quoteFollowUpDays")}
-        <input className="field-short" type="number" name="quoteFollowUpDays" min={1} max={365} value={quote} onChange={(event) => setQuote(event.target.value)} required />
-      </label>
-      <label>
-        {t("prospectFollowUpDays")}
-        <input className="field-short" type="number" name="prospectFollowUpDays" min={1} max={365} value={prospect} onChange={(event) => setProspect(event.target.value)} required />
-      </label>
-      <div className="span-all form-foot">
-        <button type="submit" className="button-secondary" disabled={pending}>
-          {t("saveFollowUpDelays")}
-        </button>
-        {state.error ? <p role="alert">{state.error}</p> : null}
-        {state.success ? <p role="status">{t("followUpDelaysSaved")}</p> : null}
+    <AutoSettingForm action={saveFollowUpDelaysAction} labels={saved} ariaLabel={t("followUpDelaysTitle")} invalid={{ quoteFollowUpDays: invalid, prospectFollowUpDays: invalid }} className="form-grid">
+      <div className="setting-line-control">
+        <label>
+          {t("quoteFollowUpDays")}
+          <input className="field-short" type="number" name="quoteFollowUpDays" inputMode="numeric" min={1} max={365} step={1} defaultValue={quoteDays} required />
+        </label>
+        <SettingStatus name="quoteFollowUpDays" />
       </div>
-    </form>
+      <div className="setting-line-control">
+        <label>
+          {t("prospectFollowUpDays")}
+          <input className="field-short" type="number" name="prospectFollowUpDays" inputMode="numeric" min={1} max={365} step={1} defaultValue={prospectDays} required />
+        </label>
+        <SettingStatus name="prospectFollowUpDays" />
+      </div>
+    </AutoSettingForm>
   );
 }

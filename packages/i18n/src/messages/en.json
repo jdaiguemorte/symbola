@@ -708,7 +708,7 @@
     },
     "quotesCatalog": {
       "title": "Services catalogue",
-      "body": "Your reusable services: label, unit, price excl. VAT, VAT rate and category. Add an item at the bottom of the page; it is offered in your quotes right away. Once archived, it is no longer offered but stays on the quotes that use it. State whether the item is a service or goods: the invoice derives the category of the transaction from it. “Edit” opens an item in its row; each change is saved when you leave the field, and “Undo the last change” takes it back.",
+      "body": "Your reusable services: label, unit, price excl. VAT, VAT rate and category. Add an item at the bottom of the page; it is offered in your quotes right away. Once archived, it is no longer offered but stays on the quotes that use it. State whether the item is a service or goods: the invoice derives the category of the transaction from it. “Edit” opens an item in its row; each change is saved when you leave the field, and “Undo the last change” takes it back. “Archive…” is in the row's “⋯” menu.",
       "faq": [
         {
           "q": "Does changing a price affect quotes already sent?",
@@ -718,7 +718,7 @@
     },
     "quotesSettings": {
       "title": "Quotes and invoices",
-      "body": "The default validity of your quotes, the numbering series prefixes (quotes, invoices, credit notes, earnest money receipts), your payment terms and the payment methods you accept. Payment terms have two texts: one for individuals and non-professionals, one for business clients, with the late payment penalty rate you choose. Numbers are assigned per year, without gaps. A method you turn off is no longer offered when you record a payment; payments already recorded keep theirs. For a business client, the payment term (within the legal limits) and the discount are printed on the quote and the invoice.",
+      "body": "The default validity of your quotes, the numbering series prefixes (quotes, invoices, credit notes, earnest money receipts), your payment terms and the payment methods you accept. Payment terms have two texts: one for individuals and non-professionals, one for business clients, with the late payment penalty rate you choose. Numbers are assigned per year, without gaps. A method you turn off is no longer offered when you record a payment; payments already recorded keep theirs. For a business client, the payment term (within the legal limits) and the discount are printed on the quote and the invoice. Deadlines, wording and number series are saved together with “Save settings” at the bottom of the screen; each payment method is saved as soon as it is ticked or unticked.",
       "faq": [
         {
           "q": "Can I keep my current numbering?",
@@ -955,7 +955,7 @@
     },
     "quotesDocuments": {
       "title": "Documents",
-      "body": "The look of your quotes, invoices and credit notes: logo, colour, font, texts and IBAN. The preview updates as you adjust. A document already issued keeps its look; your settings apply to the next ones.",
+      "body": "The look of your quotes, invoices and credit notes: logo, colour, font, texts and IBAN. The preview updates as you adjust. A document already issued keeps its look; your settings apply to the next ones. Settings are saved with “Save” at the bottom of the screen; the logo as soon as it is uploaded.",
       "faq": [
         {
           "q": "Why do headings look darker than my colour?",
@@ -989,7 +989,7 @@
     },
     "followUps": {
       "title": "Prospect follow-ups",
-      "body": "Past these delays, the home screen lists under « To handle » the quotes sent and still unsigned, and the prospects you have not heard from. Shorten them if you follow up quickly, lengthen them if your clients take their time."
+      "body": "Past these delays, the home screen lists under « To handle » the quotes sent and still unsigned, and the prospects you have not heard from. Shorten them if you follow up quickly, lengthen them if your clients take their time. Each delay is saved when you leave its field."
     },
     "vendorTypes": {
       "title": "Supplier families and types",
@@ -1249,7 +1249,7 @@
     },
     "appointmentSettings": {
       "title": "Types and booking page",
-      "body": "A type is created with its name and duration; everything else has a default value (video call, 24 hours' notice, bookable 60 days ahead, reminder 24 hours before). The page address is yours (/reserver/your-name); changing it stops the old one. The privacy notice is shown under the form, in your name."
+      "body": "A type is created with its name and duration; everything else has a default value (video call, 24 hours' notice, bookable 60 days ahead, reminder 24 hours before). The page address is yours (/reserver/your-name); changing it stops the old one. The privacy notice is shown under the form, in your name. The page's address, availability and notice are saved on their own, when you leave the field or tick the box."
     },
     "appointmentType": {
       "title": "Type settings",
@@ -1378,7 +1378,7 @@
     },
     "reminderSettings": {
       "title": "Quote and payment reminders",
-      "body": "When Symbola reminds your clients: a few days before a proposal expires, then after an unpaid instalment. Each reminder goes out once, stops as soon as the client reports their transfer, and can be suspended on the quote."
+      "body": "When Symbola reminds your clients: a few days before a proposal expires, then after an unpaid instalment. Each reminder goes out once, stops as soon as the client reports their transfer, and can be suspended on the quote. Each setting is saved when you leave its field."
     },
     "proposalPreview": {
       "title": "Proposal preview",
@@ -1520,7 +1520,7 @@
     },
     "senderAddress": {
       "title": "The sending address",
-      "body": "Your emails are sent from an address in your name on Symbola's sending domain; the display name is your company's and replies go to your contact address. The Owner can change the start of the address."
+      "body": "Your emails are sent from an address in your name on Symbola's sending domain; the display name is your company's and replies go to your contact address. The account holder changes the start of the address, with “Save the address” at the bottom of the screen."
     },
     "emailDeliveries": {
       "title": "The email log",
@@ -15120,6 +15120,33 @@
     },
     "notifications": {
       "thisPhone": "This phone"
+    },
+    "wave3": {
+      "headers": {
+        "catalog": "The services you add to a quote, with their price and VAT.",
+        "quoteSettings": "How your quotes and invoices are numbered, their deadlines, and the payment methods you accept.",
+        "quoteDocuments": "The colour, font, texts and bank details printed on your quotes and invoices, with their preview. Documents already issued do not change.",
+        "quoteTemplates": "The standard quotes used for each new quote. Changing them leaves existing quotes untouched.",
+        "contractTemplates": "The standard contracts and their clauses. Changing them leaves contracts already generated untouched.",
+        "contractTemplate": "The clauses of this standard contract. Changing them leaves contracts already generated untouched.",
+        "proposalTemplates": "The page sent with a quote: a text and photos, by event type.",
+        "messageTemplates": "The messages you prepare from a record, then send yourself.",
+        "messageTemplate": "This standard message. Each save keeps a version you can restore.",
+        "emailTemplates": "The emails Symbola sends on its own: access, signature, appointments, reminders.",
+        "emailTemplate": "The text of this email. The next ones go out with it; those already sent do not change.",
+        "emailBranding": "The signature and branding at the foot of the emails Symbola sends for you.",
+        "senderAddress": "The address your emails are sent from, and where your clients' replies arrive.",
+        "followUp": "When an enquiry or a quote without news is flagged to you, and the follow-ups sent to prospects.",
+        "paymentReminders": "The reminders sent to the client before a proposal ends and after an unpaid instalment.",
+        "appointmentTypes": "The appointments your clients book, and the page where they do it.",
+        "appointmentType": "The length, place, availability and questions of this appointment type.",
+        "appointmentAvailability": "Your appointment hours, closed days and linked calendars. Each team member has their own."
+      },
+      "rowMenu": "More actions for “{label}”",
+      "rename": "Rename…",
+      "renameDialog": "Rename “{name}”",
+      "invalidDays": "Between {min} and {max} days.",
+      "paymentMethodsHint": "Each method is saved as soon as you tick or untick it."
     },
     "list": {
       "rowMenu": "More actions for “{label}”",

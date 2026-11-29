@@ -36,7 +36,7 @@ export function ProposalPhotosForm({ templateId, count, version }: { templateId:
         <form action={action}>
           <label htmlFor={fieldId}>{t("photoField")}</label>
           <input id={fieldId} type="file" name="photo" accept="image/png,image/jpeg" required />
-          <button type="submit" disabled={pending}>
+          <button type="submit" className="button-secondary" disabled={pending}>
             {t("photoSubmit")}
           </button>
           {state.error ? <p role="alert">{state.error}</p> : null}

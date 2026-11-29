@@ -138,9 +138,9 @@ test("HUB-20 — Paramètres › Modèles d'e-mails : « Je les envoie de ma mes
   await expect(planner).toBeChecked();
   await expect(page.getByText("Préparé pour votre messagerie").first()).toBeVisible();
   await expectNoAxeViolation(page);
+  // Lot 74j (D7) : un réglage isolé, enregistré dès qu'il est coché, « ✓ Enregistré » à côté.
   await symbola.check();
-  await page.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Réglage enregistré." })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "✓ Enregistré" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("radio", { name: "Symbola les envoie pour moi" })).toBeChecked();
   await expect(page.getByText("Préparé pour votre messagerie")).toHaveCount(0);

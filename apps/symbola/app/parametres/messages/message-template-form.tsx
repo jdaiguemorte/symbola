@@ -16,7 +16,11 @@ export function MessageTemplateForm({
   variables,
   limits,
   locale,
+  secondary = false,
 }: {
+  // Lot 74j (D7, G8) : bouton secondaire sur la liste des modèles, dont le seul bouton plein est « Ajouter les
+  // modèles de départ » (un style fixe : il ne change pas quand la liste se remplit).
+  secondary?: boolean;
   // Absent : un modèle nouveau.
   template?: { id: string; name: string; eventTypeId: string | null; subject: string; body: string };
   eventTypes: { id: string; label: string }[];
@@ -72,7 +76,7 @@ export function MessageTemplateForm({
         </ul>
       </section>
       <div className="row-wrap">
-        <button type="submit" disabled={pending}>
+        <button type="submit" className={secondary ? "button-secondary" : undefined} disabled={pending}>
           {template ? t("save") : t("create")}
         </button>
       </div>

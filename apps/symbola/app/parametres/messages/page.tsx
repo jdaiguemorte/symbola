@@ -1,11 +1,15 @@
 // Lot 38b (HUB-21 ; D10 ; ADR 0072) — Paramètres › Modèles de messages : les messages types de la
 // planner, pour tous les évènements ou pour un type ; les deux modèles de départ s'ajoutent d'un
 // geste ; un nouveau modèle se crée ici. Demande le module Évènements (CLAUDE.md § 2.2).
+// Lot 74j (D7, G8 ; règle des modèles du lot 63) : au patron du 74h. Un modèle par ligne, ouvert dans sa
+// page ; la liste reçoit les modèles de chaque sorte sans rien supposer de leur nombre (le lot 73f y
+// ajoutera les relances d'un contrat et d'un devis) ; un seul bouton plein.
 import Link from "next/link";
 import { EmptyState } from "@/app/ui/empty-state";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { requirePlanner } from "@/lib/guards";
 import { ensureEventTypes } from "@/lib/events/event-types";
 import { isEventsModuleEnabled } from "@/app/events/module-access";
@@ -24,7 +28,7 @@ export default async function MessageTemplatesPage({ searchParams }: { searchPar
   if (!(await isEventsModuleEnabled(organizationId))) {
     return (
       <main>
-        <PageHeader title={tMenu("rubrics.messageTemplates.label")} />
+        <h1>{tMenu("rubrics.messageTemplates.label")}</h1>
         <p>{t("unavailable")}</p>
       </main>
     );
@@ -33,10 +37,11 @@ export default async function MessageTemplatesPage({ searchParams }: { searchPar
   const [templates, eventTypes] = await Promise.all([listMessageTemplates(organizationId), ensureEventTypes(organizationId, locale)]);
   const typeLabel = new Map(eventTypes.map((type) => [type.id, type.label]));
   const added = (await searchParams).ajoutes;
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
-      <PageHeader title={tMenu("rubrics.messageTemplates.label")} subtitle={t("subtitle")} />
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.messageTemplates.label")} hint={tPattern("wave3.headers.messageTemplates")} scope={scope} />
       <ScreenHelp title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
       {added !== undefined && /^\d+$/.test(added) ? <p role="status">{t("startersAdded", { count: Number(added) })}</p> : null}
       {/* Lot 39c (UX-08) : l'écran vide enseigne. */}
@@ -89,6 +94,7 @@ export default async function MessageTemplatesPage({ searchParams }: { searchPar
           variables={messageTemplateVariables(locale).map((variable) => ({ key: variable.key, token: variable.token, description: t(`variables.${variable.key}`) }))}
           limits={{ name: MESSAGE_TEMPLATE_NAME_MAX, subject: EMAIL_SUBJECT_MAX, body: EMAIL_BODY_MAX }}
           locale={locale}
+          secondary
         />
       </section>
     </main>

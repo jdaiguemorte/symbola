@@ -133,9 +133,10 @@ test("PRD-HUB-02 / HUB-08 — agenda des mariages, tâches cochées depuis « Au
 
   // L13-HUB-15 : les délais de relance restent réglables (Paramètres).
   await page.goto("/parametres/relances");
+  // Lot 74j (D7) : le délai s'enregistre seul, à la sortie du champ, « ✓ Enregistré » à côté.
   await page.getByLabel("Relancer un devis envoyé après (jours)").fill("5");
-  await page.getByRole("button", { name: "Enregistrer les délais" }).click();
-  await expect(page.getByText("✓ Délais enregistrés.")).toBeVisible();
+  await page.getByLabel("Relancer un devis envoyé après (jours)").press("Tab");
+  await expect(page.getByRole("form", { name: "Délais de relance" }).getByText("✓ Enregistré")).toBeVisible();
   await page.reload();
   await expect(page.getByLabel("Relancer un devis envoyé après (jours)")).toHaveValue("5");
   await expectNoAxeViolation(page);

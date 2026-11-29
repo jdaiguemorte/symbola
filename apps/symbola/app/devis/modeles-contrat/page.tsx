@@ -12,6 +12,8 @@ import { requirePlanner } from "@/lib/guards";
 import { ensureEventTypes } from "@/lib/events/event-types";
 import { isQuotesModuleEnabled } from "../module-access";
 import { addStarterContractTemplatesAction } from "./actions";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { CreateContractTemplateForm } from "./template-forms";
 
 export default async function ContractTemplatesPage() {
@@ -34,10 +36,13 @@ export default async function ContractTemplatesPage() {
 
   const [templates, eventTypes] = await Promise.all([listContractTemplates(organizationId), ensureEventTypes(organizationId, locale)]);
   const typeLabel = new Map(eventTypes.map((type) => [type.id, type.label]));
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : au patron du 74h ; un modèle s'ouvre dans sa page ;
+  // un seul bouton plein, « Ajouter le modèle de départ ».
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main className="quote-screen">
-      <h1>{tMenu("rubrics.contractTemplates.label")}</h1>
+    <main className="quote-screen stack">
+      <SettingsHeader title={tMenu("rubrics.contractTemplates.label")} hint={tPattern("wave3.headers.contractTemplates")} scope={scope} />
       <ScreenHelp title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
       <p role="note" className="adapt-warning">
         {contractTemplateWarning(locale)}
