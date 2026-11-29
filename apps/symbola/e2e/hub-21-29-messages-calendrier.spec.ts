@@ -171,7 +171,10 @@ test("HUB-29 — Mon calendrier : l'adresse montrée une fois, le flux lu par l'
 
   // Le programme de l'évènement, sans note interne.
   await page.goto(`/events/${setup.eventId}?onglet=programme`);
-  const program = page.getByRole("form", { name: "Ajouter le programme à mon agenda" });
+  // Lot 72g : « Ajouter à mon agenda », au menu « ⋯ » du programme, ouvre sa fenêtre.
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Ajouter à mon agenda/ }).click();
+  const program = page.getByRole("dialog", { name: "Ajouter à mon agenda" }).getByRole("form", { name: "Ajouter le programme à mon agenda" });
   await program.getByRole("button", { name: "Ajouter le programme à mon agenda" }).click();
   const programAddress = await program.getByLabel("Adresse de votre calendrier").inputValue();
   const programIcs = await (await page.request.get(new URL(programAddress).pathname)).text();

@@ -67,7 +67,10 @@ export type ProgramMenuProps = {
   pdfCoupleHref: string;
   pdfTeamHref: string;
   calendar: ReactNode | null;
-  template: ReactNode | null;
+  // Le modèle à appliquer ; proposé au menu seulement quand le programme est vide (`templateOffered`). La
+  // fenêtre reste montée : appliquée, elle garde son message.
+  template: ReactNode;
+  templateOffered: boolean;
   versions: ReactNode;
   settingsHref: string;
 };
@@ -107,7 +110,7 @@ function Window({ dialogRef, title, close, children }: { dialogRef: RefObject<HT
   );
 }
 
-export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, pdfTeamHref, calendar, template, versions, settingsHref }: ProgramMenuProps) {
+export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, pdfTeamHref, calendar, template, templateOffered, versions, settingsHref }: ProgramMenuProps) {
   const menu = usePopover();
   const button = useRef<HTMLButtonElement>(null);
   const refs = {
@@ -139,7 +142,7 @@ export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, p
           ) : null}
           <MenuChoice label={words.menuPdf} hint={words.menuPdfHint} onSelect={() => open("pdf")} autofocus={!importHref} />
           {calendar ? <MenuChoice label={words.menuCalendar} hint={words.menuCalendarHint} onSelect={() => open("calendar")} /> : null}
-          {template ? <MenuChoice label={words.menuTemplate} hint={words.menuTemplateHint} onSelect={() => open("template")} /> : null}
+          {templateOffered ? <MenuChoice label={words.menuTemplate} hint={words.menuTemplateHint} onSelect={() => open("template")} /> : null}
           {canShift ? <MenuChoice label={words.menuShift} hint={words.menuShiftHint} onSelect={() => open("shift")} /> : null}
           <MenuChoice label={words.menuVersions} hint={words.menuVersionsHint} onSelect={() => open("versions")} />
           <hr className="task-menu-separator" />
@@ -171,11 +174,9 @@ export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, p
           {calendar}
         </Window>
       ) : null}
-      {template ? (
-        <Window dialogRef={refs.template} title={words.menuTemplate} close={words.close}>
-          {template}
-        </Window>
-      ) : null}
+      <Window dialogRef={refs.template} title={words.menuTemplate} close={words.close}>
+        {template}
+      </Window>
       <Window dialogRef={refs.versions} title={words.menuVersions} close={words.close}>
         {versions}
       </Window>

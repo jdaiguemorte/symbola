@@ -52,54 +52,54 @@ test("CHR-06 — durées calculées, durée saisie, responsable proposé ; déca
 
   // Les durées et les heures de fin se calculent seules.
   // Lot 62c (UX-13) : une ligne par séquence ; « début fin durée » se lit dans ses trois premières cases.
-  const list = page.getByRole("table", { name: "Programme du jour J" });
-  const row = (label: string) => list.getByRole("row").filter({ has: page.locator("strong", { hasText: new RegExp(`^${label}$`) }) });
-  const times = async (label: string) => (await row(label).locator(".program-start, .program-end, .program-duration").allTextContents()).filter(Boolean).join(" ");
-  await expect.poll(() => times("Cérémonie laïque")).toBe("15:30 16:15 45 min");
+  const list = page.getByRole("table", { name: /^Jour J/ });
+  const row = (label: string) => list.getByRole("row").filter({ has: page.locator(".program-title", { hasText: new RegExp(`^${label}$`) }) });
+  const times = async (label: string) => (await row(label).locator(".program-hours, .program-duration").allTextContents()).filter(Boolean).join(" ");
+  await expect.poll(() => times("Cérémonie laïque")).toBe("15 h 30 – 16 h 15 45 min");
   await expect(row("Cérémonie laïque")).toContainText("Responsable : Camille");
-  await expect.poll(() => times("Cocktail")).toBe("17:00 19:00 2 h");
-  await expect.poll(() => times("Dîner")).toBe("19:00 22:00 3 h");
-  await expect.poll(() => times("Soirée dansante")).toBe("22:00");
+  await expect.poll(() => times("Cocktail")).toBe("17 h – 19 h 2 h");
+  await expect.poll(() => times("Dîner")).toBe("19 h – 22 h 3 h");
+  await expect.poll(() => times("Soirée dansante")).toBe("22 h");
 
   // À la saisie, la durée donne l'heure de fin ; le responsable se propose.
-  await page.getByRole("button", { name: "Ajouter une séquence" }).click();
-  const form = page.getByRole("group", { name: "Modifier la ligne Nouvelle séquence" });
-  await form.getByLabel("Début", { exact: true }).fill("12:00");
-  await form.getByLabel("Séquence", { exact: true }).fill("Déjeuner de l'équipe");
-  await form.getByLabel("Durée (min)").fill("45");
-  await expect(form.getByLabel("Fin", { exact: true })).toHaveValue("12:45");
+  await page.getByRole("button", { name: "Ajouter un moment", exact: true }).click();
+  const form = page.getByRole("group", { name: "Modifier la ligne Nouveau moment" });
+  await form.getByRole("textbox", { name: "Début", exact: true }).fill("12:00");
+  await form.getByLabel("Moment", { exact: true }).fill("Déjeuner de l'équipe");
+  await form.getByLabel("Durée", { exact: true }).fill("45");
+  await expect(form.getByLabel("Fin", { exact: true })).toHaveValue("12 h 45");
   await expect(page.locator("#program-responsible-options option")).toHaveCount(2);
   await form.getByLabel("Responsable (facultatif)").fill("Camille");
   await page.getByRole("button", { name: "Enregistrer le programme" }).click();
-  await expect(page.getByText("Programme enregistré : 1 ligne.")).toBeVisible();
-  await expect.poll(() => times("Déjeuner de l'équipe")).toBe("12:00 12:45 45 min");
+  await expect(page.getByText("Programme enregistré : 1 moment.")).toBeVisible();
+  await expect.poll(() => times("Déjeuner de l'équipe")).toBe("12 h – 12 h 45 45 min");
   await expect(row("Déjeuner de l'équipe")).toContainText("Responsable : Camille");
 
   // La cérémonie commence 20 min plus tard : la durée suit, puis la fiche propose de
   // décaler les trois séquences suivantes (pas le déjeuner, qui la précède).
   await page.getByRole("button", { name: "Modifier la ligne Cérémonie laïque" }).click();
   const edit = page.getByRole("group", { name: "Modifier la ligne Cérémonie laïque" });
-  await edit.getByLabel("Début", { exact: true }).fill("15:50");
-  await expect(edit.getByLabel("Fin", { exact: true })).toHaveValue("16:35");
+  await edit.getByRole("textbox", { name: "Début", exact: true }).fill("15:50");
+  await expect(edit.getByLabel("Fin", { exact: true })).toHaveValue("16 h 35");
   await page.getByRole("button", { name: "Enregistrer le programme" }).click();
-  const proposal = page.getByRole("button", { name: "Décaler aussi les 3 séquences suivantes de 20 min" });
+  const proposal = page.getByRole("button", { name: "Décaler aussi les 3 moments suivants de 20 min" });
   await expect(proposal).toBeVisible();
-  await expect.poll(() => times("Cérémonie laïque")).toBe("15:50 16:35 45 min");
+  await expect.poll(() => times("Cérémonie laïque")).toBe("15 h 50 – 16 h 35 45 min");
   await expectNoAxeViolation(page);
 
   await proposal.click();
-  await expect(page.getByRole("status").filter({ hasText: "Les 3 séquences suivantes sont décalées de 20 min." })).toBeVisible();
-  await expect.poll(() => times("Cocktail")).toBe("17:20 19:20 2 h");
-  await expect.poll(() => times("Soirée dansante")).toBe("22:20");
-  await expect.poll(() => times("Déjeuner de l'équipe")).toBe("12:00 12:45 45 min");
+  await expect(page.getByRole("status").filter({ hasText: "Les 3 moments suivants sont décalés de 20 min." })).toBeVisible();
+  await expect.poll(() => times("Cocktail")).toBe("17 h 20 – 19 h 20 2 h");
+  await expect.poll(() => times("Soirée dansante")).toBe("22 h 20");
+  await expect.poll(() => times("Déjeuner de l'équipe")).toBe("12 h – 12 h 45 45 min");
   expect(new URL(page.url()).searchParams.get("decalage")).toBeNull();
 
   // « Annuler » pendant dix secondes : les séquences reprennent leurs heures.
   await page.getByRole("button", { name: /^Annuler \(\d+ s\)$/ }).click();
   await expect(page.getByRole("status").filter({ hasText: "Décalage annulé" })).toBeVisible();
-  await expect.poll(() => times("Cocktail")).toBe("17:00 19:00 2 h");
-  await expect.poll(() => times("Soirée dansante")).toBe("22:00");
-  await expect.poll(() => times("Cérémonie laïque")).toBe("15:50 16:35 45 min");
+  await expect.poll(() => times("Cocktail")).toBe("17 h – 19 h 2 h");
+  await expect.poll(() => times("Soirée dansante")).toBe("22 h");
+  await expect.poll(() => times("Cérémonie laïque")).toBe("15 h 50 – 16 h 35 45 min");
   await expectNoAxeViolation(page);
 
   // Rechargée, la fiche ne repropose rien.
@@ -113,19 +113,19 @@ test("UX-07 — sans annulation, « Annuler » disparaît après dix secondes et
   await login(page, setup.email);
   await page.goto(`/events/${setup.eventId}`);
   await openEventTab(page, "Programme");
-  const list = page.getByRole("table", { name: "Programme du jour J" });
-  const row = (label: string) => list.getByRole("row").filter({ has: page.locator("strong", { hasText: new RegExp(`^${label}$`) }) });
-  const times = async (label: string) => (await row(label).locator(".program-start, .program-end, .program-duration").allTextContents()).filter(Boolean).join(" ");
+  const list = page.getByRole("table", { name: /^Jour J/ });
+  const row = (label: string) => list.getByRole("row").filter({ has: page.locator(".program-title", { hasText: new RegExp(`^${label}$`) }) });
+  const times = async (label: string) => (await row(label).locator(".program-hours, .program-duration").allTextContents()).filter(Boolean).join(" ");
 
   await page.getByRole("button", { name: "Modifier la ligne Cocktail" }).click();
   const edit = page.getByRole("group", { name: "Modifier la ligne Cocktail" });
-  await edit.getByLabel("Début", { exact: true }).fill("16:45");
+  await edit.getByRole("textbox", { name: "Début", exact: true }).fill("16:45");
   await page.getByRole("button", { name: "Enregistrer le programme" }).click();
-  await page.getByRole("button", { name: "Avancer aussi les 2 séquences suivantes de 15 min" }).click();
-  await expect.poll(() => times("Dîner")).toBe("18:45 21:45 3 h");
+  await page.getByRole("button", { name: "Avancer aussi les 2 moments suivants de 15 min" }).click();
+  await expect.poll(() => times("Dîner")).toBe("18 h 45 – 21 h 45 3 h");
   const undo = page.getByRole("button", { name: /^Annuler \(\d+ s\)$/ });
   await expect(undo).toBeVisible();
   await expect(undo).toHaveCount(0, { timeout: 15_000 });
-  await expect(page.getByRole("status").filter({ hasText: "Les 2 séquences suivantes sont avancées de 15 min." })).toBeVisible();
-  await expect.poll(() => times("Dîner")).toBe("18:45 21:45 3 h");
+  await expect(page.getByRole("status").filter({ hasText: "Les 2 moments suivants sont avancés de 15 min." })).toBeVisible();
+  await expect.poll(() => times("Dîner")).toBe("18 h 45 – 21 h 45 3 h");
 });

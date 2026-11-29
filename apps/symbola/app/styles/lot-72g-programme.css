@@ -3,9 +3,19 @@
    une journée par temps fort, finie par son « Ajouter un moment … » ; une ligne = heures, titre (la cible),
    lieu, qui, menu « ⋯ » ; la ligne ouverte en place ; « À vérifier : » en bandeau doux. Sur téléphone (sous
    768 px) : « Partager… » et le menu seuls en tête, les lignes sur deux étages, « Ajouter un moment » collé en
-   bas au-dessus de la barre du bas, la ligne ouverte en page entière avec « ← Programme ». Jetons de
+   bas de la liste, la ligne ouverte en page entière avec « ← Programme ». Jetons de
    DESIGN.md seulement (ADR 0057), aucun style en ligne (CSP). */
 @layer components {
+  /* Le champ d'heure de Symbola (app/ui/time-field.tsx) : le libellé et son champ, l'erreur dessous. */
+  .time-field {
+    @apply flex flex-col;
+  }
+  .field-row > .time-field {
+    @apply flex-[1_1_12rem];
+  }
+  .field-row > .time-field.field-fit {
+    @apply flex-none;
+  }
   .program-card {
     @apply flex flex-col gap-6;
   }
@@ -61,10 +71,10 @@
     @apply ml-1 font-semibold;
   }
   /* « ← Programme » : sur téléphone seulement, où la ligne ouverte prend l'écran. */
-  .program-line-back {
+  .program-editor .program-line-back {
     @apply hidden;
   }
-  .program-add-sticky {
+  .program-editor .program-add-sticky {
     @apply hidden;
   }
 
@@ -141,18 +151,23 @@
     .program-table .program-line-open {
       @apply fixed inset-0 z-40 m-0 overflow-y-auto rounded-none border-0 pb-12;
     }
-    .program-line-back {
+    .program-editor .program-line-back {
       @apply inline-flex min-h-11 self-start;
     }
     .program-editor:has(.program-line-open) .edit-bar {
-      @apply fixed right-3 bottom-3 left-3 z-50;
+      @apply fixed right-3 left-3 z-50;
     }
-    .program-add-sticky {
-      @apply sticky z-10 flex justify-center;
+    /* La barre des modifications attend au-dessus de la barre du bas, sans la couvrir. */
+    .program-editor .edit-bar {
       bottom: calc(var(--app-tabbar-height, 0px) + 0.75rem);
     }
+    /* Écart déclaré (lot 72g) : la maquette le colle au-dessus de la barre du bas ; flottant, il couvrait les
+       lignes et la barre (axe-core, taille des cibles). Il attend à la fin de la liste, de toute la largeur. */
+    .program-editor .program-add-sticky {
+      @apply flex;
+    }
     .program-add-sticky .button-secondary {
-      @apply min-h-11 w-full bg-surface shadow-float;
+      @apply min-h-11 w-full;
     }
   }
 }

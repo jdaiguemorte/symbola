@@ -680,8 +680,18 @@
         },
         {
           "q": "How do I share the schedule with clients and vendors?",
-          "a": "In the Schedule tab, “Share the schedule” freezes a numbered, dated and signed version: clients and vendors read that version, not your changes in progress, and see “New version of the schedule” at the next one. The section says what has changed since the last share; each version stays available to view and print. Internal notes are never shared."
+          "a": "In the Schedule tab, “Share…” freezes a numbered, dated and signed version: clients and vendors read that version, not your changes in progress, and see “New version of the schedule” at the next one. The window says what has changed since the last share and offers to notify the recipients by email; each version stays available to view and print (“⋯” menu, “Shared versions”). Internal notes are never shared."
         }
+      ]
+    },
+    "eventsProgram": {
+      "title": "An event's schedule",
+      "body": "The schedule reads day by day (Eve, Big day, Day after), each with its date and number of moments. At the top, “Add a moment”, “Share…” and the “⋯” menu: import a PDF or a spreadsheet, download the PDF (couple’s version, or team version with internal notes), add it to your calendar, start from a template (empty schedule), shift the whole schedule, shared versions and settings. Clicking a moment’s name opens its line in place; its “⋯” menu offers “Edit”, “Duplicate” and “Remove”, which can be undone for ten seconds. Times are read as you type them: “17:30”, “17h30” or “1730” give 5:30 pm; the duration and the end time compute each other. A moment with the same name less than two hours away, or two overlapping moments, show “To check:” without blocking anything. Nothing is saved before “Save the schedule”. “Shift the whole schedule…” brings forward or pushes back every moment of a day, shows the new times before shifting, and can be undone for ten seconds.",
+      "onScreen": [
+        "One day per key moment; “Add a moment to the eve” adds at the end of that day.",
+        "A moment’s name opens its line; its “⋯” menu duplicates or removes it (“Undo” for ten seconds).",
+        "Times are written 5:30 pm: type “17:30”, “17h30” or “1730”.",
+        "“Share…” freezes a version for the couple and the vendors and can notify them by email."
       ]
     },
     "eventsSettings": {
@@ -2447,7 +2457,7 @@
     "programChangesChanged": "Moments changed: {labels}",
     "programChangesRemoved": "Moments removed: {labels}",
     "programNoChanges": "No changes since the last share.",
-    "programPublish": "Share the schedule (version {number})",
+    "programPublish": "Share version {number}",
     "programPublished": "Version {number} shared: clients and vendors can see it.",
     "programPublishEmpty": "The schedule is empty: nothing to share.",
     "programPublishUnchanged": "This version is already shared: change the schedule before sharing it again.",
@@ -2666,7 +2676,9 @@
     "templatePastDueHint": "This wedding was taken over midway: Symbola doesn't make these tasks overdue without you.",
     "templatePastDueMissing": "Choose what happens to these tasks.",
     "templatePastDueDateMissing": "Choose an upcoming due date.",
-    "startFromTemplate": "Start from a template"
+    "startFromTemplate": "Start from a template",
+    "programColStart": "Start",
+    "programColEnd": "End"
   },
   "EventsList": {
     "subtitle": "{count, plural, =0 {No upcoming event} one {# upcoming event} other {# upcoming events}}",
@@ -5199,7 +5211,7 @@
         },
         {
           "title": "Start from a template",
-          "body": "Open the example's Day programme tab, choose a programme template and apply it (or add a first line)."
+          "body": "Open the example's Schedule tab; in “More schedule actions”, “Start from a schedule template” applies a template (or add a first moment)."
         },
         {
           "title": "Download",

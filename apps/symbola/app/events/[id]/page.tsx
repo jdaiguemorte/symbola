@@ -837,7 +837,8 @@ export default async function EventDetailPage({
       {undoneTask ? (
         <UndoTaskNotice key={undoneTask.id} eventId={event.id} taskId={undoneTask.id} message={tToday("undo.taskDone", { label: undoneTask.label })} undoLabel={tToday("undo.action")} returnTo="event" />
       ) : null}
-      <PageTour {...tour} helpKey="eventsDetail" helpTitle={tHelp("eventsDetail.title")} helpBody={tHelp("eventsDetail.body")} />
+      {/* Lot 72g : l'onglet « Programme » a son aide (clé eventsProgram). */}
+      <PageTour {...tour} helpKey={tab === "programme" ? "eventsProgram" : "eventsDetail"} helpTitle={tHelp(tab === "programme" ? "eventsProgram.title" : "eventsDetail.title")} helpBody={tHelp(tab === "programme" ? "eventsProgram.body" : "eventsDetail.body")} />
 
       {/* Lot 33b (HUB-10, D10) : la suppression de l'exemple est proposée au premier évènement réel. */}
       {!event.isDemo && query.exemple === "proposer" && activeDemo ? (
@@ -1581,16 +1582,15 @@ export default async function EventDetailPage({
                   <CalendarAddressForm eventId={event.id} hasActive={programFeed !== null} quiet labels={{ create: tCalendar("programAdd"), renew: tCalendar("programRenew"), revoke: tCalendar("programRevoke"), form: tCalendar("programAdd") }} />
                 </div>
               ) : null,
+              templateOffered: program.items.length === 0,
               template:
-                program.items.length === 0 ? (
-                  programTemplates.length > 0 ? (
-                    <ApplyProgramTemplateForm eventId={event.id} templates={programTemplates} />
-                  ) : (
-                    <p>
-                      {t("noProgramTemplates")} <Link href="/events/modeles-programme">{t("programTemplatesLink")}</Link>
-                    </p>
-                  )
-                ) : null,
+                programTemplates.length > 0 ? (
+                  <ApplyProgramTemplateForm eventId={event.id} templates={programTemplates} />
+                ) : (
+                  <p>
+                    {t("noProgramTemplates")} <Link href="/events/modeles-programme">{t("programTemplatesLink")}</Link>
+                  </p>
+                ),
               versions:
                 publication && publication.versions.length > 0 ? (
                   <ul aria-label={t("programVersionsList")} className="program-versions">

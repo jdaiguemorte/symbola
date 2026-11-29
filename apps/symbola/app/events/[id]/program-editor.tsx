@@ -170,8 +170,8 @@ function LineFields({
   return (
     <>
       <div className="field-row">
-        <TimeField label={t("programStartTime")} required className="field-fit" inputClassName="field-time" value={draft.startTime} onChange={setStart} invalidMessage={words.timeInvalid} />
-        <TimeField label={t("programEndTime")} className="field-fit" inputClassName="field-time" value={draft.endTime} onChange={setEnd} invalidMessage={words.timeInvalid} />
+        <TimeField label={t("programColStart")} required className="field-fit" inputClassName="field-time" value={draft.startTime} onChange={setStart} invalidMessage={words.timeInvalid} />
+        <TimeField label={t("programColEnd")} className="field-fit" inputClassName="field-time" value={draft.endTime} onChange={setEnd} invalidMessage={words.timeInvalid} />
         <DurationField label={t("programFieldDuration")} className="field-fit" inputClassName="field-time" minutes={draft.durationMinutes} onChange={setDuration} format={(minutes) => durationText(minutes, spanWords)} invalidMessage={words.durationInvalid} />
         <label className="program-field-wide">
           {words.colMoment}
@@ -587,7 +587,7 @@ export function ProgramEditor({
           </section>
         );
       })}
-      {/* Sur téléphone, « Ajouter un moment » attend sous le pouce, au-dessus de la barre du bas. */}
+      {/* Sur téléphone, « Ajouter un moment » attend à la fin de la liste (écart déclaré : pas collé en bas). */}
       <div className="program-add-sticky">
         <button type="button" className="button-secondary" onClick={() => add(mainGroup)}>
           {words.add}

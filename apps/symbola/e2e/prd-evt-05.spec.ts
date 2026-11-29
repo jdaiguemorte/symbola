@@ -67,57 +67,65 @@ test("PRD-EVT-05 — programme du jour J depuis un modèle, chevauchement signal
   // Le programme part du modèle : lignes triées par heure, postes reliés.
   await openEventTab(page, "Programme");
   await page.waitForLoadState("networkidle");
-  await page.getByLabel("Modèle de programme à appliquer").selectOption({ label: "Programme du jour J (modèle de départ)" });
-  await page.getByRole("button", { name: "Appliquer le modèle de programme" }).click();
-  await expect(page.getByText("Modèle appliqué : les lignes ont été ajoutées au programme.")).toBeVisible();
-  const program = page.getByRole("table", { name: "Programme du jour J" });
+  // Lot 72g : « Partir d'un modèle de programme », au menu « ⋯ » d'un programme vide, ouvre sa fenêtre.
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Partir d'un modèle de programme/ }).click();
+  const templateWindow = page.getByRole("dialog", { name: "Partir d'un modèle de programme" });
+  await templateWindow.getByLabel("Modèle de programme à appliquer").selectOption({ label: "Programme du jour J (modèle de départ)" });
+  await templateWindow.getByRole("button", { name: "Appliquer le modèle de programme" }).click();
+  await expect(templateWindow.getByText("Modèle appliqué : les lignes ont été ajoutées au programme.")).toBeVisible();
+  await templateWindow.getByRole("button", { name: "Fermer" }).click();
+  const program = page.getByRole("table", { name: /^Jour J/ });
   // Lot 62c (UX-13) : une ligne par séquence — début, fin, durée (lot 30b, CHR-06), séquence,
   // lieu, qui (les prestataires concernés, par leur nom).
   const first = program.getByRole("row").nth(1);
-  await expect(first.locator(".program-start")).toHaveText("09:00");
-  await expect(first.locator(".program-end")).toHaveText("12:00");
+  // Lot 72g (J8) : « 9 h – 12 h », la durée dessous.
+  await expect(first.locator(".program-hours")).toHaveText("9 h – 12 h");
   await expect(first.locator(".program-duration")).toHaveText("3 h");
-  await expect(first.locator("strong")).toHaveText("Coiffure et maquillage");
-  const ceremony = program.getByRole("row").filter({ has: page.locator("strong", { hasText: /^Cérémonie$/ }) });
-  await expect(ceremony.locator(".program-start")).toHaveText("15:00");
-  await expect(ceremony.locator(".program-end")).toHaveText("16:00");
+  await expect(first.locator(".program-title")).toHaveText("Coiffure et maquillage");
+  const ceremony = program.getByRole("row").filter({ has: page.locator(".program-title", { hasText: /^Cérémonie$/ }) });
+  await expect(ceremony.locator(".program-hours")).toHaveText("15 h – 16 h");
   await expect(ceremony.locator(".program-duration")).toHaveText("1 h");
   await expect(ceremony.locator(".program-who")).toContainText("Photographe");
-  await expect(page.getByRole("heading", { name: "Chevauchements à vérifier" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "À vérifier", exact: true })).toHaveCount(0);
 
   // Une ligne qui chevauche les photos de groupe pour le photographe : signalée, pas bloquée.
-  await page.getByRole("button", { name: "Ajouter une séquence" }).click();
-  const newLine = page.getByRole("group", { name: "Modifier la ligne Nouvelle séquence" });
-  await newLine.getByLabel("Début", { exact: true }).fill("16:15");
+  await page.getByRole("button", { name: "Ajouter un moment", exact: true }).click();
+  const newLine = page.getByRole("group", { name: "Modifier la ligne Nouveau moment" });
+  await newLine.getByRole("textbox", { name: "Début", exact: true }).fill("16:15");
   await newLine.getByLabel("Fin", { exact: true }).fill("17:00");
-  await newLine.getByLabel("Séquence", { exact: true }).fill("Photos des invités");
+  await newLine.getByLabel("Moment", { exact: true }).fill("Photos des invités");
   await newLine.getByLabel("Lieu", { exact: true }).fill("Parc du château");
   await newLine.getByRole("group", { name: "Prestataires concernés (lignes du budget)" }).getByLabel("Photographe").check();
   await newLine.getByLabel("Autres intervenants (séparés par des virgules)").fill("Témoin");
   await newLine.getByLabel("Note interne").fill("Prévoir les alliances");
   // Lot 62c (D1) : rien n'est écrit avant « Enregistrer le programme », qui dit le nombre de lignes.
-  await expect(page.getByText("1 ligne modifiée, pas encore enregistrée.")).toBeVisible();
+  await expect(page.getByText("1 moment modifié, pas encore enregistré.")).toBeVisible();
   await page.getByRole("button", { name: "Enregistrer le programme" }).click();
-  await expect(page.getByText("Programme enregistré : 1 ligne.")).toBeVisible();
-  const added = program.getByRole("row").filter({ has: page.locator("strong", { hasText: /^Photos des invités$/ }) });
-  await expect(added.locator(".program-start")).toHaveText("16:15");
-  await expect(added.locator(".program-end")).toHaveText("17:00");
+  await expect(page.getByText("Programme enregistré : 1 moment.")).toBeVisible();
+  const added = program.getByRole("row").filter({ has: page.locator(".program-title", { hasText: /^Photos des invités$/ }) });
+  await expect(added.locator(".program-hours")).toHaveText("16 h 15 – 17 h");
   await expect(added.locator(".program-duration")).toHaveText("45 min");
   await expect(added).toContainText("Parc du château");
   await expect(added.locator(".program-who")).toContainText("Photographe, Témoin");
   await expect(added).toContainText("Note interne : Prévoir les alliances");
-  await expect(page.getByRole("region", { name: "Chevauchements à vérifier" })).toContainText(
-    "Photographe, en même temps : « Photos de groupe » et « Photos des invités ».",
+  // Lot 72g : « À vérifier : » au-dessus des journées.
+  await expect(page.getByRole("region", { name: "À vérifier", exact: true })).toContainText(
+    "À vérifier : Photographe, en même temps : « Photos de groupe » et « Photos des invités ».",
   );
   await expectNoAxeViolation(page);
 
   // Export PDF A4 dans les deux variantes. Lot 37b (CHR-07) : la variante avec notes internes est
   // celle de l'équipe ; les prestataires reçoivent la version diffusée, sans note interne.
+  // Lot 72g : « Télécharger le PDF », au menu « ⋯ », demande la version.
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Télécharger le PDF/ }).click();
+  const pdfWindow = page.getByRole("dialog", { name: "Télécharger le PDF du programme" });
   for (const [linkName, file] of [
-    ["Télécharger le PDF « mariés »", "programme-maries.pdf"],
-    ["Télécharger le PDF « équipe » (notes internes comprises)", "programme-equipe.pdf"],
+    ["Version des mariés", "programme-maries.pdf"],
+    ["Version de l'équipe", "programme-equipe.pdf"],
   ] as const) {
-    const href = await page.getByRole("link", { name: linkName }).getAttribute("href");
+    const href = await pdfWindow.getByRole("link", { name: linkName }).getAttribute("href");
     const response = await page.request.get(href!);
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toBe("application/pdf");
