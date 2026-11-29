@@ -197,11 +197,22 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
     </form>
   );
   // Dans le tiroir d'aide : un simple bloc (pas une région), pour ne pas doubler la région « Essai guidé ».
+  // Lot 74e (maquette 26, choix B13) : « Ouvrir un mariage d'exemple », dans le bloc « Sur cet écran ».
   const trialHelp = (
     <div className="help-extra">
-      <h3>{t("trialTitle")}</h3>
+      <h4>{tList("trialHelpTitle")}</h4>
       <p>{t("trialIntro")}</p>
-      {trialAction}
+      {trial ? (
+        <Link href={`/events/${trial.eventId}`} className="button-link">
+          {t("trialResume")}
+        </Link>
+      ) : (
+        <form action={startTrialAction} className="primary-action">
+          <button type="submit" className="button-secondary">
+            {tList("trialHelpStart")}
+          </button>
+        </form>
+      )}
     </div>
   );
 
@@ -227,7 +238,7 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
     <main className="events-list-screen">
       <EventsHeader view={calendarView ? "calendar" : "list"} upcoming={counts.upcoming} keep={keep} />
       {/* Lot 74d (C-69) : la ligne « Découvrir » ne paraît pas sur la liste vide. */}
-      <PageTour {...onEmptyScreen(tour, empty)} helpTitle={tHelp("eventsList.title")} helpBody={tHelp("eventsList.body")} helpExtra={trialHelp} />
+      <PageTour {...onEmptyScreen(tour, empty)} helpKey="eventsList" helpTitle={tHelp("eventsList.title")} helpBody={tHelp("eventsList.body")} helpExtra={trialHelp} />
 
       {essai === "termine" ? <p role="status">{t("trialEnded")}</p> : null}
       {calendarView ? null : (

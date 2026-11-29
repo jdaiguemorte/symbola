@@ -38,7 +38,7 @@ export default async function PdfImportPage({ params, searchParams }: { params: 
     <main className="import-assistant pdf-import">
       <ImportHeader wizard={wizard} current={current} abandon={false} stepLabel={stepLabel} stepHref={() => `/import/${importId}/pdf`} />
       <p className="meta">{t(`intro.${view.kind}`, { file: view.draft.fileName, count: view.kind === "event_vendors" ? view.rows.length : view.preview.rows.length })}</p>
-      <ScreenHelp title={tHelp(view.kind === "program" ? "programImport.title" : "importConfirm.title")} body={tHelp(view.kind === "program" ? "programImport.body" : "importConfirm.body")} />
+      <ScreenHelp helpKey={view.kind === "program" ? "programImport" : "importConfirm"} title={tHelp(view.kind === "program" ? "programImport.title" : "importConfirm.title")} body={tHelp(view.kind === "program" ? "programImport.body" : "importConfirm.body")} />
       {blocked ? <p role="alert">{t(`blocked.${blocked}`)}</p> : null}
       {view.coupleStop ? <CoupleStop view={view} t={t} locale={locale} /> : view.kind === "event_vendors" ? <VendorsScreen view={view} t={t} tCommon={tCommon} /> : <ProgramScreen view={view} t={t} locale={locale} />}
     </main>

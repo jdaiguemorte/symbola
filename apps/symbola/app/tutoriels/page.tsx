@@ -41,7 +41,7 @@ export default async function TutorialsPage() {
   return (
     <main className="tutorials-page">
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("tutorials.title")} body={tHelp("tutorials.body")} />
+      <ScreenHelp helpKey="tutorials" title={tHelp("tutorials.title")} body={tHelp("tutorials.body")} />
       <p>{t("intro")}</p>
 
       {current ? (

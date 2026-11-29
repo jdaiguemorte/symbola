@@ -77,7 +77,7 @@ export default async function ReadyPage() {
       <ScrollToTop />
       <p className="onboarding-progress">{t("ready.progress")}</p>
       <h1>{title}</h1>
-      <ScreenHelp title={tHelp("setupReady.title")} body={tHelp("setupReady.body")} />
+      <ScreenHelp helpKey="setupReady" title={tHelp("setupReady.title")} body={tHelp("setupReady.body")} />
 
       {eventsEnabled ? (
         <section className="card" aria-labelledby="ready-first-step">

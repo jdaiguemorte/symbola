@@ -72,7 +72,7 @@ export default async function QuoteSettingsPage() {
   return (
     <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.quoteSettings.label")} hint={tPattern("wave3.headers.quoteSettings")} scope={scope} />
-      <ScreenHelp title={tHelp("quotesSettings.title")} body={tHelp("quotesSettings.body")} />
+      <ScreenHelp helpKey="quotesSettings" title={tHelp("quotesSettings.title")} body={tHelp("quotesSettings.body")} />
       {/* Lot 41 (FAC-10, JUR-03) : jusqu'au 1er septembre 2027, le Factur-X part par e-mail ; ensuite, vers une entreprise, par une plateforme agréée. */}
       <p role="note">
         {t("facturxBanner", { date: formatCalendarDate(starterInvoiceReform().electronicInvoicingFrom, locale) })}

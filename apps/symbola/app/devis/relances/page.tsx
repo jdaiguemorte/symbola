@@ -30,7 +30,7 @@ export default async function ReminderSettingsPage() {
   return (
     <main className="quote-screen stack">
       <SettingsHeader title={tMenu("rubrics.paymentReminders.label")} hint={tPattern("wave3.headers.paymentReminders")} scope={scope} />
-      <ScreenHelp title={tHelp("reminderSettings.title")} body={tHelp("reminderSettings.body")} />
+      <ScreenHelp helpKey="reminderSettings" title={tHelp("reminderSettings.title")} body={tHelp("reminderSettings.body")} />
       <p>{t("intro")}</p>
       {/* Lot 61 : deux rubriques parlent de relances ; chacune renvoie à l'autre. */}
       <p className="field-hint">

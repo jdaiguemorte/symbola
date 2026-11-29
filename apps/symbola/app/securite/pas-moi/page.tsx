@@ -13,7 +13,7 @@ export default async function DisownPage() {
   return (
     <main className="link-page">
       <h1>{t("notMeTitle")}</h1>
-      <ScreenHelp title={tHelp("notMe.title")} body={tHelp("notMe.body")} />
+      <ScreenHelp helpKey="notMe" title={tHelp("notMe.title")} body={tHelp("notMe.body")} />
       <p>{t("notMeBody")}</p>
       <DisownForm accountCenter={accountCenterUrl()} />
     </main>

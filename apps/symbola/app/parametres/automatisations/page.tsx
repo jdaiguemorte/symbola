@@ -61,7 +61,7 @@ export default async function AutomationsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.automations.label")} hint={tPattern("headers.automations")} scope={scope} />
-      <ScreenHelp title={tHelp("automations.title")} body={tHelp("automations.body")} />
+      <ScreenHelp helpKey="automations" title={tHelp("automations.title")} body={tHelp("automations.body")} />
       {/* Lot 66a (D1 ; M17) : l'heure d'envoi par défaut, reprise par chaque automatisme sans la sienne. */}
       <section className="card" aria-labelledby="default-send-time-title">
         <div className="setting-line">

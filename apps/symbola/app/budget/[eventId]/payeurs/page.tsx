@@ -55,7 +55,7 @@ export default async function EventPayersPage({ params }: { params: Promise<{ ev
           </Link>
         }
       />
-      <ScreenHelp title={tHelp("budgetPayers.title")} body={tHelp("budgetPayers.body")} />
+      <ScreenHelp helpKey="budgetPayers" title={tHelp("budgetPayers.title")} body={tHelp("budgetPayers.body")} />
       <section aria-labelledby="payers-list-title">
         <h2 id="payers-list-title">{t("listTitle")}</h2>
         <ul className="item-list">

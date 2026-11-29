@@ -4,7 +4,7 @@
 // Les textes sont dans « Help.<clé> » (title, body, faq). Un écran d'un module
 // non souscrit n'est pas proposé (CLAUDE.md §2.3) ; les écrans d'avant la
 // connexion (connexion, invitation…) n'ont leur aide que sur leur écran.
-import type { HelpModule } from "./catalog";
+import type { HelpModule, TutorialKey } from "./catalog";
 import type { TourKey } from "./tours";
 
 // Lot 74f (maquette 27) : « Reprise et import » devient un sujet à part, hors de « Vos données ».
@@ -27,6 +27,8 @@ export type HelpScreen = {
   tour?: TourKey;
   // Capture réelle dans public/aide/captures/<clé>.jpg.
   capture: boolean;
+  // Lot 74e : le tutoriel lié dans le « ? », quand ce n'est pas celui qui s'ouvre à la même adresse.
+  tutorial?: TutorialKey;
 };
 
 export const HELP_SCREENS: HelpScreen[] = [
@@ -36,7 +38,7 @@ export const HELP_SCREENS: HelpScreen[] = [
   // Lot 29a (ARC-09, JRJ-02) : écran du jour J, ouvert depuis la fiche (installation comprise).
   { key: "dayOf", group: "events", audience: "team", module: "events", path: null, capture: false },
   { key: "eventsNew", group: "events", audience: "team", module: "events", path: "/events/new", capture: true },
-  { key: "allTasks", group: "events", audience: "team", module: "events", path: "/taches", tour: "tasks", capture: true },
+  { key: "allTasks", group: "events", audience: "team", module: "events", path: "/taches", tour: "tasks", tutorial: "retroplanning-template", capture: true },
   // Lot 55 (MSG-03) : les fils de discussion d'un évènement, ouverts depuis sa fiche.
   { key: "eventMessages", group: "events", audience: "team", module: "events", path: null, capture: false },
   // Lot 63c (DOC-01, #30) : l'article des documents d'un évènement, où mène « Lire l'aide ».

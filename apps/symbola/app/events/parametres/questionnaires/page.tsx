@@ -27,7 +27,7 @@ export default async function QuestionnaireTemplatesPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.questionnaires.label")} hint={tPattern("headers.questionnaires")} scope={scope} />
-      <ScreenHelp title={tHelp("questionnaireTemplates.title")} body={tHelp("questionnaireTemplates.body")} />
+      <ScreenHelp helpKey="questionnaireTemplates" title={tHelp("questionnaireTemplates.title")} body={tHelp("questionnaireTemplates.body")} />
       <p>{t("intro")}</p>
       <StarterQuestionnairesButton />
       <section className="card stack" aria-labelledby="questionnaire-list-title">

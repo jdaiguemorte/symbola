@@ -40,7 +40,7 @@ export default async function DayChecklistTemplatesPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.dayChecklists.label")} hint={tPattern("headers.dayChecklists")} scope={scope} />
-      <ScreenHelp title={tHelp("dayChecklists.title")} body={tHelp("dayChecklists.body")} />
+      <ScreenHelp helpKey="dayChecklists" title={tHelp("dayChecklists.title")} body={tHelp("dayChecklists.body")} />
       {/* Lot 72d (EVT-02 ; J9) : en tête de l'écran, le délai de « Ouvrir le Jour J » dans l'en-tête de la fiche. */}
       <section className="card">
         <DayOfLeadDaysForm days={leadDays} saved={saved} />

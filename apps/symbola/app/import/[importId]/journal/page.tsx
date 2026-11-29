@@ -177,7 +177,7 @@ export default async function ImportJournalPage({
               ? t("finishTitle")
               : t("journalEntryTitle", { fileName: view.fileName })}
       </h1>
-      <ScreenHelp title={tHelp("importUndo.title")} body={tHelp("importUndo.body")} />
+      <ScreenHelp helpKey="importUndo" title={tHelp("importUndo.title")} body={tHelp("importUndo.body")} />
       {query.retrait ? <p role="alert">{tBilan(`takeoverFailed.${query.retrait === "expired" || query.retrait === "in_use" ? query.retrait : "failed"}`)}</p> : null}
       {undone !== null ? (
         <p role="status">

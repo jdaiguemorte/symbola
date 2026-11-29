@@ -35,6 +35,7 @@
 @import "./styles/lot-74h-patron.css";
 @import "./styles/lot-74i-vague-2.css";
 @import "./styles/lot-73e-budget.css";
+@import "./styles/lot-74e-aide-ecran.css";
 @source "../../../packages/ui/src";
 
 @theme {
@@ -110,8 +111,9 @@
   /* Mise en page (DESIGN.md, « Layout ») : barre latérale et largeur du contenu. */
   --spacing-sidebar: 232px;
   --container-content: 1120px;
-  /* Place laissée au panneau d'aide (lot 16) : largeur sur ordinateur, hauteur de la barre. */
-  --spacing-help-panel: 380px;
+  /* Place laissée au panneau d'aide (lot 16 ; 420 px depuis le lot 74e, maquette 26) : largeur sur ordinateur,
+     hauteur de la barre. */
+  --spacing-help-panel: 420px;
   /* Lot 63f (ADR 0104) : le panneau du tutoriel en cours. */
   --spacing-tutorial-panel: 340px;
   --spacing-help-tray: 112px;
@@ -1808,27 +1810,27 @@
   .app-topbar .account-menu-button {
     @apply !min-h-11;
   }
-  /* Lot 16 (L16-HUB-19, ADR 0039) : un tiroir qui pousse le contenu au lieu de le
-     recouvrir. Ordinateur : à droite, toute la hauteur ; téléphone et tablette :
-     en bas de l'écran, le contenu défile au-dessus. Lot 63f (ADR 0104) : plus de
-     liste de repères, « Revoir la visite » lance la visite guidée. */
+  /* Lot 16 (L16-HUB-19, ADR 0039), revu au lot 74e (maquette 26 ; C-05) : le panneau de l'aide, de toute la
+     hauteur, avec son propre défilement (jamais coupé en bas). À 1 100 px et plus : 420 px rangé à droite,
+     l'écran se resserre à côté. En dessous : posé par-dessus la droite de l'écran. Sur téléphone : tout
+     l'écran, « Fermer » toujours en haut. Lot 63f (ADR 0104) : « Revoir la visite » lance la visite guidée. */
   .help-drawer {
-    @apply fixed inset-x-0 bottom-0 z-[56] flex max-h-[60vh] flex-col gap-3 overflow-y-auto rounded-t-lg border-t border-line bg-surface p-4 shadow-float lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-help-panel lg:rounded-none lg:border-t-0 lg:border-l lg:p-6;
-  }
-  body[data-help-open="true"] .app-main {
-    @apply pb-[64vh] lg:pb-help-tray;
+    @apply fixed inset-0 z-[56] flex flex-col gap-4 overflow-y-auto overscroll-contain bg-surface px-4 pb-6 text-ink shadow-float md:left-auto md:w-help-panel md:max-w-full md:border-l md:border-line md:px-6;
   }
   body[data-help-open="true"] .app-shell {
-    @apply lg:pr-help-panel;
+    @apply min-[1100px]:pr-help-panel;
   }
   .help-drawer-head {
-    @apply flex items-start justify-between gap-2;
+    @apply sticky top-0 z-[1] -mx-4 flex items-center justify-between gap-2 border-b border-line bg-surface px-4 py-3 md:-mx-6 md:px-6;
   }
   .help-drawer-head h2 {
     @apply m-0 text-heading outline-none;
   }
   .help-drawer-close {
-    @apply inline-flex !h-9 !min-h-0 !w-9 !min-w-0 items-center justify-center rounded-full border-0 !bg-transparent !p-0 text-title !text-ink;
+    @apply inline-flex !h-11 !min-h-0 !min-w-11 flex-none items-center justify-center rounded-full border-0 !bg-transparent !px-2 !py-0 text-title !text-ink;
+  }
+  .help-drawer-close-text {
+    @apply hidden;
   }
   .help-drawer-intro {
     @apply m-0 text-label text-ink-muted;
@@ -1843,7 +1845,7 @@
   .help-extra {
     @apply grid justify-items-start gap-2 rounded-md border border-line bg-surface p-4 text-label;
   }
-  .help-extra > h3 {
+  .help-extra > :is(h3, h4) {
     @apply m-0 text-body;
   }
   .help-extra > p {
@@ -3473,6 +3475,10 @@
   /* Le panneau d'aide de l'écran, lui aussi en thème nuit et en cibles de 56 px. */
   .day-shell .help-drawer {
     @apply border-night-line bg-night-surface text-night-ink;
+  }
+  /* Lot 74e : l'en-tête collant du panneau, lui aussi de nuit. */
+  .day-shell .help-drawer-head {
+    @apply border-night-line bg-night-surface;
   }
   .day-shell .help-drawer-close {
     @apply !h-14 !w-14 !text-night-ink;

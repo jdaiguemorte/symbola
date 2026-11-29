@@ -16,7 +16,7 @@ export default async function EventBudgetPage({ params }: { params: Promise<{ ev
     return (
       <main>
         <h1>{t("title")}</h1>
-        <ScreenHelp title={tHelp("budgetDetail.title")} body={tHelp("budgetDetail.body")} />
+        <ScreenHelp helpKey="budgetDetail" title={tHelp("budgetDetail.title")} body={tHelp("budgetDetail.body")} />
         <p>{t("moduleUnavailable")}</p>
       </main>
     );

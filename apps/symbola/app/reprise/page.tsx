@@ -17,7 +17,7 @@ export default async function NewTakeoverPage({ searchParams }: { searchParams: 
     const tHelp = await getTranslations("Help");
     return (
       <main>
-        <ScreenHelp title={tHelp("takeover.title")} body={tHelp("takeover.body")} />
+        <ScreenHelp helpKey="takeover" title={tHelp("takeover.title")} body={tHelp("takeover.body")} />
         <p>{t("moduleUnavailable")}</p>
       </main>
     );

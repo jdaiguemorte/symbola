@@ -31,7 +31,7 @@ export default async function StoragePage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("storage.title")} body={tHelp("storage.body")} />
+      <ScreenHelp helpKey="storage" title={tHelp("storage.title")} body={tHelp("storage.body")} />
       {!latest ? (
         <p>{t("empty")}</p>
       ) : (

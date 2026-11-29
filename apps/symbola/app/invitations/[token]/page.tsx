@@ -15,7 +15,7 @@ export default async function AcceptInvitationPage({ params }: { params: Promise
   return (
     <main>
       {invitation ? <h1>{t("welcome", { organization: invitation.organizationName })}</h1> : <h1>{t("invalidOrExpired")}</h1>}
-      <ScreenHelp title={tHelp("invitation.title")} body={tHelp("invitation.body")} />
+      <ScreenHelp helpKey="invitation" title={tHelp("invitation.title")} body={tHelp("invitation.body")} />
       {invitation ? <AcceptInvitationForm token={token} /> : null}
     </main>
   );

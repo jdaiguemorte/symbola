@@ -53,7 +53,7 @@ export default async function ContactMergePage({ params }: { params: Promise<{ p
         {t("backToList")}
       </Link>
       <PageHeader title={t("mergeTitle")} subtitle={t(`reason.${pair.reason}`)} />
-      <ScreenHelp title={tHelp("contactMerge.title")} body={tHelp("contactMerge.body")} />
+      <ScreenHelp helpKey="contactMerge" title={tHelp("contactMerge.title")} body={tHelp("contactMerge.body")} />
       <MergeForm pairId={pair.id} first={{ id: first.id, name: first.displayName, gathered: await gathered(first) }} second={{ id: second.id, name: second.displayName, gathered: await gathered(second) }} rows={rows} />
     </main>
   );

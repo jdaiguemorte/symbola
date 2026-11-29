@@ -43,7 +43,7 @@ export default async function ContractTemplatesPage() {
   return (
     <main className="quote-screen stack">
       <SettingsHeader title={tMenu("rubrics.contractTemplates.label")} hint={tPattern("wave3.headers.contractTemplates")} scope={scope} />
-      <ScreenHelp title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
+      <ScreenHelp helpKey="contractTemplates" title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
       <p role="note" className="adapt-warning">
         {contractTemplateWarning(locale)}
       </p>

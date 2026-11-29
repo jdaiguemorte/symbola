@@ -55,7 +55,7 @@ export default async function ProfilePage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.profile.label")} hint={tPattern("headers.profile")} scope={scope} />
-      <ScreenHelp title={tHelp("profile.title")} body={tHelp("profile.body")} />
+      <ScreenHelp helpKey="profile" title={tHelp("profile.title")} body={tHelp("profile.body")} />
       {/* Lot 70a (CHR-02 ; A1) : le nom sous lequel l'équipe voit la personne, pour une personne de l'équipe. */}
       {auth.user.role !== "admin" ? <NamesForm {...await getUserNames(appDatabase(), auth.user.id)} /> : null}
       <LanguageForm currentLanguage={auth.user.language ?? "fr"} saved={saved} />

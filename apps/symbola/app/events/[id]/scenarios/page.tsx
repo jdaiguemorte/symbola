@@ -49,7 +49,7 @@ export default async function VendorScenariosPage({ params, searchParams }: { pa
         <Link href={`/events/${eventId}?onglet=budget`}>{t("back")}</Link>
       </p>
       <h1>{t("scenarios.title")}</h1>
-      <ScreenHelp title={tHelp("vendorScenarios.title")} body={tHelp("vendorScenarios.body")} />
+      <ScreenHelp helpKey="vendorScenarios" title={tHelp("vendorScenarios.title")} body={tHelp("vendorScenarios.body")} />
       <p>{t("scenarios.intro")}</p>
 
       {compared && compared.columns.length === 2 ? (

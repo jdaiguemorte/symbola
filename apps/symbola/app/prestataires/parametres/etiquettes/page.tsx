@@ -62,7 +62,7 @@ export default async function VendorTagsPage({ searchParams }: { searchParams: P
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.vendorTags.label")} hint={tPattern("headers.vendorTags")} scope={scope} />
-      <ScreenHelp title={tHelp("vendorTags.title")} body={tHelp("vendorTags.body")} />
+      <ScreenHelp helpKey="vendorTags" title={tHelp("vendorTags.title")} body={tHelp("vendorTags.body")} />
       <p>{t("settingsTagsIntro")}</p>
 
       <TagSetup canArrange={arrangement.changed} looseTags={arrangement.looseTags} missing={missing} />

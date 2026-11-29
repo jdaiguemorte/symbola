@@ -83,6 +83,9 @@ export const SERVER_ONLY_NAMESPACES = [
   // son message (vendorReminderDraftAction).
   "BudgetTab",
   "VendorReminder",
+  // Lot 74e : les blocs du « ? » d'un écran (« Sur cet écran », questions, « Une autre question ? », liens),
+  // lus avec le contenu du panneau à son ouverture (loadScreenHelpAction), jamais avec la page.
+  "ScreenHelpPanel",
 ] as const;
 
 // Lot 74f (consigne du 28/11 sur le poids des pages) : dans « Tutorials », le panneau client ne lit que les

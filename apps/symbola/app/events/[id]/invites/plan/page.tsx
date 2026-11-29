@@ -33,7 +33,7 @@ export default async function SeatingPlanPage({ params, searchParams }: { params
     return (
       <main>
         <PageHeader title={t("title")} />
-        <ScreenHelp title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
+        <ScreenHelp helpKey="seatingPlan" title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
         <p role="note">{t("unavailable")}</p>
       </main>
     );
@@ -54,7 +54,7 @@ export default async function SeatingPlanPage({ params, searchParams }: { params
       <main>
         {back}
         <PageHeader title={t("title")} subtitle={eventNames(event.clients, event.name)} />
-        <ScreenHelp title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
+        <ScreenHelp helpKey="seatingPlan" title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
         <p role="note">
           {t("notReady")} <Link href={`/events/${id}?onglet=invites`}>{t("notReadyLink")}</Link>
         </p>
@@ -68,7 +68,7 @@ export default async function SeatingPlanPage({ params, searchParams }: { params
       <main>
         {back}
         <PageHeader title={t("title")} subtitle={eventNames(event.clients, event.name)} />
-        <ScreenHelp title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
+        <ScreenHelp helpKey="seatingPlan" title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
         <p role="note">
           {t("noKeyMoments")} <Link href={`/events/${id}`}>{t("noKeyMomentsLink")}</Link>
         </p>
@@ -87,7 +87,7 @@ export default async function SeatingPlanPage({ params, searchParams }: { params
     <main className="stack">
       {back}
       <PageHeader title={t("title")} subtitle={eventNames(event.clients, event.name)} />
-      <ScreenHelp title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
+      <ScreenHelp helpKey="seatingPlan" title={tHelp("seatingPlan.title")} body={`${tHelp("seatingPlan.body")} ${tHelp("catererSummary.body")}`} />
 
       <nav aria-label={t("momentsNav")} className="row-wrap">
         {moments.map((moment) => (

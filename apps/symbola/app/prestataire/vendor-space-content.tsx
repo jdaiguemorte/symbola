@@ -94,7 +94,7 @@ export async function VendorSpaceContent({ access, preview = false, banner, pres
       <p className="muted">{tLink("greeting", { name: access.personName })}</p>
       <h1>{view.clientFirstNames.length > 0 ? view.clientFirstNames.join(" & ") : t("title")}</h1>
       <p>{t("yourRole", { vendor: view.vendorName, slot: view.slotLabel })}</p>
-      <ScreenHelp title={tHelp("vendorSpace.title")} body={tHelp("vendorSpace.body")} />
+      <ScreenHelp helpKey="vendorSpace" title={tHelp("vendorSpace.title")} body={tHelp("vendorSpace.body")} />
       <p>
         {t("eventDate")} : {view.eventDate ? formatCalendarDate(view.eventDate, locale) : t("dateUnset")}
       </p>

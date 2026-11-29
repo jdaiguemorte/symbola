@@ -55,7 +55,7 @@ export async function TakeoverView({ model }: { model: TakeoverPageModel }) {
           {t("progress", { settled: model.progress.settled, total: model.progress.total })}
         </p>
       </div>
-      <ScreenHelp title={tHelp("takeover.title")} body={tHelp("takeover.body")} />
+      <ScreenHelp helpKey="takeover" title={tHelp("takeover.title")} body={tHelp("takeover.body")} />
 
       {model.openTakeovers.length > 0 ? (
         <section className="notice takeover-open" aria-labelledby="takeover-open-title">

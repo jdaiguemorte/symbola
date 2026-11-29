@@ -53,7 +53,7 @@ export default async function ProgramTemplatesPage({ searchParams }: { searchPar
           </Link>
         }
       />
-      <ScreenHelp title={tHelp("eventsProgramTemplates.title")} body={tHelp("eventsProgramTemplates.body")} />
+      <ScreenHelp helpKey="eventsProgramTemplates" title={tHelp("eventsProgramTemplates.title")} body={tHelp("eventsProgramTemplates.body")} />
       <p>{t("programTemplatesIntro")}</p>
 
       {templates.length === 0 ? (

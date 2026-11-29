@@ -53,7 +53,7 @@ export default async function CompanySheetPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.companySheet.label")} hint={tPattern("headers.companySheet")} scope={scope} notice={notice} />
-      <ScreenHelp title={tHelp("settings.title")} body={tHelp("settings.body")} />
+      <ScreenHelp helpKey="settings" title={tHelp("settings.title")} body={tHelp("settings.body")} />
       <div id="profil-entreprise">
         <CompanySheetForm
           profile={profile}

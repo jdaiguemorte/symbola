@@ -34,7 +34,7 @@ export default async function TrashPage({ searchParams }: { searchParams: Promis
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("trash.title")} body={tHelp("trash.body")} />
+      <ScreenHelp helpKey="trash" title={tHelp("trash.title")} body={tHelp("trash.body")} />
       {outcome ? <p role={outcome === "rendu" || outcome === "efface" ? "status" : "alert"}>{t(`outcome.${outcome}`)}</p> : null}
       {/* Lot 39c (UX-08) : l'écran vide enseigne. */}
       {items.length === 0 ? <EmptyState screen="trash" title={t("empty")} actionHref="/" /> : null}

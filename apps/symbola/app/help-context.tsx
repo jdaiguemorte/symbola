@@ -9,6 +9,9 @@
 // ailleurs, la ligne « Découvrir » la propose. Les bulles sont lues au démarrage de la visite, pas avec
 // la page (consigne NFR-02 du 28/11). À la fermeture du tiroir, le focus revient au « ? » ; à la fin de
 // la visite, à son point de départ.
+// Lot 74e (C-05, C-06 ; page 26) : le panneau rend les blocs de l'aide de l'écran (« Sur cet écran », questions
+// fréquentes, « Une autre question ? », liens), lus à son ouverture et chargés avec lui seulement.
+import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { GuidedTour, HelpDrawer, type TourStep } from "@symbola/ui";
 import { useTranslations } from "next-intl";
@@ -25,6 +28,8 @@ export type ScreenTour = {
 export type ScreenHelpDeclaration = {
   title: string;
   body: string;
+  // Lot 74e : la clé de son article (« Help.<clé> »), d'où le panneau lit ses blocs à l'ouverture.
+  helpKey?: string | undefined;
   // Écran à visite guidée (HUB-11) : progression « visite vue ».
   tour?: ScreenTour | undefined;
   // Lot 20 (décision 2) : action propre à l'écran, affichée sous son texte.
@@ -45,6 +50,9 @@ type HelpContextValue = {
 };
 
 const HelpContext = createContext<HelpContextValue | null>(null);
+
+// Le contenu du panneau et son code ne partent pas avec la page : ils arrivent au premier « ? ».
+const ScreenHelpPanel = dynamic(() => import("./screen-help-panel").then((module) => module.ScreenHelpPanel), { ssr: false });
 
 // Lancée (d'elle-même, depuis la ligne ou le « ? ») : la visite compte comme vue, la ligne ne revient plus.
 function recordSeen(tour: ScreenTour) {
@@ -159,7 +167,6 @@ export function HelpProvider({ children }: { children: ReactNode }) {
         <>
           <HelpDrawer
             open={visible}
-            intro={screen.body}
             labels={{
               panel: t("panel", { screen: screen.title }),
               close: t("close"),
@@ -169,8 +176,15 @@ export function HelpProvider({ children }: { children: ReactNode }) {
             }}
             onClose={close}
             onReplay={screen.tour ? startTour : undefined}
-            extra={screen.extra}
-          />
+          >
+            <ScreenHelpPanel
+              helpKey={screen.helpKey}
+              kind={screen.tour?.variant === "empty" ? "empty" : "screen"}
+              fallbackBody={screen.body}
+              extra={screen.extra}
+              hasTour={screen.tour !== undefined}
+            />
+          </HelpDrawer>
           <GuidedTour
             open={touringVisible}
             steps={steps}

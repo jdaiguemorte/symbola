@@ -70,7 +70,7 @@ export default async function DocumentsSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.quoteDocuments.label")} hint={tPattern("wave3.headers.quoteDocuments")} scope={scope} />
-      <ScreenHelp title={tHelp("quotesDocuments.title")} body={tHelp("quotesDocuments.body")} />
+      <ScreenHelp helpKey="quotesDocuments" title={tHelp("quotesDocuments.title")} body={tHelp("quotesDocuments.body")} />
 
       <section aria-labelledby="documents-logo-title" className="settings-block">
         <h2 id="documents-logo-title">{t("logoTitle")}</h2>

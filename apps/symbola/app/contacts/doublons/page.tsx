@@ -21,7 +21,7 @@ export default async function ContactDuplicatesPage() {
         {t("back")}
       </Link>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("contactDuplicates.title")} body={tHelp("contactDuplicates.body")} />
+      <ScreenHelp helpKey="contactDuplicates" title={tHelp("contactDuplicates.title")} body={tHelp("contactDuplicates.body")} />
       {pairs.length === 0 ? (
         <p>{t("none")}</p>
       ) : (

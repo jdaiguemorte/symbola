@@ -46,7 +46,7 @@ export default async function ErasurePage({ params }: { params: Promise<{ id: st
       <p>
         <Link href={`/rgpd/demandes/${erasure.request.id}?etape=action`}>{t("backToCase")}</Link>
       </p>
-      <ScreenHelp title={tHelp("privacyErasure.title")} body={tHelp("privacyErasure.body")} />
+      <ScreenHelp helpKey="privacyErasure" title={tHelp("privacyErasure.title")} body={tHelp("privacyErasure.body")} />
       <p role="status">{t(`erasureStatus.${erasure.status}`)}</p>
       {proof.lines.map((line) => (
         <p key={line}>{line}</p>

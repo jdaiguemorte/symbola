@@ -50,7 +50,7 @@ export default async function PlannerMoneyPage({ params }: { params: Promise<{ e
         <Link href={`/events/${eventId}`}>{t("backToEvent", { names: eventNames(event.clients, event.name) })}</Link>
       </p>
       <h1>{t("pageTitle")}</h1>
-      <ScreenHelp title={tHelp("plannerMoney.title")} body={tHelp("plannerMoney.body")} />
+      <ScreenHelp helpKey="plannerMoney" title={tHelp("plannerMoney.title")} body={tHelp("plannerMoney.body")} />
 
       <section className="card" aria-labelledby="fees-title">
         <h2 id="fees-title">{t("feesTitle")}</h2>

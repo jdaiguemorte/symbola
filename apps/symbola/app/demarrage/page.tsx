@@ -61,7 +61,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           {t("progress", { number, total })}
         </p>
         <progress className="onboarding-bar" max={total} value={number} aria-labelledby="onboarding-progress" />
-        <ScreenHelp title={tHelp("setup.title")} body={tHelp("setup.body")} />
+        <ScreenHelp helpKey="setup" title={tHelp("setup.title")} body={tHelp("setup.body")} />
       </div>
       <section className="onboarding-question" aria-labelledby="question-title">
         <h1 id="question-title">{t(`questions.${step}.title`, { metier })}</h1>

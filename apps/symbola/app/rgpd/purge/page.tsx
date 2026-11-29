@@ -41,7 +41,7 @@ export default async function PurgePage() {
       <h1>{t("purgeTitle")}</h1>
       {/* Lot 18 (RGPD-07, décision A) : onglets de Données personnelles. */}
       <PrivacyTabs />
-      <ScreenHelp title={tHelp("privacyPurge.title")} body={tHelp("privacyPurge.body")} />
+      <ScreenHelp helpKey="privacyPurge" title={tHelp("privacyPurge.title")} body={tHelp("privacyPurge.body")} />
       <p>{t("purgeIntro")}</p>
       {candidates.length === 0 ? (
         <p>{t("purgeNothing")}</p>

@@ -25,7 +25,7 @@ export default async function PrivacySearchPage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("searchSubtitle")} />
-      <ScreenHelp title={tHelp("privacySearch.title")} body={tHelp("privacySearch.body")} />
+      <ScreenHelp helpKey="privacySearch" title={tHelp("privacySearch.title")} body={tHelp("privacySearch.body")} />
       <PrivacyTabs />
       <SearchForm createRequest={{ types: PRIVACY_REQUEST_TYPES, today: parisDate(new Date()) }} />
     </main>

@@ -27,7 +27,7 @@ export default async function SenderAddressPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.senderAddress.label")} hint={tPattern("wave3.headers.senderAddress")} scope={scope} />
-      <ScreenHelp title={tHelp("senderAddress.title")} body={tHelp("senderAddress.body")} />
+      <ScreenHelp helpKey="senderAddress" title={tHelp("senderAddress.title")} body={tHelp("senderAddress.body")} />
       {/* Lot 74j (C-79) : le réglage d'abord, dans le premier écran à 911 × 512 et sur téléphone ; ce qu'il
           change ensuite. */}
       {isOwner ? (

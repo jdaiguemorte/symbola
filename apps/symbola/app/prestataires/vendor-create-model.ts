@@ -98,6 +98,7 @@ export const VENDOR_CREATE_LABEL_KEYS = [
   "save",
   "saved",
   "close",
+  "helpToggle",
   "similar",
   "similarNoCity",
   "similarSee",

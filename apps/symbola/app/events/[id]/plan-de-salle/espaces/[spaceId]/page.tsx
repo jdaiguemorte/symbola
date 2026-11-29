@@ -37,7 +37,7 @@ export default async function EventSpacePage({ params, searchParams }: { params:
         {t("event.back")}
       </Link>
       <PageHeader title={found.space.name} subtitle={t("space.eventSubtitle")} />
-      <ScreenHelp title={tHelp("floorplanSpace.title")} body={tHelp("floorplanSpace.body")} />
+      <ScreenHelp helpKey="floorplanSpace" title={tHelp("floorplanSpace.title")} body={tHelp("floorplanSpace.body")} />
       <Feedback query={await searchParams} />
       <SpaceSettings organizationId={access.organizationId} spaceId={spaceId} />
     </main>

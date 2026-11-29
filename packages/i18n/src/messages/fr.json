@@ -469,6 +469,27 @@
     "home": {
       "title": "Aujourd'hui",
       "body": "Ce qui demande votre attention, tous évènements confondus, d'ici quatorze jours. Un point est une chose à faire ou à surveiller d'ici quatorze jours : chaque point est une ligne, et le nombre du haut (« 7 points à traiter d'ici 14 jours, dont 2 en retard ») les compte toutes. Les retards viennent d'abord, du plus ancien au plus récent, puis tout le reste par date, quel que soit qui doit agir. Rien ne passe avant la liste, sauf une alerte qui bloque un envoi ou une obligation (plafond d'e-mails, rappels arrêtés, demande RGPD qui arrive à échéance). « À traiter en premier » montre les sept premiers points, regroupés par nature (relances et messages, tâches, paiements, décisions et signatures, prospects, « À regarder » pour les alertes du radar) ; une partie dit « 4 sur 7 » quand elle n'est pas montrée en entier, et « Tout afficher », au bas de la carte, ouvre le reste sur place. Chaque ligne dit son mariage (un lien vers sa fiche), son échéance en mots et qui doit agir : « Vous », une collègue, « Attend le client » ou le prestataire attendu, avec, sous le titre, le nom et le téléphone de la personne à appeler (sur téléphone, un toucher appelle). Le titre d'une tâche ouvre son panneau par-dessus l'accueil, et « Fermer » vous rend la même ligne ; « Fait » la coche, avec « Annuler » dix secondes ; « Relancer… » aide à joindre un prestataire (son contact, le message prêt à copier), puis note ce que vous avez fait ; « Les revoir » montre les tâches faites aujourd'hui. Dessous, « Mes évènements » : chaque mariage en cours, son compte à rebours et ses points (« 6 points, dont 2 en retard », « Pas encore de tâches », « À jour »). Puis le calendrier : vos évènements, vos rendez-vous, vos tâches de la couleur de leur catégorie et les échéances de paiement des prestataires non réglées ; « ‹ », « Aujourd'hui » et « › » le feuillettent, « Mois », « Semaine » et « Liste » changent la vue, un clic sur un jour en montre le détail. Sur téléphone, la semaine en cours. En bas, « Pour bien démarrer » dit les étapes qui restent ; « Masquer » la retire pour vous, sur tous vos appareils. Dans une agence, « Moi · L'agence », à côté du titre : « Moi » (par défaut) ne garde que ce dont vous vous occupez, vos tâches et les lignes des évènements dont vous êtes planner principal ou qui n'en ont pas ; « L'agence » répond à « qui est en retard dans l'équipe ? » (une ligne par personne : en retard, aujourd'hui, d'ici 14 jours, évènements suivis, et « Voir ses tâches », qui ouvre « Tâches » sur elle, groupé par évènement) et à « quels mariages ont du retard ? » (planner principal, tâches faites, retards, le plus ancien retard ; les évènements à jour sont repliés, « Afficher » les montre). Votre dernier choix est gardé sur cet appareil ; vous n'y voyez que les évènements que vos droits vous ouvrent. Dans un espace neuf, l'écran propose une seule chose : créer votre premier mariage, ou reprendre un mariage en cours si vous suivez déjà vos mariages dans un tableur ou un logiciel. « À envoyer » : un message de la relation préparé par Symbola (relance, rappel, brief…), à envoyer de votre messagerie ; un clic ouvre la fenêtre « Préparer l'e-mail ». Sur téléphone, la barre du bas mène à Aujourd'hui, Évènements, Tâches (avec le nombre de tâches en retard) et Prestataires ; « Plus » ouvre le reste : Contacts, Rendez-vous, Devis et factures, Encaissements, Tous les modules, Paramètres, Tutoriels, Aide, puis votre compte et « Se déconnecter ». Il se ferme par Échap, un glissé vers le bas, un toucher dehors ou le retour arrière. Un module que vous n'avez pas laisse sa place dans la barre à l'entrée suivante de « Plus ». « Reprises en cours » liste en tête les mariages que vous reprenez d'un autre outil, avec ce qui reste ; ils n'entrent pas dans le nombre des points.",
+      "onScreen": [
+        "Ce qui demande votre attention d'ici quatorze jours, tous mariages confondus, les retards d'abord.",
+        "« À traiter en premier » regroupe les points par nature ; le titre d'une tâche ouvre son panneau.",
+        "« Fait » coche une tâche, avec « Annuler » pendant dix secondes.",
+        "Dessous, « Mes évènements » et le calendrier de vos mariages, rendez-vous et tâches."
+      ],
+      "start": {
+        "lead": "Votre espace est neuf. Deux façons de commencer :",
+        "links": [
+          {
+            "label": "Créer votre premier mariage",
+            "href": "/events/new",
+            "minutes": 2
+          },
+          {
+            "label": "Reprendre un mariage en cours d'un tableur ou d'un logiciel",
+            "href": "/reprise",
+            "minutes": 5
+          }
+        ]
+      },
       "faq": [
         {
           "q": "Comment changer les délais de relance des devis et des prospects ?",
@@ -554,6 +575,27 @@
     "eventsList": {
       "title": "Liste des évènements",
       "body": "Tous vos prospects et évènements, avec où en est chacun : la date et le compte à rebours, le statut avec les mots des étapes, les tâches faites et les retards. « 2 le même jour » signale deux évènements à la même date. Cliquez sur un en-tête de colonne pour trier, une seconde fois pour inverser. Filtrez par période (À venir, Terminés, Archivés), statut, « Venu par », origine, année et, dans une agence, planner principal ; les filtres restent quand vous changez de vue ou revenez d'une fiche. « Liste », « Colonnes » ou « Calendrier », toujours au même endroit ; la charge des mois qui ont un évènement est sous le calendrier. « Nouvel évènement » crée une demande en cours ou un évènement signé ; « Reprendre et importer » et les réglages sont au menu « ⋯ ». Pour découvrir le module sans risque, lancez l'essai guidé ci-dessous. Un mariage repris porte « Repris », avec où en est sa reprise, jusqu'à ce qu'elle soit complétée.",
+      "onScreen": [
+        "Tous vos prospects et mariages, avec leur date, leur statut, leurs tâches faites et leurs retards.",
+        "Un clic sur un en-tête de colonne trie ; les filtres restent quand vous revenez d'une fiche.",
+        "« Liste », « Colonnes » ou « Calendrier » changent la vue, toujours au même endroit.",
+        "« Nouvel évènement » crée une demande ou un mariage signé ; la reprise et les réglages sont au menu « ⋯ »."
+      ],
+      "start": {
+        "lead": "Aucun mariage pour l'instant. Pour commencer :",
+        "links": [
+          {
+            "label": "Créer votre premier mariage",
+            "href": "/events/new",
+            "minutes": 2
+          },
+          {
+            "label": "Reprendre vos mariages en cours",
+            "href": "/reprise",
+            "minutes": 5
+          }
+        ]
+      },
       "faq": [
         {
           "q": "Où retrouver un évènement passé ?",
@@ -593,6 +635,12 @@
     "eventsDetail": {
       "title": "Fiche de l'évènement",
       "body": "Tout l'évènement, en onglets. La « Synthèse » s'ouvre sur une seule suite, selon où en est le mariage : pour une demande, le devis à envoyer (ou, envoyé, sa relance) ; pour un mariage signé sans tâches, « Créer la liste des tâches » (partir du rétroplanning ou reprendre la liste de votre tableur) ; en préparation, ses points d'ici quatorze jours, les mêmes lignes et les mêmes nombres que sur « Aujourd'hui », toutes personnes confondues, une étape en attente (le programme à trois mois, le lien des mariés, la simulation du budget) y étant une ligne de plus ; pour un mariage repris, « À compléter après la reprise » ; le lendemain du jour J, « Clôturer l'évènement… ». « Tout est à jour » n'y est jamais dit quand une étape attend. Dessous, à gauche, « Où en est le mariage » (tâches, budget engagé, postes complets et contrats attendus, décisions des mariés, et « Pourquoi ces nombres ? »), les temps forts (« Gérer » les ajoute et les modifie) et les rendez-vous ; à droite, après le jour J, le bilan du lendemain, puis « Informations » (mariés, invités, lieux, budget souhaité, style, type, « Venu par », agenda de l'équipe, équipe, notes) et le fil d'activité. Une valeur absente dit « non renseigné » et « Renseigner » ouvre sa rubrique. « Modifier les informations », en tête d'« Informations » et dans le menu « ⋯ », ouvre une seule fenêtre à cinq rubriques (Date et lieux, Mariés, Invités et budget, Style et notes, Type et origine) et un seul « Enregistrer » : tout s'enregistre d'un coup, une erreur n'enregistre rien et vous mène au champ, et « Fermer » avec des changements demande « Fermer sans enregistrer ? ». La date d'un mariage signé ne s'y change pas : c'est un report, « Reporter l'évènement… ». Le fuseau, dit « Heure de Paris », ne s'ouvre qu'à la demande ; l'agenda de l'équipe suit le type de l'évènement ou se règle pour lui. En tête, le nom, la date et le lieu, une action (« Écrire aux mariés », puis « Ouvrir le Jour J » quelques jours avant, selon le réglage de Paramètres › Listes du jour J) et le menu « ⋯ » pour le reste : Messages, Voir comme, l'écran du jour J, Changer le type…, puis, à part, Reporter et Annuler l'évènement. La frise dit où en est l'évènement, sans se cliquer : une demande en cours, signé et en préparation, jour J, clôturé. « Le contrat est signé… » fait passer une demande en signé, à la date de signature, qui peut être passée ; « Jour J » vient seul le jour de l'évènement, et « Clôturer l'évènement… » est proposé dès le lendemain. « Reporter l'évènement… » demande la nouvelle date : l'évènement est « Reporté » jusqu'à « Fixer la nouvelle date… », qui liste d'abord les tâches qui tomberaient dans le passé ; les échéances suivent alors, sauf les tâches faites et celles dont vous avez fixé la date. « Annuler l'évènement… » ouvre une fenêtre qui dit ce qui va se passer et demande un motif : les données restent, les liens se ferment, les rappels et les factures d'acompte programmées s'arrêtent, et un avoir vous est proposé pour chaque facture émise ; « Garder l'évènement » renonce. « Rétablir l'évènement… » le fait revenir comme demande en cours : les liens se rouvrent, les rappels reprennent. Les onglets restent en haut en défilant ; à l'écran étroit, ceux qui ne tiennent pas sont dans « Plus ». Les lieux se gèrent dans l'onglet « Programme » (adresse, ville, horaires, contact sur place), le premier étant le lieu de réception. Dans ce même onglet, chaque séquence du programme est une ligne : « Modifier » l'ouvre sur place, « Ajouter une séquence » en crée une ; rien ne part tant que vous n'avez pas cliqué « Enregistrer le programme », qui dit combien de lignes attendent, et « Annuler les modifications » rend le programme enregistré. Les chevauchements signalés ne concernent pas vos clients, présents à toutes les séquences, et se lisent jour par jour. Les PDF séparent les jours d'un programme de plusieurs jours ; la version équipe place la note interne sous chaque séquence. L'onglet « Tâches » montre les tâches de l'évènement, « À faire » d'abord, avec leurs filtres (qui s'en charge, période, catégorie, état) et « Nouvelle tâche », l'évènement déjà choisi ; sous le titre, le décompte et la date d'où partent les échéances du rétroplanning. Une tâche se confie à vous, à un collègue, aux mariés ou à un prestataire retenu, qui la coche dans son espace ; ses pièces jointes, ses commentaires et sa note restent dans l'équipe. Son panneau dit sa « Place dans le rétroplanning » (à combien de jours du jour J, et si c'est une étape clé). Cochée par erreur, une tâche se rétablit par « Annuler », pendant dix secondes, puis par « Rouvrir la tâche ». Dans « Budget et prestataires », chaque ligne dit où en est le choix (« Retenu », « 2 en comparaison », « À trouver ») ; « + Ajouter des prestataires » ouvre le panneau du poste : les fiches du carnet du métier d'abord, avec l'état de leurs pièces, puis « Mettre en comparaison » (le poste reste à pourvoir) ou « Retenir » (il pourvoit le poste), jamais d'office ; sur un poste déjà pourvu, « Remplacer » (l'ancien repasse en comparaison) ou « Retenir aussi » ; « Annuler » défait l'ajout pendant dix secondes. « Chercher dans tout le carnet » ouvre le carnet filtré par le métier du poste. La fenêtre du poste compare les prestataires côte à côte (devis, disponibilité, déjà travaillé ensemble, dernière relance, note) : « Retenir », « Écarter », puis « Changer de prestataire » ou « Ne plus retenir », sans supprimer la ligne ; « Poste suivant » enchaîne. « Reprendre les prestataires retenus (PDF) » lit l'export des prestataires de votre ancien logiciel : chaque prestataire est retrouvé dans le carnet ou créé, puis retenu sur la ligne de son métier, après votre contrôle. Chaque onglet a son lien « Réglages » vers ses modèles. Un mariage repris d'un autre outil dit « Repris le … » sous son en-tête, avec le lien vers sa reprise ; tant qu'il manque quelque chose, « À compléter après la reprise » est la suite de la Synthèse : chaque point dit ce qui manque, avec son bouton, et passe en bas une fois fait. « D'où viennent ces valeurs ? » montre le fichier de chaque valeur reprise.",
+      "onScreen": [
+        "Tout le mariage, en onglets ; la « Synthèse » s'ouvre sur la prochaine chose à faire.",
+        "« Où en est le mariage » : tâches, budget engagé, postes à pourvoir et décisions des mariés.",
+        "« Modifier les informations » ouvre une seule fenêtre et un seul « Enregistrer ».",
+        "Le menu « ⋯ » de l'en-tête : messages, jour J, report et annulation."
+      ],
       "faq": [
         {
           "q": "Comment marquer un évènement perdu ?",
@@ -681,7 +729,17 @@
     "budgetSettings": {
       "title": "Répartition du budget",
       "body": "Une répartition partage un budget total entre vos lignes, en pourcentages qui font 100 %. Créez-en une pour proposer des montants estimés quand vous simulez le budget d'un évènement. Elle est facultative : un évènement a un budget dès sa création. Le seuil d'alerte (90 % par défaut) déclenche une alerte quand l'engagé d'un évènement dépasserait cette part de son enveloppe.",
+      "onScreen": [
+        "Une répartition partage un budget total entre vos lignes, en pourcentages qui font 100 %.",
+        "Elle propose des montants estimés quand vous simulez le budget d'un mariage.",
+        "Elle est facultative : un mariage a un budget dès sa création.",
+        "Le seuil d'alerte (90 % par défaut) prévient avant que l'engagé ne dépasse l'enveloppe."
+      ],
       "faq": [
+        {
+          "q": "Que se passe-t-il quand le seuil d'alerte est atteint ?",
+          "a": "Une alerte vous prévient quand l'engagé d'un mariage dépasserait cette part de son enveloppe (90 % par défaut) ; rien n'est bloqué."
+        },
         {
           "q": "Faut-il une répartition par type de mariage ?",
           "a": "C'est utile si vos mariages se ressemblent par gamme : créez-en plusieurs et choisissez la bonne sur chaque budget."
@@ -709,7 +767,17 @@
     "quotesCatalog": {
       "title": "Catalogue des prestations",
       "body": "Vos prestations réutilisables : intitulé, unité, prix HT, TVA et catégorie. Ajoutez un article en bas de page ; il est aussitôt proposé dans vos devis. Archivé, il n'est plus proposé mais reste sur les devis qui l'utilisent. Indiquez si l'article est une prestation de services ou une livraison de biens : la facture en déduit la catégorie de l'opération. « Modifier » ouvre un article dans sa ligne ; chaque modification s'enregistre quand vous quittez le champ, et « Annuler la dernière modification » la reprend. « Archiver… » est dans le menu « ⋯ » de la ligne.",
+      "onScreen": [
+        "Vos prestations réutilisables : intitulé, unité, prix HT, TVA et catégorie.",
+        "Un article ajouté est aussitôt proposé dans vos devis.",
+        "« Modifier » ouvre un article dans sa ligne ; chaque champ s'enregistre quand vous le quittez.",
+        "Archivé, un article n'est plus proposé mais reste sur les devis qui l'utilisent."
+      ],
       "faq": [
+        {
+          "q": "Un article archivé disparaît-il de mes devis ?",
+          "a": "Non : il n'est plus proposé pour les nouveaux devis, mais reste tel quel sur ceux qui l'utilisent."
+        },
         {
           "q": "Changer un prix modifie-t-il les devis envoyés ?",
           "a": "Non : le prix est copié dans le devis au moment où vous ajoutez l'article."
@@ -853,7 +921,13 @@
     },
     "privacySettings": {
       "title": "Réglages RGPD",
-      "body": "Les durées de conservation (issues du référentiel CNIL, à faire valider par un juriste) et le seuil d'alerte des demandes. Elles servent à la liste mensuelle de purge, que vous validez toujours."
+      "body": "Les durées de conservation (issues du référentiel CNIL, à faire valider par un juriste) et le seuil d'alerte des demandes. Elles servent à la liste mensuelle de purge, que vous validez toujours.",
+      "faq": [
+        {
+          "q": "Les durées de conservation suppriment-elles des données toutes seules ?",
+          "a": "Non : elles servent à la liste mensuelle de purge, que vous validez toujours."
+        }
+      ]
     },
     "privacyExport": {
       "title": "Exports RGPD",
@@ -870,7 +944,29 @@
     "allTasks": {
       "title": "Les tâches de tous vos évènements",
       "body": "Les tâches de tous vos évènements et de l'agence, en une seule liste : celles d'un mariage et celles qui ne dépendent d'aucun (TVA, assurance, comptabilité, « Hors évènement »). « Nouvelle tâche », en haut, ouvre le panneau d'une tâche, avec ou sans évènement ; sans évènement, elle peut se répéter, et la suivante naît quand elle est faite. Filtrez par Évènement, Qui s'en charge, Période (en retard, cette semaine, les 15 prochains jours, ce mois-ci, entre deux dates), Catégorie et État (à faire, faites, toutes) : chaque filtre posé devient une pastille que « × » retire, et « Effacer les filtres » les retire tous. « Mes tâches » montre les vôtres en un geste. Le décompte dit combien de tâches la liste montre sur combien (« 4 tâches sur 11 à faire · filtrées »). « Grouper par » range la liste par mois, par évènement ou par personne : avec la période « En retard », vous voyez les retards de chacun, avec son compte. Chaque ligne : le titre (un clic ouvre son panneau), l'évènement, l'échéance et son état en toutes lettres, qui s'en charge, « Fait » et le menu « ⋯ » (« Changer la date… », « Confier à… », « Ouvrir l'évènement », « Supprimer »). « Sélectionner » montre une case par ligne et une barre en bas de la liste : « Fait », « Changer la date… » (décaler de N jours ou toutes au même jour), « Confier à… », « Catégorie… » et « Supprimer », chacun pour les tâches cochées, avec « Annuler » pendant dix secondes ; « Terminer » ou Échap en sort. Une tâche cochée par erreur se retrouve avec « État : Faites », la plus récente en tête, avec qui l'a cochée et quand, et « Rouvrir ». Un mariage repris sans tâches est signalé en haut, avec de quoi reprendre sa liste. Sur téléphone, « Filtres » ouvre les filtres en bas de l'écran. « Calendrier » range les mêmes tâches à leur échéance, mois par mois, avec les mêmes filtres.",
+      "onScreen": [
+        "Les tâches de tous vos mariages et de l'agence, les retards d'abord.",
+        "« Fait » en un geste, « Annuler » pendant dix secondes.",
+        "Le titre ouvre la tâche ; « ⋯ » pour la décaler, la confier, la supprimer.",
+        "« Sélectionner » pour agir sur plusieurs tâches."
+      ],
       "faq": [
+        {
+          "q": "Pourquoi une tâche est-elle en retard ?",
+          "a": "Son échéance est passée et elle n'est pas faite. « Changer la date… », dans son menu « ⋯ », la remet à l'heure ; « Sélectionner » en décale plusieurs d'un coup."
+        },
+        {
+          "q": "Comment décaler plusieurs tâches d'un coup ?",
+          "a": "« Sélectionner », cochez les tâches, puis « Changer la date… » dans la barre du bas : de N jours, ou toutes au même jour. « Annuler » reste dix secondes."
+        },
+        {
+          "q": "Comment confier une tâche à une collègue ?",
+          "a": "« Confier à… », dans le menu « ⋯ » de la tâche ou dans la barre de la sélection : choisissez la personne."
+        },
+        {
+          "q": "J'ai coché « Fait » par erreur : où la retrouver ?",
+          "a": "« Annuler » la rétablit pendant dix secondes. Ensuite, filtrez sur « État : Faites » : la plus récente est en tête, avec « Rouvrir »."
+        },
         {
           "q": "Les tâches des mariés apparaissent-elles ?",
           "a": "Oui : elles sont signalées « à faire par les mariés », et cochées dès qu'ils les ont faites dans leur portail, ouvert par leur lien personnel."
@@ -916,7 +1012,36 @@
     "vendorBook": {
       "title": "Le carnet de prestataires",
       "body": "Chaque prestataire a une seule fiche, réutilisée d'un mariage à l'autre. Les familles en haut, puis les métiers de la famille choisie ; la barre de filtres (Rechercher, Où ? et son rayon, Pièces, Avec vous, Évaluation, Étiquette) ; chaque filtre posé devient une pastille qui s'enlève. Chaque en-tête de colonne trie. Le nom ouvre la fiche ; « ⋯ » appelle, écrit, modifie ou archive (« Annuler » dix secondes). « Ajouter à un mariage… » (sur la ligne, la fiche ou la sélection) choisit le mariage et le poste, proposé d'après le métier, puis « En comparaison » ou « Retenu » ; « Annuler » défait l'ajout pendant dix secondes. « Sélectionner » agit sur plusieurs fiches : ajout à un mariage (en comparaison), étiquette, export, archivage. Des fiches sans métier ? « Classer les fiches » propose un métier d'après le nom, que vous validez.",
+      "onScreen": [
+        "Chaque prestataire a une seule fiche, réutilisée d'un mariage à l'autre.",
+        "Les familles en haut, puis les métiers ; chaque filtre posé devient une pastille qui s'enlève.",
+        "Le nom ouvre la fiche ; « ⋯ » appelle, écrit, modifie ou archive.",
+        "« Sélectionner » agit sur plusieurs fiches : ajout à un mariage, étiquette, export, archivage."
+      ],
+      "start": {
+        "lead": "Votre carnet est vide. Deux façons de le remplir :",
+        "links": [
+          {
+            "label": "Ajouter un prestataire, un par un",
+            "href": "/prestataires?nouveau=1",
+            "minutes": 1
+          },
+          {
+            "label": "Reprendre votre carnet d'un tableur",
+            "href": "/reprise?ligne=vendor_book",
+            "minutes": 5
+          }
+        ]
+      },
       "faq": [
+        {
+          "q": "Comment faire entrer les prestataires de mon tableur ?",
+          "a": "« Reprendre votre carnet » lit votre fichier (Excel, CSV), reconnaît les colonnes et vous montre chaque fiche avant de rien enregistrer."
+        },
+        {
+          "q": "Un prestataire peut-il servir à plusieurs mariages ?",
+          "a": "Oui : sa fiche est unique et se réutilise. « Ajouter à un mariage… » le place sur le poste d'un autre mariage, sans rien ressaisir."
+        },
         {
           "q": "Comment comparer plusieurs devis pour une ligne ?",
           "a": "« Ajouter à un mariage… » depuis le carnet, ou « + Ajouter des prestataires » sur le poste du budget : mettez les prestataires consultés en comparaison, notez leurs devis dans la fenêtre du poste, puis retenez-en un."
@@ -951,7 +1076,13 @@
     },
     "eventTypes": {
       "title": "Types d'évènements",
-      "body": "Chaque évènement a un type : mariage, séminaire, anniversaire… Le type dit qui sont vos clients, les mariés ou un client, et la fiche, le programme et l'espace client en suivent le vocabulaire. Renommez un type, choisissez qui sont ses clients, ajoutez-en ; un type qui a des évènements ne se supprime qu'en les confiant à un autre. Chaque modification s'enregistre quand vous quittez le champ ; « Annuler la dernière modification » la reprend."
+      "body": "Chaque évènement a un type : mariage, séminaire, anniversaire… Le type dit qui sont vos clients, les mariés ou un client, et la fiche, le programme et l'espace client en suivent le vocabulaire. Renommez un type, choisissez qui sont ses clients, ajoutez-en ; un type qui a des évènements ne se supprime qu'en les confiant à un autre. Chaque modification s'enregistre quand vous quittez le champ ; « Annuler la dernière modification » la reprend.",
+      "faq": [
+        {
+          "q": "Comment supprimer un type qui a déjà des évènements ?",
+          "a": "Confiez d'abord ses évènements à un autre type : un type qui a des évènements ne se supprime qu'ainsi."
+        }
+      ]
     },
     "quotesDocuments": {
       "title": "Documents",
@@ -989,7 +1120,13 @@
     },
     "followUps": {
       "title": "Relances des prospects",
-      "body": "Au-delà de ces délais, l'accueil vous signale dans « À traiter » les devis envoyés restés sans signature et les prospects sans nouvelle. Raccourcissez-les si vous relancez vite, allongez-les si vos clients prennent leur temps. Chaque délai s'enregistre quand vous quittez son champ."
+      "body": "Au-delà de ces délais, l'accueil vous signale dans « À traiter » les devis envoyés restés sans signature et les prospects sans nouvelle. Raccourcissez-les si vous relancez vite, allongez-les si vos clients prennent leur temps. Chaque délai s'enregistre quand vous quittez son champ.",
+      "faq": [
+        {
+          "q": "Que se passe-t-il après ces délais ?",
+          "a": "L'accueil vous signale dans « À traiter » les devis envoyés restés sans signature et les prospects sans nouvelle. Rien ne part tout seul."
+        }
+      ]
     },
     "vendorTypes": {
       "title": "Familles et types de prestataires",
@@ -1003,11 +1140,23 @@
     },
     "vendorTags": {
       "title": "Étiquettes",
-      "body": "Des étiquettes pour décrire et retrouver vos prestataires : un style, un équipement, une capacité. Symbola en propose, rangées par famille de prestataires ; vos étiquettes importées se rangent d'un clic (familles, paliers). Ajoutez-en une en tête de page, rangez-la dans un groupe et choisissez ses familles. Un groupe « palier » (capacité, surface…) n'accepte qu'une étiquette par prestataire."
+      "body": "Des étiquettes pour décrire et retrouver vos prestataires : un style, un équipement, une capacité. Symbola en propose, rangées par famille de prestataires ; vos étiquettes importées se rangent d'un clic (familles, paliers). Ajoutez-en une en tête de page, rangez-la dans un groupe et choisissez ses familles. Un groupe « palier » (capacité, surface…) n'accepte qu'une étiquette par prestataire.",
+      "faq": [
+        {
+          "q": "Qu'est-ce qu'un groupe « palier » ?",
+          "a": "Un groupe comme la capacité ou la surface : un prestataire n'y reçoit qu'une seule étiquette."
+        }
+      ]
     },
     "vendorTravel": {
       "title": "Estimation des trajets",
-      "body": "Quand vous cherchez des prestataires autour d'un lieu, le carnet estime la distance et la durée de chaque trajet : distance à vol d'oiseau multipliée par un coefficient de détour, puis divisée par une vitesse moyenne. C'est volontairement approximatif, mais instantané et gratuit. L'exemple se recalcule quand vous changez une valeur."
+      "body": "Quand vous cherchez des prestataires autour d'un lieu, le carnet estime la distance et la durée de chaque trajet : distance à vol d'oiseau multipliée par un coefficient de détour, puis divisée par une vitesse moyenne. C'est volontairement approximatif, mais instantané et gratuit. L'exemple se recalcule quand vous changez une valeur.",
+      "faq": [
+        {
+          "q": "Les durées de trajet sont-elles exactes ?",
+          "a": "Non, volontairement : la distance à vol d'oiseau, multipliée par un coefficient de détour, puis divisée par une vitesse moyenne. C'est instantané et gratuit."
+        }
+      ]
     },
     "vendorDetail": {
       "title": "Fiche d'un prestataire",
@@ -1022,7 +1171,29 @@
     "vendorNew": {
       "title": "Nouveau prestataire",
       "body": "Une seule fenêtre, la même au carnet et depuis un poste du budget : le nom, le métier (obligatoire ; « À classer » si vous ne le savez pas encore), le contact, le téléphone, l'e-mail et la ville. Le reste (adresse, SIRET, site et réseaux, étiquettes, tarifs, note) est derrière « Plus de détails », et se complète aussi plus tard sur la fiche. Un nom proche d'une fiche du carnet est signalé, sans empêcher la création. Depuis un poste, choisissez comment l'ajouter : en comparaison, ou retenu. L'adresse place le prestataire sur la carte.",
-      "keywords": "ajouter un prestataire, nouveau prestataire, créer une fiche prestataire"
+      "onDialog": [
+        "Le nom et le métier suffisent pour créer la fiche.",
+        "Le reste se complète aussi plus tard, sur la fiche."
+      ],
+      "keywords": "ajouter un prestataire, nouveau prestataire, créer une fiche prestataire",
+      "fields": [
+        {
+          "q": "Qu'est-ce que le SIRET ? Faut-il le remplir ?",
+          "a": "Le numéro d'identification de l'entreprise du prestataire : 14 chiffres, imprimés sur ses devis et ses factures. Il n'est pas obligatoire. Il sert à vérifier l'entreprise avant de la payer, et à retrouver ses factures."
+        },
+        {
+          "q": "Pourquoi le métier est-il obligatoire ?",
+          "a": "Il range la fiche dans le carnet et propose le prestataire sur le bon poste d'un mariage. Si vous ne le savez pas encore, choisissez « À classer »."
+        },
+        {
+          "q": "Que mettre dans « Étiquettes » ?",
+          "a": "Ce qui aide à le retrouver : un style, un équipement, une capacité. Les étiquettes proposées suivent son métier ; elles se règlent dans Paramètres › Étiquettes des prestataires."
+        },
+        {
+          "q": "Instagram, Pinterest, X : à quoi bon ?",
+          "a": "Ses réseaux montrent son travail : un clic depuis la fiche les ouvre, pour les montrer aux mariés. Tous sont facultatifs."
+        }
+      ]
     },
     "search": {
       "title": "Recherche",
@@ -1042,7 +1213,13 @@
     },
     "activityLog": {
       "title": "Journal d'activité",
-      "body": "Chaque geste sensible y laisse une ligne que personne ne peut modifier ni effacer : connexions, droits, exports, partages, factures, encaissements et suppressions. Les accès de l'équipe Symbola à vos données y figurent aussi, avec leur motif. Filtrez par période, par famille ou par personne."
+      "body": "Chaque geste sensible y laisse une ligne que personne ne peut modifier ni effacer : connexions, droits, exports, partages, factures, encaissements et suppressions. Les accès de l'équipe Symbola à vos données y figurent aussi, avec leur motif. Filtrez par période, par famille ou par personne.",
+      "faq": [
+        {
+          "q": "Peut-on modifier ou effacer une ligne du journal ?",
+          "a": "Non : personne ne le peut. Les accès de l'équipe Symbola à vos données y figurent aussi, avec leur motif."
+        }
+      ]
     },
     "ledgerArchive": {
       "title": "Archive comptable",
@@ -1120,11 +1297,23 @@
     },
     "quotesTemplates": {
       "title": "Modèles de devis",
-      "body": "Un modèle par type d'évènement : sections, lignes, options, échéancier type et acompte ou arrhes. « Nouveau devis » sur la fiche de l'évènement part du modèle de son type ; modifier un modèle ensuite ne change aucun devis déjà créé, qui garde la version dont il vient. Le modèle de départ est à adapter : prix, conditions, échéancier."
+      "body": "Un modèle par type d'évènement : sections, lignes, options, échéancier type et acompte ou arrhes. « Nouveau devis » sur la fiche de l'évènement part du modèle de son type ; modifier un modèle ensuite ne change aucun devis déjà créé, qui garde la version dont il vient. Le modèle de départ est à adapter : prix, conditions, échéancier.",
+      "faq": [
+        {
+          "q": "Modifier un modèle change-t-il les devis déjà créés ?",
+          "a": "Non : chaque devis garde la version du modèle dont il vient."
+        }
+      ]
     },
     "contractTemplates": {
       "title": "Modèles de contrat",
-      "body": "Un modèle par type d'évènement : un titre et des clauses ordonnées, chacune obligatoire ou facultative, avec des variables entre accolades et un rôle légal (information précontractuelle, rétractation, acompte…). À la génération, Symbola remplit les variables depuis le devis, l'évènement et votre organisation, et nomme tout ce qui manque. Chaque modification augmente la version ; les contrats déjà générés gardent leur texte. Le modèle de départ est une base à adapter, à faire relire par un professionnel du droit : indiquez la date de la dernière relecture."
+      "body": "Un modèle par type d'évènement : un titre et des clauses ordonnées, chacune obligatoire ou facultative, avec des variables entre accolades et un rôle légal (information précontractuelle, rétractation, acompte…). À la génération, Symbola remplit les variables depuis le devis, l'évènement et votre organisation, et nomme tout ce qui manque. Chaque modification augmente la version ; les contrats déjà générés gardent leur texte. Le modèle de départ est une base à adapter, à faire relire par un professionnel du droit : indiquez la date de la dernière relecture.",
+      "faq": [
+        {
+          "q": "Le modèle de départ suffit-il ?",
+          "a": "C'est une base à adapter et à faire relire par un professionnel du droit ; indiquez la date de la dernière relecture."
+        }
+      ]
     },
     "signup": {
       "title": "Créer votre espace",
@@ -1156,7 +1345,13 @@
     "contactsList": {
       "title": "Contacts",
       "body": "Chaque personne n'existe qu'une fois dans votre espace : un couple qui revient pour un second évènement garde sa fiche, ses coordonnées et son historique. Cherchez par nom, adresse ou téléphone ; une adresse e-mail n'appartient qu'à un contact. Un foyer relie des personnes (un couple, une famille) ; une entreprise, ses interlocuteurs, avec son SIREN et son numéro de TVA. « Ajouter un contact » ouvre sa fiche à remplir dans un panneau ; « Importer des contacts » reprend votre fichier (CSV ou Excel). Les contacts d'essai n'apparaissent pas ici.",
-      "keywords": "carnet d'adresses, clients, couples, foyers"
+      "keywords": "carnet d'adresses, clients, couples, foyers",
+      "faq": [
+        {
+          "q": "Un couple qui revient a-t-il une nouvelle fiche ?",
+          "a": "Non : chaque personne n'existe qu'une fois ; sa fiche garde ses coordonnées et son historique pour le second évènement."
+        }
+      ]
     },
     "contactDetail": {
       "title": "Fiche d'un contact",
@@ -1206,7 +1401,13 @@
     },
     "dietaryOptions": {
       "title": "Régimes et allergies",
-      "body": "La liste fermée que vos invités cochent, après leur accord, sur leur page de réponse : des régimes courants et les quatorze allergènes à déclaration obligatoire. Masquez une entrée inutile, ou ajoutez-en une avec un libellé court. Aucun régime à caractère religieux n'est proposé par défaut : il révèle une conviction religieuse."
+      "body": "La liste fermée que vos invités cochent, après leur accord, sur leur page de réponse : des régimes courants et les quatorze allergènes à déclaration obligatoire. Masquez une entrée inutile, ou ajoutez-en une avec un libellé court. Aucun régime à caractère religieux n'est proposé par défaut : il révèle une conviction religieuse.",
+      "faq": [
+        {
+          "q": "Pourquoi aucun régime religieux n'est-il proposé ?",
+          "a": "Il révèle une conviction religieuse, une donnée sensible : il n'est pas proposé par défaut. Vous pouvez ajouter une entrée si vos invités en ont besoin."
+        }
+      ]
     },
     "portalGuests": {
       "title": "Vos invités",
@@ -1237,7 +1438,13 @@
     },
     "appointmentsList": {
       "title": "Rendez-vous",
-      "body": "Les rendez-vous pris sur votre page de réservation, et ceux saisis par l'équipe (téléphone, salon). Les nouveaux, reportés ou annulés apparaissent aussi dans « Aujourd'hui ». Commencez par créer un type de rendez-vous (un nom et une durée), puis choisissez l'adresse de votre page et donnez-la à vos futurs clients. Personne n'a besoin de compte : chaque personne reçoit une confirmation avec l'invitation pour son agenda, et un lien pour reporter ou annuler."
+      "body": "Les rendez-vous pris sur votre page de réservation, et ceux saisis par l'équipe (téléphone, salon). Les nouveaux, reportés ou annulés apparaissent aussi dans « Aujourd'hui ». Commencez par créer un type de rendez-vous (un nom et une durée), puis choisissez l'adresse de votre page et donnez-la à vos futurs clients. Personne n'a besoin de compte : chaque personne reçoit une confirmation avec l'invitation pour son agenda, et un lien pour reporter ou annuler.",
+      "faq": [
+        {
+          "q": "Par où commencer ?",
+          "a": "Créez un type de rendez-vous (un nom et une durée), choisissez l'adresse de votre page, puis donnez-la à vos futurs clients. Personne n'a besoin de compte."
+        }
+      ]
     },
     "appointmentDetail": {
       "title": "Fiche d'un rendez-vous",
@@ -1249,7 +1456,13 @@
     },
     "appointmentSettings": {
       "title": "Types et page de réservation",
-      "body": "Un type se crée avec son nom et sa durée ; le reste a une valeur par défaut (visio, prévenance de 24 heures, réservable 60 jours, rappel 24 heures avant). L'adresse de la page est la vôtre (/reserver/votre-nom) ; la changer fait cesser l'ancienne. La mention d'information s'affiche sous le formulaire, à votre nom. L'adresse, l'ouverture et la mention de la page s'enregistrent seules, quand vous quittez le champ ou cochez la case."
+      "body": "Un type se crée avec son nom et sa durée ; le reste a une valeur par défaut (visio, prévenance de 24 heures, réservable 60 jours, rappel 24 heures avant). L'adresse de la page est la vôtre (/reserver/votre-nom) ; la changer fait cesser l'ancienne. La mention d'information s'affiche sous le formulaire, à votre nom. L'adresse, l'ouverture et la mention de la page s'enregistrent seules, quand vous quittez le champ ou cochez la case.",
+      "faq": [
+        {
+          "q": "Que devient l'ancienne adresse de ma page si je la change ?",
+          "a": "Elle cesse de fonctionner : donnez la nouvelle adresse à vos futurs clients."
+        }
+      ]
     },
     "appointmentType": {
       "title": "Réglages d'un type",
@@ -1258,7 +1471,13 @@
     "appointmentAvailability": {
       "title": "Mes disponibilités",
       "body": "Ma semaine : une ligne par jour ; l'interrupteur ouvre ou ferme le jour, « + Plage » ajoute une seconde plage, « Copier lundi sur les jours ouverts » recopie le lundi ; un seul « Enregistrer ». Puis vos jours fermés et vos agendas : reliez votre agenda Google, Apple ou Outlook par son adresse secrète iCal ; seules les heures occupées sont lues, toutes les quinze minutes, jamais le contenu. Si un agenda ne se lit plus, aucun créneau n'est proposé jusqu'à ce qu'il soit relu.",
-      "keywords": "disponibilités, horaires des rendez-vous, agenda relié, jours fermés"
+      "keywords": "disponibilités, horaires des rendez-vous, agenda relié, jours fermés",
+      "faq": [
+        {
+          "q": "Symbola lit-il le contenu de mon agenda ?",
+          "a": "Non : seules les heures occupées sont lues, toutes les quinze minutes. Si l'agenda ne se lit plus, aucun créneau n'est proposé jusqu'à sa relecture."
+        }
+      ]
     },
     "eventsPipeline": {
       "title": "Suivre vos demandes en colonnes",
@@ -1354,7 +1573,13 @@
     },
     "dayChecklists": {
       "title": "Listes du jour J",
-      "body": "Les modèles de listes de contrôle (installation, démontage) de votre organisation, copiés au départ de quelques listes types. Ajoutez une liste à un temps fort depuis l'écran du jour J (« Préparer les listes ») : elle est copiée, et modifier le modèle ensuite ne la change pas. « Modifier » ouvre un modèle dans sa ligne ; chaque modification s'enregistre quand vous quittez le champ."
+      "body": "Les modèles de listes de contrôle (installation, démontage) de votre organisation, copiés au départ de quelques listes types. Ajoutez une liste à un temps fort depuis l'écran du jour J (« Préparer les listes ») : elle est copiée, et modifier le modèle ensuite ne la change pas. « Modifier » ouvre un modèle dans sa ligne ; chaque modification s'enregistre quand vous quittez le champ.",
+      "faq": [
+        {
+          "q": "Modifier un modèle change-t-il les listes déjà ajoutées ?",
+          "a": "Non : une liste ajoutée à un temps fort est copiée ; changer le modèle ensuite ne la change pas."
+        }
+      ]
     },
     "programImport": {
       "title": "Importer un chrono",
@@ -1378,7 +1603,13 @@
     },
     "reminderSettings": {
       "title": "Relances de devis et de paiement",
-      "body": "Quand Symbola relance vos clients : quelques jours avant l'expiration d'une proposition, puis après une échéance impayée. Chaque relance part une seule fois, s'arrête dès que le client déclare son virement, et se suspend sur la fiche du devis. Chaque réglage s'enregistre quand vous quittez son champ."
+      "body": "Quand Symbola relance vos clients : quelques jours avant l'expiration d'une proposition, puis après une échéance impayée. Chaque relance part une seule fois, s'arrête dès que le client déclare son virement, et se suspend sur la fiche du devis. Chaque réglage s'enregistre quand vous quittez son champ.",
+      "faq": [
+        {
+          "q": "Une relance peut-elle partir deux fois ?",
+          "a": "Non : chaque relance part une seule fois, s'arrête dès que le client déclare son virement, et se suspend sur la fiche du devis."
+        }
+      ]
     },
     "proposalPreview": {
       "title": "Aperçu de la proposition",
@@ -1394,7 +1625,13 @@
     },
     "vendorDocuments": {
       "title": "Pièces des prestataires",
-      "body": "Attestation d'assurance, extrait Kbis, plan du lieu : chaque fiche du carnet range ses pièces avec leur fin de validité. Symbola vous prévient quelques jours avant (le délai se règle ici) et signale une pièce qui expire avant le jour J d'un prestataire retenu. Chaque nature a un nom court (« Assurance »), qui s'affiche dans les listes, et peut être « demandée d'habitude » : une fiche neuve propose alors de demander ces pièces en un bouton. La demande arrive sur le lien personnel du prestataire, qui la dépose « à vérifier »."
+      "body": "Attestation d'assurance, extrait Kbis, plan du lieu : chaque fiche du carnet range ses pièces avec leur fin de validité. Symbola vous prévient quelques jours avant (le délai se règle ici) et signale une pièce qui expire avant le jour J d'un prestataire retenu. Chaque nature a un nom court (« Assurance »), qui s'affiche dans les listes, et peut être « demandée d'habitude » : une fiche neuve propose alors de demander ces pièces en un bouton. La demande arrive sur le lien personnel du prestataire, qui la dépose « à vérifier ».",
+      "faq": [
+        {
+          "q": "Que fait « demandée d'habitude » ?",
+          "a": "Une fiche neuve propose de demander ces pièces en un bouton ; la demande arrive sur le lien personnel du prestataire, qui la dépose « à vérifier »."
+        }
+      ]
     },
     "plannerMoney": {
       "title": "Honoraires et commissions",
@@ -1426,7 +1663,13 @@
     },
     "notificationSettings": {
       "title": "Régler mes notifications",
-      "body": "Coupez une sorte sur un canal sans toucher aux autres. Le récapitulatif part chaque matin à l'heure choisie ; pendant les plages de silence, rien ne sonne, sauf les alertes du jour J le jour d'un évènement si vous le gardez."
+      "body": "Coupez une sorte sur un canal sans toucher aux autres. Le récapitulatif part chaque matin à l'heure choisie ; pendant les plages de silence, rien ne sonne, sauf les alertes du jour J le jour d'un évènement si vous le gardez.",
+      "faq": [
+        {
+          "q": "Les plages de silence coupent-elles tout ?",
+          "a": "Rien ne sonne pendant ces plages, sauf les alertes du jour J le jour d'un évènement, si vous les gardez."
+        }
+      ]
     },
     "dayReminder": {
       "title": "Rappel du jour J",
@@ -1434,15 +1677,33 @@
     },
     "automations": {
       "title": "Automatisations",
-      "body": "Chaque ligne est un automatisme : ce qu'il fait, son interrupteur, son heure d'envoi et son journal. L'heure d'envoi par défaut vaut pour chaque automatisme qui n'a pas la sienne ; l'envoi part à cette heure (à cinq minutes près), dans le fuseau de l'évènement, et jamais la nuit. Les rappels de rendez-vous gardent leur délai (24 h, 2 h avant). Couper arrête les prochains envois ; rien n'est rattrapé à la remise en route. Un automatisme coupé dit depuis quand et par qui ; seule la titulaire les met en marche ou les coupe. La purge RGPD et le contrôle des pièces ne se coupent pas."
+      "body": "Chaque ligne est un automatisme : ce qu'il fait, son interrupteur, son heure d'envoi et son journal. L'heure d'envoi par défaut vaut pour chaque automatisme qui n'a pas la sienne ; l'envoi part à cette heure (à cinq minutes près), dans le fuseau de l'évènement, et jamais la nuit. Les rappels de rendez-vous gardent leur délai (24 h, 2 h avant). Couper arrête les prochains envois ; rien n'est rattrapé à la remise en route. Un automatisme coupé dit depuis quand et par qui ; seule la titulaire les met en marche ou les coupe. La purge RGPD et le contrôle des pièces ne se coupent pas.",
+      "faq": [
+        {
+          "q": "Un automatisme coupé rattrape-t-il ses envois ?",
+          "a": "Non : couper arrête les prochains envois, et rien n'est rattrapé à la remise en route. Seule la titulaire les met en marche ou les coupe."
+        }
+      ]
     },
     "riskRadar": {
       "title": "Radar des risques",
-      "body": "Le radar passe chaque matin. Chaque règle a un seuil en jours ; une alerte devient une ligne « À regarder » d'« Aujourd'hui », qui dit la règle qui l'a déclenchée et mène à l'écran où agir. La santé du planning se règle ici aussi. Si le radar est coupé, l'écran le dit en tête et la titulaire peut le remettre en marche."
+      "body": "Le radar passe chaque matin. Chaque règle a un seuil en jours ; une alerte devient une ligne « À regarder » d'« Aujourd'hui », qui dit la règle qui l'a déclenchée et mène à l'écran où agir. La santé du planning se règle ici aussi. Si le radar est coupé, l'écran le dit en tête et la titulaire peut le remettre en marche.",
+      "faq": [
+        {
+          "q": "Où arrivent les alertes du radar ?",
+          "a": "Chaque matin, une alerte devient une ligne « À regarder » d'« Aujourd'hui », qui dit sa règle et mène à l'écran où agir."
+        }
+      ]
     },
     "clientTerms": {
       "title": "Termes des clients",
-      "body": "Le terme choisi pour un type remplace « les mariés » ou « les clients » là où Symbola nomme vos clients, et se glisse dans vos e-mails et vos documents à venir. Chaque modification s'enregistre quand vous quittez le champ ; « Annuler la dernière modification » la reprend."
+      "body": "Le terme choisi pour un type remplace « les mariés » ou « les clients » là où Symbola nomme vos clients, et se glisse dans vos e-mails et vos documents à venir. Chaque modification s'enregistre quand vous quittez le champ ; « Annuler la dernière modification » la reprend.",
+      "faq": [
+        {
+          "q": "Où le terme choisi apparaît-il ?",
+          "a": "Partout où Symbola nomme vos clients pour ce type, à la place de « les mariés » ou « les clients », et dans vos e-mails et vos documents à venir."
+        }
+      ]
     },
     "eventClosing": {
       "title": "Clôture d'un évènement",
@@ -1520,7 +1781,13 @@
     },
     "senderAddress": {
       "title": "L'adresse d'envoi",
-      "body": "Vos e-mails partent d'une adresse à votre nom sur le domaine d'envoi de Symbola ; le nom affiché est celui de votre entreprise et les réponses arrivent à votre adresse de contact. La titulaire change le début de l'adresse, par « Enregistrer l'adresse » en bas de l'écran."
+      "body": "Vos e-mails partent d'une adresse à votre nom sur le domaine d'envoi de Symbola ; le nom affiché est celui de votre entreprise et les réponses arrivent à votre adresse de contact. La titulaire change le début de l'adresse, par « Enregistrer l'adresse » en bas de l'écran.",
+      "faq": [
+        {
+          "q": "Où arrivent les réponses à mes e-mails ?",
+          "a": "À votre adresse de contact : l'adresse d'envoi reste sur le domaine de Symbola, à votre nom."
+        }
+      ]
     },
     "emailDeliveries": {
       "title": "Le journal des envois",
@@ -1540,7 +1807,13 @@
     },
     "emailBranding": {
       "title": "Marque et signature des e-mails",
-      "body": "Vos e-mails aux clients, aux prestataires et aux invités portent votre logo, la couleur de vos documents, la police choisie ici, vos coordonnées complètes en pied (avec le code postal et la ville) et une ligne libre. Le nom affiché de l'expéditeur remplace le nom de l'organisation dans « De : » ; l'adresse reste sur le domaine de Symbola et les réponses arrivent à votre adresse de contact. Chaque personne de l'équipe remplit sa signature dans Mon compte › Ma signature ; vous choisissez ici les éléments que les signatures affichent, et la signature des envois automatiques (la vôtre par défaut). « Envoyé avec Symbola » n'apparaît plus sur vos e-mails : seuls les e-mails de Symbola (compte, sécurité, codes, avis à l'équipe) gardent sa marque."
+      "body": "Vos e-mails aux clients, aux prestataires et aux invités portent votre logo, la couleur de vos documents, la police choisie ici, vos coordonnées complètes en pied (avec le code postal et la ville) et une ligne libre. Le nom affiché de l'expéditeur remplace le nom de l'organisation dans « De : » ; l'adresse reste sur le domaine de Symbola et les réponses arrivent à votre adresse de contact. Chaque personne de l'équipe remplit sa signature dans Mon compte › Ma signature ; vous choisissez ici les éléments que les signatures affichent, et la signature des envois automatiques (la vôtre par défaut). « Envoyé avec Symbola » n'apparaît plus sur vos e-mails : seuls les e-mails de Symbola (compte, sécurité, codes, avis à l'équipe) gardent sa marque.",
+      "faq": [
+        {
+          "q": "Où chacun remplit-il sa signature ?",
+          "a": "Dans Mon compte › Ma signature ; ici, vous choisissez les éléments que les signatures affichent."
+        }
+      ]
     },
     "mySignature": {
       "title": "Ma signature",
@@ -2453,7 +2726,9 @@
     "loadConfirmed": "Confirmés",
     "loadOptions": "Options",
     "loadBar": "Charge du mois",
-    "clear": "Effacer"
+    "clear": "Effacer",
+    "trialHelpTitle": "Un mariage d'exemple",
+    "trialHelpStart": "Ouvrir un mariage d'exemple"
   },
   "Budget": {
     "title": "Budget",
@@ -5714,7 +5989,8 @@
       "tradeRequired": "Choisissez son métier, ou « À classer » si vous ne le savez pas encore.",
       "emailInvalid": "Écrivez une adresse e-mail complète, par exemple contact@exemple.fr.",
       "modeRequired": "Choisissez comment l'ajouter au poste : en comparaison, ou retenu."
-    }
+    },
+    "helpToggle": "Aide sur cette fenêtre"
   },
   "VendorSheet": {
     "back": "Prestataires",
@@ -6656,7 +6932,7 @@
   },
   "HelpUi": {
     "toggle": "Aide sur cet écran",
-    "panel": "Aide : {screen}",
+    "panel": "Aide · {screen}",
     "close": "Fermer l'aide",
     "center": "Centre d'aide",
     "replay": "Revoir la visite de cet écran",
@@ -15341,5 +15617,31 @@
     "remove": "Supprimer le poste…",
     "removeHint": "poste vide seulement",
     "legend": "Réel : le devis signé, ou le devis s'il n'est pas encore signé ; l'écart dessous (réel − prévu, le signe toujours écrit). Réglé : les échéances payées ; le reste dessous."
+  },
+  "ScreenHelpPanel": {
+    "loading": "Chargement de l'aide…",
+    "onScreen": "Sur cet écran",
+    "start": "Pour commencer",
+    "onDialog": "Sur ce formulaire",
+    "faq": "Questions fréquentes",
+    "fields": "Les champs",
+    "searchTitle": "Une autre question ?",
+    "searchLabel": "Posez-la avec vos mots",
+    "searchHint": "La réponse vient du centre d'aide, sans quitter cet écran.",
+    "searchSubmit": "Chercher",
+    "searchPending": "Recherche en cours…",
+    "searchShort": "Écrivez au moins trois lettres.",
+    "searchNone": "Aucune réponse pour « {query} ». Essayez d'autres mots, ou ouvrez le centre d'aide.",
+    "searchBest": "Meilleure réponse",
+    "searchOthers": "Autres réponses",
+    "searchOpenScreen": "Ouvrir l'écran",
+    "searchReadArticle": "Lire l'article",
+    "searchCenter": "Ouvrir le centre d'aide",
+    "links": "Liens",
+    "article": "Lire l'article « {title} »",
+    "articleMeta": "{minutes} min de lecture",
+    "tutorial": "Tutoriel : {title}",
+    "minutes": "{minutes} min",
+    "dialogKept": "Votre saisie est gardée : « Fermer l'aide » vous rend le formulaire tel quel."
   }
 }

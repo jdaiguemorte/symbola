@@ -41,7 +41,7 @@ export default async function EventTypesSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.eventTypes.label")} hint={tPattern("headers.eventTypes")} scope={scope} />
-      <ScreenHelp title={tHelp("eventTypes.title")} body={`${tHelp("eventTypes.body")} ${tHelp("clientTerms.body")}`} />
+      <ScreenHelp helpKey="eventTypes" title={tHelp("eventTypes.title")} body={`${tHelp("eventTypes.body")} ${tHelp("clientTerms.body")}`} />
       <div className="settings-fused-block">
         <h2 id="types-title">{t("title")}</h2>
         <p>{t("intro")}</p>

@@ -44,7 +44,7 @@ export default async function PurgeDetailPage({ params }: { params: Promise<{ id
         <Link href="/rgpd/purge">{t("purgeBack")}</Link>
       </p>
       <h1>{t("purgeDetailTitle", { date: formatDateTime(purge.createdAt, locale) })}</h1>
-      <ScreenHelp title={tHelp("privacyPurge.title")} body={tHelp("privacyPurge.body")} />
+      <ScreenHelp helpKey="privacyPurge" title={tHelp("privacyPurge.title")} body={tHelp("privacyPurge.body")} />
       <p role="status">{t(`purgeStatus.${purge.status}`)}</p>
 
       <section aria-labelledby="purge-lines">

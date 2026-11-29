@@ -207,10 +207,10 @@ export async function changeEventStatus(page: Page, status: "Confirmé"): Promis
   await expectEventStep(page, "Signé, en préparation");
 }
 
-// Lot 13 (AIDE-11), revu au lot 63f (ADR 0104) — tiroir de l'aide d'un écran (« Aide : <écran> »),
-// ouvert par le « ? ».
+// Lot 13 (AIDE-11), revu au lot 63f (ADR 0104) et au lot 74e (maquette 26) — le panneau de l'aide d'un écran
+// (« Aide · <écran> »), ouvert par le « ? ».
 export function helpPanel(page: Page, screen: string) {
-  return page.getByRole("complementary", { name: `Aide : ${screen}` });
+  return page.getByRole("complementary", { name: `Aide · ${screen}` });
 }
 
 // Ferme le tiroir de l'aide.

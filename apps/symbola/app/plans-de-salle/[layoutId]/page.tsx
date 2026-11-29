@@ -63,7 +63,7 @@ export default async function FloorplanEditorPage({ params, searchParams }: { pa
         badge={layout.eventId ? <span className="badge">{layout.publishedVersion > 0 ? t("event.version", { version: layout.publishedVersion }) : t("event.notPublished")}</span> : undefined}
         actions={<a href={`/plans-de-salle/${layoutId}/pdf`}>{t("pdf.download")}</a>}
       />
-      <ScreenHelp title={tHelp("floorplanEditor.title")} body={tHelp("floorplanEditor.body")} />
+      <ScreenHelp helpKey="floorplanEditor" title={tHelp("floorplanEditor.title")} body={tHelp("floorplanEditor.body")} />
       <Feedback query={await searchParams} />
       <details>
         <summary>{t("layouts.rename", { layout: layout.name })}</summary>

@@ -73,7 +73,7 @@ export default async function EventBudgetPage({ params }: { params: Promise<{ ev
           </>
         }
       />
-      <ScreenHelp title={tHelp("budgetDetail.title")} body={tHelp("budgetDetail.body")} />
+      <ScreenHelp helpKey="budgetDetail" title={tHelp("budgetDetail.title")} body={tHelp("budgetDetail.body")} />
 
       {models.length === 0 ? <p role="status">{t("noModelsYet")}</p> : null}
 

@@ -60,7 +60,7 @@ export default async function WriteToClientPage({ params, searchParams }: { para
         {t("back")}
       </Link>
       <PageHeader title={t("title")} subtitle={eventNames(event.clients, event.name)} />
-      <ScreenHelp title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
+      <ScreenHelp helpKey="messageTemplates" title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
 
       <form method="get" className="stack" aria-label={t("choiceLabel")}>
         {templates.length > 0 ? (

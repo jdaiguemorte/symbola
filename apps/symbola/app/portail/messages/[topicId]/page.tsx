@@ -35,7 +35,7 @@ export default async function PortalMessageTopicPage({ params }: { params: Promi
         <Link href="/portail/messages">{t("backToTopics")}</Link>
       </p>
       <h1>{thread.name}</h1>
-      <ScreenHelp title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
+      <ScreenHelp helpKey="portalMessages" title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
       <section aria-labelledby="portal-thread-title" className="stack">
         <h2 id="portal-thread-title">{t("threadTitle")}</h2>
         <MessageThread messages={thread.messages} labelledBy="portal-thread-title" attachmentHref={(attachmentId) => `/portail/messages/pieces/${attachmentId}`} />

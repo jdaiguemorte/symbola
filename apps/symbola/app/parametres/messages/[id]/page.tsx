@@ -39,7 +39,7 @@ export default async function MessageTemplatePage({ params, searchParams }: { pa
       </Link>
       <SettingsHeader title={template.name} hint={tPattern("wave3.headers.messageTemplate")} scope={scope} />
       <p className="meta">{t("summary", { type: typeLabel, language: t(`language.${template.locale}`), version: template.version })}</p>
-      <ScreenHelp title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
+      <ScreenHelp helpKey="messageTemplates" title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
       {restored ? <p role="status">{t("restored")}</p> : null}
       <MessageTemplateForm
         key={restored ?? "modele"}

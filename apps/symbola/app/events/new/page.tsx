@@ -57,7 +57,7 @@ export default async function NewEventPage({ searchParams }: { searchParams: Pro
   return (
     <main>
       <h1>{t("newEvent")}</h1>
-      <ScreenHelp title={tHelp("eventsNew.title")} body={tHelp("eventsNew.body")} />
+      <ScreenHelp helpKey="eventsNew" title={tHelp("eventsNew.title")} body={tHelp("eventsNew.body")} />
       <NewEventForm
         eventTypes={eventTypes.map((type) => ({ id: type.id, label: type.label, audience: type.audience }))}
         clientLabels={clientFieldLabelsByAudience(locale)}

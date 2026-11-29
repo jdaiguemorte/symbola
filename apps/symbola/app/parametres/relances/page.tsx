@@ -34,7 +34,7 @@ export default async function FollowUpSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.followUp.label")} hint={tPattern("wave3.headers.followUp")} scope={scope} />
-      <ScreenHelp title={tHelp("followUps.title")} body={tHelp("followUps.body")} />
+      <ScreenHelp helpKey="followUps" title={tHelp("followUps.title")} body={tHelp("followUps.body")} />
       <p>{t("followUpIntro")}</p>
       {/* Lot 61 : deux rubriques parlent de relances ; chacune renvoie à l'autre. */}
       {quotesOn ? (

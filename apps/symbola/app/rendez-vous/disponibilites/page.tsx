@@ -39,7 +39,7 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.appointmentAvailability.label")} hint={tPattern("wave3.headers.appointmentAvailability")} scope={scope} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
-      <ScreenHelp title={tHelp("appointmentAvailability.title")} body={tHelp("appointmentAvailability.body")} />
+      <ScreenHelp helpKey="appointmentAvailability" title={tHelp("appointmentAvailability.title")} body={tHelp("appointmentAvailability.body")} />
       <Notice ok={query.ok} error={query.erreur} />
 
       {/* Lot 61 (retours de recette) : la semaine tenait sur plus de deux écrans (quatre champs empilés par

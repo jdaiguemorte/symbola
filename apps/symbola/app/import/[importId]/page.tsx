@@ -34,7 +34,7 @@ export default async function ImportDraftPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="file" abandon={wantsAbandon(query)} />
-      <ScreenHelp title={tHelp("importFile.title")} body={tHelp("importFile.body")} />
+      <ScreenHelp helpKey="importFile" title={tHelp("importFile.title")} body={tHelp("importFile.body")} />
       {readJob ? (
         <section aria-labelledby="import-reading" className="card">
           <h2 id="import-reading">{t("jobReadSheetsTitle")}</h2>

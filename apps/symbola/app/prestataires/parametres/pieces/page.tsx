@@ -36,7 +36,7 @@ export default async function VendorDocumentSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.vendorDocuments.label")} hint={tPattern("headers.vendorDocuments")} scope={scope} />
-      <ScreenHelp title={tHelp("vendorDocuments.title")} body={tHelp("vendorDocuments.body")} />
+      <ScreenHelp helpKey="vendorDocuments" title={tHelp("vendorDocuments.title")} body={tHelp("vendorDocuments.body")} />
       <section className="card" aria-labelledby="alert-days-title">
         <h2 id="alert-days-title">{t("alertTitle")}</h2>
         <p>{t("alertIntro")}</p>

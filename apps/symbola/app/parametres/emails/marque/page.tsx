@@ -55,7 +55,7 @@ export default async function EmailBrandingPage() {
         {t("back")}
       </Link>
       <SettingsHeader title={t("title")} hint={tPattern("wave3.headers.emailBranding")} scope={scope} />
-      <ScreenHelp title={tHelp("emailBranding.title")} body={tHelp("emailBranding.body")} />
+      <ScreenHelp helpKey="emailBranding" title={tHelp("emailBranding.title")} body={tHelp("emailBranding.body")} />
       <div className="email-template-editor">
         <section aria-labelledby="email-branding-title" className="card">
           <h2 id="email-branding-title">{t("brandTitle")}</h2>

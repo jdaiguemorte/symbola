@@ -53,7 +53,7 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
   return (
     <main>
       <PageHeader title={t("sessionsTitle")} subtitle={t("sessionsSubtitle")} />
-      <ScreenHelp title={tHelp("sessions.title")} body={tHelp("sessions.body")} />
+      <ScreenHelp helpKey="sessions" title={tHelp("sessions.title")} body={tHelp("sessions.body")} />
       {query.ferme === "1" ? <p role="status">{t("sessionClosed")}</p> : null}
       {Number.isInteger(closedCount) && query.fermees !== undefined ? <p role="status">{t("sessionsClosed", { count: closedCount })}</p> : null}
       <ul className="session-list">

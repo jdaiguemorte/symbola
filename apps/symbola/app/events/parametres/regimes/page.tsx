@@ -44,7 +44,7 @@ export default async function DietaryOptionsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.guestOptions.label")} hint={tPattern("headers.guestOptions")} scope={scope} />
-      <ScreenHelp title={tHelp("dietaryOptions.title")} body={`${tHelp("dietaryOptions.body")} ${tHelp("mealTypes.body")}`} />
+      <ScreenHelp helpKey="dietaryOptions" title={tHelp("dietaryOptions.title")} body={`${tHelp("dietaryOptions.body")} ${tHelp("mealTypes.body")}`} />
       <div className="settings-fused-block stack">
       <h2 id="regimes-title">{t("title")}</h2>
       <p>{t("intro")}</p>

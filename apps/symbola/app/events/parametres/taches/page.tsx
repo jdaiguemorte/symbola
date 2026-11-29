@@ -46,7 +46,7 @@ export default async function TaskCategoriesSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.taskCategories.label")} hint={tPattern("headers.taskCategories")} scope={scope} />
-      <ScreenHelp title={tHelp("taskCategories.title")} body={tHelp("taskCategories.body")} />
+      <ScreenHelp helpKey="taskCategories" title={tHelp("taskCategories.title")} body={tHelp("taskCategories.body")} />
       <section className="card" aria-label={tPattern("tasks.soonTitle")}>
         <TaskSoonDaysSetting
           days={soonDays}

@@ -58,7 +58,7 @@ export default async function ContractTemplatePage({ params }: { params: Promise
         {t("templateVersion", { version: template.version })} —{" "}
         {template.legalReviewedOn ? t("templateReviewed", { date: formatCalendarDate(template.legalReviewedOn, locale) }) : t("templateNotReviewed")}
       </p>
-      <ScreenHelp title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
+      <ScreenHelp helpKey="contractTemplates" title={tHelp("contractTemplates.title")} body={tHelp("contractTemplates.body")} />
       <p role="note" className="adapt-warning">
         {contractTemplateWarning(locale)}
       </p>

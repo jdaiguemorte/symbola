@@ -65,7 +65,7 @@ export default async function EventClosingPage({ params }: { params: Promise<{ i
         {t("back")}
       </Link>
       <PageHeader title={names ? `${t("title")} — ${names}` : t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("eventClosing.title")} body={tHelp("eventClosing.body")} />
+      <ScreenHelp helpKey="eventClosing" title={tHelp("eventClosing.title")} body={tHelp("eventClosing.body")} />
       {archived ? (
         <section className="card notice" aria-labelledby="archived-title">
           <h2 id="archived-title">{t("archivedBanner")}</h2>

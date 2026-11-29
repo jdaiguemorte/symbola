@@ -32,7 +32,7 @@ export default async function AppsPage({ searchParams }: { searchParams: Promise
   const header = (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("apps.title")} body={tHelp("apps.body")} />
+      <ScreenHelp helpKey="apps" title={tHelp("apps.title")} body={tHelp("apps.body")} />
     </>
   );
   if (auth.user.role !== "owner") {

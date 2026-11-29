@@ -31,7 +31,7 @@ export default async function CompanyMentionsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.companyMentions.label")} hint={tPattern("headers.companyMentions")} scope={scope} />
-      <ScreenHelp title={tHelp("companyMentions.title")} body={tHelp("companyMentions.body")} />
+      <ScreenHelp helpKey="companyMentions" title={tHelp("companyMentions.title")} body={tHelp("companyMentions.body")} />
       {/* Lot 31a (JUR-09, D4) : assurance, médiateur et conditions générales, repris sur les devis. */}
       <section className="card" aria-labelledby="informations-professionnel">
         <h2 id="informations-professionnel">{t("professionalMentionsTitle")}</h2>

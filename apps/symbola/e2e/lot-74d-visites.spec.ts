@@ -214,7 +214,7 @@ test.describe("L74-74d — Les visites proposées", () => {
     // Un formulaire n'a pas de visite et ne la promet pas.
     await page.goto("/events/new");
     await page.getByRole("button", { name: "Aide sur cet écran" }).click();
-    await expect(page.getByRole("complementary", { name: /^Aide : / })).not.toContainText("Revoir la visite");
+    await expect(page.getByRole("complementary", { name: /^Aide · / })).not.toContainText("Revoir la visite");
   });
 
   test("critère 4 — chaque bulle encadre un élément présent et visible, à 1 440, 911 × 512 et 375 px", async ({ page }, testInfo) => {

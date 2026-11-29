@@ -27,7 +27,7 @@ export default async function YourDataPage() {
   return (
     <main>
       <h1>{t("yourData")}</h1>
-      <ScreenHelp title={tHelp("yourData.title")} body={tHelp("yourData.body")} />
+      <ScreenHelp helpKey="yourData" title={tHelp("yourData.title")} body={tHelp("yourData.body")} />
       <p>{t("yourDataIntro")}</p>
       <ul className="your-data-lines card">
         {lines.map((line) => (

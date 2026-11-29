@@ -42,7 +42,7 @@ export default async function SourcesSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.sourcesReasons.label")} hint={tPattern("headers.sourcesReasons")} scope={scope} />
-      <ScreenHelp title={tHelp("eventsSources.title")} body={tHelp("eventsSources.body")} />
+      <ScreenHelp helpKey="eventsSources" title={tHelp("eventsSources.title")} body={tHelp("eventsSources.body")} />
       {sources.length === 0 || reasons.length === 0 ? (
         <section aria-labelledby="starter-lists-title" className="card">
           <h2 id="starter-lists-title">{t("starterListsTitle")}</h2>

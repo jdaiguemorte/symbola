@@ -28,7 +28,7 @@ export default async function SettingsHomePage() {
     <main>
       <CompanyAnchorRedirect />
       <h1>{t("homeTitle")}</h1>
-      <ScreenHelp title={tHelp("settingsHome.title")} body={tHelp("settingsHome.body")} />
+      <ScreenHelp helpKey="settingsHome" title={tHelp("settingsHome.title")} body={tHelp("settingsHome.body")} />
       <p className="settings-home-intro">{t("homeIntro", { rubrics, groups: groups.length })}</p>
       <SettingsHome
         groups={groups}

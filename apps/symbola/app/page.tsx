@@ -162,7 +162,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           {blockingAlerts}
           <AgencyView view={view} locale={locale} today={agencyToday} allPeople={query.personnes === "toutes"} />
           {remember}
-          <PageTour {...tour} helpTitle={tHelp("home.title")} helpBody={tHelp("home.body")} />
+          <PageTour {...tour} helpKey="home" helpTitle={tHelp("home.title")} helpBody={tHelp("home.body")} />
         </main>
       );
     }
@@ -310,7 +310,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         />
       ) : null}
       {state.kind === "empty" ? null : <TodayScrollKeeper panelOpen={openTask !== null} />}
-      <PageTour {...onEmptyScreen(tour, state.kind === "empty")} helpTitle={tHelp("home.title")} helpBody={tHelp("home.body")} />
+      <PageTour {...onEmptyScreen(tour, state.kind === "empty")} helpKey="home" helpTitle={tHelp("home.title")} helpBody={tHelp("home.body")} />
     </main>
   );
 }

@@ -28,7 +28,7 @@ export default async function PortalMessagesPage() {
         <Link href="/portail">{t("back")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
+      <ScreenHelp helpKey="portalMessages" title={tHelp("portalMessages.title")} body={tHelp("portalMessages.body")} />
       {!open ? (
         <p>{t("unavailable")}</p>
       ) : (

@@ -104,7 +104,7 @@ export default async function VendorConsultationPage({ params }: { params: Promi
           {t("scenariosLink")}
         </Link>
       </div>
-      <ScreenHelp title={tHelp("vendorCoordination.title")} body={tHelp("vendorCoordination.body")} />
+      <ScreenHelp helpKey="vendorCoordination" title={tHelp("vendorCoordination.title")} body={tHelp("vendorCoordination.body")} />
       {event.isDemo ? <p className="notice">{t("demoNotice")}</p> : null}
 
       {/* Lot 47 (D6, décision de Julien du 18/11/2026) : le prestataire retenu se modifie à tout

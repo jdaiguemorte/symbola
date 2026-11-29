@@ -30,7 +30,7 @@ export default async function VendorTravelPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.vendorTravel.label")} hint={tPattern("headers.vendorTravel")} scope={scope} />
-      <ScreenHelp title={tHelp("vendorTravel.title")} body={tHelp("vendorTravel.body")} />
+      <ScreenHelp helpKey="vendorTravel" title={tHelp("vendorTravel.title")} body={tHelp("vendorTravel.body")} />
       {/* Lot 18 (L18-PRE-16) : où l'estimation apparaît, et comment elle se calcule. */}
       <p>{t("settingsTravelIntro")}</p>
       <p className="meta">{t("settingsTravelHow")}</p>

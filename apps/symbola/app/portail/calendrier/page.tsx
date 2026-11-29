@@ -27,7 +27,7 @@ export default async function CashCalendarPage() {
   return (
     <main className="portal cash-calendar">
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("cashCalendar.title")} body={tHelp("cashCalendar.body")} />
+      <ScreenHelp helpKey="cashCalendar" title={tHelp("cashCalendar.title")} body={tHelp("cashCalendar.body")} />
       <CashCalendarMonths months={months} locale={locale} settleBase={access.rights.rubrics.includes("quotes") ? "/portail/reglement" : null} />
       <p>
         <a href="/portail">{t("backToSpace")}</a>

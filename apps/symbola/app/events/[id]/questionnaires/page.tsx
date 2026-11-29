@@ -36,7 +36,7 @@ export default async function EventQuestionnairesPage({ params }: { params: Prom
         {t("back")}
       </Link>
       <PageHeader title={t("title")} subtitle={eventNames(event.clients, event.name)} />
-      <ScreenHelp title={tHelp("eventQuestionnaires.title")} body={tHelp("eventQuestionnaires.body")} />
+      <ScreenHelp helpKey="eventQuestionnaires" title={tHelp("eventQuestionnaires.title")} body={tHelp("eventQuestionnaires.body")} />
 
       {differences.length > 0 ? (
         <section className="card notice stack" aria-labelledby="questionnaire-differences-title">

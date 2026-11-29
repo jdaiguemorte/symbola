@@ -37,7 +37,7 @@ export default async function OrganizationImportPage() {
   return (
     <main>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("organizationImport.title")} body={tHelp("organizationImport.body")} />
+      <ScreenHelp helpKey="organizationImport" title={tHelp("organizationImport.title")} body={tHelp("organizationImport.body")} />
       <p>{t("intro")}</p>
 
       <section aria-labelledby="import-empty">

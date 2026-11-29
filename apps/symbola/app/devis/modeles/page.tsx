@@ -41,7 +41,7 @@ export default async function QuoteTemplatesPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.quoteTemplates.label")} hint={tPattern("wave3.headers.quoteTemplates")} scope={scope} />
-      <ScreenHelp title={tHelp("quotesTemplates.title")} body={tHelp("quotesTemplates.body")} />
+      <ScreenHelp helpKey="quotesTemplates" title={tHelp("quotesTemplates.title")} body={tHelp("quotesTemplates.body")} />
       {templates.length === 0 ? (
         // Lot 39c (UX-08) : l'écran vide enseigne.
         // Lot 67c (UX-08 ; R08) : le bouton de l'écran vide fait la chose (il pointait une ancre visible).

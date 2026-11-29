@@ -90,7 +90,7 @@ export default async function BusyRangesSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.busyRanges.label")} hint={tPattern("headers.busyRanges")} scope={scope} />
-      <ScreenHelp title={tHelp("busyRanges.title")} body={tHelp("busyRanges.body")} />
+      <ScreenHelp helpKey="busyRanges" title={tHelp("busyRanges.title")} body={tHelp("busyRanges.body")} />
       <p>{t("settingsIntro")}</p>
       <div className="list-table-wrap">
         <table className="list-table busy-table">

@@ -806,7 +806,7 @@ export default async function EventDetailPage({
       {undoneTask ? (
         <UndoTaskNotice key={undoneTask.id} eventId={event.id} taskId={undoneTask.id} message={tToday("undo.taskDone", { label: undoneTask.label })} undoLabel={tToday("undo.action")} returnTo="event" />
       ) : null}
-      <PageTour {...tour} helpTitle={tHelp("eventsDetail.title")} helpBody={tHelp("eventsDetail.body")} />
+      <PageTour {...tour} helpKey="eventsDetail" helpTitle={tHelp("eventsDetail.title")} helpBody={tHelp("eventsDetail.body")} />
 
       {/* Lot 33b (HUB-10, D10) : la suppression de l'exemple est proposée au premier évènement réel. */}
       {!event.isDemo && query.exemple === "proposer" && activeDemo ? (

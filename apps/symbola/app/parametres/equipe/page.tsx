@@ -53,7 +53,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
       {/* Lot 74h (D7, G8 ; page 30) : l'en-tête commun ; « Inviter » vient en premier, son bouton est le seul
           plein de l'écran (il était sous le pli). */}
       <SettingsHeader title={tMenu("rubrics.team.label")} hint={tPattern("headers.team")} scope={scope} />
-      <ScreenHelp title={tHelp("team.title")} body={tHelp("team.body")} />
+      <ScreenHelp helpKey="team" title={tHelp("team.title")} body={tHelp("team.body")} />
       <section className="card" aria-labelledby="invite-title">
         <h2 id="invite-title">{t("inviteTitle")}</h2>
         <InviteMemberForm />

@@ -24,7 +24,7 @@ export default async function PayersPage() {
   return (
     <main className="portal payers">
       <h1>{t("portalTitle")}</h1>
-      <ScreenHelp title={tHelp("portalPayers.title")} body={tHelp("portalPayers.body")} />
+      <ScreenHelp helpKey="portalPayers" title={tHelp("portalPayers.title")} body={tHelp("portalPayers.body")} />
       <p>{t("portalIntro")}</p>
       {others.length === 0 ? <p>{t("noOtherPayer")}</p> : null}
       <ul className="payer-list">

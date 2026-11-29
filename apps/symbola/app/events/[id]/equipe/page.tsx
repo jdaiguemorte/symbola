@@ -44,7 +44,7 @@ export default async function EventTeamPage({ params, searchParams }: { params: 
         <Link href={`/events/${id}`}>{t("back", { event: title })}</Link>
       </p>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ScreenHelp title={tHelp("eventTeam.title")} body={tHelp("eventTeam.body")} />
+      <ScreenHelp helpKey="eventTeam" title={tHelp("eventTeam.title")} body={tHelp("eventTeam.body")} />
       {outcome ? <p role={outcome === "invalid" ? "alert" : "status"}>{t(`outcome.${outcome}`)}</p> : null}
 
       <section className="card" aria-labelledby="team-members-title">

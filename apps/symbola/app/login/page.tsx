@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <main>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("login.title")} body={tHelp("login.body")} />
+      <ScreenHelp helpKey="login" title={tHelp("login.title")} body={tHelp("login.body")} />
       {notice ? <p role="alert">{t(notice)}</p> : null}
       <p>{t("intro")}</p>
       <LinkRequestForm namespace="Login" />

@@ -36,7 +36,7 @@ export default async function NotificationSettingsPage() {
   return (
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.notifications.label")} hint={tPattern("headers.notifications")} scope={scope} />
-      <ScreenHelp title={tHelp("notificationSettings.title")} body={tHelp("notificationSettings.body")} />
+      <ScreenHelp helpKey="notificationSettings" title={tHelp("notificationSettings.title")} body={tHelp("notificationSettings.body")} />
       <section className="card" aria-labelledby="notification-types-title">
         <h2 id="notification-types-title">{t("settings.typesTitle")}</h2>
         <PreferencesForm rows={rows} saved={saved} />

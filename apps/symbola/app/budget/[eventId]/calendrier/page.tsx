@@ -45,7 +45,7 @@ export default async function EventCashCalendarPage({ params, searchParams }: { 
           </Link>
         }
       />
-      <ScreenHelp title={tHelp("budgetCashCalendar.title")} body={tHelp("budgetCashCalendar.body")} />
+      <ScreenHelp helpKey="budgetCashCalendar" title={tHelp("budgetCashCalendar.title")} body={tHelp("budgetCashCalendar.body")} />
       <form method="get" aria-label={t("filterLabel")} className="filter-bar">
         <label htmlFor="cash-payer">{t("filterPayer")}</label>
         <select id="cash-payer" name="payeur" defaultValue={payerId ?? ""}>

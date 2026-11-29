@@ -59,9 +59,9 @@ export default async function EventsSettingsPage({ searchParams }: { searchParam
       <SettingsHeader title={title} hint={tPattern("headers.budget")} scope={budget ? `${scope} · ${tPattern("budget.linesOwner")}` : scope} />
       {/* Avec le module Budget, la visite guidée de la répartition (lot 63f) porte aussi l'aide de l'écran. */}
       {budget ? (
-        <PageTour {...await loadPageTour(auth.user.id, "budget", visite)} helpTitle={title} helpBody={`${tHelp("eventsSettings.body")} ${tHelp("budgetSettings.body")}`} />
+        <PageTour {...await loadPageTour(auth.user.id, "budget", visite)} helpKey="eventsSettings" helpTitle={title} helpBody={`${tHelp("eventsSettings.body")} ${tHelp("budgetSettings.body")}`} />
       ) : (
-        <ScreenHelp title={tHelp("eventsSettings.title")} body={tHelp("eventsSettings.body")} />
+        <ScreenHelp helpKey="eventsSettings" title={tHelp("eventsSettings.title")} body={tHelp("eventsSettings.body")} />
       )}
       <div className="settings-fused-block">
       <div className="section-head">

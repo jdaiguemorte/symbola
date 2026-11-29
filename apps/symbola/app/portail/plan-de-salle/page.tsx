@@ -22,7 +22,7 @@ export default async function PortalFloorplanPage() {
         <Link href="/portail">{t("backPortal")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <ScreenHelp title={tHelp("floorplanShared.title")} body={tHelp("floorplanShared.body")} />
+      <ScreenHelp helpKey="floorplanShared" title={tHelp("floorplanShared.title")} body={tHelp("floorplanShared.body")} />
       {!access ? <p>{t("unavailable")}</p> : plans.length === 0 ? <p>{t("none")}</p> : null}
       {plans.map((plan) => (
         <SharedFloorplanView key={plan.layoutId} plan={plan} basePath="/portail/plan-de-salle" audience="client" />

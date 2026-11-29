@@ -22,7 +22,10 @@ export function PageTour({
   helpTitle,
   helpBody,
   helpExtra,
+  helpKey,
 }: PageTourState & {
+  // Lot 74e : la clé de l'article de l'écran (« Help.<clé> »).
+  helpKey?: string;
   helpTitle: string;
   helpBody: string;
   helpExtra?: ReactNode;
@@ -37,9 +40,9 @@ export function PageTour({
 
   useEffect(() => {
     if (!declare || !withdraw) return;
-    declare(id, { title: helpTitle, body: helpBody, tour: { key: tourKey, stepCount, variant, autoOpen }, extra: helpExtra });
+    declare(id, { title: helpTitle, body: helpBody, helpKey, tour: { key: tourKey, stepCount, variant, autoOpen }, extra: helpExtra });
     return () => withdraw(id);
-  }, [declare, withdraw, id, helpTitle, helpBody, tourKey, stepCount, variant, autoOpen, helpExtra]);
+  }, [declare, withdraw, id, helpTitle, helpBody, helpKey, tourKey, stepCount, variant, autoOpen, helpExtra]);
 
   // La ligne a paru : une venue (le serveur n'en compte qu'une par jour).
   const counted = useRef(false);

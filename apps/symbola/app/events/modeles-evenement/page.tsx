@@ -30,7 +30,7 @@ export default async function EventTemplatesPage() {
     <main className="stack">
       <SettingsHeader title={tMenu("rubrics.eventTemplates.label")} hint={tPattern("headers.eventTemplates")} scope={scope} />
       <p>{t("subtitle")}</p>
-      <ScreenHelp title={tHelp("eventTemplatesList.title")} body={tHelp("eventTemplatesList.body")} />
+      <ScreenHelp helpKey="eventTemplatesList" title={tHelp("eventTemplatesList.title")} body={tHelp("eventTemplatesList.body")} />
       {templates.length === 0 ? <p>{t("empty")}</p> : null}
       <ul className="plain-list stack" aria-label={t("listLabel")}>
         {templates.map((template) => (

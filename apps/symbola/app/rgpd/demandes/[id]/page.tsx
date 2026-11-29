@@ -124,7 +124,7 @@ export default async function PrivacyCasePage({
         badge={<span className={badge.className}>{badge.label}</span>}
         subtitle={t("caseFacts", { received: date(request.receivedOn), due: date(request.dueOn) })}
       />
-      <ScreenHelp title={tHelp("privacyCase.title")} body={tHelp("privacyCase.body")} />
+      <ScreenHelp helpKey="privacyCase" title={tHelp("privacyCase.title")} body={tHelp("privacyCase.body")} />
       <PrivacyTabs />
       <p>
         <Link href="/rgpd">{t("backToRequests")}</Link>

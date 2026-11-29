@@ -104,7 +104,7 @@ export default async function ImportConfirmationPage({
   return (
     <main className="import-assistant">
       <ImportHeader wizard={wizard} current="confirm" abandon={wantsAbandon(await searchParams)} />
-      <ScreenHelp title={tHelp("importConfirm.title")} body={tHelp("importConfirm.body")} />
+      <ScreenHelp helpKey="importConfirm" title={tHelp("importConfirm.title")} body={tHelp("importConfirm.body")} />
 
       {budgetPlan ? <BudgetVerify plan={budgetPlan} rejectedCount={preview.rejectedCount} /> : null}
       <section aria-labelledby="effects-title" className="card" hidden={budgetPlan !== null}>
