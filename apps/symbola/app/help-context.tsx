@@ -12,6 +12,7 @@
 // Lot 74e (C-05, C-06 ; page 26) : le panneau rend les blocs de l'aide de l'écran (« Sur cet écran », questions
 // fréquentes, « Une autre question ? », liens), lus à son ouverture et chargés avec lui seulement.
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { GuidedTour, HelpDrawer, type TourStep } from "@symbola/ui";
 import { useTranslations } from "next-intl";
@@ -135,6 +136,16 @@ export function HelpProvider({ children }: { children: ReactNode }) {
     }
     hadScreen.current = screen !== null;
   }, [screen]);
+
+  // Lot 74c : une action du tiroir qui mène ailleurs (« Ouvrir un mariage d'exemple ») change d'écran sans que
+  // l'aide déclarée disparaisse un instant ; l'adresse qui change ferme aussi le tiroir.
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    setOpen(false);
+  }, [pathname]);
 
   // Le tiroir pousse le contenu (globals.css, body[data-help-open]).
   const visible = open && screen !== null;
