@@ -1625,6 +1625,13 @@
       "when": 1795859028035,
       "tag": "0246_lot74h_hub_automations_paused",
       "breakpoints": true
+    },
+    {
+      "idx": 232,
+      "version": "7",
+      "when": 1795935155330,
+      "tag": "0247_lot73f_hub_message_template_starter_key",
+      "breakpoints": true
     }
   ]
 }

@@ -24,6 +24,7 @@ import {
   MESSAGE_TEMPLATE_NAME_MAX,
   MessageTemplateInvalidError,
   MessageTemplateNotFoundError,
+  resetMessageTemplateToStarter,
   restoreMessageTemplateVersion,
   saveMessageTemplate,
 } from "@/modules/hub/service";
@@ -118,6 +119,22 @@ export async function restoreMessageTemplateAction(formData: FormData): Promise<
   }
   revalidatePath(PATH, "layout");
   redirect(`${PATH}/${templateId}?restaure=${Date.now()}`);
+}
+
+// Lot 73f (P10) : « Revenir au texte de départ » d'un modèle venu d'un modèle de départ (une version de plus).
+export async function resetMessageTemplateAction(formData: FormData): Promise<void> {
+  const { organizationId } = await access();
+  const templateId = String(formData.get("templateId") ?? "");
+  if (!isValidId(templateId)) redirect(PATH);
+  try {
+    await resetMessageTemplateToStarter({ organizationId, templateId });
+  } catch (error) {
+    if (error instanceof MessageTemplateNotFoundError) redirect(PATH);
+    throw error;
+  }
+  await discardMyFormDraft(`message-template:${templateId}`);
+  revalidatePath(PATH, "layout");
+  redirect(`${PATH}/${templateId}?depart=${Date.now()}`);
 }
 
 export async function duplicateMessageTemplateAction(formData: FormData): Promise<void> {

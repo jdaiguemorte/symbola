@@ -21,7 +21,8 @@ import {
   VendorCandidateNotFoundError,
   type VendorReminderChannel,
 } from "@/modules/events/service";
-import { getDocumentHeader, isModuleEnabled } from "@/modules/hub/service";
+import { getDocumentHeader, isModuleEnabled, messageTemplateByStarterKey, renderMessageTemplate } from "@/modules/hub/service";
+import type { EmailLocale, EmailVariable } from "@symbola/contracts";
 import { getVendorContacts } from "@/modules/vendors/service";
 
 export type ReminderAccess = { organizationId: string; userId: string; viewer: { userId: string; role: "owner" | "member"; allPlannersSeeAll: boolean } };
@@ -111,4 +112,30 @@ export function addDays(date: string, days: number): string {
   const value = new Date(`${date}T00:00:00Z`);
   value.setUTCDate(value.getUTCDate() + days);
   return value.toISOString().slice(0, 10);
+}
+
+// Lot 73f (PRE-02, HUB-21 ; P10 ; spécification du lot 73, § 5.6, critères 2 à 5) — le message de la fenêtre
+// « Relancer… » : « Relance d'un contrat » pour un prestataire retenu, « Relance d'un devis » pour un
+// prestataire en comparaison ; le modèle de l'agence (même renommé), sinon le texte de départ. Rempli avec le
+// contact de la fiche, le prestataire, le poste, les mariés, la date (déjà mise en mots par l'écran) et
+// l'agence ; une variable sans valeur reste écrite et « missing » la nomme : le message reste copiable. Rien
+// ne part de Symbola (P11).
+export type ReminderMessage = { subject: string; body: string; missing: EmailVariable[]; templateId: string | null };
+
+export async function vendorReminderMessage(organizationId: string, context: ReminderContext, input: { locale: EmailLocale; eventDateLabel: string | null }): Promise<ReminderMessage> {
+  const key = context.contract ? "vendor_contract_reminder" : "vendor_quote_reminder";
+  const template = await messageTemplateByStarterKey(organizationId, key, input.locale);
+  const rendered = renderMessageTemplate(
+    template,
+    {
+      first_name: context.contact?.contactName ?? "",
+      vendor: context.vendorName,
+      slot: context.slotLabel,
+      clients: context.couple,
+      event_date: input.eventDateLabel ?? "",
+      organization: context.organizationName,
+    },
+    key,
+  );
+  return { ...rendered, templateId: template.templateId };
 }
