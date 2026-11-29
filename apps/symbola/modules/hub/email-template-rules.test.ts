@@ -2,7 +2,7 @@
 // et indispensables, rendu sans variable vide, découpage en paragraphes et en bouton, empreinte des
 // destinataires d'un envoi groupé.
 import { describe, expect, it } from "vitest";
-import { EMAIL_LOCALES, EMAIL_TEMPLATE_KINDS } from "@symbola/contracts";
+import { EMAIL_LOCALES, EMAIL_TEMPLATE_KINDS, VENDOR_REMINDER_STARTER_KEYS } from "@symbola/contracts";
 import { starterEmailTemplate, starterMessageTemplates } from "@symbola/starter-templates";
 import { EMAIL_TEMPLATE_RULES, emailTemplateVariables, messageTemplateVariables, recipientsDigest, renderEmailTemplate, renderMessageTemplate, validateEmailTemplate, validateMessageTemplate, variableToken } from "./email-template-rules";
 
@@ -89,8 +89,9 @@ describe("HUB-21 — Modèles de messages de la planner (lot 38b, D10)", () => {
     for (const locale of EMAIL_LOCALES) {
       const starters = starterMessageTemplates(locale);
       // Lot 45 (CRM-05) : la brochure s'ajoute aux deux modèles de départ.
-      expect(starters.map((starter) => starter.key)).toEqual(["first_request", "meeting", "brochure"]);
-      for (const starter of starters) expect(validateMessageTemplate(starter)).toEqual({ unknown: [], missingRequired: [], tooLong: [] });
+      // Lot 73f (P10) : les relances d'un contrat et d'un devis, avec leurs propres variables.
+      expect(starters.map((starter) => starter.key)).toEqual(["first_request", "meeting", "brochure", "vendor_contract_reminder", "vendor_quote_reminder"]);
+      for (const starter of starters) expect(validateMessageTemplate(starter, starter.key)).toEqual({ unknown: [], missingRequired: [], tooLong: [] });
     }
   });
 
@@ -108,5 +109,32 @@ describe("HUB-21 — Modèles de messages de la planner (lot 38b, D10)", () => {
     expect(rendered.subject).toBe("Rendez-vous pour votre mariage");
     expect(rendered.body).toBe("Bonjour Léa & Maxime,\n\nRendez-vous au {{lieu}} :\n- le … à …\n\nAtelier Camille R.");
     expect(rendered.missing).toEqual(["place"]);
+  });
+});
+
+describe("PRE-02, HUB-21 — Modèles de relance d'un prestataire (lot 73f, P10)", () => {
+  it("les deux relances de départ emploient le prestataire, son contact, le poste, les mariés, la date et l'agence, dans les deux langues", () => {
+    for (const locale of EMAIL_LOCALES) {
+      for (const key of VENDOR_REMINDER_STARTER_KEYS) {
+        const starter = starterMessageTemplates(locale).find((template) => template.key === key)!;
+        const rendered = renderMessageTemplate(starter, { first_name: "Sophie", vendor: "Fleurs de Lune", slot: "Fleuriste", clients: "Léa et Hugo", event_date: "12 juin 2027", organization: "Atelier Camille R." }, key);
+        expect(rendered.missing).toEqual([]);
+        for (const value of ["Sophie", "Fleurs de Lune", "Fleuriste", "Léa et Hugo", "12 juin 2027", "Atelier Camille R."]) expect(`${rendered.subject}\n${rendered.body}`).toContain(value);
+      }
+    }
+  });
+
+  it("{{prestataire}} n'est permis que dans les deux modèles de relance ; une variable inconnue y est refusée", () => {
+    const text = { subject: "Relance", body: "Bonjour {{prénom}}, le contrat de {{prestataire}} pour {{poste}}." };
+    expect(validateMessageTemplate(text).unknown).toEqual(["prestataire", "poste"]);
+    expect(validateMessageTemplate(text, "vendor_contract_reminder").unknown).toEqual([]);
+    expect(validateMessageTemplate({ ...text, body: "{{vendor}} {{lieu}} {{inconnue}}" }, "vendor_quote_reminder").unknown).toEqual(["lieu", "inconnue"]);
+    expect(messageTemplateVariables("fr", "vendor_contract_reminder").map((variable) => variable.token)).toEqual(["{{prénom}}", "{{prestataire}}", "{{poste}}", "{{clients}}", "{{date_évènement}}", "{{organisation}}"]);
+    expect(messageTemplateVariables("en", "vendor_quote_reminder").map((variable) => variable.token)).toEqual(["{{first_name}}", "{{vendor}}", "{{slot}}", "{{clients}}", "{{event_date}}", "{{organization}}"]);
+  });
+
+  it("une variable sans valeur (pas de contact) reste dans le texte et est nommée", () => {
+    const rendered = renderMessageTemplate({ subject: "Contrat — {{clients}}", body: "Bonjour {{prénom}},\n\n{{prestataire}}" }, { clients: "Léa et Hugo", vendor: "Fleurs de Lune" }, "vendor_contract_reminder");
+    expect(rendered).toEqual({ subject: "Contrat — Léa et Hugo", body: "Bonjour {{prénom}},\n\nFleurs de Lune", missing: ["first_name"] });
   });
 });

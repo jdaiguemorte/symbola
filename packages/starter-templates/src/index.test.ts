@@ -777,7 +777,9 @@ describe("CRM-05, CRM-06, POR-07 (lot 45) — Données de départ des relances e
   it("CRM-05 : les modèles de messages de départ comptent la brochure (avec son lien) et le rendez-vous (avec la page de réservation), en français et en anglais", () => {
     for (const locale of ["fr", "en"] as const) {
       const templates = starterMessageTemplates(locale);
-      expect(templates.map((template) => template.key)).toEqual(["first_request", "meeting", "brochure"]);
+      // Lot 73f (P10) : les relances d'un contrat et d'un devis s'ajoutent, dans les deux langues.
+      expect(templates.map((template) => template.key)).toEqual(["first_request", "meeting", "brochure", "vendor_contract_reminder", "vendor_quote_reminder"]);
+      expect(templates.find((template) => template.key === "vendor_contract_reminder")!.body).toContain(locale === "fr" ? "{{prestataire}}" : "{{vendor}}");
       expect(templates.find((template) => template.key === "brochure")!.body).toContain("{{brochure}}");
       expect(templates.find((template) => template.key === "meeting")!.body).toContain(locale === "fr" ? "{{lien_rendez_vous}}" : "{{booking_link}}");
     }

@@ -19,6 +19,18 @@
         "name": "Envoyer la brochure",
         "subject": "Notre brochure — {{organisation}}",
         "body": "Bonjour {{prénom}},\n\nMerci pour votre intérêt ! Voici notre brochure, avec nos formules et quelques réalisations :\n\n{{brochure}}\n\nCe lien reste valable 30 jours. Dites-moi ce qui vous plaît, et parlons-en de vive voix.\n\nÀ très bientôt,\n{{organisation}}"
+      },
+      {
+        "key": "vendor_contract_reminder",
+        "name": "Relance d'un contrat",
+        "subject": "Contrat à signer — {{clients}}",
+        "body": "Bonjour {{prénom}},\n\nNous n'avons pas encore reçu le contrat signé de {{prestataire}} pour « {{poste}} » ({{clients}}, le {{date_évènement}}). Pourriez-vous nous le retourner ?\n\nMerci d'avance,\n{{organisation}}"
+      },
+      {
+        "key": "vendor_quote_reminder",
+        "name": "Relance d'un devis",
+        "subject": "Votre devis — {{clients}}",
+        "body": "Bonjour {{prénom}},\n\nNous attendons le devis de {{prestataire}} pour « {{poste}} » ({{clients}}, le {{date_évènement}}). Pourriez-vous nous l'envoyer ?\n\nMerci d'avance,\n{{organisation}}"
       }
     ],
     "en": [
@@ -39,6 +51,18 @@
         "name": "Send the brochure",
         "subject": "Our brochure — {{organization}}",
         "body": "Hello {{first_name}},\n\nThank you for your interest! Here is our brochure, with our packages and a few past events:\n\n{{brochure}}\n\nThis link remains valid for 30 days. Tell me what you like, and let's talk about it.\n\nSpeak soon,\n{{organization}}"
+      },
+      {
+        "key": "vendor_contract_reminder",
+        "name": "Contract follow-up",
+        "subject": "Contract to sign — {{clients}}",
+        "body": "Hello {{first_name}},\n\nWe haven't yet received the signed contract from {{vendor}} for “{{slot}}” ({{clients}}, {{event_date}}). Could you send it back to us?\n\nThank you,\n{{organization}}"
+      },
+      {
+        "key": "vendor_quote_reminder",
+        "name": "Quote follow-up",
+        "subject": "Your quote — {{clients}}",
+        "body": "Hello {{first_name}},\n\nWe are waiting for the quote from {{vendor}} for “{{slot}}” ({{clients}}, {{event_date}}). Could you send it to us?\n\nThank you,\n{{organization}}"
       }
     ]
   }

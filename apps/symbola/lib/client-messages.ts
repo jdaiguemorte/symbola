@@ -83,6 +83,9 @@ export const SERVER_ONLY_NAMESPACES = [
   // son message (vendorReminderDraftAction).
   "BudgetTab",
   "VendorReminder",
+  // Lot 73f : les mots propres aux modèles de relance (note, variables, « Revenir au texte de départ »), lus par
+  // la page d'un modèle, côté serveur.
+  "ReminderTemplates",
   // Lot 74e : les blocs du « ? » d'un écran (« Sur cet écran », questions, « Une autre question ? », liens),
   // lus avec le contenu du panneau à son ouverture (loadScreenHelpAction), jamais avec la page.
   "ScreenHelpPanel",

@@ -56,7 +56,9 @@ test("HUB-21 — Modèles de messages : modèles de départ, une version à chaq
   await signIn(page, setup.email, /\/$/);
   await openSettingsTab(page, "Messages types : ce que vous envoyez");
   await expect(page.getByRole("heading", { name: "Messages types : ce que vous envoyez", level: 1 })).toBeVisible();
-  await expect(page.getByText("Aucun modèle de message pour l'instant.")).toBeVisible();
+  // Lot 73f (P10, critère 1) : les relances d'un contrat et d'un devis sont là dès la première visite ; l'écran
+  // vide ne revient que si la planner les supprime.
+  await expect(page.getByRole("list", { name: "Modèles de messages" }).getByRole("link")).toHaveText(["Relance d'un contrat", "Relance d'un devis"]);
   await page.getByRole("button", { name: "Ajouter les modèles de départ" }).click();
   // Lot 45 (CRM-05) : la brochure s'ajoute aux deux modèles du lot 38b.
   await expect(page.getByRole("status")).toContainText("3 modèles ajoutés.");

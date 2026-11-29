@@ -1286,9 +1286,16 @@ export const messageTemplates = hubSchema.table(
     // Lot 39a (DAT-03, ADR 0073) : suppression logique, cachée par la base (RLS).
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     deletedBy: uuid("deleted_by"),
+    // Lot 73f (P10) : la clé du modèle de départ dont il vient (« vendor_contract_reminder »…), pour
+    // retrouver les relances d'un prestataire même renommées ; null pour un modèle écrit par la planner.
+    starterKey: text("starter_key"),
   },
   (table) => [
     index("message_templates_organization_idx").on(table.organizationId),
+    uniqueIndex("message_templates_starter_key_unique")
+      .on(table.organizationId, table.starterKey, table.locale)
+      .where(sql`${table.starterKey} is not null and ${table.deletedAt} is null`),
+    check("message_templates_starter_key_check", sql`${table.starterKey} is null or char_length(${table.starterKey}) between 1 and 64`),
     check("message_templates_name_check", sql`char_length(${table.name}) between 1 and 120`),
     check("message_templates_locale_check", sql`${table.locale} in ('fr', 'en')`),
     check("message_templates_version_check", sql`${table.version} >= 1`),

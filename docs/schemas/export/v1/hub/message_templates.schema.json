@@ -89,6 +89,12 @@
           "type": "null"
         }
       ]
+    },
+    "starterKey": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "required": [
@@ -102,7 +108,8 @@
     "updatedAt",
     "updatedBy",
     "deletedAt",
-    "deletedBy"
+    "deletedBy",
+    "starterKey"
   ],
   "additionalProperties": false
 }
