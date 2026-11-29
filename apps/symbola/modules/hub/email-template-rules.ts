@@ -4,7 +4,7 @@
 // découpe le texte en paragraphes (un paragraphe fait du seul lien devient un bouton) et nomme
 // chaque variable employée sans valeur : un tel e-mail ne part pas.
 import { createHash } from "node:crypto";
-import { MESSAGE_VARIABLES, type EmailLocale, type EmailRecipient, type EmailTemplateKind, type EmailTemplateText, type EmailTemplateVariableView, type EmailValues, type EmailVariable, type RecipientsReview } from "@symbola/contracts";
+import { MESSAGE_VARIABLES, VENDOR_REMINDER_STARTER_KEYS, VENDOR_REMINDER_VARIABLES, type EmailLocale, type EmailRecipient, type EmailTemplateKind, type EmailTemplateText, type EmailTemplateVariableView, type EmailValues, type EmailVariable, type RecipientsReview } from "@symbola/contracts";
 
 export const EMAIL_SUBJECT_MAX = 200;
 export const EMAIL_BODY_MAX = 5000;
@@ -53,6 +53,8 @@ const TOKENS: Record<EmailVariable, Record<EmailLocale, string>> = {
   program: { fr: "programme", en: "program" },
   day_contacts: { fr: "contacts_du_jour", en: "day_contacts" },
   open_items: { fr: "points_ouverts", en: "open_items" },
+  // Lot 73f (PRE-02 ; P10) : le prestataire relancé, dans ses deux modèles de relance seulement.
+  vendor: { fr: "prestataire", en: "vendor" },
 };
 
 // Variables dont la valeur est une adresse : seules dans leur paragraphe, elles deviennent un bouton.
@@ -239,16 +241,32 @@ export function renderEmailTemplate(kind: EmailTemplateKind, template: EmailTemp
 // français ou en anglais, sans variable indispensable ; le texte reste brut (il part de sa propre
 // messagerie). Aucune variable vide : « missing » nomme celles qui manquent.
 const MESSAGE_ALLOWED = new Set<EmailVariable>(MESSAGE_VARIABLES);
+// Lot 73f (PRE-02 ; P10) : les deux modèles de relance d'un prestataire ont leurs propres variables
+// (le prestataire, son contact, le poste) ; ailleurs, {{prestataire}} est inconnue.
+const VENDOR_REMINDER_ALLOWED = new Set<EmailVariable>(VENDOR_REMINDER_VARIABLES);
 
-export function messageTemplateVariables(locale: EmailLocale): EmailTemplateVariableView[] {
-  return MESSAGE_VARIABLES.map((key) => ({ key, token: `{{${TOKENS[key][locale]}}}`, required: false }));
+export function isVendorReminderStarterKey(starterKey: string | null | undefined): boolean {
+  return (VENDOR_REMINDER_STARTER_KEYS as readonly string[]).includes(starterKey ?? "");
 }
 
-export function validateMessageTemplate(text: EmailTemplateText): EmailTemplateProblems {
+function messageVariablesOf(starterKey: string | null | undefined): readonly EmailVariable[] {
+  return isVendorReminderStarterKey(starterKey) ? VENDOR_REMINDER_VARIABLES : MESSAGE_VARIABLES;
+}
+
+function messageAllowedOf(starterKey: string | null | undefined): ReadonlySet<EmailVariable> {
+  return isVendorReminderStarterKey(starterKey) ? VENDOR_REMINDER_ALLOWED : MESSAGE_ALLOWED;
+}
+
+export function messageTemplateVariables(locale: EmailLocale, starterKey?: string | null): EmailTemplateVariableView[] {
+  return messageVariablesOf(starterKey).map((key) => ({ key, token: `{{${TOKENS[key][locale]}}}`, required: false }));
+}
+
+export function validateMessageTemplate(text: EmailTemplateText, starterKey?: string | null): EmailTemplateProblems {
+  const allowed = messageAllowedOf(starterKey);
   const unknown: string[] = [];
   for (const token of [...tokensOf(text.subject), ...tokensOf(text.body)]) {
     const key = BY_TOKEN.get(token);
-    if ((!key || !MESSAGE_ALLOWED.has(key)) && !unknown.includes(token)) unknown.push(token);
+    if ((!key || !allowed.has(key)) && !unknown.includes(token)) unknown.push(token);
   }
   const tooLong: ("subject" | "body")[] = [];
   if (text.subject.length > EMAIL_SUBJECT_MAX) tooLong.push("subject");
@@ -258,9 +276,9 @@ export function validateMessageTemplate(text: EmailTemplateText): EmailTemplateP
 
 export type RenderedMessage = { subject: string; body: string; missing: EmailVariable[] };
 
-export function renderMessageTemplate(template: EmailTemplateText, values: EmailValues): RenderedMessage {
+export function renderMessageTemplate(template: EmailTemplateText, values: EmailValues, starterKey?: string | null): RenderedMessage {
   const missing: EmailVariable[] = [];
-  const fill = filler(MESSAGE_ALLOWED, values, missing);
+  const fill = filler(messageAllowedOf(starterKey), values, missing);
   return { subject: fill(template.subject).replace(/\s+/g, " ").trim(), body: fill(template.body.replace(/\r\n/g, "\n")).trim(), missing };
 }
 

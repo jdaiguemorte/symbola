@@ -17,7 +17,10 @@ export function MessageTemplateForm({
   limits,
   locale,
   secondary = false,
+  withEventType = true,
 }: {
+  // Lot 73f (P10) : une relance d'un prestataire ne se rattache pas à un type d'évènement.
+  withEventType?: boolean;
   // Lot 74j (D7, G8) : bouton secondaire sur la liste des modèles, dont le seul bouton plein est « Ajouter les
   // modèles de départ » (un style fixe : il ne change pas quand la liste se remplit).
   secondary?: boolean;
@@ -40,15 +43,21 @@ export function MessageTemplateForm({
       {template ? <input type="hidden" name="templateId" value={template.id} /> : null}
       <label htmlFor="message-template-name">{t("name")}</label>
       <input key={`name-${key}`} id="message-template-name" type="text" name="name" defaultValue={values.name} maxLength={limits.name} required />
-      <label htmlFor="message-template-type">{t("eventType")}</label>
-      <select key={`type-${key}`} id="message-template-type" name="eventTypeId" defaultValue={values.eventTypeId}>
-        <option value="">{t("allTypes")}</option>
-        {eventTypes.map((type) => (
-          <option key={type.id} value={type.id}>
-            {type.label}
-          </option>
-        ))}
-      </select>
+      {withEventType ? (
+        <>
+          <label htmlFor="message-template-type">{t("eventType")}</label>
+          <select key={`type-${key}`} id="message-template-type" name="eventTypeId" defaultValue={values.eventTypeId}>
+            <option value="">{t("allTypes")}</option>
+            {eventTypes.map((type) => (
+              <option key={type.id} value={type.id}>
+                {type.label}
+              </option>
+            ))}
+          </select>
+        </>
+      ) : (
+        <input type="hidden" name="eventTypeId" value="" />
+      )}
       {template ? null : (
         <>
           <label htmlFor="message-template-locale">{t("locale")}</label>

@@ -15,7 +15,8 @@ import { isEventsModuleEnabled, isValidId } from "@/app/events/module-access";
 import { z } from "zod";
 import { EventTaskNotFoundError, updateEventTask } from "@/modules/events/service";
 import { taskListViewer } from "@/lib/event-visibility";
-import { addDays, loadReminderContext, noteReminder, parisDayOf, undoReminder, type ReminderAccess } from "@/lib/vendors/vendor-reminder";
+import { addDays, loadReminderContext, noteReminder, parisDayOf, undoReminder, vendorReminderMessage, type ReminderAccess } from "@/lib/vendors/vendor-reminder";
+import { variableToken } from "@/modules/hub/service";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -108,9 +109,11 @@ export type ReminderDialog = {
   contactName: string | null;
   phone: string | null;
   email: string | null;
-  // Le message type : au 73f, le modèle de l'agence le remplacera (P10).
+  // Le message type : le modèle de relance de l'agence, sinon le texte de départ (lot 73f, P10) ; missingNote
+  // nomme les variables restées sans valeur (pas de contact sur la fiche…).
   subject: string;
   body: string;
+  missingNote: string | null;
   today: string;
 };
 // Le nom du 65d, gardé pour les appels qui ne lisent que le message.
@@ -173,15 +176,12 @@ export async function vendorReminderDraftAction(input: { eventId: string; candid
   if (!allowed || !isValidId(input.eventId) || !isValidId(input.candidateId)) return null;
   const context = await loadReminderContext(allowed, input);
   if (!context) return null;
-  const t = await getTranslations("Today");
   const tReminder = await getTranslations("VendorReminder");
   const locale = (await getLocale()) as Locale;
-  const values = {
-    slot: context.slotLabel,
-    names: context.couple,
-    date: context.eventDate ? t("remind.dateSuffix", { date: formatCalendarDate(context.eventDate, locale) }) : "",
-    organization: context.organizationName,
-  };
+  // Lot 73f (P10) : le modèle de relance de l'agence, sinon le texte de départ, rempli ; une variable sans
+  // valeur est dite sous le message, qui reste copiable (critère 4).
+  const messageLocale = locale === "en" ? "en" : "fr";
+  const message = await vendorReminderMessage(allowed.organizationId, context, { locale: messageLocale, eventDateLabel: context.eventDate ? formatCalendarDate(context.eventDate, locale) : null });
   const today = parisDayOf(new Date());
   const last = context.lastReminder;
   const short = (day: string) => formatShortDay(day, locale);
@@ -199,8 +199,9 @@ export async function vendorReminderDraftAction(input: { eventId: string; candid
     contactName: context.contact?.contactName ?? null,
     phone: context.contact?.phone ?? null,
     email: context.contact?.email ?? null,
-    subject: t(context.contract ? "remind.subject" : "remind.quoteSubject", { names: context.couple }),
-    body: t(context.contract ? "remind.body" : "remind.quoteBody", values),
+    subject: message.subject,
+    body: message.body,
+    missingNote: message.missing.length > 0 ? tReminder("missingValues", { variables: message.missing.map((key) => variableToken(key, messageLocale)).join(", ") }) : null,
     today,
   };
 }

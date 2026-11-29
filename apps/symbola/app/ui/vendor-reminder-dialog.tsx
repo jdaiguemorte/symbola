@@ -223,7 +223,13 @@ function VendorReminderDialog({ eventId, candidateId, vendorName, onClose, onSav
               <p className="meta">{label("noContact")}</p>
             )}
             <label htmlFor={ids.message}>{label("messageLabel")}</label>
-            <textarea id={ids.message} readOnly rows={8} value={message} />
+            <textarea id={ids.message} readOnly rows={8} value={message} aria-describedby={data.missingNote ? `${ids.message}-missing` : undefined} />
+            {/* Lot 73f (P10, critère 4) : une variable sans valeur est dite ; le message reste copiable. */}
+            {data.missingNote ? (
+              <p id={`${ids.message}-missing`} className="meta">
+                {data.missingNote}
+              </p>
+            ) : null}
             <div className="row-wrap">
               <button type="button" className="button-secondary" onClick={() => void copy()}>
                 {label("copy")}

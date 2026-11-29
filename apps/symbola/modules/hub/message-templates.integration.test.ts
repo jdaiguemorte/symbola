@@ -19,6 +19,9 @@ import {
   renderMessageForTemplate,
   restoreMessageTemplateVersion,
   saveMessageTemplate,
+  ensureVendorReminderTemplates,
+  messageTemplateByStarterKey,
+  resetMessageTemplateToStarter,
 } from "./service";
 
 const { sql, db } = createAppConnection();
@@ -93,7 +96,8 @@ describe("HUB-21 — Modèles par type d'évènement, duplicables et versionnés
   // réservation (ou des créneaux à compléter).
   it("les modèles de départ s'ajoutent une fois ; le rendu remplit les variables et nomme celles qui manquent", async () => {
     const organizationId = await organization();
-    expect(await addStarterMessageTemplates(organizationId, "fr")).toBe(3);
+    // Lot 73f (P10) : les relances d'un contrat et d'un devis s'ajoutent aux trois modèles de la relation.
+    expect(await addStarterMessageTemplates(organizationId, "fr")).toBe(5);
     expect(await addStarterMessageTemplates(organizationId, "fr")).toBe(0);
     const templates = await listMessageTemplates(organizationId);
     expect(templates.map((template) => template.name).sort()).toEqual(starterMessageTemplates("fr").map((starter) => starter.name).sort());
@@ -118,5 +122,89 @@ describe("HUB-21 — Modèles par type d'évènement, duplicables et versionnés
     expect((await getMessageTemplate(a, created.id))!.subject).toBe(MEETING.subject);
     await deleteMessageTemplate(a, created.id);
     expect(await getMessageTemplate(a, created.id)).toBeNull();
+  });
+});
+
+const contractStarter = (locale: "fr" | "en") => starterMessageTemplates(locale).find((starter) => starter.key === "vendor_contract_reminder")!;
+
+describe("PRE-02, HUB-21 — Modèles de relance d'un prestataire (lot 73f, P10)", () => {
+  it("critère 1 : l'écran des modèles a « Relance d'un contrat » et « Relance d'un devis », dans sa langue, une seule fois", async () => {
+    const organizationId = await organization();
+    expect(await ensureVendorReminderTemplates(organizationId, "fr")).toBe(2);
+    expect(await ensureVendorReminderTemplates(organizationId, "fr")).toBe(0);
+    await Promise.all([ensureVendorReminderTemplates(organizationId, "en"), ensureVendorReminderTemplates(organizationId, "en")]);
+    const templates = await listMessageTemplates(organizationId);
+    expect(templates.filter((template) => template.locale === "fr").map((template) => [template.name, template.starterKey])).toEqual([
+      ["Relance d'un contrat", "vendor_contract_reminder"],
+      ["Relance d'un devis", "vendor_quote_reminder"],
+    ]);
+    expect(templates.filter((template) => template.locale === "en").map((template) => template.name).sort()).toEqual(["Contract follow-up", "Quote follow-up"]);
+    // Les modèles de départ ne les ajoutent pas une seconde fois.
+    expect(await addStarterMessageTemplates(organizationId, "fr")).toBe(3);
+  });
+
+  it("critère 2 et 3 : le texte de l'agence sert, même renommé ; supprimé, la fenêtre reprend le texte de départ ; « Ajouter les modèles de départ » le rend", async () => {
+    const organizationId = await organization();
+    await ensureVendorReminderTemplates(organizationId, "fr");
+    const contract = (await listMessageTemplates(organizationId)).find((template) => template.starterKey === "vendor_contract_reminder")!;
+    const body = "Bonjour {{prénom}},\n\nLe contrat de {{prestataire}} pour {{poste}}, s'il vous plaît.\n\n{{organisation}}";
+    await saveMessageTemplate({ organizationId, templateId: contract.id, name: "Contrat à relancer", eventTypeId: null, subject: "Contrat — {{clients}}", body });
+    expect(await messageTemplateByStarterKey(organizationId, "vendor_contract_reminder", "fr")).toEqual({ templateId: contract.id, subject: "Contrat — {{clients}}", body });
+
+    await deleteMessageTemplate(organizationId, contract.id);
+    expect(await messageTemplateByStarterKey(organizationId, "vendor_contract_reminder", "fr")).toEqual({ templateId: null, subject: contractStarter("fr").subject, body: contractStarter("fr").body });
+    // Une relance à la corbeille n'est pas recréée à la visite suivante…
+    expect(await ensureVendorReminderTemplates(organizationId, "fr")).toBe(0);
+    // … mais revient avec les modèles de départ.
+    expect(await addStarterMessageTemplates(organizationId, "fr")).toBe(4);
+    expect((await messageTemplateByStarterKey(organizationId, "vendor_contract_reminder", "fr")).templateId).not.toBeNull();
+  });
+
+  it("une seule relance vivante par clé, par organisation et par langue (index unique de 0247)", async () => {
+    const organizationId = await organization();
+    await ensureVendorReminderTemplates(organizationId, "fr");
+    const starter = contractStarter("fr");
+    await expect(createMessageTemplate({ organizationId, locale: "fr", name: "Doublon", eventTypeId: null, subject: starter.subject, body: starter.body, starterKey: "vendor_contract_reminder" })).rejects.toThrow();
+    expect((await createMessageTemplate({ organizationId, locale: "en", name: "Contract", eventTypeId: null, subject: "Contract", body: "{{vendor}}", starterKey: "vendor_contract_reminder" })).starterKey).toBe("vendor_contract_reminder");
+  });
+
+  it("critère 4 : une variable inconnue est refusée à l'enregistrement ; {{prestataire}} n'est permis que dans une relance", async () => {
+    const organizationId = await organization();
+    await ensureVendorReminderTemplates(organizationId, "fr");
+    const quote = (await listMessageTemplates(organizationId)).find((template) => template.starterKey === "vendor_quote_reminder")!;
+    const refused = await saveMessageTemplate({ organizationId, templateId: quote.id, name: quote.name, eventTypeId: null, subject: "Devis", body: "{{prestataire}} {{lien}}" }).catch((error: unknown) => error);
+    expect(refused).toBeInstanceOf(MessageTemplateInvalidError);
+    expect(refused).toMatchObject({ problems: { unknown: ["lien"] } });
+    expect(await createMessageTemplate({ organizationId, locale: "fr", ...MEETING, body: "{{prestataire}}" }).catch((error: unknown) => error)).toMatchObject({ problems: { unknown: ["prestataire"] } });
+  });
+
+  it("« Revenir au texte de départ » fait une version de plus avec le texte du fichier ; un modèle de la planner n'en a pas", async () => {
+    const organizationId = await organization();
+    await ensureVendorReminderTemplates(organizationId, "fr");
+    const contract = (await listMessageTemplates(organizationId)).find((template) => template.starterKey === "vendor_contract_reminder")!;
+    await saveMessageTemplate({ organizationId, templateId: contract.id, name: contract.name, eventTypeId: null, subject: "Autre", body: "{{prestataire}}" });
+    const reset = await resetMessageTemplateToStarter({ organizationId, templateId: contract.id });
+    expect(reset).toMatchObject({ version: 3, subject: contractStarter("fr").subject, body: contractStarter("fr").body });
+    const own = await createMessageTemplate({ organizationId, locale: "fr", ...MEETING });
+    await expect(resetMessageTemplateToStarter({ organizationId, templateId: own.id })).rejects.toBeInstanceOf(MessageTemplateNotFoundError);
+  });
+
+  it("les relances ne sont jamais proposées dans « Écrire au client »", async () => {
+    const organizationId = await organization();
+    await ensureVendorReminderTemplates(organizationId, "fr");
+    await createMessageTemplate({ organizationId, locale: "fr", ...MEETING });
+    expect((await messageTemplatesForEventType(organizationId, null)).map((template) => template.name)).toEqual([MEETING.name]);
+  });
+
+  it("isolation : la relance de B ne sert jamais à A, et ne se modifie ni ne se remet au départ depuis A", async () => {
+    const a = await organization();
+    const b = await organization();
+    await ensureVendorReminderTemplates(b, "fr");
+    const theirs = (await listMessageTemplates(b)).find((template) => template.starterKey === "vendor_contract_reminder")!;
+    await saveMessageTemplate({ organizationId: b, templateId: theirs.id, name: theirs.name, eventTypeId: null, subject: "Texte de B", body: "{{prestataire}}" });
+    expect(await messageTemplateByStarterKey(a, "vendor_contract_reminder", "fr")).toMatchObject({ templateId: null, subject: contractStarter("fr").subject });
+    await expect(resetMessageTemplateToStarter({ organizationId: a, templateId: theirs.id })).rejects.toBeInstanceOf(MessageTemplateNotFoundError);
+    await expect(saveMessageTemplate({ organizationId: a, templateId: theirs.id, name: "x", eventTypeId: null, subject: "falsifié", body: "x" })).rejects.toBeInstanceOf(MessageTemplateNotFoundError);
+    expect((await messageTemplateByStarterKey(b, "vendor_contract_reminder", "fr")).subject).toBe("Texte de B");
   });
 });

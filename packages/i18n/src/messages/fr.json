@@ -1371,7 +1371,7 @@
     },
     "messageTemplates": {
       "title": "Modèles de messages",
-      "body": "Vos messages types aux clients (réponse à une première demande, proposition de rendez-vous…), pour tous les évènements ou pour un type. Sur la fiche, « Écrire au client » propose ceux du type de l'évènement, en remplit les variables avec la fiche, montre l'aperçu et les destinataires, puis ouvre votre messagerie : vous relisez et envoyez vous-même. Chaque modification fait une version : les précédentes se relisent et se restaurent."
+      "body": "Vos messages types aux clients (réponse à une première demande, proposition de rendez-vous…), pour tous les évènements ou pour un type. Sur la fiche, « Écrire au client » propose ceux du type de l'évènement, en remplit les variables avec la fiche, montre l'aperçu et les destinataires, puis ouvre votre messagerie : vous relisez et envoyez vous-même. Chaque modification fait une version : les précédentes se relisent et se restaurent. « Relance d'un contrat » et « Relance d'un devis » servent à la fenêtre « Relancer… » d'un prestataire : elles emploient '{{prestataire}}' et '{{poste}}', gardent leur rôle même renommées, et « Revenir au texte de départ » remet leur texte d'origine ; supprimées, la fenêtre reprend le texte de départ."
     },
     "calendar": {
       "title": "Mon calendrier",
@@ -8494,13 +8494,6 @@
       "taskReopened": "Tâche remise à faire : {label}",
       "action": "Annuler"
     },
-    "remind": {
-      "subject": "Contrat à signer — {names}",
-      "body": "Bonjour,\n\nNous attendons votre contrat signé pour « {slot} » ({names}{date}). Pouvez-vous nous le renvoyer ?\n\nMerci,\n{organization}",
-      "dateSuffix": ", le {date}",
-      "quoteSubject": "Votre devis — {names}",
-      "quoteBody": "Bonjour,\n\nNous attendons votre devis pour « {slot} » ({names}{date}). Pouvez-vous nous l'envoyer ?\n\nMerci,\n{organization}"
-    },
     "cockpit": {
       "postponed": "Tâche reportée au {date}."
     },
@@ -10005,6 +9998,16 @@
     "errorSubjectTooLong": "L'objet dépasse {max} caractères.",
     "errorBodyTooLong": "Le texte dépasse {max} caractères.",
     "unavailable": "Les modèles de messages servent sur la fiche d'un évènement : ils demandent le module Évènements."
+  },
+  "ReminderTemplates": {
+    "note": "Ce modèle sert à la fenêtre « Relancer… » d'un prestataire : Symbola le remplit avec la fiche du prestataire et du mariage ; vous l'envoyez vous-même.",
+    "reset": "Revenir au texte de départ",
+    "resetDone": "Texte de départ remis : il devient la version en cours.",
+    "variables": {
+      "first_name": "Le contact de la fiche du prestataire",
+      "vendor": "Le nom du prestataire relancé",
+      "slot": "Le poste du budget : « Traiteur », « Fleuriste »…"
+    }
   },
   "WriteToClient": {
     "title": "Écrire au client",
@@ -15520,6 +15523,7 @@
     "noContact": "La fiche n'a ni contact, ni téléphone, ni e-mail : complétez-la dans le carnet.",
     "callLabel": "Appeler le",
     "messageLabel": "Message, prêt à copier",
+    "missingValues": "À compléter dans le message avant de l'envoyer : {variables}.",
     "copy": "Copier le message",
     "copied": "Message copié",
     "copyFailed": "La copie n'a pas marché : sélectionnez le texte du message.",
