@@ -89,7 +89,8 @@ test.describe("PRE-02, HUB-21 — Les modèles de relance (lot 73f, P10)", () =>
     await form.getByLabel("Objet").fill("Où en est le contrat ? — {{clients}}");
     await form.getByLabel("Texte").fill("Bonjour {{prénom}},\n\nLe contrat de {{prestataire}} pour « {{poste}} », s'il vous plaît.\n\n{{organisation}}");
     await form.getByRole("button", { name: "Enregistrer" }).click();
-    await expect(form.getByRole("status")).toContainText("Enregistré : version 2.");
+    // Renommé, le formulaire prend le nouveau nom.
+    await expect(page.getByRole("form", { name: "Modifier « Contrat à relancer »" }).getByRole("status")).toContainText("Enregistré : version 2.");
     await expectNoAxeViolation(page);
     await expectNoHorizontalScroll(page);
 
