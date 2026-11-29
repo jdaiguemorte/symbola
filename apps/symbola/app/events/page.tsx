@@ -410,6 +410,7 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
       {empty ? (
         <EmptyState
           screen="events"
+          tour="events-empty"
           actionHref="/events/new"
           other={
             <>

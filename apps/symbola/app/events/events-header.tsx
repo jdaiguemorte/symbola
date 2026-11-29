@@ -52,7 +52,7 @@ export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(
         title={t("title")}
         actions={
           // La classe du menu de la liste : sur téléphone, l'en-tête n'y garde que lui (lot-72f-liste.css).
-          <span className="events-header-menu">
+          <span className="events-header-menu" data-tour="events-settings">
           <ScreenMenu
             label={tEmpty("menuLabel", { screen: t("title") })}
             items={[

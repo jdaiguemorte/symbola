@@ -10,7 +10,7 @@ import { createOrganization, createUser } from "@symbola/auth";
 import { createAppConnection } from "@symbola/db/client";
 import { createProspect, createProspectSource } from "../modules/events/service";
 import { completeSetup, createContact, setModuleEnabled } from "../modules/hub/service";
-import { readyOrganization, signIn } from "./helpers";
+import { readyOrganization, signIn, tourDialog } from "./helpers";
 
 async function expectNoAxeViolation(page: Page) {
   const result = await new AxeBuilder({ page }).analyze();
@@ -183,6 +183,25 @@ test.describe("UX-08 — Les écrans vides d'un espace neuf (lot 74c)", () => {
     await page.getByRole("link", { name: "Revoir le mariage d'exemple" }).click();
     await expect(page).toHaveURL(exampleUrl);
     await expect(page.getByText(/Essai guidé/)).toHaveCount(0);
+  });
+
+  // « Revoir la visite » (centre d'aide, « ? ») sur un écran vide : ses bulles « vide » montrent ce qu'il montre ;
+  // sans elles, aucune cible ne resterait et la visite ne s'ouvrirait pas (lot-13-centre-aide).
+  test("visites — « Évènements », le carnet et « Tâches » vides : la visite s'ouvre sur l'état vide et va au bout", async ({ page }) => {
+    const setup = await newSpace();
+    await signIn(page, setup.email);
+    for (const [path, screen, bubbles] of [
+      ["/events?visite=revoir", "Liste des évènements", 3],
+      ["/prestataires?visite=revoir", "Le carnet de prestataires", 3],
+      ["/taches?visite=revoir", "Les tâches de tous vos évènements", 1],
+    ] as const) {
+      await page.goto(path);
+      const tour = tourDialog(page, screen);
+      await expect(tour, path).toBeVisible();
+      await expect(tour).toContainText(`Visite de l'écran · 1 sur ${bubbles}`);
+      for (let index = 1; index <= bubbles; index += 1) await tour.getByRole("button", { name: index === bubbles ? "Terminer" : "Suivant" }).click();
+      await expect(tour).toHaveCount(0);
+    }
   });
 
   test("ARC-06 — sans le module Évènements : « indisponible », jamais une erreur ; « Devis et factures » sans exemple", async ({ page }) => {

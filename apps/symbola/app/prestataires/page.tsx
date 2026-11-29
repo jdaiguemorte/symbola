@@ -266,6 +266,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
             {/* Lot 74c (UX-08 ; C-69, P-05) : carnet vide, le seul bouton plein est celui de l'état vide ; « Nouveau
                 prestataire », la reprise et les réglages passent au menu « ⋯ » commun ; pas d'export d'un carnet vide. */}
             {bookIsEmpty ? (
+              <span data-tour="vendor-menu">
               <ScreenMenu
                 label={t("headerMenu")}
                 items={[
@@ -274,6 +275,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
                 ]}
                 sections={[{ title: t("headerMenuSettings"), items: [{ label: t("settingsLink"), href: settingsPanelHref("/prestataires/parametres", "vendors"), keepScroll: true }] }]}
               />
+              </span>
             ) : (
               <>
                 {/* Lot 73d (critère 1) : la fenêtre unique de création, ouverte sur le carnet. */}
@@ -290,7 +292,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
 
       {bookIsEmpty ? (
         // Lot 73b (critère 10 ; maquette 18, « Vide ») : le gabarit d'aujourd'hui, sans filtres ni carte.
-        <section className="empty-state vendor-book-empty" aria-labelledby="vendor-book-empty">
+        <section className="empty-state vendor-book-empty" aria-labelledby="vendor-book-empty" data-tour="vendor-empty">
           <h2 id="vendor-book-empty">{t("emptyScreen.title")}</h2>
           <p>{t("emptyScreen.body")}</p>
           <div className="row-wrap">
@@ -299,7 +301,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
             </Link>
           </div>
           {/* Lot 74c (gabarit) : l'autre voie, la reprise, en ligne à part ; puis l'aide de l'écran. */}
-          <p className="empty-state-other">
+          <p className="empty-state-other" data-tour="vendor-empty-other">
             <Link href="/reprise?ligne=vendor_book">
               <span className="vendor-empty-long">{t("emptyScreen.takeOver")}</span>
               <span className="vendor-empty-short">{t("emptyScreen.takeOverShort")}</span>

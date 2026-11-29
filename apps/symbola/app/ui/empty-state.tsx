@@ -68,9 +68,11 @@ type Props = {
   // « Envie de voir avant ? » : l'exemple à ouvrir (un bouton qui le crée, ou un lien vers l'exemple en cours).
   example?: ReactNode;
   helpHref?: string;
+  // Lot 74c : la cible de la visite de l'écran vide (tours.json, bulles « empty ») ; l'autre voie prend `<tour>-other`.
+  tour?: string;
 };
 
-export function EmptyState({ screen, variant = "empty", values, title, actionHref, action, primary = true, prerequisite, other, example, helpHref }: Props) {
+export function EmptyState({ screen, variant = "empty", values, title, actionHref, action, primary = true, prerequisite, other, example, helpHref, tour }: Props) {
   const t = useTranslations("EmptyStates");
   const id = `vide-${screen}`;
   const helpKey = EMPTY_STATE_HELP[screen];
@@ -85,7 +87,7 @@ export function EmptyState({ screen, variant = "empty", values, title, actionHre
     );
   }
   return (
-    <section className="empty-state" data-variant="empty" aria-labelledby={id}>
+    <section className="empty-state" data-variant="empty" data-tour={tour} aria-labelledby={id}>
       <p className="empty-state-kicker">{title ?? t(`${screen}.title`)}</p>
       <h2 id={id}>{t(`${screen}.heading`)}</h2>
       <p>{t(`${screen}.help`)}</p>
@@ -101,7 +103,11 @@ export function EmptyState({ screen, variant = "empty", values, title, actionHre
           ) : null}
         </div>
       ) : null}
-      {other ? <p className="empty-state-other">{other}</p> : null}
+      {other ? (
+        <p className="empty-state-other" data-tour={tour ? `${tour}-other` : undefined}>
+          {other}
+        </p>
+      ) : null}
       <div className="empty-state-help">
         {example ? (
           <>
