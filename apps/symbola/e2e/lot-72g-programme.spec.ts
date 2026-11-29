@@ -175,6 +175,9 @@ test("CHR-06, UX-07 — « Retirer » s'annule dix secondes, ligne enregistrée 
   await page.getByLabel("Autres actions pour « Photos de groupe »").click();
   await page.getByRole("button", { name: "Dupliquer", exact: true }).click();
   await expect(page.getByRole("group", { name: "Modifier la ligne Nouveau moment" }).getByLabel("Moment", { exact: true })).toHaveValue("Photos de groupe");
+  // Le message de retour, passager, se pose au bas de l'écran : fermé avant le contrôle des cibles.
+  const close = page.getByRole("button", { name: "Fermer le message" });
+  if (await close.isVisible()) await close.click();
   await expectNoAxeViolation(page);
 });
 

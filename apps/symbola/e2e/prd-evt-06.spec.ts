@@ -94,7 +94,7 @@ test("PRD-EVT-06 / UX-11 / SEC-17 — le marié ouvre son lien sans inscription,
   // Lot 37b (CHR-07, D10) : les clients lisent la version diffusée ; lot 72g : par « Partager… ».
   await planner.getByRole("button", { name: "Partager…" }).click();
   await planner.getByRole("button", { name: "Partager la version 1" }).click();
-  await expect(planner.getByText("Version 1 partagée")).toBeVisible();
+  await expect(planner.getByRole("status").filter({ hasText: "Version 1 partagée" })).toBeVisible();
   await planner.getByRole("dialog", { name: "Partager le programme" }).getByRole("button", { name: "Fermer" }).click();
 
   // Le lien personnel d'Inès, profil « Marié(e) » ; montré une seule fois.

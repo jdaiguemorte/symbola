@@ -136,6 +136,8 @@ test("UX-13, UX-05 — programme : une ligne par moment, une seule ligne ouverte
   await ceremony.getByLabel("Moment", { exact: true }).fill("Cérémonie laïque sous les tilleuls");
   await ceremony.getByLabel("Note interne").fill("Alliances chez le témoin");
   await expectNoAxeViolation(page);
+  // Lot 72g : sur téléphone, la ligne ouverte prend l'écran ; « ← Programme » y ramène d'abord.
+  if (isPhone(page)) await page.getByRole("button", { name: "Programme", exact: true }).click();
   await page.getByRole("button", { name: "Modifier la ligne Dîner" }).click();
   await expect(ceremony).toHaveCount(0);
   const dinner = page.getByRole("group", { name: "Modifier la ligne Dîner" });
@@ -175,6 +177,7 @@ test("UX-13, UX-05 — programme : une ligne par moment, une seule ligne ouverte
   await page.getByRole("group", { name: "Modifier la ligne Nouveau moment" }).getByRole("textbox", { name: "Début", exact: true }).fill("18:45");
 
   // Deux lignes en un envoi : une modifiée, une ajoutée.
+  if (isPhone(page)) await page.getByRole("button", { name: "Programme", exact: true }).click();
   await page.getByRole("button", { name: "Modifier la ligne Cérémonie laïque" }).click();
   await page.getByRole("group", { name: "Modifier la ligne Cérémonie laïque" }).getByLabel("Note interne").fill("Alliances chez le témoin");
   await expect(page.getByText("2 moments modifiés, pas encore enregistrés.")).toBeVisible();

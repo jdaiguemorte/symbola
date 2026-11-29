@@ -56,7 +56,7 @@
   }
   /* Le titre est la cible de la ligne : il l'ouvre en place. */
   button.program-title {
-    @apply min-h-11 border-0 bg-transparent p-0 text-left text-body font-medium text-ink underline-offset-4 shadow-none hover:bg-transparent hover:underline;
+    @apply min-h-11 min-w-11 border-0 bg-transparent p-0 text-left text-body font-medium text-ink underline-offset-4 shadow-none hover:bg-transparent hover:underline;
   }
   .program-add-day {
     @apply mt-1;
@@ -130,6 +130,10 @@
     .program-table .program-line .program-main {
       @apply order-3 basis-full;
     }
+    /* Le titre, cible de la ligne, de toute la largeur : 44 px de haut et de large, même pour « Dîner ». */
+    .program-table .program-line button.program-title {
+      @apply w-full;
+    }
     .program-table .program-line .program-place {
       @apply order-4;
     }
@@ -149,7 +153,9 @@
     }
     /* La ligne ouverte en page entière, « ← Programme » en tête ; la barre des modifications reste dessous. */
     .program-table .program-line-open {
-      @apply fixed inset-0 z-40 m-0 overflow-y-auto rounded-none border-0 pb-12;
+      @apply fixed inset-0 z-40 m-0 overflow-y-auto rounded-none border-0;
+      /* La place de la barre des modifications, fixée dessous : « Fermer la ligne » reste à portée. */
+      padding-bottom: calc(var(--app-tabbar-height, 0px) + 9rem);
     }
     .program-editor .program-line-back {
       @apply inline-flex min-h-11 self-start;
