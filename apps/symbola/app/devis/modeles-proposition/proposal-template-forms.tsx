@@ -8,7 +8,9 @@ import { PROPOSAL_BLOCKS, type ProposalTemplateView } from "@symbola/contracts";
 import { FreeTextNotice } from "@/app/ui/free-text-notice";
 import { saveProposalTemplateAction, type ProposalTemplateState } from "./actions";
 
-export function ProposalTemplateForm({ template, eventTypes, formId }: { template: ProposalTemplateView | null; eventTypes: { id: string; label: string }[]; formId: string }) {
+// Lot 74j (D7, G8) : `secondary` pour le bouton d'un modèle déjà là (un seul bouton plein par écran, celui du
+// nouveau modèle).
+export function ProposalTemplateForm({ template, eventTypes, formId, secondary = false }: { template: ProposalTemplateView | null; eventTypes: { id: string; label: string }[]; formId: string; secondary?: boolean }) {
   const t = useTranslations("ProposalTemplates");
   const [state, action, pending] = useActionState(saveProposalTemplateAction, {} as ProposalTemplateState);
   const id = (name: string) => `${formId}-${name}`;
@@ -58,7 +60,7 @@ export function ProposalTemplateForm({ template, eventTypes, formId }: { templat
           ))}
         </div>
       </fieldset>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className={secondary ? "button-secondary" : undefined} disabled={pending}>
         {t("save")}
       </button>
       {state.error ? <p role="alert">{state.error}</p> : null}

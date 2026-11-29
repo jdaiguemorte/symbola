@@ -3,8 +3,11 @@
 // Lot 31b (FAC-04, HUB-21, JUR-20 ; D7, partie N) — formulaires des modèles de contrat : en-tête
 // (nom, titre, type d'événement, date de la dernière revue juridique), clauses (titre, texte à
 // variables, facultative, rôle légal), duplication.
+// Lot 74j (D7, G8 ; règle des modèles du lot 63) : une clause se modifie dans sa fenêtre (EditDialog) ;
+// « Dupliquer » est un bouton secondaire ; le seul bouton plein de l'écran enregistre l'en-tête du modèle.
 import { useActionState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { EditDialog } from "@/app/ui/edit-dialog";
 import type { ContractTemplateClause, ContractTemplateView } from "@/modules/quotes/service";
 import {
   addContractClauseAction,
@@ -78,7 +81,7 @@ export function CreateContractTemplateForm({ eventTypes }: { eventTypes: { id: s
   return (
     <form action={action} aria-label={t("createTemplate")}>
       <HeaderFields eventTypes={eventTypes} />
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("createTemplate")}
       </button>
       <Feedback state={state} success="" />
@@ -148,6 +151,16 @@ export function UpdateClauseForm({ clause }: { clause: ContractTemplateClause })
   );
 }
 
+// La fenêtre d'une clause : le bouton de la ligne porte « Modifier la clause « … » ».
+export function ClauseDialog({ clause }: { clause: ContractTemplateClause }) {
+  const t = useTranslations("Contracts");
+  return (
+    <EditDialog title={clause.title} long trigger={{ label: t("updateClauseNamed", { title: clause.title }), className: "button-secondary" }}>
+      <UpdateClauseForm clause={clause} />
+    </EditDialog>
+  );
+}
+
 export function AddClauseForm({ templateId }: { templateId: string }) {
   const t = useTranslations("Contracts");
   const [state, action, pending] = useActionState(addContractClauseAction, {} as ContractTemplateFormState);
@@ -171,7 +184,7 @@ export function DuplicateContractTemplateForm({ template, children }: { template
       <input type="hidden" name="templateId" value={template.id} />
       <input type="hidden" name="sourceName" value={template.name} />
       {children}
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="button-secondary" disabled={pending}>
         {t("duplicateTemplateNamed", { name: template.name })}
       </button>
       <Feedback state={state} success={t("templateDuplicated")} />

@@ -10,7 +10,7 @@ import { expect as baseExpect, test, type Page } from "@playwright/test";
 import { createUser } from "@symbola/auth";
 import { createAppConnection } from "@symbola/db/client";
 import { addEventVendorSlot, createProspect } from "../modules/events/service";
-import { readyOrganization, signIn } from "./helpers";
+import { openBudgetTabMenu, readyOrganization, signIn } from "./helpers";
 
 const expect = baseExpect.configure({ timeout: 20_000 });
 const corpus = (name: string) => path.resolve(process.cwd(), `../../packages/testing/import-corpus/files/logiciel-tiers/${name}`);
@@ -50,6 +50,8 @@ test("HUB-14, PRE-02 — prestataires retenus : arrêt « autre couple », contr
   test.setTimeout(180_000);
   const eventId = await wedding(page);
   await page.goto(`/events/${eventId}?onglet=budget`);
+  // Lot 73e : le lien est dans le menu « ⋯ » de l'onglet.
+  await openBudgetTabMenu(page);
   await page.getByRole("link", { name: "Reprendre les prestataires retenus (PDF)" }).click();
   await upload(page, "prestataires-evenement.pdf");
 

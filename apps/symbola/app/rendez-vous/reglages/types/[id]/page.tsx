@@ -5,7 +5,8 @@ import { listTeam } from "@symbola/auth";
 import { appDatabase } from "@symbola/db/client";
 import { APPOINTMENT_DESCRIPTION_MAX, APPOINTMENT_LOCATION_KINDS, APPOINTMENT_REMINDER_PLANS } from "@symbola/contracts";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { getAppointmentType } from "@/modules/appointments/service";
 import { appointmentsPlanner } from "../../../access";
 import { Notice } from "../../../notice";
@@ -32,10 +33,13 @@ export default async function AppointmentTypePage({ params, searchParams }: { pa
   if (!type) notFound();
   const query = await searchParams;
   const team = (await listTeam(appDatabase(), auth.user.organizationId)).filter((member) => !member.disabledAt);
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : la page d'un type, sous l'en-tête commun ; ses réglages
+  // liés (lieu, marges, rappels, questions) gardent leur seul bouton, « Enregistrer le type ».
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
-      <PageHeader title={type.name} subtitle={t("typeEditSubtitle")} actions={<Link href="/rendez-vous/reglages#types">{t("backToSettings")}</Link>} />
+    <main className="stack">
+      <SettingsHeader title={type.name} hint={tPattern("wave3.headers.appointmentType")} scope={scope} actions={<Link href="/rendez-vous/reglages#types">{t("backToSettings")}</Link>} />
       <ScreenHelp helpKey="appointmentType" title={tHelp("appointmentType.title")} body={tHelp("appointmentType.body")} />
       <Notice ok={query.ok} error={query.erreur} />
       {/* Lot 64 (maquette M7) : formulaire en grille (lot 62), en trois cartes ; questions en liste

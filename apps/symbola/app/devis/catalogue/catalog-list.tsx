@@ -4,9 +4,14 @@
 // prix, TVA) et deux actions de ligne, « Modifier » et « Archiver », le nom de l'article dans leur nom
 // accessible. « Modifier » ouvre la ligne en place, une seule à la fois ; ses champs s'enregistrent à
 // la sortie du champ. Plus de liste à puces, de pastilles ni de « Enregistrer l'article » par ligne.
+// Lot 74j (D7, G8 ; page 30 des maquettes du lot 68) : au patron du 74h. « ✓ Enregistré » s'écrit sur la
+// ligne ouverte (AutosaveList `rowStatus`) ; « Archiver… » passe au menu « ⋯ » de la ligne, « Modifier »
+// reste la cible de la ligne. Les mots du menu viennent du serveur (espace « SettingsPattern »).
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { AutosaveList, useAutosaveList, useAutosaveRow } from "@/app/ui/autosave-list";
+import { LineMenu } from "@/app/ui/line-menu";
+import { SavedIndicator, type SavedLabels } from "@/app/ui/saved-indicator";
 import { archiveCatalogItemAction, saveCatalogItemAction } from "./actions";
 
 export type CatalogLine = {
@@ -24,9 +29,9 @@ export type CatalogLine = {
   vatText: string;
 };
 
-function CatalogEditor({ item }: { item: CatalogLine }) {
+function CatalogEditor({ item, saved }: { item: CatalogLine; saved: SavedLabels }) {
   const t = useTranslations("Quotes");
-  const { ref, rowProps } = useAutosaveRow((data) => saveCatalogItemAction({}, data), {
+  const { ref, rowProps, status, stamp } = useAutosaveRow((data) => saveCatalogItemAction({}, data), {
     label: item.label,
     description: item.description,
     unit: item.unit,
@@ -73,6 +78,7 @@ function CatalogEditor({ item }: { item: CatalogLine }) {
               {t("itemVatRate")}
               <input id={id("vatRate")} className="field-short" type="text" inputMode="decimal" name="vatRate" defaultValue={item.vatRate} />
             </label>
+            <SavedIndicator status={status} stamp={stamp} labels={saved} />
           </div>
         </div>
       </div>
@@ -80,7 +86,7 @@ function CatalogEditor({ item }: { item: CatalogLine }) {
   );
 }
 
-function CatalogRow({ item, extra, open, onOpen }: { item: CatalogLine; extra: ReactNode; open: boolean; onOpen: (open: boolean) => void }) {
+function CatalogRow({ item, extra, open, onOpen, saved, rowMenu }: { item: CatalogLine; extra: ReactNode; open: boolean; onOpen: (open: boolean) => void; saved: SavedLabels; rowMenu: string }) {
   const t = useTranslations("Quotes");
   const { run } = useAutosaveList();
   const archive = () => {
@@ -109,22 +115,20 @@ function CatalogRow({ item, extra, open, onOpen }: { item: CatalogLine; extra: R
           <button type="button" className="button-ghost" aria-expanded={open} aria-label={open ? t("closeItemNamed", { label: item.label }) : t("editItemNamed", { label: item.label })} onClick={() => onOpen(!open)}>
             {open ? t("closeItem") : t("editItem")}
           </button>
-          <button type="button" className="button-ghost" aria-label={t("archiveItem", { label: item.label })} onClick={archive}>
-            {t("archiveItemShort")}
-          </button>
+          <LineMenu label={rowMenu.replace("{label}", item.label)} items={[{ label: `${t("archiveItemShort")}…`, onSelect: archive }]} />
         </span>
       </div>
-      {open ? <CatalogEditor item={item} /> : null}
+      {open ? <CatalogEditor item={item} saved={saved} /> : null}
     </>
   );
 }
 
-export function CatalogList({ items, extras }: { items: CatalogLine[]; extras: Record<string, ReactNode> }) {
+export function CatalogList({ items, extras, saved, rowMenu }: { items: CatalogLine[]; extras: Record<string, ReactNode>; saved: SavedLabels; rowMenu: string }) {
   const t = useTranslations("Quotes");
   // Une seule ligne ouverte à la fois.
   const [openId, setOpenId] = useState<string | null>(null);
   return (
-    <AutosaveList hint={t("catalogListHint")}>
+    <AutosaveList hint={t("catalogListHint")} rowStatus={saved}>
       <div className="edit-list-scroll settings-list">
         <div className="edit-list catalog-list" role="table" aria-label={t("catalogTableLabel")}>
           <div className="edit-list-head" role="row">
@@ -137,7 +141,7 @@ export function CatalogList({ items, extras }: { items: CatalogLine[]; extras: R
             </span>
           </div>
           {items.map((item) => (
-            <CatalogRow key={item.id} item={item} extra={extras[item.id] ?? null} open={openId === item.id} onOpen={(open) => setOpenId(open ? item.id : null)} />
+            <CatalogRow key={item.id} item={item} extra={extras[item.id] ?? null} open={openId === item.id} onOpen={(open) => setOpenId(open ? item.id : null)} saved={saved} rowMenu={rowMenu} />
           ))}
         </div>
       </div>

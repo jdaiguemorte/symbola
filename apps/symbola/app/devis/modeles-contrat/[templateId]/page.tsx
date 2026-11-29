@@ -13,7 +13,9 @@ import { requirePlanner } from "@/lib/guards";
 import { ensureEventTypes } from "@/lib/events/event-types";
 import { isQuotesModuleEnabled, isValidId } from "../../module-access";
 import { moveContractClauseAction, removeContractClauseAction, removeContractTemplateAction } from "../actions";
-import { AddClauseForm, DuplicateContractTemplateForm, UpdateClauseForm, UpdateContractTemplateForm } from "../template-forms";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
+import { AddClauseForm, ClauseDialog, DuplicateContractTemplateForm, UpdateContractTemplateForm } from "../template-forms";
 
 export default async function ContractTemplatePage({ params }: { params: Promise<{ templateId: string }> }) {
   const auth = await requirePlanner();
@@ -40,15 +42,18 @@ export default async function ContractTemplatePage({ params }: { params: Promise
     throw error;
   }
   const eventTypes = (await ensureEventTypes(organizationId, locale)).map((type) => ({ id: type.id, label: type.label }));
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : la fenêtre d'un modèle, sous l'en-tête commun ; une
+  // clause s'ouvre dans sa fenêtre ; un seul bouton plein, « Enregistrer le modèle ».
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main className="quote-screen">
+    <main className="quote-screen stack">
       <p>
         <Link href="/devis/modeles-contrat" className="quote-link">
           {t("backToTemplates")}
         </Link>
       </p>
-      <h1>{template.name}</h1>
+      <SettingsHeader title={template.name} hint={tPattern("wave3.headers.contractTemplate")} scope={scope} />
       <p className="meta">
         {t("templateVersion", { version: template.version })} —{" "}
         {template.legalReviewedOn ? t("templateReviewed", { date: formatCalendarDate(template.legalReviewedOn, locale) }) : t("templateNotReviewed")}
@@ -75,28 +80,33 @@ export default async function ContractTemplatePage({ params }: { params: Promise
                 {clause.role ? ` — ${t(`role_${clause.role}`)}` : ""}
               </h3>
               <p className="clause-body">{clause.body}</p>
-              <details>
-                <summary>{t("updateClauseNamed", { title: clause.title })}</summary>
-                <UpdateClauseForm clause={clause} />
-              </details>
-              {index > 0 ? (
-                <form action={moveContractClauseAction}>
+              <div className="row-wrap">
+                <ClauseDialog clause={clause} />
+                {index > 0 ? (
+                  <form action={moveContractClauseAction}>
+                    <input type="hidden" name="clauseId" value={clause.id} />
+                    <input type="hidden" name="direction" value="up" />
+                    <button type="submit" className="button-ghost">
+                      {t("moveClauseUp", { title: clause.title })}
+                    </button>
+                  </form>
+                ) : null}
+                {index < template.clauses.length - 1 ? (
+                  <form action={moveContractClauseAction}>
+                    <input type="hidden" name="clauseId" value={clause.id} />
+                    <input type="hidden" name="direction" value="down" />
+                    <button type="submit" className="button-ghost">
+                      {t("moveClauseDown", { title: clause.title })}
+                    </button>
+                  </form>
+                ) : null}
+                <form action={removeContractClauseAction}>
                   <input type="hidden" name="clauseId" value={clause.id} />
-                  <input type="hidden" name="direction" value="up" />
-                  <button type="submit">{t("moveClauseUp", { title: clause.title })}</button>
+                  <button type="submit" className="button-ghost">
+                    {t("removeClause", { title: clause.title })}
+                  </button>
                 </form>
-              ) : null}
-              {index < template.clauses.length - 1 ? (
-                <form action={moveContractClauseAction}>
-                  <input type="hidden" name="clauseId" value={clause.id} />
-                  <input type="hidden" name="direction" value="down" />
-                  <button type="submit">{t("moveClauseDown", { title: clause.title })}</button>
-                </form>
-              ) : null}
-              <form action={removeContractClauseAction}>
-                <input type="hidden" name="clauseId" value={clause.id} />
-                <button type="submit">{t("removeClause", { title: clause.title })}</button>
-              </form>
+              </div>
             </li>
           ))}
         </ol>
@@ -124,7 +134,9 @@ export default async function ContractTemplatePage({ params }: { params: Promise
         <DuplicateContractTemplateForm template={template} />
         <form action={removeContractTemplateAction}>
           <input type="hidden" name="templateId" value={template.id} />
-          <button type="submit">{t("removeTemplate", { name: template.name })}</button>
+          <button type="submit" className="button-ghost">
+            {t("removeTemplate", { name: template.name })}
+          </button>
         </form>
       </section>
     </main>

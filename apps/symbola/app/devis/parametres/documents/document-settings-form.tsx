@@ -4,6 +4,8 @@
 // couleur (six nuances ou couleur libre), police, textes du devis et de la
 // facture, pied de page, IBAN et BIC. L'aperçu suit la saisie ; le PDF
 // d'exemple, lui, prend les réglages enregistrés.
+// Lot 74j (D7, G8, M1 ; page 30) : formulaire à champs liés (l'IBAN va avec le BIC, les textes avec
+// l'aperçu), enregistré par sa barre collée en bas (SettingsSaveBar), qui nomme les champs modifiés.
 import {
   useActionState,
   useId,
@@ -19,6 +21,8 @@ import type {
 } from "@symbola/contracts";
 import type { Locale } from "@symbola/i18n";
 import { documentAppearance } from "@/lib/documents/appearance";
+import { SettingsSaveBar } from "@/app/ui/settings-save-bar";
+import type { SaveBarLabels } from "@/lib/settings/settings-header-texts";
 import type { Translate } from "../../document-labels";
 import {
   updateDocumentSettingsAction,
@@ -47,7 +51,9 @@ export function DocumentSettingsForm({
   starters,
   limits,
   logoUrl,
+  pattern,
 }: {
+  pattern: { bar: SaveBarLabels; fieldLabels: Record<string, string> };
   settings: DocumentSettings;
   seller: SellerSnapshot;
   context: SampleContext;
@@ -271,11 +277,17 @@ export function DocumentSettingsForm({
             />
           </label>
 
-          <button type="submit" disabled={pending}>
-            {t("save")}
-          </button>
-          {state.error ? <p role="alert">{state.error}</p> : null}
-          {state.success ? <p role="status">{t("saved")}</p> : null}
+          <SettingsSaveBar
+            formKey="document-settings"
+            fieldLabels={pattern.fieldLabels}
+            labels={pattern.bar}
+            submitLabel={t("save")}
+            pending={pending}
+            submission={state}
+            saved={state.success === true}
+            error={state.error}
+            locale={locale}
+          />
         </form>
 
         <section

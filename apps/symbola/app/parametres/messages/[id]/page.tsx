@@ -6,7 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatDateTime, type Locale } from "@symbola/i18n";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { requirePlanner } from "@/lib/guards";
 import { ensureEventTypes } from "@/lib/events/event-types";
 import { isEventsModuleEnabled, isValidId } from "@/app/events/module-access";
@@ -27,14 +28,17 @@ export default async function MessageTemplatePage({ params, searchParams }: { pa
   const eventTypes = await ensureEventTypes(organizationId, uiLocale);
   const typeLabel = template.eventTypeId ? (eventTypes.find((type) => type.id === template.eventTypeId)?.label ?? t("allTypes")) : t("allTypes");
   const restored = (await searchParams).restaure;
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : la page d'un modèle, sous l'en-tête commun.
+  const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
+    <main className="stack">
       <Link href="/parametres/messages" className="back-link">
         <ArrowLeft aria-hidden="true" />
         {t("back")}
       </Link>
-      <PageHeader title={template.name} subtitle={t("summary", { type: typeLabel, language: t(`language.${template.locale}`), version: template.version })} />
+      <SettingsHeader title={template.name} hint={tPattern("wave3.headers.messageTemplate")} scope={scope} />
+      <p className="meta">{t("summary", { type: typeLabel, language: t(`language.${template.locale}`), version: template.version })}</p>
       <ScreenHelp helpKey="messageTemplates" title={tHelp("messageTemplates.title")} body={tHelp("messageTemplates.body")} />
       {restored ? <p role="status">{t("restored")}</p> : null}
       <MessageTemplateForm

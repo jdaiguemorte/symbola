@@ -397,11 +397,26 @@ export function slotWindow(page: Page, slot: string) {
 }
 
 export async function openSlotWindow(page: Page, slot: string, rubric?: "Prestataires" | "Montants" | "Échéancier" | "Documents" | "Réglages du poste") {
-  await page.getByRole("button", { name: `Ouvrir le poste « ${slot} »` }).click();
+  // Lot 73e : le nom du poste, en tête de sa ligne, ouvre sa fenêtre.
+  await page.getByRole("region", { name: "Budget et prestataires, par poste" }).getByRole("rowheader").getByRole("button", { name: slot, exact: true }).click();
   const window = slotWindow(page, slot);
   await expect(window).toBeVisible();
   if (rubric) await openSlotRubric(page, slot, rubric);
   return window;
+}
+
+// Lot 73e (page 21) : le menu « ⋯ » d'une ligne du budget (le poste, ses documents, l'échéancier, changer ou
+// ne plus retenir, non requis, « Supprimer le poste… »), et celui de l'onglet (détail du budget, reprendre et
+// importer, reprendre les prestataires retenus, paramètres des postes par défaut).
+export async function openBudgetRowMenu(page: Page, slot: string): Promise<Locator> {
+  await page.getByRole("button", { name: `Autres actions pour « ${slot} »`, exact: true }).click();
+  const menu = page.getByRole("menu", { name: `Autres actions pour « ${slot} »` });
+  await expect(menu).toBeVisible();
+  return menu;
+}
+
+export async function openBudgetTabMenu(page: Page): Promise<void> {
+  await page.getByLabel("Autres actions du budget").click();
 }
 
 export async function openSlotRubric(page: Page, slot: string, rubric: "Prestataires" | "Montants" | "Échéancier" | "Documents" | "Réglages du poste") {

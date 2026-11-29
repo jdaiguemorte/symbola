@@ -10,6 +10,8 @@ import { loadPageTour, onEmptyScreen } from "@/lib/help/page-tour";
 import { isQuotesModuleEnabled } from "../module-access";
 import { formatRate } from "../quote-display";
 import { formatDecimal } from "../decimal-input";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { CatalogItemForm } from "./catalog-item-form";
 import { CatalogList } from "./catalog-list";
 
@@ -37,10 +39,12 @@ export default async function QuoteCatalogPage({ searchParams }: { searchParams:
   const items = await listCatalogItems(organizationId);
   const inputLocale = locale === "en" ? "en" : "fr";
   const defaultRate = profile.vatRegime === "franchise" ? 0 : (profile.vatRateDefaultBasisPoints ?? 0);
+  // Lot 74j (D7, G8) : au patron du 74h ; une liste éditable, chaque ligne s'enregistre seule.
+  const [tPattern, saved, scope] = await Promise.all([getTranslations("SettingsPattern"), savedIndicatorLabels(), settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
-      <h1>{tMenu("rubrics.catalog.label")}</h1>
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.catalog.label")} hint={tPattern("wave3.headers.catalog")} scope={scope} />
       <PageTour
         {...onEmptyScreen(await loadPageTour(auth.user.id, "quotes", (await searchParams).visite), items.length === 0)}
         helpKey="quotesCatalog" helpTitle={tHelp("quotesCatalog.title")}
@@ -70,6 +74,8 @@ export default async function QuoteCatalogPage({ searchParams }: { searchParams:
               vatText: formatRate(item.vatRateBasisPoints, locale),
             }))}
             extras={Object.fromEntries(items.map((item) => [item.id, <ImportedFields key={item.id} fields={item.importedFields} compact />]))}
+            saved={saved}
+            rowMenu={tPattern.raw("wave3.rowMenu") as string}
           />
         )}
       </section>

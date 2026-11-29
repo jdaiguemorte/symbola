@@ -159,8 +159,8 @@ export function SlotWindow({
           ‹ {t("windowBack")}
         </button>
         <h2 id={titleId}>
+          {/* Lot 73e (P14) : plus de pastille « Engagé » ; le réel et l'état du contrat se lisent sur la ligne. */}
           {t("windowTitle", { slot: row.label, index: index + 1, count })}
-          {row.engaged ? <span className="badge badge-sauge">{t("engaged")}</span> : null}
         </h2>
         <button type="button" className="button-ghost window-close" onClick={onClose}>
           {t("windowClose")}

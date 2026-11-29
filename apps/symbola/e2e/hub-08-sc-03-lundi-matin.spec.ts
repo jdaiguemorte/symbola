@@ -173,17 +173,16 @@ test("SC-03 / HUB-08 / UX-01 / UX-06 / EVT-02 — lundi matin : les urgences, an
   await expect(next).toContainText(/réserver la navette/i);
   await expectNoAxeViolation(page);
 
-  // Étape 5 (lot 65d, M16) : « Noter une relance » — Camille a relancé le photographe au téléphone ; elle
-  // le note, avec le rappel ; rien n'est envoyé. Le prestataire quitte les priorités jusqu'au rappel,
+  // Étape 5 (lot 65d, M16 ; lot 73e, V14) : « Relancer… » — le message est prêt et visible d'emblée ;
+  // Camille a relancé le photographe au téléphone ; elle le note, avec le rappel ; rien n'est envoyé. Le prestataire quitte les priorités jusqu'au rappel,
   // la relance s'inscrit dans l'activité de l'évènement, sa note dans les notes internes.
-  await next.getByRole("button", { name: "Noter une relance — Studio Lumière" }).click();
-  const reminder = page.getByRole("dialog", { name: "Relance de Studio Lumière" });
-  await reminder.getByLabel("Téléphone").check();
-  await reminder.getByLabel("Me le rappeler").selectOption({ label: "Dans 3 jours" });
-  await reminder.getByLabel("Note (facultative)").fill("Contrat promis pour vendredi.");
-  await reminder.getByText("Message type, à copier").click();
+  await next.getByRole("button", { name: "Relancer… — Studio Lumière" }).click();
+  const reminder = page.getByRole("dialog", { name: "Relancer Studio Lumière" });
   // Le message type se prépare côté serveur à l'ouverture : plus lent sur une machine chargée.
-  await expect(reminder.getByLabel("Message", { exact: true })).toHaveValue(/Contrat à signer/, { timeout: 15_000 });
+  await expect(reminder.getByLabel("Message, prêt à copier")).toHaveValue(/Contrat à signer/, { timeout: 15_000 });
+  await reminder.getByRole("radio", { name: "Téléphone" }).check();
+  await reminder.getByLabel("Me le rappeler").selectOption("3");
+  await reminder.getByLabel("Note (facultative)").fill("Contrat promis pour vendredi.");
   await expectNoAxeViolation(page);
   await reminder.getByRole("button", { name: "Noter la relance" }).click();
   await expect(reminder).toBeHidden();

@@ -190,7 +190,7 @@ test.describe("PRE-02 — Depuis le mariage : le panneau du poste, puis le carne
     await page.goto(`/events/${setup.eventId}?onglet=budget`);
     const table = page.getByRole("region", { name: "Budget et prestataires, par poste" });
     const flowers = table.getByRole("row").filter({ hasText: "Fleurs et décoration" }).first();
-    await flowers.getByRole("button", { name: /\+ Ajouter des prestataires/ }).click();
+    await flowers.getByRole("button", { name: /^Ajouter… pour/ }).click();
     const panel = page.getByRole("group", { name: "Ajouter un prestataire à « Fleurs et décoration »" });
     await expect(panel).toBeVisible();
     await expect(panel.getByText("Mettre en comparaison : le poste reste à pourvoir. Retenir : il pourvoit le poste.")).toBeVisible();
@@ -228,7 +228,7 @@ test.describe("PRE-02 — Depuis le mariage : le panneau du poste, puis le carne
     if (isPhone(page)) await panel.getByRole("button", { name: "← Budget" }).click();
     else await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
-    await flowers.getByRole("button", { name: /\+ Ajouter des prestataires/ }).click();
+    await flowers.getByRole("button", { name: /^Ajouter… pour/ }).click();
     await expect(panel.getByRole("searchbox")).toHaveValue("");
   });
 
@@ -271,7 +271,7 @@ test.describe("PRE-02 — Depuis le mariage : le panneau du poste, puis le carne
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/events/${setup.eventId}?onglet=budget`);
       const table = page.getByRole("region", { name: "Budget et prestataires, par poste" });
-      await table.getByRole("row").filter({ hasText: "Traiteur" }).first().getByRole("button", { name: /\+ Ajouter/ }).first().click();
+      await table.getByRole("row").filter({ hasText: "Traiteur" }).first().getByRole("button", { name: /^Ajouter… pour/ }).click();
       const panel = page.getByRole("group", { name: "Ajouter un prestataire à « Traiteur »" });
       await expect(panel.getByRole("listitem").first()).toBeVisible();
       const wrapped = await panel.locator(".vendor-choice-who > strong").evaluateAll((names) =>

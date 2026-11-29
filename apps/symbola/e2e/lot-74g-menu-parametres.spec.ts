@@ -105,7 +105,6 @@ test.describe("74g (G1, G2) — L'accueil des Paramètres", () => {
 // d'une ligne, lots 74h à 74j) : leur texte d'introduction ou une carte d'information le précède. Écart
 // noté dans la PR ; la liste ne peut que diminuer.
 const FIRST_SCREEN_PENDING: Record<string, { sizes: string[]; lot: string }> = {
-  "/parametres/adresse-envoi": { sizes: ["911x512", "375", "360"], lot: "74j" },
 };
 // Un écran sans aucune commande tant qu'il est vide (on crée un modèle d'évènement depuis la fiche d'un
 // évènement) : son message d'écran vide est son premier élément.

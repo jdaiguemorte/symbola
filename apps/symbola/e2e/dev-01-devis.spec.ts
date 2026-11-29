@@ -47,8 +47,10 @@ test("DEV-01 — composer un devis depuis un évènement, l'envoyer, le téléch
   await page.waitForLoadState("networkidle");
   await expect(page.getByLabel("Validité d'un devis (jours)")).toHaveValue("30");
   await page.getByLabel("Validité d'un devis (jours)").fill("45");
-  await page.getByRole("button", { name: "Enregistrer les paramètres" }).click();
-  await expect(page.getByText("Paramètres enregistrés.")).toBeVisible();
+  // Lot 74j (D7) : le formulaire lié s'enregistre par sa barre.
+  const settingsBar = page.getByRole("region", { name: "Enregistrement de la page" });
+  await settingsBar.getByRole("button", { name: "Enregistrer les paramètres" }).click();
+  await expect(settingsBar.getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
   await expectNoAxeViolation(page);
 
   // Catalogue : un article.

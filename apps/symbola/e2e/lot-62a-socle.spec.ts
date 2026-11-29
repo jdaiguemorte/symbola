@@ -121,10 +121,12 @@ test("UX-13 — Une réservation qui échoue est un message d'erreur ; annuler u
   await page.getByLabel("Nom", { exact: true }).fill("Premier rendez-vous");
   await page.getByRole("combobox", { name: "Durée" }).selectOption("60");
   await page.getByRole("button", { name: "Créer le type" }).click();
-  await expect(page.getByRole("status")).toContainText("Type créé");
+  // Lot 74j : la page de réservation porte aussi ses « ✓ Enregistré » (role status), vides au repos.
+  await expect(page.getByRole("status").filter({ hasText: "Type créé" })).toBeVisible();
+  // Lot 74j (D7) : l'adresse de la page s'enregistre seule, à la sortie du champ.
   await page.getByLabel("Adresse de la page").fill(slug);
-  await page.getByRole("button", { name: "Enregistrer la page" }).click();
-  await expect(page.getByRole("status")).toContainText("Page de réservation enregistrée.");
+  await page.getByLabel("Adresse de la page").press("Tab");
+  await expect(page.getByRole("form", { name: "Page de réservation" }).getByText("✓ Enregistré")).toBeVisible();
 
   // Deux personnes ouvrent la page ; la première réserve le premier créneau, la seconde le demande
   // ensuite : sa réservation échoue.

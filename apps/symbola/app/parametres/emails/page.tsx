@@ -4,7 +4,8 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { requirePlanner } from "@/lib/guards";
 import { getRelationMailSender, isRelationEmailKind, listEmailTemplates } from "@/modules/hub/service";
 import { EMAIL_TEMPLATE_GROUPS, enabledTemplateModules, templateLocale } from "./groups";
@@ -20,15 +21,19 @@ export default async function EmailTemplatesPage({ searchParams }: { searchParam
   const [templates, modules, sender] = await Promise.all([listEmailTemplates(organizationId, locale), enabledTemplateModules(organizationId), getRelationMailSender(organizationId)]);
   const byKind = new Map(templates.map((template) => [template.kind, template]));
   const groups = EMAIL_TEMPLATE_GROUPS.filter((group) => modules.has(group.module));
+  // Lot 74j (D7, G8 ; règle des modèles du lot 63) : au patron du 74h. Un modèle par ligne, ouvert dans sa
+  // page ; « qui envoie » est un réglage isolé de la titulaire, enregistré dès qu'il est coché.
+  const [tPattern, saved, scope] = await Promise.all([getTranslations("SettingsPattern"), savedIndicatorLabels(), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
-      <PageHeader title={tMenu("rubrics.emailTemplates.label")} subtitle={t("subtitle")} />
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.emailTemplates.label")} hint={tPattern("wave3.headers.emailTemplates")} scope={scope} />
       <ScreenHelp helpKey="emailTemplates" title={tHelp("emailTemplates.title")} body={tHelp("emailTemplates.body")} />
       {/* Lot 65d (MSG-01 ; ADR 0110) : qui envoie les messages de la relation. */}
       <section aria-labelledby="email-sender-title" className="card">
         <h2 id="email-sender-title">{t("sender.legend")}</h2>
-        <RelationMailSenderForm sender={sender} disabled={auth.user.role !== "owner"} />
+        <RelationMailSenderForm sender={sender} disabled={auth.user.role !== "owner"} saved={saved} />
+        {auth.user.role === "owner" ? null : <p className="field-hint">{tPattern("editors.owner")}</p>}
       </section>
       {/* Lot 66c (HUB-18 ; D5, D6 ; ADR 0113) : police, pied, nom affiché, modèle des signatures. */}
       <section aria-labelledby="email-branding-link-title" className="card">

@@ -468,7 +468,7 @@
     },
     "home": {
       "title": "Today",
-      "body": "What needs your attention, across all events, in the next fourteen days. An item is something to do or keep an eye on in the next fourteen days: each item is one line, and the number at the top (“7 items to handle in the next 14 days, 2 late”) counts them all. Late items come first, oldest first, then everything else by date, whoever has to act. Nothing comes before the list except an alert that blocks a sending or an obligation (email cap, stopped reminders, a GDPR request coming due). “Handle first” shows the first seven items, grouped by kind (follow-ups and messages, tasks, payments, decisions and signatures, prospects, “To watch” for the risk radar alerts); a group says “4 of 7” when it is not shown in full, and “Show all”, at the bottom of the card, opens the rest in place. Each line gives its wedding (a link to its page), its due date in words and who has to act: “You”, a colleague, “Waiting for the client” or the vendor awaited, with, under the title, the name and phone number of the person to call (on a phone, one tap calls). A task's title opens its panel over the home screen, and “Close” brings you back to the same line; “Done” ticks it, with “Undo” for ten seconds; “Log a reminder” records a reminder made to a vendor; “Review them” shows the tasks done today. Below, “My events”: each wedding in progress, its countdown and its items (“6 items, 2 late”, “No tasks yet”, “Up to date”). Then the calendar: your events, appointments, tasks in their category colour and unpaid vendor payment due dates; “‹”, “Today” and “›” page through it, “Month”, “Week” and “List” change the view, a click on a day shows its detail. On a phone, the current week. At the bottom, “Getting started” lists the steps left; “Hide” removes it for you, on all your devices. In an agency, “Me · The agency”, next to the title: “Me” (the default) keeps only what you handle, your tasks and the lines of the events you are lead planner of or that have none; “The agency” answers “who is behind in the team?” (one line per person: late, today, next 14 days, events followed, and “See their tasks”, which opens “Tasks” on them, grouped by event) and “which weddings are behind?” (lead planner, tasks done, delays, the oldest delay; up-to-date events are folded, “Show” shows them). Your last choice is kept on this device; you only see the events your rights open to you. In a new space, the screen offers one thing only: create your first wedding, or import a wedding in progress if you already track your weddings in a spreadsheet or other software. “To send”: a relationship message prepared by Symbola (reminder, brief…), to send from your own mailbox; one click opens the “Prepare the email” window. On a phone, the bottom bar leads to Today, Events, Tasks (with the number of late tasks) and Vendors; “More” opens the rest: Contacts, Appointments, Quotes and invoices, Payments, All modules, Settings, Tutorials, Help, then your account and “Log out”. It closes with Escape, a swipe down, a tap outside or the back button. A module you don't have leaves its place in the bar to the next entry of “More”. « Takeovers in progress » lists first the weddings you are taking over from another tool, with what is left; they do not count in the number of items.",
+      "body": "What needs your attention, across all events, in the next fourteen days. An item is something to do or keep an eye on in the next fourteen days: each item is one line, and the number at the top (“7 items to handle in the next 14 days, 2 late”) counts them all. Late items come first, oldest first, then everything else by date, whoever has to act. Nothing comes before the list except an alert that blocks a sending or an obligation (email cap, stopped reminders, a GDPR request coming due). “Handle first” shows the first seven items, grouped by kind (follow-ups and messages, tasks, payments, decisions and signatures, prospects, “To watch” for the risk radar alerts); a group says “4 of 7” when it is not shown in full, and “Show all”, at the bottom of the card, opens the rest in place. Each line gives its wedding (a link to its page), its due date in words and who has to act: “You”, a colleague, “Waiting for the client” or the vendor awaited, with, under the title, the name and phone number of the person to call (on a phone, one tap calls). A task's title opens its panel over the home screen, and “Close” brings you back to the same line; “Done” ticks it, with “Undo” for ten seconds; “Follow up…” helps you reach a vendor (their contact, the message ready to copy), then notes what you did; “Review them” shows the tasks done today. Below, “My events”: each wedding in progress, its countdown and its items (“6 items, 2 late”, “No tasks yet”, “Up to date”). Then the calendar: your events, appointments, tasks in their category colour and unpaid vendor payment due dates; “‹”, “Today” and “›” page through it, “Month”, “Week” and “List” change the view, a click on a day shows its detail. On a phone, the current week. At the bottom, “Getting started” lists the steps left; “Hide” removes it for you, on all your devices. In an agency, “Me · The agency”, next to the title: “Me” (the default) keeps only what you handle, your tasks and the lines of the events you are lead planner of or that have none; “The agency” answers “who is behind in the team?” (one line per person: late, today, next 14 days, events followed, and “See their tasks”, which opens “Tasks” on them, grouped by event) and “which weddings are behind?” (lead planner, tasks done, delays, the oldest delay; up-to-date events are folded, “Show” shows them). Your last choice is kept on this device; you only see the events your rights open to you. In a new space, the screen offers one thing only: create your first wedding, or import a wedding in progress if you already track your weddings in a spreadsheet or other software. “To send”: a relationship message prepared by Symbola (reminder, brief…), to send from your own mailbox; one click opens the “Prepare the email” window. On a phone, the bottom bar leads to Today, Events, Tasks (with the number of late tasks) and Vendors; “More” opens the rest: Contacts, Appointments, Quotes and invoices, Payments, All modules, Settings, Tutorials, Help, then your account and “Log out”. It closes with Escape, a swipe down, a tap outside or the back button. A module you don't have leaves its place in the bar to the next entry of “More”. « Takeovers in progress » lists first the weddings you are taking over from another tool, with what is left; they do not count in the number of items.",
       "onScreen": [
         "What needs your attention within fourteen days, across all your weddings, overdue items first.",
         "“Deal with first” groups items by kind; a task's title opens its panel.",
@@ -672,7 +672,7 @@
         },
         {
           "q": "How do I follow up with a vendor whose contract isn't signed?",
-          "a": "With « Log a follow-up », in « Today », the summary or the item window: you follow up your usual way, then log how (phone, email, text, in person), when, a note if needed and when to come back to it. Nothing is sent; the template message can be copied if useful. The vendor leaves « Today » until the reminder, and the follow-up goes into the activity feed."
+          "a": "With “Follow up…”, on the item's row in the budget, in “Today”, the summary or the item window: the window first shows their contact, phone and the message ready (“Copy the message”, “Open in my email”); you follow up your usual way, then note how (phone, email, text, in person; nothing is ticked in advance, copying the message picks “Email”), when, a note if needed and when to come back to it. Symbola sends nothing. The budget row shows “last follow-up” right away; “Undo” removes it for ten seconds. The vendor leaves “Today” until the reminder, and the follow-up goes into the activity feed."
         },
         {
           "q": "How do I file and share the event's documents?",
@@ -748,7 +748,7 @@
     },
     "budgetDetail": {
       "title": "Event budget",
-      "body": "Day-to-day budget follow-up is in the event's “Budget and vendors” tab: per item, planned, actual, variance, paid, left to pay and next instalment; the row unfolds onto its schedule, and “Open” (or a click on the row) opens the item window, in five sections: Vendors, Amounts, Payment schedule, Documents and Item settings. This page keeps the detail. Each event line is a category; it holds lines (“Dinner, 120 guests”, “Drinks reception”…), each with its vendor and five amounts: estimated, quoted, committed (filled in when you retain the vendor), paid, and left to pay, calculated. “Edit” opens a line in place: change its label, vendor, rate and amounts, on as many lines as you like, then “Save the budget” writes them together; “Discard changes” brings back the saved budget. The simulation and its allocation by category fold away once the lines are set; the allocation is saved the same way, with a single “Save the allocation”. Under each line, attach the quote, contract or invoice, and set the instalments (deposit, balance; a percentage applies to the vendor's committed amount): once paid, they make up the line's paid amount, and the next ones show in “Today”. The envelope is the client's wanted budget; above the alert threshold a banner says so, and retaining a vendor asks for confirmation. Amounts are entered including VAT, each line with its VAT rate (20% by default); if the event's quote is for a business client, the amount excluding VAT shows under each amount. “Export to XLSX” or “to PDF” gives the budget and instalments, in your documents' colours.",
+      "body": "Day-to-day budget follow-up is in the event's “Budget and vendors” tab: at the top planned, actual (“all signed”, or “of which … signed”), variance, paid and left to pay; per item, the booked vendor and where things stand in words (“Contract signed”, “Booked, contract not signed”), their documents, planned, actual (variance below), paid (what's left below) and next instalment; “Add…” or “Follow up…” when there is something to do, and the “⋯” menu for the rest (item documents, schedule, “Delete the item…” for an empty item). The item name (or a click on the row) opens the item window, in five sections: Vendors, Amounts, Payment schedule, Documents and Item settings. This page keeps the detail. Each event line is a category; it holds lines (“Dinner, 120 guests”, “Drinks reception”…), each with its vendor and five amounts: estimated, quoted, committed (filled in when you retain the vendor), paid, and left to pay, calculated. “Edit” opens a line in place: change its label, vendor, rate and amounts, on as many lines as you like, then “Save the budget” writes them together; “Discard changes” brings back the saved budget. The simulation and its allocation by category fold away once the lines are set; the allocation is saved the same way, with a single “Save the allocation”. Under each line, attach the quote, contract or invoice, and set the instalments (deposit, balance; a percentage applies to the vendor's committed amount): once paid, they make up the line's paid amount, and the next ones show in “Today”. The envelope is the client's wanted budget; above the alert threshold a banner says so, and retaining a vendor asks for confirmation. Amounts are entered including VAT, each line with its VAT rate (20% by default); if the event's quote is for a business client, the amount excluding VAT shows under each amount. “Export to XLSX” or “to PDF” gives the budget and instalments, in your documents' colours.",
       "faq": [
         {
           "q": "Does the couple see the budget?",
@@ -766,7 +766,7 @@
     },
     "quotesCatalog": {
       "title": "Services catalogue",
-      "body": "Your reusable services: label, unit, price excl. VAT, VAT rate and category. Add an item at the bottom of the page; it is offered in your quotes right away. Once archived, it is no longer offered but stays on the quotes that use it. State whether the item is a service or goods: the invoice derives the category of the transaction from it. “Edit” opens an item in its row; each change is saved when you leave the field, and “Undo the last change” takes it back.",
+      "body": "Your reusable services: label, unit, price excl. VAT, VAT rate and category. Add an item at the bottom of the page; it is offered in your quotes right away. Once archived, it is no longer offered but stays on the quotes that use it. State whether the item is a service or goods: the invoice derives the category of the transaction from it. “Edit” opens an item in its row; each change is saved when you leave the field, and “Undo the last change” takes it back. “Archive…” is in the row's “⋯” menu.",
       "onScreen": [
         "Your reusable services: name, unit, price excl. VAT, VAT and category.",
         "An item you add is offered in your quotes straight away.",
@@ -786,7 +786,7 @@
     },
     "quotesSettings": {
       "title": "Quotes and invoices",
-      "body": "The default validity of your quotes, the numbering series prefixes (quotes, invoices, credit notes, earnest money receipts), your payment terms and the payment methods you accept. Payment terms have two texts: one for individuals and non-professionals, one for business clients, with the late payment penalty rate you choose. Numbers are assigned per year, without gaps. A method you turn off is no longer offered when you record a payment; payments already recorded keep theirs. For a business client, the payment term (within the legal limits) and the discount are printed on the quote and the invoice.",
+      "body": "The default validity of your quotes, the numbering series prefixes (quotes, invoices, credit notes, earnest money receipts), your payment terms and the payment methods you accept. Payment terms have two texts: one for individuals and non-professionals, one for business clients, with the late payment penalty rate you choose. Numbers are assigned per year, without gaps. A method you turn off is no longer offered when you record a payment; payments already recorded keep theirs. For a business client, the payment term (within the legal limits) and the discount are printed on the quote and the invoice. Deadlines, wording and number series are saved together with “Save settings” at the bottom of the screen; each payment method is saved as soon as it is ticked or unticked.",
       "faq": [
         {
           "q": "Can I keep my current numbering?",
@@ -1086,7 +1086,7 @@
     },
     "quotesDocuments": {
       "title": "Documents",
-      "body": "The look of your quotes, invoices and credit notes: logo, colour, font, texts and IBAN. The preview updates as you adjust. A document already issued keeps its look; your settings apply to the next ones.",
+      "body": "The look of your quotes, invoices and credit notes: logo, colour, font, texts and IBAN. The preview updates as you adjust. A document already issued keeps its look; your settings apply to the next ones. Settings are saved with “Save” at the bottom of the screen; the logo as soon as it is uploaded.",
       "faq": [
         {
           "q": "Why do headings look darker than my colour?",
@@ -1120,7 +1120,7 @@
     },
     "followUps": {
       "title": "Prospect follow-ups",
-      "body": "Past these delays, the home screen lists under « To handle » the quotes sent and still unsigned, and the prospects you have not heard from. Shorten them if you follow up quickly, lengthen them if your clients take their time.",
+      "body": "Past these delays, the home screen lists under « To handle » the quotes sent and still unsigned, and the prospects you have not heard from. Shorten them if you follow up quickly, lengthen them if your clients take their time. Each delay is saved when you leave its field.",
       "faq": [
         {
           "q": "What happens after these delays?",
@@ -1456,7 +1456,7 @@
     },
     "appointmentSettings": {
       "title": "Types and booking page",
-      "body": "A type is created with its name and duration; everything else has a default value (video call, 24 hours' notice, bookable 60 days ahead, reminder 24 hours before). The page address is yours (/reserver/your-name); changing it stops the old one. The privacy notice is shown under the form, in your name.",
+      "body": "A type is created with its name and duration; everything else has a default value (video call, 24 hours' notice, bookable 60 days ahead, reminder 24 hours before). The page address is yours (/reserver/your-name); changing it stops the old one. The privacy notice is shown under the form, in your name. The page's address, availability and notice are saved on their own, when you leave the field or tick the box.",
       "faq": [
         {
           "q": "What happens to my page's old address if I change it?",
@@ -1603,7 +1603,7 @@
     },
     "reminderSettings": {
       "title": "Quote and payment reminders",
-      "body": "When Symbola reminds your clients: a few days before a proposal expires, then after an unpaid instalment. Each reminder goes out once, stops as soon as the client reports their transfer, and can be suspended on the quote.",
+      "body": "When Symbola reminds your clients: a few days before a proposal expires, then after an unpaid instalment. Each reminder goes out once, stops as soon as the client reports their transfer, and can be suspended on the quote. Each setting is saved when you leave its field.",
       "faq": [
         {
           "q": "Can a reminder be sent twice?",
@@ -1781,7 +1781,7 @@
     },
     "senderAddress": {
       "title": "The sending address",
-      "body": "Your emails are sent from an address in your name on Symbola's sending domain; the display name is your company's and replies go to your contact address. The Owner can change the start of the address.",
+      "body": "Your emails are sent from an address in your name on Symbola's sending domain; the display name is your company's and replies go to your contact address. The account holder changes the start of the address, with “Save the address” at the bottom of the screen.",
       "faq": [
         {
           "q": "Where do replies to my e-mails go?",
@@ -8574,38 +8574,17 @@
       "tasksAll": "See all {count} in Tasks"
     },
     "reminder": {
-      "button": "Log a follow-up",
-      "title": "Follow-up with {vendor}",
+      "button": "Follow up…",
       "back": "Back",
       "close": "Close",
-      "channel": "How did you follow up?",
+      "loading": "Preparing the message…",
+      "unavailable": "This vendor is no longer on this wedding, or doesn't exist.",
       "channels": {
         "phone": "Phone",
         "email": "Email",
         "sms": "Text message",
         "in_person": "In person"
-      },
-      "date": "Follow-up date",
-      "recall": "Remind me",
-      "recallOptions": {
-        "2": "In 2 days",
-        "3": "In 3 days",
-        "7": "In a week",
-        "14": "In two weeks",
-        "none": "No reminder"
-      },
-      "note": "Note (optional)",
-      "template": "Template message, to copy",
-      "templateLoading": "Preparing the message…",
-      "templateTo": "Address on the record: {email}",
-      "templateNoEmail": "The vendor record has no email address.",
-      "templateLabel": "Message",
-      "copy": "Copy the message",
-      "copied": "Message copied.",
-      "save": "Log the follow-up",
-      "saved": "Follow-up logged. Reminder on {date}.",
-      "savedNoRecall": "Follow-up logged.",
-      "invalid": "Check the date and how you followed up."
+      }
     },
     "eventsInProgress": "{count, plural, =0 {no event<long> in progress</long>} one {# event<long> in progress</long>} other {# events<long> in progress</long>}}",
     "count": "{points, plural, one {# item} other {# items}} <long>to handle </long>in the next {days} days{late, plural, =0 {} other {, <red># late</red>}}",
@@ -13818,30 +13797,8 @@
     "download": "Download the file"
   },
   "BudgetVendors": {
-    "caption": "Budget and vendors, by item",
-    "columnSlot": "Item, vendor and documents",
-    "columnPlanned": "Planned",
-    "columnActual": "Actual",
-    "columnVariance": "Variance",
-    "columnPaid": "Paid",
-    "columnRemaining": "Left to pay",
-    "columnNext": "Next instalment",
-    "columnActions": "Actions",
-    "unfoldSchedule": "Show the “{slot}” payment schedule",
-    "foldSchedule": "Hide the “{slot}” payment schedule",
-    "engaged": "Committed",
-    "addVendor": "Add a vendor",
-    "pieceOf": "for “{slot}” (new tab)",
-    "late": "Overdue",
-    "settled": "Settled",
     "scheduleOf": "“{slot}” payment schedule",
     "scheduleNeedsLine": "First enter this item's planned or actual amount (“Amounts” section): the schedule is computed from it.",
-    "total": "Total",
-    "engagedTotal": "of which committed",
-    "totalsLabel": "Budget totals",
-    "engagedDetail": "of which committed: {amount}",
-    "legend": "Variance = actual − planned: “+” above plan, “−” below, the sign always shown. Paid = paid instalments; left to pay = actual − paid. “Committed”: quote accepted or contract signed.",
-    "detailLink": "Budget detail (simulation, excl. VAT, exports)",
     "windowBack": "Back to the budget",
     "windowTitle": "{slot} · item {index} of {count}",
     "windowClose": "Close",
@@ -13854,13 +13811,11 @@
     "varianceOver": "{amount} above plan",
     "varianceUnder": "{amount} below plan",
     "varianceEqual": "Same as planned",
-    "windowSchedule": "Payment schedule",
     "windowSaved": "Saved.",
     "saveAndNext": "Save, next item: {next}",
     "choose": "+ Add vendors",
     "chooseFor": "for “{slot}”",
     "resultsCount": "{count, plural, =0 {No vendor} one {# vendor} other {# vendors}}",
-    "workedWith": "Worked together before",
     "noResults": "No vendor in your directory matches.",
     "newVendor": "+ New vendor",
     "newVendorNamed": "+ New vendor “{name}”",
@@ -13873,12 +13828,6 @@
     "retainedBadge": "Selected",
     "workedWithCount": "Worked together before · {count, plural, one {# event} other {# events}}",
     "confirmRetain": "Select anyway",
-    "choiceRetained": "Selected",
-    "choiceComparing": "{count} being compared",
-    "quotesReceived": "{count, plural, one {# quote received} other {# quotes received}}",
-    "choiceToFind": "To find",
-    "open": "Open",
-    "openFor": "the “{slot}” item",
     "tabsLabel": "Item sections",
     "tabVendors": "Vendors",
     "tabAmounts": "Amounts",
@@ -13919,8 +13868,6 @@
     "detailsTitle": "Status, quote and notes of each vendor",
     "documentsEmpty": "No document for this item.",
     "consultationLink": "Request quotes (brief, sending to vendors)",
-    "addMore": "+ Add",
-    "removeSlot": "Delete",
     "removeSlotFor": "Delete the “{slot}” item",
     "removeSlotTitle": "Delete the “{slot}” item?",
     "removeSlotBody": "This item has no vendor, amount or instalment: it disappears from this event. To keep it without looking for a vendor, tick “Not required” in its settings instead.",
@@ -15450,6 +15397,33 @@
     "notifications": {
       "thisPhone": "This phone"
     },
+    "wave3": {
+      "headers": {
+        "catalog": "The services you add to a quote, with their price and VAT.",
+        "quoteSettings": "How your quotes and invoices are numbered, their deadlines, and the payment methods you accept.",
+        "quoteDocuments": "The colour, font, texts and bank details printed on your quotes and invoices, with their preview. Documents already issued do not change.",
+        "quoteTemplates": "The standard quotes used for each new quote. Changing them leaves existing quotes untouched.",
+        "contractTemplates": "The standard contracts and their clauses. Changing them leaves contracts already generated untouched.",
+        "contractTemplate": "The clauses of this standard contract. Changing them leaves contracts already generated untouched.",
+        "proposalTemplates": "The page sent with a quote: a text and photos, by event type.",
+        "messageTemplates": "The messages you prepare from a record, then send yourself.",
+        "messageTemplate": "This standard message. Each save keeps a version you can restore.",
+        "emailTemplates": "The emails Symbola sends on its own: access, signature, appointments, reminders.",
+        "emailTemplate": "The text of this email. The next ones go out with it; those already sent do not change.",
+        "emailBranding": "The signature and branding at the foot of the emails Symbola sends for you.",
+        "senderAddress": "The address your emails are sent from, and where your clients' replies arrive.",
+        "followUp": "When an enquiry or a quote without news is flagged to you, and the follow-ups sent to prospects.",
+        "paymentReminders": "The reminders sent to the client before a proposal ends and after an unpaid instalment.",
+        "appointmentTypes": "The appointments your clients book, and the page where they do it.",
+        "appointmentType": "The length, place, availability and questions of this appointment type.",
+        "appointmentAvailability": "Your appointment hours, closed days and linked calendars. Each team member has their own."
+      },
+      "rowMenu": "More actions for “{label}”",
+      "rename": "Rename…",
+      "renameDialog": "Rename “{name}”",
+      "invalidDays": "Between {min} and {max} days.",
+      "paymentMethodsHint": "Each method is saved as soon as you tick or untick it."
+    },
     "list": {
       "rowMenu": "More actions for “{label}”",
       "rename": "Rename…",
@@ -15525,6 +15499,124 @@
       "noneTitle": "No article answers “{query}”",
       "noneHint": "Try a word from the menu (“Events”, “Vendors”…), or browse by topic."
     }
+  },
+  "VendorReminder": {
+    "title": "Follow up with {vendor}",
+    "subtitleContract": "“{slot}” contract for {couple}, not signed",
+    "subtitleQuote": "Quote awaited for “{slot}” for {couple}",
+    "retainedOn": "booked on {date}",
+    "noReminderYet": "no follow-up yet",
+    "lastReminder": "last follow-up: {when}, {channel, select, phone {by phone} email {by email} sms {by text} other {in person}}",
+    "todayWord": "today",
+    "reach": "Reach them",
+    "noContact": "The record has no contact, phone or email: complete it in the vendor book.",
+    "callLabel": "Call",
+    "messageLabel": "Message, ready to copy",
+    "copy": "Copy the message",
+    "copied": "Message copied",
+    "copyFailed": "Copying didn't work: select the message text.",
+    "openMail": "Open in my email",
+    "nothingSent": "Symbola sends nothing: you write or call yourself.",
+    "noteStep": "Note what you did",
+    "how": "How?",
+    "channels": {
+      "phone": "Phone",
+      "email": "Email",
+      "sms": "Text",
+      "in_person": "In person"
+    },
+    "chosenCopy": "Chosen because you copied the message.",
+    "chosenMail": "Chosen because you opened your email.",
+    "chosenPhone": "Chosen because you tapped the number.",
+    "channelMissing": "Choose how you followed up.",
+    "on": "On",
+    "recall": "Remind me",
+    "recallOptions": {
+      "2": "In 2 days",
+      "3": "In 3 days",
+      "7": "In a week",
+      "14": "In two weeks",
+      "none": "No reminder"
+    },
+    "note": "Note (optional)",
+    "notePlaceholder": "What they said, what was agreed…",
+    "cancel": "Cancel",
+    "save": "Note the follow-up",
+    "requiredLegend": "* required",
+    "saved": "Follow-up with {vendor} noted.",
+    "savedRecall": "Reminder on {date} in “Today”",
+    "undo": "Undo",
+    "undone": "Follow-up removed.",
+    "undoFailed": "This follow-up can no longer be removed.",
+    "invalid": "Check the date and how you followed up."
+  },
+  "BudgetTab": {
+    "statusComplete": "{complete, plural, =0 {No complete item} one {# complete item} other {# complete items}} out of {total}",
+    "statusUnsigned": "{count, plural, one {# unsigned contract} other {# unsigned contracts}}",
+    "statusToRenew": "{count, plural, one {# document to renew} other {# documents to renew}}",
+    "statusWanted": "desired budget {amount}",
+    "addSlot": "Add an item",
+    "tabMenu": "More budget actions",
+    "tabDetail": "Budget details (simulation, excl. VAT, exports)",
+    "tabImport": "Import",
+    "tabTakeover": "Import booked vendors (PDF)",
+    "tabSettings": "Default item settings",
+    "totalsLabel": "Budget totals",
+    "planned": "Planned",
+    "actualAllSigned": "Actual, all signed",
+    "actual": "Actual",
+    "signedPart": "of which {amount} signed",
+    "variance": "Variance on {count, plural, one {the booked item} other {the # booked items}}",
+    "varianceNone": "Variance: no item has an actual yet",
+    "paid": "Paid",
+    "remaining": "Left to pay",
+    "envelopeExceeded": "To check: booked vendors exceed the alert threshold ({percent}% of the budget) by {amount}.",
+    "phoneActual": "{actual} actual out of {planned} planned",
+    "phoneRemaining": "{amount} left to pay",
+    "caption": "Budget and vendors, by item",
+    "columnSlot": "Item, vendor and documents",
+    "columnQuick": "Quick action",
+    "columnPlanned": "Planned",
+    "columnActual": "Actual",
+    "columnPaid": "Paid",
+    "columnNext": "Next payment",
+    "columnMenu": "More actions",
+    "total": "Total",
+    "contractSigned": "Contract signed",
+    "retainedUnsigned": "Booked, contract not signed",
+    "retainedUnknown": "Booked, contract not provided",
+    "comparing": "{count} being compared",
+    "quotes": "{count, plural, one {# quote received} other {# quotes received}}",
+    "toFind": "To find",
+    "notRequired": "Not needed",
+    "retainedOn": "booked on {date}",
+    "noReminder": "no follow-up",
+    "lastReminder": "last follow-up: {when}, {channel, select, phone {by phone} email {by email} sms {by text} other {in person}}",
+    "recallOn": "reminder on {date}",
+    "todayWord": "today",
+    "yesterdayWord": "yesterday",
+    "varianceSr": "variance",
+    "remainingLine": "{amount} left",
+    "remainingShort": "Left",
+    "nextIn": "{days, plural, =0 {today} =1 {tomorrow} other {in # days}}",
+    "late": "Overdue",
+    "settled": "Paid off",
+    "quickAdd": "Add…",
+    "quickAddFor": "Add a vendor to “{slot}”",
+    "menuFor": "More actions for “{slot}”",
+    "openSlot": "Open the item",
+    "documents": "Item documents",
+    "documentsEmpty": "No document for this item",
+    "documentOpens": "(new tab)",
+    "showSchedule": "See the schedule",
+    "hideSchedule": "Fold the schedule",
+    "change": "Change vendor…",
+    "release": "Unbook…",
+    "setNotRequired": "Not needed",
+    "setNotRequiredHint": "in the item settings",
+    "remove": "Delete the item…",
+    "removeHint": "empty item only",
+    "legend": "Actual: the signed quote, or the quote if not signed yet; the variance below (actual − planned, sign always shown). Paid: the payments made; what's left below."
   },
   "ScreenHelpPanel": {
     "loading": "Loading help…",

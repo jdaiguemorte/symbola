@@ -7,6 +7,8 @@ import { ScreenHelp } from "@/app/screen-help";
 import { requirePlanner } from "@/lib/guards";
 import { getReminderSettings } from "@/modules/quotes/service";
 import { isQuotesModuleEnabled } from "../module-access";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { ReminderSettingsForm } from "./reminder-settings-form";
 
 export default async function ReminderSettingsPage() {
@@ -23,16 +25,18 @@ export default async function ReminderSettingsPage() {
     );
   }
   const settings = await getReminderSettings(auth.user.organizationId);
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h ; une liste de réglages, chacun enregistré seul.
+  const [tPattern, saved, scope] = await Promise.all([getTranslations("SettingsPattern"), savedIndicatorLabels(), settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: auth.user.role === "owner" })]);
   return (
-    <main className="quote-screen">
-      <h1>{tMenu("rubrics.paymentReminders.label")}</h1>
+    <main className="quote-screen stack">
+      <SettingsHeader title={tMenu("rubrics.paymentReminders.label")} hint={tPattern("wave3.headers.paymentReminders")} scope={scope} />
       <ScreenHelp helpKey="reminderSettings" title={tHelp("reminderSettings.title")} body={tHelp("reminderSettings.body")} />
       <p>{t("intro")}</p>
       {/* Lot 61 : deux rubriques parlent de relances ; chacune renvoie à l'autre. */}
       <p className="field-hint">
         {t("seeAlso")} <Link href="/parametres/relances">{t("seeAlsoLink")}</Link>
       </p>
-      <ReminderSettingsForm settings={settings} />
+      <ReminderSettingsForm settings={settings} saved={saved} />
       <p role="note" className="meta">
         {t("lawyerNote")}
       </p>

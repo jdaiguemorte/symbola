@@ -79,6 +79,10 @@ export const SERVER_ONLY_NAMESPACES = [
   // Lot 74d : la ligne « Découvrir cet écran », rendue côté serveur et passée en propriétés aux seuls
   // écrans qui la proposent.
   "TourLine",
+  // Lot 73e : la ligne du budget se compose côté serveur ; la fenêtre « Relancer… » reçoit ses textes avec
+  // son message (vendorReminderDraftAction).
+  "BudgetTab",
+  "VendorReminder",
   // Lot 74e : les blocs du « ? » d'un écran (« Sur cet écran », questions, « Une autre question ? », liens),
   // lus avec le contenu du panneau à son ouverture (loadScreenHelpAction), jamais avec la page.
   "ScreenHelpPanel",

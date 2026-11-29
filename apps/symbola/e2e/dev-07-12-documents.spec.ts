@@ -89,12 +89,15 @@ test("DEV-07 à DEV-11 — régler le logo, l'apparence, les textes et l'IBAN de
   await expect(preview).toContainText("Voici notre proposition pour votre mariage.");
 
   // DEV-11 : un IBAN dont la clé est fausse est refusé, puis un IBAN valide.
+  // Lot 74j (D7) : un formulaire lié, enregistré par sa barre ; l'erreur s'y écrit.
+  const bar = page.getByRole("region", { name: "Enregistrement de la page" });
   await page.getByLabel("IBAN", { exact: true }).fill("FR76 3000 6000 0112 3456 7890 188");
-  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
-  await expect(page.locator("main").getByRole("alert")).toHaveText("Cet IBAN n'est pas valide : sa clé de contrôle ne correspond pas.");
+  await bar.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(bar.getByRole("alert")).toHaveText("Cet IBAN n'est pas valide : sa clé de contrôle ne correspond pas.");
   await page.getByLabel("IBAN", { exact: true }).fill("FR76 3000 6000 0112 3456 7890 189");
-  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
-  await expect(page.locator("main").getByRole("status")).toHaveText("Réglages enregistrés. Les documents déjà émis ne changent pas.");
+  await bar.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(bar.getByRole("status")).toHaveText(/^Tout est enregistré · à \d{1,2}:\d{2}$/, { timeout: 20_000 });
+  await expect(page.locator("header.settings-header")).toContainText("Les documents déjà émis ne changent pas.");
   await expect(preview).toContainText("Échéancier");
   await expect(preview).toContainText("IBAN FR76 3000 6000 0112 3456 7890 189");
   await page.getByRole("button", { name: "Facture", exact: true }).click();

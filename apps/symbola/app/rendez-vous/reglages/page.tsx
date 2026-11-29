@@ -2,12 +2,14 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { appDatabase } from "@symbola/db/client";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { getDocumentHeader } from "@/modules/hub/service";
 import { bookingPrivacyNotice, getBookingPage, listAppointmentTypes, suggestBookingSlug } from "@/modules/appointments/service";
 import { appointmentsPlanner } from "../access";
 import { Notice } from "../notice";
-import { addStarterTypesAction, createAppointmentTypeAction, saveBookingPageAction, trashAppointmentTypeAction } from "../actions";
+import { addStarterTypesAction, createAppointmentTypeAction, trashAppointmentTypeAction } from "../actions";
+import { BookingPageForm } from "./booking-page-form";
 
 type Query = { ok?: string; erreur?: string; type?: string };
 
@@ -34,10 +36,13 @@ export default async function AppointmentSettingsPage({ searchParams }: { search
   const organizationName = (await getDocumentHeader(appDatabase(), organizationId))?.organizationName ?? "";
   const slug = page?.slug ?? (await suggestBookingSlug(organizationName));
   const defaultNotice = await bookingPrivacyNotice(organizationId, locale, null);
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h. Les types en modèles (un type s'ouvre dans sa page) ; la
+  // page de réservation en liste de réglages, chacun enregistré seul ; un seul bouton plein.
+  const [tPattern, saved, scope] = await Promise.all([getTranslations("SettingsPattern"), savedIndicatorLabels(), settingsScopeLine({ scope: "agency", editors: "team", saving: "mixed", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main>
-      <PageHeader title={tMenu("rubrics.appointmentTypes.label")} subtitle={t("settingsSubtitle")} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.appointmentTypes.label")} hint={tPattern("wave3.headers.appointmentTypes")} scope={scope} actions={<Link href="/rendez-vous">{t("backToList")}</Link>} />
       <ScreenHelp helpKey="appointmentSettings" title={tHelp("appointmentSettings.title")} body={tHelp("appointmentSettings.body")} />
       <Notice ok={query.ok} error={query.erreur} />
 
@@ -88,7 +93,7 @@ export default async function AppointmentSettingsPage({ searchParams }: { search
               ))}
             </select>
           </label>
-          <button type="submit" className="primary">
+          <button type="submit" className={types.length === 0 ? "button-secondary" : undefined}>
             {t("createType")}
           </button>
         </form>
@@ -97,32 +102,7 @@ export default async function AppointmentSettingsPage({ searchParams }: { search
       <section className="card" aria-labelledby="page-title">
         <h2 id="page-title">{t("pageTitle")}</h2>
         <p className="meta">{t("pageHint")}</p>
-        <form action={saveBookingPageAction} className="stack">
-          <label>
-            {t("pageSlug")}
-            <span className="input-prefix">
-              <span aria-hidden="true">/reserver/</span>
-              <input type="text" name="slug" defaultValue={slug} required minLength={3} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="slug-hint" />
-            </span>
-          </label>
-          <p id="slug-hint" className="meta">
-            {t("pageSlugHint")}
-          </p>
-          <label className="checkbox">
-            <input type="checkbox" name="active" defaultChecked={page?.active ?? true} />
-            {t("pageActive")}
-          </label>
-          <label>
-            {t("pageNotice")}
-            <textarea name="privacyNotice" rows={6} maxLength={3000} defaultValue={page?.privacyNotice ?? ""} placeholder={defaultNotice} aria-describedby="notice-hint" />
-          </label>
-          <p id="notice-hint" className="meta">
-            {t("pageNoticeHint")}
-          </p>
-          <button type="submit" className="primary">
-            {t("pageSave")}
-          </button>
-        </form>
+        <BookingPageForm slug={slug} active={page?.active ?? true} privacyNotice={page?.privacyNotice ?? ""} defaultNotice={defaultNotice} saved={saved} invalidSlug={t("errors.invalid.slug")} />
         {page?.active ? (
           <p>
             <Link href={`/reserver/${page.slug}`} target="_blank" rel="noopener">

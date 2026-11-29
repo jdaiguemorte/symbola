@@ -176,9 +176,9 @@ test.describe("HUB-08, UX-01 — L'écran « Aujourd'hui » (lot 72b)", () => {
     await expect(lines.nth(0)).toContainText("Vous");
     const contract = card(page).getByRole("listitem").filter({ hasText: "Contrat de Maison Haddad (Traiteur) à faire signer" });
     await expect(contract).toContainText("Attend Maison Haddad");
-    // Le contact à appeler, sous le titre ; « Noter une relance », la seule action de la ligne.
+    // Le contact à appeler, sous le titre ; « Relancer… » (lot 73e), la seule action de la ligne.
     await expect(contract).toContainText("Karim Haddad · 06 00 00 41 27");
-    await expect(contract.getByRole("button", { name: /Noter une relance/ })).toBeVisible();
+    await expect(contract.getByRole("button", { name: /^Relancer…/ })).toBeVisible();
     await expect(contract.getByRole("link", { name: "Ouvrir" })).toHaveCount(0);
     // Une tâche des mariés porte le contact du premier client.
     await expect(card(page).getByRole("listitem").filter({ hasText: "Choisir le fleuriste" })).toContainText("Léa Martin · 06 00 00 18 52");

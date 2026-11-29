@@ -58,11 +58,13 @@ test("RDV-01 à RDV-04, EVT-10 — un type en moins d'une minute, une réservati
   // Le libellé englobe la liste : son texte comprend celui des options ; le nom accessible, non.
   await page.getByRole("combobox", { name: "Durée" }).selectOption("60");
   await page.getByRole("button", { name: "Créer le type" }).click();
-  await expect(page.getByRole("status")).toContainText("Type créé");
+  // Lot 74j : la page de réservation porte aussi ses « ✓ Enregistré » (role status), vides au repos.
+  await expect(page.getByRole("status").filter({ hasText: "Type créé" })).toBeVisible();
   expect(Date.now() - started).toBeLessThan(60_000);
+  // Lot 74j (D7) : l'adresse de la page s'enregistre seule, à la sortie du champ.
   await page.getByLabel("Adresse de la page").fill(slug);
-  await page.getByRole("button", { name: "Enregistrer la page" }).click();
-  await expect(page.getByRole("status")).toContainText("Page de réservation enregistrée.");
+  await page.getByLabel("Adresse de la page").press("Tab");
+  await expect(page.getByRole("form", { name: "Page de réservation" }).getByText("✓ Enregistré")).toBeVisible();
   await expectNoAxeViolation(page);
 
   // RDV-02 : Léa réserve, sans compte, au clavier.

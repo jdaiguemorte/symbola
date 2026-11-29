@@ -6,7 +6,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { appDatabase } from "@symbola/db/client";
 import { starterDocumentStyle, starterInvoiceMentions, starterQuoteTerms } from "@symbola/starter-templates";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { saveBarLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { LogoForm } from "@/app/logo/logo-form";
 import { requirePlanner } from "@/lib/guards";
 import { getOrganizationProfile } from "@/modules/hub/service";
@@ -30,7 +31,7 @@ export default async function DocumentsSettingsPage() {
   if (!(await isQuotesModuleEnabled(organizationId))) {
     return (
       <main>
-        <PageHeader title={tMenu("rubrics.quoteDocuments.label")} />
+        <h1>{tMenu("rubrics.quoteDocuments.label")}</h1>
         <p>{t("unavailable")}</p>
       </main>
     );
@@ -45,15 +46,36 @@ export default async function DocumentsSettingsPage() {
   ]);
   const style = starterDocumentStyle(locale);
   const version = logoVersion(profile.logoKey);
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h. Le logo en ligne à part (il s'enregistre seul, dès
+  // qu'il est envoyé) ; l'apparence, les textes et le RIB en formulaire lié, avec sa barre en bas.
+  const submitLabel = t("save");
+  const [tPattern, bar, scope] = await Promise.all([
+    getTranslations("SettingsPattern"),
+    saveBarLabels(),
+    settingsScopeLine({ scope: "agency", editors: "team", saving: "bar", isOwner: auth.user.role === "owner", submitLabel }),
+  ]);
+  const fieldLabels: Record<string, string> = {
+    colorChoice: t("colorLegend"),
+    customColor: t("colorCustomField"),
+    font: t("fontLegend"),
+    quoteIntro: t("quoteIntro"),
+    quoteTerms: t("quoteTerms"),
+    invoiceIntro: t("invoiceIntro"),
+    invoiceTerms: t("invoiceTerms"),
+    footer: t("footer"),
+    iban: t("iban"),
+    bic: t("bic"),
+  };
 
   return (
-    <main>
-      <PageHeader title={tMenu("rubrics.quoteDocuments.label")} subtitle={t("subtitle")} />
+    <main className="stack">
+      <SettingsHeader title={tMenu("rubrics.quoteDocuments.label")} hint={tPattern("wave3.headers.quoteDocuments")} scope={scope} />
       <ScreenHelp helpKey="quotesDocuments" title={tHelp("quotesDocuments.title")} body={tHelp("quotesDocuments.body")} />
 
       <section aria-labelledby="documents-logo-title" className="settings-block">
         <h2 id="documents-logo-title">{t("logoTitle")}</h2>
-        <LogoForm version={version} />
+        <p className="field-hint">{tPattern("company.logoLine")}</p>
+        <LogoForm version={version} secondary />
       </section>
 
       <section aria-labelledby="documents-details-title" className="settings-block">
@@ -72,6 +94,7 @@ export default async function DocumentsSettingsPage() {
         starters={{ quoteTerms: starterQuoteTerms(locale), invoiceTerms: starterInvoiceMentions(locale) }}
         limits={{ intro: DOCUMENT_INTRO_MAX_LENGTH, terms: DOCUMENT_TERMS_MAX_LENGTH }}
         logoUrl={version ? `/logo?v=${encodeURIComponent(version)}` : null}
+        pattern={{ bar, fieldLabels }}
       />
     </main>
   );

@@ -190,9 +190,12 @@ test("HUB-21 / HUB-26 — modèles de devis : modèle de départ « à adapter �
   await starter.getByRole("button", { name: "Dupliquer le modèle Mariage — organisation complète (à adapter)" }).click();
   const copy = list.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Mariage — organisation complète (à adapter) (copie)" }) });
   await expect(copy).toBeVisible();
-  await copy.getByText(/^Renommer le modèle/).click();
-  await copy.getByLabel("Nom du modèle").fill("Mariage intime");
-  await copy.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  // Lot 74j (règle des modèles du lot 63) : renommer s'ouvre dans sa fenêtre.
+  await copy.getByRole("button", { name: /^Renommer le modèle/ }).click();
+  const rename = page.getByRole("dialog");
+  await rename.getByLabel("Nom du modèle").fill("Mariage intime");
+  await rename.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(rename).toBeHidden();
   await expect(list.getByRole("heading", { name: "Mariage intime" })).toBeVisible();
   await list.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Mariage intime" }) }).getByRole("button", { name: "Supprimer le modèle Mariage intime" }).click();
   await expect(list.getByRole("heading", { name: "Mariage intime" })).toHaveCount(0);

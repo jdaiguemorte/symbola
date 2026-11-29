@@ -8,7 +8,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { appDatabase } from "@symbola/db/client";
 import { listTeam } from "@symbola/auth";
 import { ScreenHelp } from "@/app/screen-help";
-import { PageHeader } from "@/app/ui/page-header";
+import { SettingsHeader } from "@/app/ui/settings-header";
+import { saveBarLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { requirePlanner } from "@/lib/guards";
 import { EMAIL_FOOTER_LINE_MAX, EMAIL_SENDER_NAME_MAX, getEmailBranding, getMemberSignature, getOrganizationProfile, previewEmailTemplate } from "@/modules/hub/service";
 import { EmailPreviewView } from "../email-preview";
@@ -38,14 +39,22 @@ export default async function EmailBrandingPage() {
   );
   const ownerId = active.find((member) => member.role === "owner")?.id ?? null;
   const logoVersion = profile.logoKey ? (profile.logoKey.split("/").pop() ?? null) : null;
+  // Lot 74j (D7, G8 ; page 30) : au patron du 74h, sous-écran de « E-mails automatiques ». Réglage de la
+  // titulaire : l'équipe le lit, sans barre.
+  const isOwner = auth.user.role === "owner";
+  const [tPattern, bar, scope] = await Promise.all([
+    getTranslations("SettingsPattern"),
+    saveBarLabels(),
+    settingsScopeLine({ scope: "agency", editors: "owner", saving: "bar", isOwner, submitLabel: t("save") }),
+  ]);
 
   return (
-    <main>
+    <main className="stack">
       <Link href="/parametres/emails" className="back-link">
         <ArrowLeft aria-hidden="true" />
         {t("back")}
       </Link>
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <SettingsHeader title={t("title")} hint={tPattern("wave3.headers.emailBranding")} scope={scope} />
       <ScreenHelp helpKey="emailBranding" title={tHelp("emailBranding.title")} body={tHelp("emailBranding.body")} />
       <div className="email-template-editor">
         <section aria-labelledby="email-branding-title" className="card">
@@ -55,7 +64,8 @@ export default async function EmailBrandingPage() {
             planners={planners}
             ownerId={ownerId}
             limits={{ footerLine: EMAIL_FOOTER_LINE_MAX, senderName: EMAIL_SENDER_NAME_MAX }}
-            disabled={auth.user.role !== "owner"}
+            disabled={!isOwner}
+            bar={bar}
           />
           <p>
             <Link href="/profil/signature">{t("mySignatureLink")}</Link>

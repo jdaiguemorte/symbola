@@ -6,7 +6,7 @@
 // dans l'adresse sous une clé (jamais un message technique ni une donnée).
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { APPOINTMENT_CANCEL_REASONS, APPOINTMENT_LOCATION_KINDS, APPOINTMENT_REMINDER_PLANS, type AppointmentCancelReason } from "@symbola/contracts";
 import { wallTimeToInstant } from "@/lib/calendar/ics";
@@ -100,6 +100,29 @@ export async function saveBookingPageAction(formData: FormData): Promise<void> {
     return fail("/rendez-vous/reglages", error);
   }
   done("/rendez-vous/reglages", "pageSaved");
+}
+
+// Lot 74j (D7, G8 ; page 30) — la page de réservation en liste de réglages : chaque réglage (adresse,
+// ouverture, mention) s'enregistre seul. Même contrôle et même service que saveBookingPageAction ; le résultat
+// revient à l'écran (« ✓ Enregistré » ou l'erreur sous le champ) au lieu de l'adresse. Sans accès (autre rôle,
+// module fermé), un refus, sans rien écrire.
+export type BookingPageSettingState = { error?: string; success?: boolean };
+
+export async function saveBookingPageSettingAction(_previous: BookingPageSettingState, formData: FormData): Promise<BookingPageSettingState> {
+  const t = await getTranslations("Appointments");
+  const auth = await appointmentsPlanner();
+  if (!auth) return { error: t("errors.notFound") };
+  const parsed = z.object({ slug: text(80), active: z.boolean(), privacyNotice: text(3000) }).safeParse({ slug: value(formData, "slug"), active: formData.get("active") === "on", privacyNotice: value(formData, "privacyNotice") });
+  if (!parsed.success) return { error: t("errors.invalid.slug") };
+  try {
+    await saveBookingPage(auth.user.organizationId, { slug: parsed.data.slug, active: parsed.data.active, privacyNotice: parsed.data.privacyNotice || null });
+  } catch (error) {
+    const key = errorKey(error);
+    if (!key) throw error;
+    return { error: t(`errors.${key === "slugTaken" || key === "invalid.slug" || key === "invalid.privacyNotice" ? key : "unexpected"}`) };
+  }
+  revalidatePath("/rendez-vous");
+  return { success: true };
 }
 
 // RDV-01 : nom et durée, en moins d'une minute.
