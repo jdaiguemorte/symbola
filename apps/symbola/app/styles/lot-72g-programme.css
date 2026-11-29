@@ -163,6 +163,11 @@
     .program-editor:has(.program-line-open) .edit-bar {
       @apply fixed right-3 left-3 z-50;
     }
+    /* Le message de retour (« Annuler », dix secondes) passe au-dessus de la ligne ouverte et de sa barre,
+       comme au-dessus du panneau d'un poste (lot 73c). */
+    body:has(.program-line-open) .feedback-region {
+      @apply z-[60];
+    }
     /* La barre des modifications attend au-dessus de la barre du bas, sans la couvrir. */
     .program-editor .edit-bar {
       bottom: calc(var(--app-tabbar-height, 0px) + 0.75rem);
