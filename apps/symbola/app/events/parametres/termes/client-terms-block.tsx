@@ -2,12 +2,15 @@
 // désigne les clients, par langue, avec son genre et son nombre ; sans réglage, le terme du vocabulaire
 // du type (ADR 0045). Lot 74g : un bloc de la rubrique « Types d'évènements et termes des clients »
 // (/events/parametres/types#termes), tableau et enregistrement inchangés.
+// Lot 74i (D7, G8) : « ✓ Enregistré » sur la ligne ; « Rétablir » au menu « ⋯ » de la ligne.
 import { getTranslations } from "next-intl/server";
 import { listEventTypeVocabulary, suggestedClientTerms } from "@/modules/events/service";
 import { AutosaveList } from "@/app/ui/autosave-list";
+import type { SavedLabels } from "@/app/ui/saved-indicator";
+import type { RowMenuLabels } from "../event-type-forms";
 import { ClientTermRow } from "./client-term-row";
 
-export async function ClientTermsBlock({ organizationId }: { organizationId: string }) {
+export async function ClientTermsBlock({ organizationId, saved, menu }: { organizationId: string; saved: SavedLabels; menu: RowMenuLabels }) {
   const t = await getTranslations("ClientTerms");
   const types = await listEventTypeVocabulary(organizationId);
   const suggestions = { fr: suggestedClientTerms("fr"), en: suggestedClientTerms("en") };
@@ -25,7 +28,7 @@ export async function ClientTermsBlock({ organizationId }: { organizationId: str
             ))}
           </datalist>
         ))}
-        <AutosaveList>
+        <AutosaveList rowStatus={saved}>
           <div className="edit-list-scroll settings-list">
             <div className="edit-list client-terms-list" role="table" aria-label={t("tableLabel")}>
               <div className="edit-list-head" role="row">
@@ -37,7 +40,7 @@ export async function ClientTermsBlock({ organizationId }: { organizationId: str
               </div>
               {types.flatMap((type) =>
                 (["fr", "en"] as const).map((locale) => (
-                  <ClientTermRow key={`${type.eventTypeId}-${locale}`} eventTypeId={type.eventTypeId} typeLabel={type.label} locale={locale} current={type.terms[locale]} fallback={fallback(type.audience, locale)} listId={`client-terms-${locale}`} />
+                  <ClientTermRow key={`${type.eventTypeId}-${locale}`} eventTypeId={type.eventTypeId} typeLabel={type.label} locale={locale} current={type.terms[locale]} fallback={fallback(type.audience, locale)} listId={`client-terms-${locale}`} saved={saved} menu={menu} />
                 )),
               )}
             </div>

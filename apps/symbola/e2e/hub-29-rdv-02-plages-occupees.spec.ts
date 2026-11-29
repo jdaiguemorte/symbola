@@ -71,7 +71,7 @@ test("HUB-29, RDV-01, RDV-02 — plages occupées par type et par évènement ; 
 
   // D2 : les options ne bloquent pas, sauf réglage.
   const optionsSwitch = page.getByRole("switch", { name: "Les options bloquent aussi mon agenda" });
-  await expect(optionsSwitch).toHaveAttribute("aria-checked", "false");
+  await expect(optionsSwitch).not.toBeChecked();
 
   // M3, M4 : le mariage de Kévin et Kévina, de la veille 14 h au lendemain 12 h.
   // Lot 72e : la plage se lit sur la ligne « Agenda » d'« Informations » et se règle dans la rubrique

@@ -7,7 +7,7 @@
 // en 1440 px, aucun débordement ni cible de moins de 44 px en 375 px, axe-core.
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "./axe";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { createUser } from "@symbola/auth";
 import { createAppConnection } from "@symbola/db/client";
 import { createProspect, createProspectSource } from "../modules/events/service";
@@ -18,6 +18,13 @@ import { openSettingsRubric, readyOrganization, signIn } from "./helpers";
 
 const SAVED = "Modification enregistrée.";
 const UNDO = "Annuler la dernière modification";
+// Lot 74i (D7, G8) : une liste éditable passée au patron dit « ✓ Enregistré » sur la ligne, et range ses
+// actions au menu « ⋯ » de la ligne (« Autres actions pour « … » »).
+const ROW_SAVED = "✓ Enregistré";
+async function rowAction(scope: Locator, row: string, action: string | RegExp) {
+  await scope.getByLabel(`Autres actions pour « ${row} »`, { exact: true }).click();
+  await scope.getByRole("button", typeof action === "string" ? { name: action, exact: true } : { name: action }).click();
+}
 
 async function expectNoAxeViolation(page: Page) {
   const result = await new AxeBuilder({ page }).analyze();
@@ -283,9 +290,10 @@ test("UX-12 — Formulaires en grille des réglages : champs courts, un seul bou
   const [taskLabel, taskDays] = [await page.getByLabel("Tâche 1", { exact: true }).boundingBox(), await page.getByLabel("Échéance de la tâche 1 (jours)").boundingBox()];
   expect(Math.abs(taskLabel!.y - taskDays!.y)).toBeLessThan(4);
   expect(taskDays!.width).toBeLessThan(140);
+  // Lot 74i (D7) : chaque réglage s'enregistre seul, « ✓ Enregistré » à côté de lui.
   await page.getByLabel("Date limite par défaut d'un brief (jours)").fill("12");
-  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
-  await expect(page.getByText("Réglages enregistrés.")).toBeVisible();
+  await page.getByLabel("Date limite par défaut d'un brief (jours)").blur();
+  await expect(page.getByRole("form", { name: "Prestataires par lien" }).getByRole("status").filter({ hasText: ROW_SAVED })).toBeVisible();
   await expectCommonCriteria(page, "/events/parametres/prestataires-par-lien");
 
   // Relances des prospects : délais et jours en champs courts.
@@ -314,7 +322,7 @@ test("UX-12 — Formulaires en grille des réglages : champs courts, un seul bou
   const editor = checklists.getByRole("group", { name: `Modifier « ${name} »` });
   await editor.getByLabel("Nom").fill(`${name} (salle)`);
   await editor.getByLabel("Nom").blur();
-  await expect(page.getByText(SAVED)).toBeVisible();
+  await expect(checklists.getByRole("status").filter({ hasText: ROW_SAVED })).toBeVisible();
   await expect(checklists.getByRole("rowheader", { name: `${name} (salle)` })).toBeVisible();
   await expectCommonCriteria(page, "/events/parametres/listes-jour-j");
 
@@ -354,20 +362,19 @@ test("UX-13 / UX-09 / UX-07 — Listes éditables : enregistrement à la sortie 
   const before = await term.inputValue();
   await term.fill("les fiancés");
   await term.blur();
-  await expect(status.filter({ hasText: SAVED }).first()).toBeVisible();
+  await expect(status.filter({ hasText: ROW_SAVED }).first()).toBeVisible();
   await page.reload();
   await expect(term).toHaveValue("les fiancés");
   // « Annuler la dernière modification » rend la valeur d'avant.
   await term.fill("les amoureux");
   await terms.getByLabel("Genre du terme pour Mariage (FR)").focus();
-  await expect(status.filter({ hasText: SAVED }).first()).toBeVisible();
+  await expect(status.filter({ hasText: ROW_SAVED }).first()).toBeVisible();
   await termsBlock.getByRole("button", { name: UNDO }).click();
-  await expect(status.filter({ hasText: "Modification annulée." }).first()).toBeVisible();
   await expect(term).toHaveValue("les fiancés");
-  // « Rétablir » revient au terme du type.
-  await terms.getByRole("button", { name: "Rétablir le terme par défaut pour Mariage (FR)" }).click();
+  // « Rétablir » (menu « ⋯ » de la ligne, lot 74i) revient au terme du type.
+  await rowAction(terms, "Mariage (FR)", /Rétablir le terme par défaut pour Mariage \(FR\)/);
   await expect(term).toHaveValue(before);
-  await expect(terms.getByRole("button", { name: "Rétablir le terme par défaut pour Mariage (FR)" })).toHaveCount(0);
+  await expect(terms.getByLabel("Autres actions pour « Mariage (FR) »", { exact: true })).toHaveCount(0);
   await expectCommonCriteria(page, "/events/parametres/types#termes");
 
   // Types d'évènements : le nom et « vos clients sont » s'enregistrent en quittant le champ.
@@ -376,20 +383,20 @@ test("UX-13 / UX-09 / UX-07 — Listes éditables : enregistrement à la sortie 
   const types = page.getByRole("region", { name: "Tableau des types d'évènements" });
   await types.getByRole("textbox", { name: "Nom du type Séminaire" }).fill("Séminaire d'entreprise");
   await types.getByRole("textbox", { name: "Nom du type Séminaire" }).blur();
-  await expect(status.filter({ hasText: SAVED })).toBeVisible();
+  await expect(status.filter({ hasText: ROW_SAVED })).toBeVisible();
   await expect(types.getByRole("textbox", { name: "Nom du type Séminaire d'entreprise" })).toBeVisible();
   await types.getByRole("combobox", { name: "Vos clients pour le type Séminaire d'entreprise" }).selectOption("couple");
-  await expect(status.filter({ hasText: SAVED })).toBeVisible();
+  await expect(status.filter({ hasText: ROW_SAVED })).toBeVisible();
   await page.reload();
   await expect(types.getByRole("combobox", { name: "Vos clients pour le type Séminaire d'entreprise" })).toHaveValue("couple");
   // Un type qui a des évènements ouvre sa ligne : il ne part qu'en confiant ses évènements à un autre.
-  await types.getByRole("button", { name: "Supprimer le type Mariage" }).click();
+  await rowAction(types, "Mariage", "Supprimer…");
   await expect(types.getByLabel("Les évènements du type Mariage passent au type")).toBeVisible();
   await expect(types.getByRole("button", { name: "Supprimer le type", exact: true })).toBeDisabled();
   await types.getByRole("button", { name: "Annuler", exact: true }).click();
   await expect(types.getByLabel("Les évènements du type Mariage passent au type")).toHaveCount(0);
   // Un type sans évènement part d'un geste.
-  await types.getByRole("button", { name: "Supprimer le type Séminaire d'entreprise" }).click();
+  await rowAction(types, "Séminaire d'entreprise", "Supprimer…");
   await expect(types.getByRole("textbox", { name: "Nom du type Séminaire d'entreprise" })).toHaveCount(0);
   await expectCommonCriteria(page, "/events/parametres/types");
 
@@ -398,27 +405,30 @@ test("UX-13 / UX-09 / UX-07 — Listes éditables : enregistrement à la sortie 
   await page.waitForLoadState("networkidle");
   const stages = page.getByRole("table", { name: "Tableau des étapes du pipeline" });
   const [firstStage, secondStage] = await stages.getByRole("rowheader").allInnerTexts();
-  await stages.getByRole("button", { name: `Descendre l'étape ${firstStage}` }).click();
+  await rowAction(stages, firstStage!, "Descendre");
   await expect(stages.getByRole("rowheader").first()).toHaveText(secondStage!);
   await page.getByRole("button", { name: UNDO }).click();
   await expect(stages.getByRole("rowheader").first()).toHaveText(firstStage!);
-  // « Renommer » ouvre le nom dans sa ligne ; il s'enregistre à la sortie du champ, et la ligne se referme.
-  await stages.getByRole("button", { name: `Renommer l'étape ${firstStage}` }).click();
+  // Le nom (lot 74i : la cible de la ligne) ouvre son renommage ; il s'enregistre à la sortie du champ, et la
+  // ligne se referme.
+  await stages.getByRole("button", { name: firstStage!, exact: true }).click();
   await expect(stages.getByLabel("Étape 1", { exact: true })).toBeFocused();
   await stages.getByLabel("Étape 1", { exact: true }).fill("Prise de contact");
   await stages.getByLabel("Étape 1", { exact: true }).blur();
-  await expect(status.filter({ hasText: SAVED })).toBeVisible();
+  await expect(status.filter({ hasText: ROW_SAVED })).toBeVisible();
   await expect(stages.getByRole("rowheader").first()).toHaveText("Prise de contact");
   await expect(stages.getByRole("textbox")).toHaveCount(0);
-  await expect(stages.getByRole("button", { name: "Monter l'étape Prise de contact" })).toBeDisabled();
+  await stages.getByLabel("Autres actions pour « Prise de contact »", { exact: true }).click();
+  await expect(stages.getByRole("button", { name: "Monter", exact: true })).toBeDisabled();
+  await page.keyboard.press("Escape");
   // Un nom vide est refusé : la barre le dit, rien ne part.
-  await stages.getByRole("button", { name: `Renommer l'étape ${secondStage}` }).click();
+  await stages.getByRole("button", { name: secondStage!, exact: true }).click();
   await stages.getByLabel("Étape 2", { exact: true }).fill("");
   await stages.getByLabel("Étape 2", { exact: true }).blur();
   await expect(page.getByRole("main").getByRole("alert")).toContainText("Étape 2");
   await expect(stages.getByRole("rowheader").nth(1)).toHaveText(secondStage!);
   const stageCount = await stages.getByRole("rowheader").count();
-  await stages.getByRole("button", { name: `Retirer l'étape ${secondStage}` }).click();
+  await rowAction(stages, secondStage!, "Retirer…");
   await expect(stages.getByRole("rowheader")).toHaveCount(stageCount - 1);
   await page.getByLabel("Nom de l'étape").fill("Visite du lieu");
   await page.getByRole("button", { name: "Ajouter", exact: true }).click();
@@ -432,17 +442,19 @@ test("UX-13 / UX-09 / UX-07 — Listes éditables : enregistrement à la sortie 
   const mealsBlock = page.locator("#repas");
   await page.waitForLoadState("networkidle");
   const meals = page.getByRole("table", { name: "Types de repas" });
-  await meals.getByRole("button", { name: "Renommer Adulte" }).click();
+  await meals.getByRole("button", { name: "Adulte", exact: true }).click();
   await meals.getByLabel("Libellé du type Adulte").fill("Adulte (menu complet)");
   await meals.getByLabel("Libellé du type Adulte").blur();
-  await expect(status.filter({ hasText: SAVED })).toBeVisible();
+  await expect(status.filter({ hasText: ROW_SAVED })).toBeVisible();
   await expect(meals.getByRole("rowheader", { name: "Adulte (menu complet)" })).toBeVisible();
-  await meals.getByRole("button", { name: "Masquer Enfant" }).click();
-  await expect(meals.getByRole("button", { name: "Afficher Enfant" })).toBeVisible();
+  await rowAction(meals, "Enfant", "Masquer");
   await expect(meals.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Enfant" }) })).toContainText("Masqué");
+  await meals.getByLabel("Autres actions pour « Enfant »", { exact: true }).click();
+  await expect(meals.getByRole("button", { name: "Afficher", exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
   await mealsBlock.getByRole("button", { name: UNDO }).click();
-  await expect(meals.getByRole("button", { name: "Masquer Enfant" })).toBeVisible();
-  await meals.getByRole("button", { name: "Rétablir le libellé de départ de Adulte (menu complet)" }).click();
+  await expect(meals.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Enfant" }) })).not.toContainText("Masqué");
+  await rowAction(meals, "Adulte (menu complet)", /Rétablir le libellé de départ de Adulte \(menu complet\)/);
   await expect(meals.getByRole("rowheader", { name: "Adulte", exact: true })).toBeVisible();
   await mealsBlock.getByRole("region", { name: "Ajouter un type" }).getByLabel("Libellé").fill("Végétarien");
   await mealsBlock.getByRole("button", { name: "Ajouter", exact: true }).click();

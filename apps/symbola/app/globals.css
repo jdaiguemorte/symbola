@@ -28,10 +28,12 @@
 @import "./styles/lot-74d-visites.css";
 @import "./styles/lot-71f-fiche-reprise.css";
 @import "./styles/lot-71d-doublons-bilan.css";
+@import "./styles/lot-71e-retenus-programme.css";
 @import "./styles/lot-74f-centre-aide.css";
 @import "./styles/lot-72f-liste.css";
 @import "./styles/lot-74b-premier-mariage.css";
 @import "./styles/lot-74h-patron.css";
+@import "./styles/lot-74i-vague-2.css";
 @import "./styles/lot-73e-budget.css";
 @source "../../../packages/ui/src";
 

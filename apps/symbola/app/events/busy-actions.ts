@@ -73,11 +73,14 @@ export async function saveFallbackBusyRuleAction(_state: FormDialogState, formDa
   return { success: true, at: Date.now() };
 }
 
-export async function setOptionsBlockAction(formData: FormData): Promise<void> {
+// Lot 74i (D7, G8 ; § 6.9) — « Les options bloquent aussi mon agenda » : un interrupteur, réglage isolé
+// enregistré seul (AutoSettingForm) ; la case cochée l'active. Même garde que le bouton d'avant.
+export async function saveOptionsBlockSettingAction(_state: { error?: string }, formData: FormData): Promise<{ error?: string }> {
   const organizationId = await organization();
-  if (!organizationId) return;
-  await setBusySettings(organizationId, { optionsBlock: formData.get("optionsBlock") === "true" });
+  if (!organizationId) return { error: (await getTranslations("Events"))("unauthenticated") };
+  await setBusySettings(organizationId, { optionsBlock: formData.get("optionsBlock") === "1" });
   revalidateSettings();
+  return {};
 }
 
 export async function saveEventBusyRuleAction(_state: FormDialogState, formData: FormData): Promise<FormDialogState> {
