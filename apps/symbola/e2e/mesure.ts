@@ -32,8 +32,12 @@ export type Measure = {
 
 export const REFERENCE_URL = process.env.E2E_REFERENCE_URL || undefined;
 // Avec une référence, chaque serveur reçoit au moins trois passages de réchauffement, pareils des deux
-// côtés, avant les séries mesurées.
+// côtés, avant les séries mesurées ; l'app de main en reçoit d'abord dix de plus, à elle seule : celle
+// de la PR a déjà servi tout le socle (ordinateur et 375 px). Sans eux, au premier passage de la CI
+// (PR #242, la même app des deux côtés), main sortait plus lente de 20 à 68 ms sur les mesures des
+// paquets, et ses premières séries étaient les plus lentes.
 const REFERENCE_WARMUP = 3;
+const REFERENCE_EXTRA_WARMUP = 10;
 
 export function reportMeasure(testInfo: TestInfo, measure: Measure): void {
   const unit = measure.unite ?? "ms";
@@ -91,6 +95,12 @@ export async function measureServer(groups: Group[], options: { series?: number;
     const passes = group.warmup ?? options.warmup ?? 1;
     return REFERENCE_URL ? Math.max(passes, REFERENCE_WARMUP) : passes;
   };
+  for (let pass = 0; pass < (REFERENCE_URL ? REFERENCE_EXTRA_WARMUP : 0); pass += 1) {
+    for (const [index, group] of groups.entries()) {
+      if (!state[index]!.referenceOk) continue;
+      for (const target of group.targets) checkReference(index, await timed(target.client, onReference(target.path)));
+    }
+  }
   for (let pass = 0; pass < Math.max(...groups.map(warmup)); pass += 1) {
     for (const [index, group] of groups.entries()) {
       if (pass >= warmup(group)) continue;
