@@ -10,8 +10,8 @@
 - Exigences : NFR-02 (95 % des requêtes des parcours P0 en moins de 300 ms ; recherche en moins de
   500 ms), HUB-12, ARC-20 (tout est testé). Décisions de référence : ADR 0078 (mesures), 0114 et
   0115 (trois séries, médiane, seuil 300 ms), 0124 (mesures dans leur propre job, sur chaque PR).
-- **Statut : spécification à valider par Julien.** Rien n'est codé ; `ci.yml` et les seuils sont
-  intacts. Les décisions à prendre sont au § 7 et dans `docs/QUESTIONS.md` (Q52).
+- **Statut : spécification validée par Julien le 30/11/2026** (Q52 tranchée : les six propositions
+  du § 7 retenues telles quelles). Rien n'est encore codé ; `ci.yml` et les seuils sont intacts.
 
 ## 1. Le problème, en une phrase
 
@@ -236,20 +236,23 @@ serveur change ; le navigateur, les tests et les données sont les mêmes des de
 6. Les tests de `tableau-mesures` couvrent : écart sous et au-dessus de la tolérance, machine lente
    des deux côtés, page sans référence, référence impossible à démarrer.
 
-## 7. Décisions à prendre (reprises en Q52 dans `docs/QUESTIONS.md`)
+## 7. Décisions (Q52 dans `docs/QUESTIONS.md`, tranchée par Julien le 30/11/2026)
 
 - **D1 — Le juge d'une PR.** Une PR est-elle jugée sur son **écart avec `main` mesuré sur la même
-  machine** (piste A), le seuil de 300 ms restant le juge de `main` ? *Proposition : oui.*
+  machine** (piste A), le seuil de 300 ms restant le juge de `main` ? *Proposition : oui.* **Tranché (Julien, 30/11/2026) : oui.**
 - **D2 — La tolérance de l'écart.** *Proposition : fixée après l'essai `main` contre `main`, à au
-  moins trois fois l'écart dû au hasard ; en attendant, 20 ms ou 8 %, le plus grand des deux.*
+  moins trois fois l'écart dû au hasard ; en attendant, 20 ms ou 8 %, le plus grand des deux.* **Tranché (Julien, 30/11/2026) : retenu.**
 - **D3 — La machine lente pour tous.** Si la PR dépasse 300 ms mais n'est pas plus lente que `main`
   sur la même machine : refus (comme aujourd'hui) ou simple avertissement ? *Proposition :
-  avertissement ; `main` reste jugé à 300 ms après la fusion.*
+  avertissement ; `main` reste jugé à 300 ms après la fusion.* **Tranché (Julien, 30/11/2026) : signalée, pas
+  refusée.**
 - **D4 — Le poids des pages.** Le garde-fou du poids bloque-t-il la PR, ou avertit-il seulement ? Et
   à partir de quelle hausse ? *Proposition : bloquant au-delà de 5 Ko ou de 2 % de plus qu'à `main`
-  sur une page P0.*
+  sur une page P0.* **Tranché (Julien, 30/11/2026) : bloquant, 5 Ko ou 2 %.**
 - **D5 — Compter les lectures en base (piste E).** Maintenant, dans ce lot, ou plus tard ?
-  *Proposition : plus tard, dans un petit lot à part, si une hausse passe entre les mailles.*
+  *Proposition : plus tard, dans un petit lot à part, si une hausse passe entre les mailles.* **Tranché (Julien, 30/11/2026) : plus tard, dans un lot à
+  part, réuni avec la lenteur de la vue « Moi » (`loadTodayItems`).**
 - **D6 — La durée.** Accepter un job des mesures d'environ 18 min sur les PR, ou garder l'app
   compilée de `main` en cache pour rester vers 15 min ? *Proposition : commencer sans cache (plus
-  simple), passer au cache si l'essai dépasse 15 min.*
+  simple), passer au cache si l'essai dépasse 15 min.* **Tranché (Julien, 30/11/2026) : sans cache
+  d'abord.**
