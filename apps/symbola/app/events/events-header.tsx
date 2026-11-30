@@ -8,6 +8,7 @@ import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/app/ui/page-header";
 import { settingsPanelHref } from "@/app/reglages/panels";
 import { EventsHeaderMenu } from "./events-list-controls";
+import { ScreenMenu } from "@/app/ui/screen-menu";
 
 export type EventsView = "list" | "pipeline" | "calendar";
 
@@ -38,9 +39,33 @@ const VIEWS: { view: EventsView; key: "viewList" | "viewColumns" | "viewCalendar
   { view: "calendar", key: "viewCalendar" },
 ];
 
-export async function EventsHeader({ view, upcoming, keep = new URLSearchParams() }: { view: EventsView; upcoming?: number; keep?: URLSearchParams }) {
+// Lot 74c (UX-08 ; C-69, P-05, P-08 ; page 24 des maquettes du lot 68) : tant que l'espace n'a aucun évènement,
+// ni vues ni bouton plein dans l'en-tête ; « Nouvel évènement », « Reprendre et importer » et les réglages passent
+// au menu « ⋯ » commun (le seul bouton plein est celui de l'état vide).
+export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(), empty = false }: { view: EventsView; upcoming?: number; keep?: URLSearchParams; empty?: boolean }) {
   const t = await getTranslations("Events");
   const tList = await getTranslations("EventsList");
+  const tEmpty = await getTranslations("EmptyStates");
+  if (empty) {
+    return (
+      <PageHeader
+        title={t("title")}
+        actions={
+          // La classe du menu de la liste : sur téléphone, l'en-tête n'y garde que lui (lot-72f-liste.css).
+          <span className="events-header-menu" data-tour="events-settings">
+          <ScreenMenu
+            label={tEmpty("menuLabel", { screen: t("title") })}
+            items={[
+              { label: t("newEvent"), href: "/events/new" },
+              { label: t("importAndTakeOver"), href: "/import?type=evenements#import-form" },
+            ]}
+            sections={[{ title: tEmpty("menuSettings"), items: [{ label: t("settingsLink"), href: settingsPanelHref("/events/parametres", "events"), keepScroll: true }] }]}
+          />
+          </span>
+        }
+      />
+    );
+  }
   return (
     <PageHeader
       title={t("title")}

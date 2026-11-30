@@ -136,6 +136,22 @@ export function HelpProvider({ children }: { children: ReactNode }) {
     hadScreen.current = screen !== null;
   }, [screen]);
 
+  // Lot 74c : une commande du tiroir qui mène à un autre écran (« Ouvrir un mariage d'exemple », marquée
+  // data-closes-help) le ferme : sans cela, sur téléphone, le tiroir plein écran couvrirait l'écran d'arrivée.
+  useEffect(() => {
+    if (!open) return;
+    const onUse = (event: Event) => {
+      // Après l'envoi : le formulaire ou le lien fait d'abord son travail.
+      if (event.target instanceof Element && event.target.closest("[data-closes-help]")) window.setTimeout(() => setOpen(false), 0);
+    };
+    document.addEventListener("submit", onUse, true);
+    document.addEventListener("click", onUse, true);
+    return () => {
+      document.removeEventListener("submit", onUse, true);
+      document.removeEventListener("click", onUse, true);
+    };
+  }, [open]);
+
   // Le tiroir pousse le contenu (globals.css, body[data-help-open]).
   const visible = open && screen !== null;
   const touringVisible = touring && screen?.tour !== undefined && steps.length > 0;

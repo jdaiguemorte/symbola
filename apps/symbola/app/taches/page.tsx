@@ -244,7 +244,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
         </section>
       ))}
       {isNew ? (
-        <section className="empty-state task-empty" aria-labelledby="vide-taches">
+        <section className="empty-state task-empty" aria-labelledby="vide-taches" data-tour="tasks-empty">
           <h2 id="vide-taches">{t("emptyNewTitle")}</h2>
           <p>{t("emptyNewBody")}</p>
           <p className="meta">{t("emptyNewExample")}</p>
@@ -302,7 +302,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
             <>
               <p className="task-count">{countParts.join(" · ")}</p>
               {empty === "allDone" ? (
-                <section className="empty-state task-empty" aria-labelledby="vide-taches">
+                <section className="empty-state task-empty" aria-labelledby="vide-taches" data-tour="tasks-empty">
                   <h2 id="vide-taches">{t("emptyDoneTitle")}</h2>
                   <p>{t("emptyDoneBody", { count: list.total })}</p>
                   <div className="row-wrap">
@@ -312,7 +312,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
                   </div>
                 </section>
               ) : (
-                <section className="empty-state task-empty" aria-labelledby="vide-taches">
+                <section className="empty-state task-empty" aria-labelledby="vide-taches" data-tour="tasks-empty">
                   <h2 id="vide-taches">{t("emptyFilteredTitle", { count: active.length })}</h2>
                   <p>{t("emptyFilteredBody", { filters: chips.map((chip) => chip.label).join(", ") })}</p>
                   <div className="row-wrap">

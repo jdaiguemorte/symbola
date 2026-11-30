@@ -73,7 +73,9 @@ test("UX-13 — Dans le panneau des réglages, l'aide se déplie en tête du pan
   const setup = await planner();
   await signIn(page, setup.email);
   await page.goto("/devis");
-  await page.getByRole("link", { name: /Réglages/ }).first().click();
+  // Lot 74c (C-69) : « Devis et factures » vide range « Réglages » dans le menu « ⋯ » de l'en-tête.
+  await page.getByRole("button", { name: "Autres actions : Devis et factures" }).click();
+  await page.getByRole("menuitem", { name: "Paramètres des devis" }).click();
   const panel = page.getByRole("complementary", { name: "Réglages" });
   await expect(panel).toBeVisible();
   const help = panel.locator("details.settings-panel-help");

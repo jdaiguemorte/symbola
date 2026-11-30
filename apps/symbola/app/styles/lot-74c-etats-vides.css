@@ -1,0 +1,37 @@
+/* Lot 74c — le gabarit d'état vide et le menu « ⋯ » d'un écran vide (spécification du lot 74, § 6.3 ; page 24 des
+   maquettes du lot 68). Mêmes jetons que globals.css (DESIGN.md), aucune couleur en dur, aucun style en ligne (CSP).
+   L'état vide se tient sous l'en-tête, à gauche, sur une colonne de lecture ; il ne se centre pas. */
+@layer components {
+  .empty-state {
+    @apply max-w-3xl;
+  }
+  .empty-state h2 {
+    @apply m-0;
+  }
+  .empty-state > p {
+    @apply m-0;
+  }
+  .empty-state-kicker {
+    @apply text-label font-medium text-ink-muted;
+  }
+  /* Un prérequis manquant est une ligne neutre (pastille en tirets) : pas une erreur, ni ambre ni rouge. */
+  .empty-state-prerequisite {
+    @apply rounded-md border border-dashed border-line-strong px-3 py-2 text-body text-ink;
+  }
+  .empty-state-other {
+    @apply text-body text-ink-muted;
+  }
+  .empty-state-help {
+    @apply flex flex-wrap items-center gap-x-1 gap-y-2 text-label text-ink-muted;
+  }
+  .empty-state-help .example-entry {
+    @apply m-0 inline-flex;
+  }
+  /* Le bouton qui crée l'exemple a l'allure d'un lien : l'aide n'est pas une action principale. */
+  .empty-state-help .example-entry button.link-button {
+    @apply min-h-6 border-0 bg-transparent p-0 text-label font-medium text-primary underline hover:bg-transparent hover:text-ink;
+  }
+  .screen-menu {
+    @apply inline-flex;
+  }
+}

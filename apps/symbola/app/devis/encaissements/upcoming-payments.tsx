@@ -43,7 +43,22 @@ export async function UpcomingPayments({
 
   // Lot 39c (UX-08) : sur l'écran, l'écran vide enseigne ; le bloc du tableau de bord reste court.
   if (view.overdue.length === 0 && view.upcoming.length === 0) {
-    return headingLevel === 2 ? <EmptyState screen="payments" title={t("noUnpaidPayments")} actionHref="/devis" /> : <p>{t("noUnpaidPayments")}</p>;
+    // Lot 74c (maquette 24) : aucune action principale ici, un encaissement naît d'une facture ; « Voir les devis »
+    // en ligne à part.
+    const tEmpty = await getTranslations("EmptyStates");
+    return headingLevel === 2 ? (
+      <EmptyState
+        screen="payments"
+        title={t("noUnpaidPayments")}
+        other={
+          <>
+            {tEmpty("payments.otherQuestion")} <Link href="/devis">{tEmpty("payments.action")}</Link>
+          </>
+        }
+      />
+    ) : (
+      <p>{t("noUnpaidPayments")}</p>
+    );
   }
 
   return (

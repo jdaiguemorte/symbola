@@ -85,6 +85,15 @@ describe("L74-74d — Les visites proposées : drapeau, cibles, appareil et éta
     expect(starterTour("fr", "hub", "empty")[1]!.target).toBe("home-start");
     expect(starterTour("fr", "hub", "filled")[1]!.target).toBe("task-line");
     // Un écran sans bulles « vide » garde les siennes.
-    expect(starterTour("fr", "events", "empty")).toEqual(starterTour("fr", "events", "filled"));
+    expect(starterTour("fr", "quotes", "empty")).toEqual(starterTour("fr", "quotes", "filled"));
+  });
+
+  // Lot 74c (UX-08 ; C-69) : l'écran vide n'a ni filtres, ni vues, ni liste ; « Revoir la visite » y montre ce qu'il
+  // montre (l'état vide, l'autre voie, le menu « ⋯ »), sinon aucune bulle n'aurait de cible et la visite ne s'ouvrirait pas.
+  it("la liste des évènements, le carnet et « Tâches » vides ont leurs bulles, sur ce que l'écran vide montre (lot 74c)", () => {
+    expect(starterTour("fr", "events", "empty").map((step) => step.target)).toEqual(["events-empty", "events-empty-other", "events-settings"]);
+    expect(starterTour("fr", "vendors", "empty").map((step) => step.target)).toEqual(["vendor-empty", "vendor-empty-other", "vendor-menu"]);
+    expect(starterTour("fr", "tasks", "empty")[0]!.target).toBe("tasks-empty");
+    expect(starterTour("en", "events", "empty")[2]!.title).toBe("The other commands");
   });
 });

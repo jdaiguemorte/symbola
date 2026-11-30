@@ -574,7 +574,7 @@
     },
     "eventsList": {
       "title": "Event list",
-      "body": "All your prospects and events, with where each one stands: the date and the countdown, the status in the words of the steps, the tasks done and those overdue. « 2 on the same day » flags two events on the same date. Click a column header to sort, once more to reverse. Filter by period (Upcoming, Finished, Archived), status, « Came through », origin, year and, in an agency, lead planner; the filters stay when you change view or come back from an event. « List », « Columns » or « Calendar », always in the same place; the load of the months that have an event is under the calendar. « New event » creates an ongoing enquiry or a signed event; « Take over and import » and the settings are in the « ⋯ » menu. To try the module safely, start the guided trial below. A wedding taken over shows « Taken over », with where its takeover stands, until it is completed.",
+      "body": "All your prospects and events, with where each one stands: the date and the countdown, the status in the words of the steps, the tasks done and those overdue. « 2 on the same day » flags two events on the same date. Click a column header to sort, once more to reverse. Filter by period (Upcoming, Finished, Archived), status, « Came through », origin, year and, in an agency, lead planner; the filters stay when you change view or come back from an event. « List », « Columns » or « Calendar », always in the same place; the load of the months that have an event is under the calendar. « New event » creates an ongoing enquiry or a signed event; « Take over and import » and the settings are in the « ⋯ » menu. To try the module safely, open the example wedding below. A wedding taken over shows « Taken over », with where its takeover stands, until it is completed.",
       "onScreen": [
         "All your leads and weddings, with their date, status, completed tasks and delays.",
         "Click a column heading to sort; filters stay when you come back from an event page.",
@@ -606,8 +606,8 @@
           "a": "The filter only offers the years in which you have events, plus the current and next year."
         },
         {
-          "q": "Does the guided trial leave anything behind?",
-          "a": "No: the sample wedding is marked as a trial, excluded from statistics and exports, and deleted when the trial ends."
+          "q": "Does the example wedding leave anything behind?",
+          "a": "No: the example wedding is marked “Example”, excluded from statistics, exports and GDPR searches; it is deleted in one click, or on its own after 30 days."
         }
       ]
     },
@@ -859,7 +859,7 @@
       "body": "The year's three figures (signed, invoiced, collected), then the unpaid instalments of your quotes, sorted by date with a monthly total. Mark an instalment paid from its quote. An overdue instalment is flagged « Overdue » and shows up in « Today ».",
       "faq": [
         {
-          "q": "Do guided trials count?",
+          "q": "Do example weddings count?",
           "a": "No, their instalments never appear here."
         }
       ]
@@ -1005,7 +1005,7 @@
     },
     "adminActivity": {
       "title": "Organisation activity",
-      "body": "Usage statistics: accounts, accounts active over 30 days, last login, the number of events, quotes and invoices created each month, and the latest storage reading (number of files and size). Never a name, an amount, a file name or any content; guided trials are not counted."
+      "body": "Usage statistics: accounts, accounts active over 30 days, last login, the number of events, quotes and invoices created each month, and the latest storage reading (number of files and size). Never a name, an amount, a file name or any content; example weddings are not counted."
     },
     "adminClosures": {
       "title": "Closed workspaces",
@@ -1373,7 +1373,7 @@
     },
     "storage": {
       "title": "Storage",
-      "body": "On the first of each month, Symbola takes a reading of your business's files, by kind: legal originals (issued invoices and credit notes), signed documents (signed quotes and contracts, evidence files), uploads (event documents, attachments, vendor quotes, vendor book files) and images (logo, uploaded images). Each reading gives the number of files and their size; it is kept month after month. Exports, which are temporary, and guided trials are not counted. Reserved for the account Owner."
+      "body": "On the first of each month, Symbola takes a reading of your business's files, by kind: legal originals (issued invoices and credit notes), signed documents (signed quotes and contracts, evidence files), uploads (event documents, attachments, vendor quotes, vendor book files) and images (logo, uploaded images). Each reading gives the number of files and their size; it is kept month after month. Exports, which are temporary, and example weddings are not counted. Reserved for the account Owner."
     },
     "emailTemplates": {
       "title": "Email templates",
@@ -2125,16 +2125,16 @@
     "activityTaskDone": "{actor} checked “{task}”.",
     "activityTaskUndone": "{actor} unchecked “{task}”.",
     "activityFormerClient": "A couple member",
-    "trialTitle": "Guided trial",
-    "trialIntro": "Discover the module on a ready-made fictional wedding (budget, planning timeline, day schedule): change its status, retain a vendor, check tasks, export the schedule. Your real events are never touched, and everything is deleted when the trial ends (or after 24 hours).",
-    "trialStart": "Start the trial",
-    "trialResume": "Resume the current trial",
-    "trialEnded": "Trial ended: its fictional data has been deleted.",
+    "trialTitle": "Example wedding",
+    "trialIntro": "Discover the module on a ready-made fictional wedding (budget, planning timeline, day schedule): change its status, retain a vendor, check tasks, export the schedule. Your real events are never touched; the example is deleted in one click, or on its own after 30 days.",
+    "trialStart": "Open an example wedding",
+    "trialResume": "See the example wedding again",
+    "trialEnded": "Example wedding deleted, with all its fictional data.",
     "demoTag": "Example",
     "demoNoSend": "Nothing is sent to anyone from an example: reminders and messages are sent from a real event.",
     "trialBannerTitle": "Example — fictional data",
     "trialBannerBody": "This event is a fictional example: it does not appear in your statistics, exports or GDPR searches, and it contacts no one. It will be deleted on its own on {date}. Things to try:",
-    "trialStepStatus": "set the status to “Confirmed”;",
+    "trialStepStatus": "see in the summary where this signed wedding stands, then open its budget;",
     "trialStepVendor": "retain a vendor and enter its amount;",
     "trialStepTask": "check a planning timeline task, then change the date to see the proposed recalculation;",
     "trialStepProgram": "add a schedule line and download the PDF (“Fictional document” watermark).",
@@ -2144,11 +2144,11 @@
     "exampleRemove": "Delete the example",
     "exampleKeep": "Keep it for now",
     "exampleRemoved": "The example and its fictional data have been deleted.",
-    "trialNoInvite": "During the trial, no link is sent: links are only created on a real event.",
+    "trialNoInvite": "On the example wedding, no link is sent: links are only created on a real event.",
     "demoWatermark": "Fictional document",
     "budgetLink": "Budget",
     "confirmAsPlanned": "Make it the estimated budget",
-    "trialStepQuote": "Compose a fictional quote, have the fictional couple sign it on the trial signing page, then issue its invoices (DEMO series, watermarked).",
+    "trialStepQuote": "Compose a fictional quote, have the fictional couple sign it on the fictional signing page, then issue its invoices (DEMO series, watermarked).",
     "trialStartQuote": "Try a fictional quote",
     "loadStarterLists": "Load common sources and loss reasons",
     "starterListsLoaded": "{sources, plural, =0 {No source added} one {# source added} other {# sources added}}, {reasons, plural, =0 {no reason added} one {# reason added} other {# reasons added}}.",
@@ -2478,7 +2478,7 @@
     "programNotifyNoVersion": "No version is shared: share the schedule first.",
     "programNotifyAlready": "This version has already been sent by email.",
     "programNotifyNoRecipients": "Nobody to notify by email: no active client link with the Schedule section, and no vendor link.",
-    "programNotifyTrial": "During the trial, no email is sent.",
+    "programNotifyTrial": "On the example wedding, no email is sent.",
     "programNotifyFailed": "The emails could not be sent: the mail server is not responding. Try again later.",
     "tabGuests": "Guests",
     "keyMomentsTitle": "Key moments",
@@ -4853,7 +4853,7 @@
   },
   "AdminActivity": {
     "title": "Organisation activity",
-    "intro": "Usage statistics, without any client data: numbers only, guided trials excluded, over the last 6 months.",
+    "intro": "Usage statistics, without any client data: numbers only, example weddings excluded, over the last 6 months.",
     "empty": "No organisation.",
     "summaryOf": "Summary of {organization}",
     "teamAccounts": "{count, plural, =0 {No team account} one {# team account} other {# team accounts}}",
@@ -9015,7 +9015,7 @@
     "historyTitle": "Readings of previous months",
     "historyTable": "Readings by month",
     "month": "Month",
-    "notCounted": "Not counted: exports (full and GDPR), deleted after download, and guided-trial files.",
+    "notCounted": "Not counted: exports (full and GDPR), deleted after download, and example-wedding files.",
     "zeroVolume": "0 KB"
   },
   "Emails": {
@@ -10157,79 +10157,131 @@
     "empty": "(empty)"
   },
   "EmptyStates": {
-    "moreHelp": "Read the help",
+    "moreHelp": "Read this screen's help",
     "events": {
       "title": "No event yet",
-      "help": "An event starts as a prospect: its clients, its date if known, its type. Its planning and budget prepare themselves, according to the type.",
-      "example": "For example: Léa and Maxime's wedding, on 12 June 2027, at Domaine des Tilleuls.",
-      "action": "Create an event"
+      "help": "Each with its date, its status and its tasks done: the list tells you at a glance which one is moving and which one is waiting.",
+      "example": "For example: Léa and Maxime's wedding, on 12 June 2027, at Manoir des Aulnes.",
+      "action": "New event",
+      "heading": "Your weddings and events will appear here",
+      "otherQuestion": "Already following your weddings in other software or a spreadsheet?",
+      "otherLink": "Take over your files",
+      "filtered": {
+        "title": "0 events out of {total} with these filters",
+        "body": "No event matches all the filters set; clear them to see the whole list again."
+      },
+      "done": {
+        "title": "No upcoming event",
+        "body": "{count, plural, one {Your event is finished} other {Your # events are finished}}; the next one will start with an enquiry.",
+        "action": "See the finished ones"
+      }
     },
     "tasks": {
       "title": "No task yet",
       "help": "Tasks come with an event's planning, or are added from its record. Each has its due date, counted from the event date.",
       "example": "For example: \"Send the invitations\", six weeks before the day.",
-      "action": "See the events"
+      "action": "See the events",
+      "heading": "Your weddings' tasks will appear here"
     },
     "contacts": {
       "title": "No contact yet",
-      "help": "A contact exists only once in the organisation: event clients, households, companies. Add one here, or import your contacts file.",
+      "help": "A contact exists only once in your space: the clients of your events, their households, companies. They come back with their history for a second event.",
       "example": "For example: Léa Martin, or Maison Haddad.",
-      "action": "Add a contact"
+      "action": "Add a contact",
+      "heading": "Your clients and their families will appear here",
+      "otherQuestion": "Your contacts already in a spreadsheet?",
+      "otherLink": "Take over your contacts (spreadsheet)",
+      "filtered": {
+        "title": "0 contacts out of {total} for “{search}”",
+        "body": "No name, address or phone contains what you are looking for; clear the search to see all contacts again.",
+        "action": "Clear the search"
+      }
     },
     "vendors": {
       "title": "No supplier in the book",
       "help": "The book keeps your trusted suppliers: details, prices, notes. You then suggest them on each event, slot by slot.",
       "example": "For example: the caterer Maison Haddad, in Lille.",
-      "action": "Add a supplier"
+      "action": "Add a supplier",
+      "heading": "Your vendor book will appear here"
     },
     "quotes": {
       "title": "No quote yet",
-      "help": "A quote starts from an event: open its record, Quotes tab, and start from a template or the catalogue. It stays a draft until you send it.",
+      "help": "A quote starts from your catalogue and an event; once signed, it gives the deposit invoice, then the balance invoice.",
       "example": "For example: \"Day-of coordination\", one package.",
-      "action": "See the events"
+      "action": "New quote",
+      "heading": "Your quotes, then your invoices, will appear here",
+      "missing": "Before the first quote, your business details. Still missing: {items}; a quote cannot be sent without them.",
+      "missingItem": {
+        "organizationName": "your business name",
+        "address": "your address",
+        "siret": "your SIRET number",
+        "vatRegime": "your answer on VAT"
+      },
+      "completeProfile": "Complete your business details",
+      "quoteNow": "A quote can be prepared right away; it will be sent once the details are complete.",
+      "openExample": "Open an example quote",
+      "filtered": {
+        "title": "0 quotes out of {total} with this status",
+        "body": "None of your quotes has this status today.",
+        "action": "See all quotes"
+      }
     },
     "documents": {
       "title": "No document for this event",
       "help": "Seating plan, access maps, rain plan: drop them here, sort them into folders, share them with clients or suppliers.",
       "example": "For example: the seating plan, as a PDF.",
-      "action": "Upload a document"
+      "action": "Upload a document",
+      "heading": "This event's documents will appear here"
     },
     "taskTemplates": {
       "title": "No planning template",
       "help": "A planning template creates an event's tasks in one go, each a number of days from the date.",
       "example": "For example: \"Wedding\", from D-365 to D+7.",
-      "action": "Create a template"
+      "action": "New template",
+      "heading": "Your planning templates will appear here"
     },
     "programTemplates": {
       "title": "No programme template",
       "help": "A programme template lays out the sequences of an event's day in one go; you adjust them afterwards.",
       "example": "For example: \"Civil wedding\", from the ceremony to the party.",
-      "action": "Create a template"
+      "action": "New template",
+      "heading": "Your programme templates will appear here"
     },
     "quoteTemplates": {
       "title": "No quote template",
       "help": "A quote template keeps your usual lines, sections and instalments: a new quote starts from it.",
       "example": "For example: \"Full coordination\", three sections.",
-      "action": "Create a template"
+      "action": "Create a template",
+      "heading": "Your quote templates will appear here"
     },
     "messageTemplates": {
       "title": "No message template",
       "help": "Your standard messages to clients, filled from the event record: you review them, then your mailbox sends them.",
       "example": "For example: \"Suggest a meeting\".",
-      "action": "Add the starter templates"
+      "action": "Add the starter templates",
+      "heading": "Your message templates will appear here"
     },
     "payments": {
       "title": "No instalment to collect",
       "help": "Instalments come with the payment schedule of a signed quote: deposit, balance or several payments. Late ones come first, the others are grouped by month.",
       "example": "For example: the 30% deposit on Léa and Maxime's quote, due on signature.",
-      "action": "See the quotes"
+      "action": "See the quotes",
+      "heading": "Your clients' payments will appear here",
+      "otherQuestion": "A payment comes from an invoice, itself from a signed quote."
     },
     "trash": {
       "title": "The trash is empty",
       "help": "What you delete stays here for 30 days, ready to come back as it was.",
       "example": "For example: an event deleted by mistake, with all its content.",
-      "action": "Back to home"
-    }
+      "action": "Back to home",
+      "heading": "What you delete will wait here"
+    },
+    "seeFirst": "Want to see first?",
+    "clearFilters": "Clear the filters",
+    "openExample": "Open an example wedding",
+    "reopenExample": "See the example wedding again",
+    "menuLabel": "More actions: {screen}",
+    "menuSettings": "Settings"
   },
   "FreeText": {
     "notice": "Do not write health data, opinions or religion here: this field can be read by your team and exported."
@@ -13402,7 +13454,7 @@
     "storageUnlimited": "{used} used, no quota",
     "storageGauge": "Storage used",
     "storageNotMeasured": "Storage has not been measured yet.",
-    "storageMeasuredAt": "Measured on {date}. Guided trials do not count.",
+    "storageMeasuredAt": "Measured on {date}. Example weddings do not count.",
     "storageByModule": "Breakdown by module",
     "storageModule": "Module",
     "storageVolume": "Volume",

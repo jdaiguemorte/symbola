@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EmptyState } from "@/app/ui/empty-state";
+import { ScreenMenu } from "@/app/ui/screen-menu";
 import { getTranslations } from "next-intl/server";
 import { ScreenHelp } from "@/app/screen-help";
 import { ListRow, ListTable } from "@/app/ui/list-table";
@@ -32,6 +33,12 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
   const creating = query.nouveau === "1";
   const listHref = search ? `/contacts?${new URLSearchParams({ q: search }).toString()}` : "/contacts";
   const newHref = `/contacts?${new URLSearchParams({ ...(search ? { q: search } : {}), nouveau: "1" }).toString()}`;
+  // Lot 74c (UX-08 ; C-69, P-05) : sans aucun contact, ni recherche ni bouton plein dans l'en-tête (ses commandes
+  // passent au menu « ⋯ ») ; une recherche sans résultat compte « 0 contact sur N ».
+  const tEmpty = await getTranslations("EmptyStates");
+  const total = result.contacts.length === 0 && search ? (await listContacts(auth.user.organizationId, { search: "", page: 1 })).total : result.total;
+  const empty = total === 0;
+  const importHref = "/import?type=contacts#import-form";
 
   return (
     <main>
@@ -39,14 +46,24 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
         title={t("title")}
         subtitle={t("subtitle")}
         actions={
-          <>
-            <Link className="button-link" href="/import?type=contacts#import-form">
-              {t("importLink")}
-            </Link>
-            <Link className="button-link button-link-primary" href={newHref} scroll={false}>
-              {t("newTitle")}
-            </Link>
-          </>
+          empty ? (
+            <ScreenMenu
+              label={tEmpty("menuLabel", { screen: t("title") })}
+              items={[
+                { label: t("newTitle"), href: newHref, keepScroll: true },
+                { label: t("importLink"), href: importHref },
+              ]}
+            />
+          ) : (
+            <>
+              <Link className="button-link" href={importHref}>
+                {t("importLink")}
+              </Link>
+              <Link className="button-link button-link-primary" href={newHref} scroll={false}>
+                {t("newTitle")}
+              </Link>
+            </>
+          )
         }
       />
       <ScreenHelp helpKey="contactsList" title={tHelp("contactsList.title")} body={tHelp("contactsList.body")} />
@@ -56,20 +73,40 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
         </p>
       ) : null}
 
-      <form role="search" aria-label={t("searchLabel")} className="row-wrap">
-        <label>
-          {t("search")}
-          <input type="search" name="q" defaultValue={search} maxLength={100} />
-        </label>
-        <button type="submit">{t("searchSubmit")}</button>
-      </form>
+      {empty ? null : (
+        <form role="search" aria-label={t("searchLabel")} className="row-wrap">
+          <label>
+            {t("search")}
+            <input type="search" name="q" defaultValue={search} maxLength={100} />
+          </label>
+          <button type="submit">{t("searchSubmit")}</button>
+        </form>
+      )}
 
       {result.contacts.length === 0 ? (
-        search ? (
-          <p>{t("noResults")}</p>
+        empty ? (
+          // Lot 39c (UX-08), 74c : l'écran vide enseigne, au gabarit ; la reprise d'un tableur en ligne à part.
+          <EmptyState
+            screen="contacts"
+            title={t("empty")}
+            actionHref={newHref}
+            other={
+              <>
+                {tEmpty("contacts.otherQuestion")} <Link href={importHref}>{tEmpty("contacts.otherLink")}</Link>
+              </>
+            }
+          />
         ) : (
-          // Lot 39c (UX-08) : l'écran vide enseigne.
-          <EmptyState screen="contacts" title={t("empty")} actionHref={newHref} />
+          <EmptyState
+            screen="contacts"
+            variant="filtered"
+            values={{ total, search }}
+            action={
+              <Link href="/contacts" className="button-link">
+                {tEmpty("contacts.filtered.action")}
+              </Link>
+            }
+          />
         )
       ) : (
         <ListTable

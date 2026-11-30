@@ -1,6 +1,7 @@
-// AIDE-02 — essai guidé du module events (ADR 0008), contre un vrai
-// PostgreSQL : un événement fictif complet, de vraies opérations, puis
-// aucune donnée « démo » ne subsiste après l'essai ou au bout de 24 h.
+// AIDE-02 — données fictives du module events (ADR 0008), contre un vrai PostgreSQL : un événement fictif complet,
+// de vraies opérations, puis aucune donnée « démo » ne subsiste après sa suppression ou son échéance.
+// Lot 74c (HUB-10, ARC-13, DAT-10 ; C-10, B13 ; spécification du lot 74, § 6.3, critère 5) : l'essai guidé de 24 h
+// est fondu dans le seul mariage d'exemple de 30 jours ; « démarrer l'essai » (contrat de service) ouvre l'exemple.
 import { randomUUID } from "node:crypto";
 import { and, eq, sql as rawSql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
@@ -18,7 +19,6 @@ import {
 import { withOrganization } from "@symbola/db/with-organization";
 import {
   addProgramItem,
-  changeEventStatus,
   createProspect,
   createProspectSource,
   DemoEventRestrictionError,
@@ -34,6 +34,7 @@ import {
   listEventVendorSlots,
   purgeExpiredDemoEvents,
   startEventsTrial,
+  startExampleEvent,
   updateEventTask,
   updateEventVendorSlot,
 } from "./service";
@@ -42,6 +43,7 @@ const { sql, db } = createAppConnection();
 const plannerId = randomUUID();
 const NOW = new Date("2026-10-27T10:00:00Z");
 const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
 
 afterAll(async () => {
   await sql.end();
@@ -69,20 +71,19 @@ async function remainingRows(organizationId: string, eventId: string): Promise<n
   });
 }
 
-describe("AIDE-02 — Essai guidé avec données de test (module événements)", () => {
-  it("l'essai crée un événement fictif complet, marqué démo, que la planner manipule comme un vrai", async () => {
+describe("HUB-10 — Un seul mariage d'exemple, au contenu de l'ancien essai guidé (lot 74c)", () => {
+  it("« démarrer l'essai » ouvre le mariage d'exemple de 30 jours (budget, rétroplanning, programme), jamais un second", async () => {
     const organizationId = randomUUID();
     const trial = await startEventsTrial({ organizationId, userId: plannerId, locale: "fr", now: NOW });
-    expect(trial.expiresAt).toBe(new Date(NOW.getTime() + 24 * HOUR).toISOString());
-    // Relancer l'essai reprend le même, sans en créer un second.
-    expect((await startEventsTrial({ organizationId, userId: plannerId, locale: "fr", now: NOW })).eventId).toBe(
-      trial.eventId,
-    );
+    expect(trial.expiresAt).toBe(new Date(NOW.getTime() + 30 * DAY).toISOString());
+    // Relancer l'essai, ou ouvrir l'exemple, reprend le même : un seul évènement fictif à la fois.
+    expect((await startEventsTrial({ organizationId, userId: plannerId, locale: "fr", now: NOW })).eventId).toBe(trial.eventId);
+    expect((await startExampleEvent({ organizationId, userId: plannerId, locale: "fr", now: NOW })).eventId).toBe(trial.eventId);
 
     const event = await getEvent(organizationId, trial.eventId);
-    expect(event).toMatchObject({ isDemo: true, status: "option", venueName: "Domaine des Tilleuls (fictif)" });
-    expect(event?.clients.map((client) => client.firstName)).toEqual(["Camille", "Sacha"]);
-    expect(event?.eventDate).toBe("2027-07-24");
+    expect(event).toMatchObject({ isDemo: true, status: "confirmed", venueName: "Domaine des Tilleuls (fictif)" });
+    expect(event?.clients.map((client) => client.firstName)).toEqual(["Léa", "Maxime"]);
+    expect(event?.eventDate).toBe("2027-05-25");
     expect((await listEventVendorSlots(organizationId, trial.eventId)).length).toBeGreaterThan(0);
     expect((await listEventTasks(organizationId, trial.eventId)).length).toBeGreaterThan(0);
     expect((await getEventProgram(organizationId, trial.eventId)).items.length).toBeGreaterThan(0);
@@ -95,7 +96,6 @@ describe("AIDE-02 — Essai guidé avec données de test (module événements)",
   it("les données d'essai n'apparaissent ni au tableau de bord, ni dans la recherche RGPD, ni dans les événements internes", async () => {
     const organizationId = randomUUID();
     const trial = await startEventsTrial({ organizationId, userId: plannerId, locale: "fr", now: NOW });
-    await changeEventStatus({ organizationId, eventId: trial.eventId, changedByUserId: plannerId, toStatus: "confirmed" });
     const [slot] = await listEventVendorSlots(organizationId, trial.eventId);
     await updateEventVendorSlot({
       organizationId,
@@ -106,7 +106,7 @@ describe("AIDE-02 — Essai guidé avec données de test (module événements)",
     });
 
     expect(await hasRealEvents(organizationId)).toBe(false);
-    expect(await eventsPrivacy.find({ organizationId, terms: { name: "Camille" } })).toEqual([]);
+    expect(await eventsPrivacy.find({ organizationId, terms: { name: "Léa" } })).toEqual([]);
     expect(await eventsPrivacy.find({ organizationId, terms: { name: "Prestataire Démo" } })).toEqual([]);
     expect(await remainingRows(organizationId, trial.eventId)).toBeGreaterThan(0);
     const published = await withOrganization(db, organizationId, (tx) =>
@@ -164,7 +164,7 @@ describe("AIDE-02 — Essai guidé avec données de test (module événements)",
     expect(await getEvent(organizationId, real.id)).not.toBeNull();
   });
 
-  it("étant donné un essai abandonné, ses données sont supprimées après 24 h, pas avant", async () => {
+  it("étant donné un exemple abandonné, ses données sont supprimées après 30 jours, pas avant ; celui de B reste", async () => {
     const organizationId = randomUUID();
     const otherOrganizationId = randomUUID();
     const trial = await startEventsTrial({ organizationId, userId: plannerId, locale: "fr", now: NOW });
@@ -175,17 +175,30 @@ describe("AIDE-02 — Essai guidé avec données de test (module événements)",
       now: new Date(NOW.getTime() + 2 * HOUR),
     });
 
-    // Veille de l'échéance : rien n'est supprimé.
-    expect(await purgeExpiredDemoEvents(organizationId, new Date(NOW.getTime() + 24 * HOUR - 1000))).toBe(0);
-    expect(await getActiveEventsTrial(organizationId, new Date(NOW.getTime() + 23 * HOUR))).not.toBeNull();
+    // Veille de l'échéance, et une seconde avant : rien n'est supprimé.
+    expect(await purgeExpiredDemoEvents(organizationId, new Date(NOW.getTime() + 29 * DAY))).toBe(0);
+    expect(await purgeExpiredDemoEvents(organizationId, new Date(NOW.getTime() + 30 * DAY - 1000))).toBe(0);
+    expect(await getActiveEventsTrial(organizationId, new Date(NOW.getTime() + 29 * DAY))).not.toBeNull();
 
-    // Échéance passée : l'essai disparaît, celui d'une autre organisation reste.
-    expect(await purgeExpiredDemoEvents(organizationId, new Date(NOW.getTime() + 25 * HOUR))).toBe(1);
+    // Échéance passée : l'exemple disparaît, celui d'une autre organisation reste.
+    expect(await purgeExpiredDemoEvents(organizationId, new Date(NOW.getTime() + 30 * DAY + HOUR))).toBe(1);
     expect(await remainingRows(organizationId, trial.eventId)).toBe(0);
     expect(await getEvent(otherOrganizationId, otherTrial.eventId)).not.toBeNull();
     // Un essai expiré n'est plus « actif » même avant la purge.
     expect(
-      await getActiveEventsTrial(otherOrganizationId, new Date(NOW.getTime() + 27 * HOUR)),
+      await getActiveEventsTrial(otherOrganizationId, new Date(NOW.getTime() + 30 * DAY + 3 * HOUR)),
     ).toBeNull();
+  });
+
+  it("abus : l'exemple de A n'apparaît jamais chez B, ni dans ses listes, ni comme exemple en cours", async () => {
+    const organizationId = randomUUID();
+    const otherOrganizationId = randomUUID();
+    const example = await startExampleEvent({ organizationId, userId: plannerId, locale: "fr", now: NOW });
+    expect(await listEvents({ organizationId: otherOrganizationId })).toEqual([]);
+    expect(await getEvent(otherOrganizationId, example.eventId)).toBeNull();
+    expect(await getActiveEventsTrial(otherOrganizationId, NOW)).toBeNull();
+    // B ouvre le sien : un autre évènement, jamais celui de A.
+    const other = await startExampleEvent({ organizationId: otherOrganizationId, userId: plannerId, locale: "fr", now: NOW });
+    expect(other.eventId).not.toBe(example.eventId);
   });
 });

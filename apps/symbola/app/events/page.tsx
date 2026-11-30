@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { visibleEventScope, withinScope } from "@/lib/event-visibility";
-import { EmptyState } from "@/app/ui/empty-state";
+import { ClearFiltersLink, EmptyState } from "@/app/ui/empty-state";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatCalendarDate, parisToday, type Locale } from "@symbola/i18n";
 import {
@@ -20,7 +20,7 @@ import { PageTour } from "../page-tour";
 import { EventsHeader, keptQuery } from "./events-header";
 import { loadPageTour, onEmptyScreen } from "@/lib/help/page-tour";
 import { isEventsModuleEnabled } from "./module-access";
-import { startTrialAction } from "./trial-actions";
+import { ExampleEntry } from "./example-entry";
 import { parseYear, tabCounts, yearOptions } from "./events-list-options";
 import {
   FIRST_ROWS,
@@ -91,6 +91,7 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
   const query = await searchParams;
   const { tab, year, search, status, source, essai, visite, agenda, debut, affichage, origine } = query;
   const tSheet = await getTranslations("TakeoverSheet");
+  const tEmpty = await getTranslations("EmptyStates");
   // Lot 71f (P-06) : le filtre « Origine » (Toutes, Repris, Créés dans Symbola), lu en SQL.
   const originFilter = origine === "repris" ? "takeover" : origine === "crees" ? "created" : undefined;
 
@@ -186,33 +187,13 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
   const hidden = sorted.length - shown.length;
   const sortQuery = Object.fromEntries(keep);
 
-  // Lot 20 (décision 2) : l'essai guidé se lance depuis l'aide de l'écran (et quand la liste est vide).
-  const trialAction = trial ? (
-    <Link href={`/events/${trial.eventId}`} className="button-link button-link-primary">
-      {t("trialResume")}
-    </Link>
-  ) : (
-    <form action={startTrialAction} className="primary-action">
-      <button type="submit">{t("trialStart")}</button>
-    </form>
-  );
-  // Dans le tiroir d'aide : un simple bloc (pas une région), pour ne pas doubler la région « Essai guidé ».
-  // Lot 74e (maquette 26, choix B13) : « Ouvrir un mariage d'exemple », dans le bloc « Sur cet écran ».
+  // Lot 74e (maquette 26, choix B13), 74c (HUB-10, C-10) : « Ouvrir un mariage d'exemple », dans le bloc « Sur cet
+  // écran » de l'aide ; l'essai guidé n'existe plus, son contenu est celui de l'exemple (30 jours).
   const trialHelp = (
     <div className="help-extra">
       <h4>{tList("trialHelpTitle")}</h4>
       <p>{t("trialIntro")}</p>
-      {trial ? (
-        <Link href={`/events/${trial.eventId}`} className="button-link">
-          {t("trialResume")}
-        </Link>
-      ) : (
-        <form action={startTrialAction} className="primary-action">
-          <button type="submit" className="button-secondary">
-            {tList("trialHelpStart")}
-          </button>
-        </form>
-      )}
+      <ExampleEntry example={trial} look="button" />
     </div>
   );
 
@@ -232,16 +213,24 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
     const word = statusWord(value);
     return word.from === "frise" ? tHeader(word.key) : t(word.key);
   };
-  const empty = counts.upcoming + counts.past === 0;
+  // Lot 74c : l'écran vide est celui de la liste ; le calendrier demandé reste le calendrier (il porte aussi les
+  // rendez-vous).
+  // Un espace qui n'a que des évènements archivés n'est pas vide : « Archivés » reste à portée.
+  const empty = counts.upcoming + counts.past === 0 && !calendarView && withinScope(scope, await listEvents({ organizationId, archived: "only" }), (event) => event.id).length === 0;
+  // Lot 74c (critère 2) : trois textes. Rien encore ; rien avec ces filtres (« 0 évènement sur N ») ; tout est
+  // passé (aucun évènement à venir, des évènements terminés).
+  const clearHref = period === "upcoming" ? "/events" : period === "past" ? "/events?tab=termines" : "/events?tab=archives";
+  const emptyKind = calendarView || shown.length > 0 ? null : activeFilters > 0 ? "filtered" : period === "upcoming" && counts.past > 0 ? "done" : "none";
 
   return (
     <main className="events-list-screen">
-      <EventsHeader view={calendarView ? "calendar" : "list"} upcoming={counts.upcoming} keep={keep} />
+      <EventsHeader view={calendarView ? "calendar" : "list"} upcoming={counts.upcoming} keep={keep} empty={empty} />
       {/* Lot 74d (C-69) : la ligne « Découvrir » ne paraît pas sur la liste vide. */}
       <PageTour {...onEmptyScreen(tour, empty)} helpKey="eventsList" helpTitle={tHelp("eventsList.title")} helpBody={tHelp("eventsList.body")} helpExtra={trialHelp} />
 
       {essai === "termine" ? <p role="status">{t("trialEnded")}</p> : null}
-      {calendarView ? null : (
+      {/* Lot 74c (C-69) : ni filtres, ni vues, ni charge sur une liste vide ; ils reviennent avec le premier évènement. */}
+      {calendarView || empty ? null : (
         <div data-tour="events-filters">
           <EventsFiltersPanel
             button={activeFilters > 0 ? tList("filtersCount", { count: activeFilters }) : tList("filters")}
@@ -329,7 +318,7 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
         </div>
       )}
 
-      {!calendarView && shown.length > 0 ? (
+      {!calendarView && !empty && shown.length > 0 ? (
         <div className="events-list" data-tour="events-list">
           <h2 id="events-list-summary" className="events-list-summary">
             {tList("summary", { count: sorted.length, sort: tList(`sortBy.${sort.key}`) })}
@@ -417,21 +406,41 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
           ) : null}
         </div>
       ) : null}
-      {/* Lot 39c (UX-08) : l'écran vide enseigne (action, exemple, aide). */}
-      {!calendarView && shown.length === 0 ? empty ? <EmptyState screen="events" actionHref="/events/new" /> : <p>{t("noResults")}</p> : null}
+      {/* Lot 39c (UX-08), 74c : l'écran vide enseigne, au gabarit (une action, l'autre voie, l'exemple, l'aide). */}
+      {empty ? (
+        <EmptyState
+          screen="events"
+          tour="events-empty"
+          actionHref="/events/new"
+          other={
+            <>
+              {tEmpty("events.otherQuestion")} <Link href="/reprise">{tEmpty("events.otherLink")}</Link>
+            </>
+          }
+          example={<ExampleEntry example={trial} />}
+        />
+      ) : emptyKind === "filtered" ? (
+        <EmptyState screen="events" variant="filtered" values={{ total: period === "past" ? counts.past : period === "upcoming" ? counts.upcoming : allEvents.length }} action={<ClearFiltersLink href={clearHref} />} />
+      ) : emptyKind === "done" ? (
+        <EmptyState
+          screen="events"
+          variant="done"
+          values={{ count: counts.past }}
+          action={
+            <Link href={periodKeep("past")} className="button-link">
+              {tEmpty("events.done.action")}
+            </Link>
+          }
+        />
+      ) : emptyKind === "none" ? (
+        <p>{t("noResults")}</p>
+      ) : null}
       {/* Lot 32a (D3), 32b (D11), 72f (E8) : l'agenda des mois à venir, puis la charge des mois qui ont un évènement. */}
       {calendarView ? (
         <>
           <AgendaBlock organizationId={organizationId} scope={scope} locale={locale} today={today} query={{ agenda, debut }} params={{ affichage: "calendrier" }} />
           <MonthlyLoad load={monthlyLoad(allEvents, today.slice(0, 7)).filter((entry) => entry.confirmed + entry.options > 0)} locale={locale} />
         </>
-      ) : null}
-      {empty ? (
-        <section className="card" aria-labelledby="events-empty-trial">
-          <h2 id="events-empty-trial">{t("trialTitle")}</h2>
-          <p>{t("trialIntro")}</p>
-          {trialAction}
-        </section>
       ) : null}
     </main>
   );

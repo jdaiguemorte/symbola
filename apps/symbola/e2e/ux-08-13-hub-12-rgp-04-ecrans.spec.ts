@@ -27,31 +27,35 @@ async function atelierVide() {
   }
 }
 
+// Lot 74c (UX-08 ; C-69, P-05) : le gabarit généralisé ; le titre de la région dit ce qui viendra, la ligne
+// « Aucun … pour l'instant » reste au-dessus ; « Lire l'aide de cet écran » mène à la fiche de l'écran.
 test("UX-08 — l'écran vide enseigne : une action principale, un exemple, l'aide", async ({ page }) => {
   test.setTimeout(120_000);
   const setup = await atelierVide();
   await signIn(page, setup.email, /\/$/);
 
   await page.goto("/contacts");
-  const contacts = page.getByRole("region", { name: "Aucun contact pour l'instant. Les clients de vos évènements deviennent des contacts." });
+  const contacts = page.getByRole("region", { name: "Vos clients et leurs proches arriveront ici" });
   await expect(contacts).toBeVisible();
+  await expect(contacts).toContainText("Aucun contact pour l'instant. Les clients de vos évènements deviennent des contacts.");
   await expect(contacts.getByText("Par exemple : Léa Martin, ou la Maison Haddad.")).toBeVisible();
-  await expect(contacts.getByRole("link", { name: "Lire l'aide" })).toHaveAttribute("href", "/aide");
+  await expect(contacts.getByRole("link", { name: "Lire l'aide de cet écran" })).toHaveAttribute("href", "/aide/ecrans/contactsList");
   await expect(contacts.getByRole("link", { name: "Ajouter un contact" })).toBeVisible();
   await expectNoAxeViolation(page);
 
   await page.goto("/events");
-  const events = page.getByRole("region", { name: "Aucun évènement pour l'instant" });
+  const events = page.getByRole("region", { name: "Vos mariages et vos évènements arriveront ici" });
   await expect(events).toBeVisible();
-  await events.getByRole("link", { name: "Créer un évènement" }).click();
+  await events.getByRole("link", { name: "Nouvel évènement" }).click();
   await expect(page).toHaveURL(/\/events\/new$/);
 
   await page.goto("/parametres/corbeille");
-  await expect(page.getByRole("region", { name: "La corbeille est vide." })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Ce que vous supprimerez attendra ici" })).toContainText("La corbeille est vide.");
   await expectNoAxeViolation(page);
 
   await page.goto("/devis/encaissements");
-  const payments = page.getByRole("region", { name: "Aucune échéance à encaisser." });
+  const payments = page.getByRole("region", { name: "Les paiements de vos clients arriveront ici" });
+  await expect(payments).toContainText("Aucune échéance à encaisser.");
   await expect(payments.getByRole("link", { name: "Voir les devis" })).toHaveAttribute("href", "/devis");
   await expectNoAxeViolation(page);
 });
@@ -67,7 +71,7 @@ test("UX-15 — un écran qui tarde laisse place à son squelette, puis à l'éc
     await new Promise((resolve) => setTimeout(resolve, 1_500));
     await route.continue();
   });
-  await page.getByRole("region", { name: "Aucun évènement pour l'instant" }).getByRole("link", { name: "Créer un évènement" }).click();
+  await page.getByRole("region", { name: "Vos mariages et vos évènements arriveront ici" }).getByRole("link", { name: "Nouvel évènement" }).click();
   const skeleton = page.locator("main[aria-busy='true']");
   await expect(skeleton).toBeVisible();
   await expect(skeleton.getByRole("status")).toHaveText("Chargement de la page…");

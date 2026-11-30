@@ -21,7 +21,7 @@ import { organizationLinksClosed } from "./closed-organization";
 import { randomUUID } from "node:crypto";
 import { parseEnv } from "@symbola/env";
 import { MailQuotaExceededError, reserveOrganizationMail } from "@symbola/mail";
-import { starterPublicHolidays, planningSoftwareProfile, starterClientTaskReminders, starterDemoEvent, starterExampleEvent, starterLinkExpiry, starterLinkProfiles, starterProgram, starterRetroplanning, starterTutorialEvent, starterVendorSlots, starterDayOfSettings, starterEventDocumentFolders, type StarterEventDocumentFolder, type StarterLinkProfile } from "@symbola/starter-templates";
+import { starterPublicHolidays, planningSoftwareProfile, starterClientTaskReminders, starterExampleEvent, starterLinkExpiry, starterLinkProfiles, starterProgram, starterRetroplanning, starterTutorialEvent, starterVendorSlots, starterDayOfSettings, starterEventDocumentFolders, type StarterEventDocumentFolder, type StarterLinkProfile } from "@symbola/starter-templates";
 import {
   postponeEventRow,
   confirmPostponementRow,
@@ -3486,47 +3486,22 @@ export async function listEventActivity(organizationId: string, eventId: string)
   }));
 }
 
-// AIDE-02 — essai guidé (ADR 0008).
+// AIDE-02 — données fictives (ADR 0008). Lot 74c (HUB-10 ; C-10, B13) : l'essai guidé de 24 heures n'existe plus ;
+// un seul mariage d'exemple (30 jours, plus bas). Le tutoriel « en faisant » garde son évènement de 24 heures.
 
-const TRIAL_DURATION_MS = 24 * 60 * 60 * 1000; // essai abandonné supprimé après 24 h (PRD, proposé)
-
+const TUTORIAL_DURATION_MS = 24 * 60 * 60 * 1000; // évènement de tutoriel abandonné supprimé après 24 h
 
 function toTrial(event: EventRow): EventsTrial {
   return { eventId: event.id, expiresAt: event.demoExpiresAt!.toISOString() };
 }
 
-// Événement fictif complet, construit depuis les modèles de départ : la
-// planner y fait de vraies opérations (statut, postes, tâches, programme)
-// sans toucher à ses données.
+// Contrat de service (packages/contracts, compatible) : « démarrer l'essai » ouvre désormais le mariage d'exemple.
 export async function startEventsTrial(input: StartEventsTrialInput): Promise<EventsTrial> {
-  const now = input.now ?? new Date();
-  const active = await findActiveDemoEvent(input.organizationId, now);
-  if (active) return toTrial(active);
-
-  const demo = starterDemoEvent(input.locale);
-  const eventDate = addDays(now.toISOString().slice(0, 10), demo.daysFromToday);
-  const retroplanning = starterRetroplanning(input.locale);
-  const program = starterProgram(input.locale);
-  const event = await insertDemoEvent(input.organizationId, {
-    createdByUserId: input.userId,
-    eventDate,
-    expiresAt: new Date(now.getTime() + TRIAL_DURATION_MS),
-    clients: demo.clients,
-    venueName: demo.venueName,
-    venueCity: demo.venueCity,
-    fallbackVendorSlotLabels: starterVendorSlots(input.locale),
-    tasks: retroplanning.items.map((item) => ({
-      label: item.label,
-      dueDate: addDays(eventDate, item.offsetDays),
-      responsible: item.responsible,
-    })),
-    programItems: program.items,
-  });
-  return toTrial(event);
+  return startExampleEvent(input);
 }
 
-// Lot 33b (HUB-10, PAR-01 ; D10) — « Explorer avec un exemple » : le mariage de référence en
-// données fictives (is_demo), confirmé, avec le rétroplanning et le programme de départ. Étiqueté
+// Lot 33b (HUB-10, PAR-01 ; D10), 74c — « Ouvrir un mariage d'exemple » : le mariage de référence en
+// données fictives (is_demo), confirmé, avec son budget (postes de départ), le rétroplanning et le programme de départ. Étiqueté
 // « Exemple », exclu des statistiques, exports et recherches comme tout évènement fictif ; supprimé
 // d'un clic, proposé à la suppression au premier évènement réel, et purgé seul au bout de 30 jours.
 // Un exemple ou un essai déjà en cours est rouvert, jamais doublé.
@@ -3569,7 +3544,7 @@ export async function startTutorialEvent(input: StartEventsTrialInput & { tutori
   const event = await insertDemoEvent(input.organizationId, {
     createdByUserId: input.userId,
     eventDate,
-    expiresAt: new Date(now.getTime() + TRIAL_DURATION_MS),
+    expiresAt: new Date(now.getTime() + TUTORIAL_DURATION_MS),
     clients: example.clients,
     venueName: example.venueName,
     venueCity: example.venueCity,

@@ -38,7 +38,9 @@ test("SC-10 / HUB-14 — importer 600 contacts : colonnes proposées, prestatair
   await signIn(page, email, /\/$/);
 
   await clickMenuLink(page, "Contacts");
-  await page.getByRole("link", { name: "Importer des contacts" }).click();
+  // Lot 74c (C-69) : sans contact, l'import est la ligne « Reprendre vos contacts (tableur) » de l'écran vide ;
+  // avec des contacts, le bouton « Importer des contacts » de l'en-tête.
+  await page.getByRole("link", { name: /^(Importer des contacts|Reprendre vos contacts \(tableur\))$/ }).click();
   await expect(page).toHaveURL(/\/import\?type=contacts/);
   await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles(FILE);
   await page.getByRole("button", { name: "Lire le fichier" }).click();

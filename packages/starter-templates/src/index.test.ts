@@ -30,7 +30,6 @@ import {
   starterAllocation,
   starterBudgetLines,
   starterClientTaskReminders,
-  starterDemoEvent,
   starterDemoQuote,
   starterDocumentStyle,
   starterEmergencyNumbers,
@@ -152,18 +151,6 @@ describe("PRD-EVT-05 — Modèle de départ du programme du jour J", () => {
   it("n'a pas de clé en double", () => {
     const keys = programFile.items.map((item) => item.key);
     expect(new Set(keys).size).toBe(keys.length);
-  });
-});
-
-describe("AIDE-02 — Données fictives de l'essai guidé des événements", () => {
-  it("existent en français et en anglais, et se signalent comme fictives", () => {
-    const fr = starterDemoEvent("fr");
-    const en = starterDemoEvent("en");
-    expect(fr.clients).toHaveLength(en.clients.length);
-    expect(fr.daysFromToday).toBeGreaterThan(0);
-    expect(fr.clients.every((client) => client.lastName.includes("démo"))).toBe(true);
-    expect(en.clients.every((client) => client.lastName.includes("demo"))).toBe(true);
-    expect(fr.venueName).toContain("fictif");
   });
 });
 
@@ -669,6 +656,12 @@ describe("HUB-10 — L'exemple du démarrage (lot 33b, D10)", () => {
     expect(starterExampleEvent("en").clients.every((client) => client.lastName.includes("(example)"))).toBe(true);
     expect(starterExampleEvent("fr").venueName).toContain("fictif");
     expect(starterExampleEvent("fr").daysFromToday).toBeGreaterThan(180);
+  });
+
+  // Lot 74c (B13) : l'essai guidé est fondu dans l'exemple ; plus de second couple fictif.
+  it("un seul évènement fictif de départ : plus de modèle d'essai guidé (lot 74c)", async () => {
+    const exported = await import("./index");
+    expect("starterDemoEvent" in exported).toBe(false);
   });
 });
 

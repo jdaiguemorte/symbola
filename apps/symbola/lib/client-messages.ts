@@ -47,6 +47,9 @@ export const SERVER_ONLY_NAMESPACES = [
   "Organizations",
   "Manifest",
   "Loading",
+  // Lot 74c : le gabarit d'état vide (app/ui/empty-state.tsx) est rendu par le serveur ; le menu « ⋯ » et l'exemple
+  // reçoivent leurs textes en propriétés.
+  "EmptyStates",
   // Lot 72e : la Synthèse d'un évènement (suite, « Où en est le mariage », « Informations ») est rendue par le
   // serveur ; seule la fenêtre « Modifier les informations » (EventInfoWindow) lit ses textes au navigateur.
   "EventOverview",

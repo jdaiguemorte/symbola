@@ -238,7 +238,7 @@ export async function DocumentsTab({ eventId, organizationId, locale, documents,
         <DocumentDropZone eventId={eventId} vendors={depositVendors} folders={folderOptions} budgetEnabled={budgetEnabled} />
       </div>
 
-      {documents.length === 0 && budgetPieces.length === 0 ? <EmptyState screen="documents" title={t("empty")} actionHref="#deposer-un-document" helpHref="/aide/ecrans/eventDocuments" /> : null}
+      {documents.length === 0 && budgetPieces.length === 0 ? <EmptyState screen="documents" title={t("empty")} actionHref="#deposer-un-document" primary={false} /> : null}
       <PiecesProvider eventId={eventId} targets={groups.map((group) => group.target)}>
         <p className="meta">{t("dragHelp")}</p>
         {groups.map((group) => {

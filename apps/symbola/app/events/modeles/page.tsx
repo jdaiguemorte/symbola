@@ -7,6 +7,7 @@
 import { ScreenMain } from "@/app/ui/screen-main";
 import Link from "next/link";
 import { EmptyState } from "@/app/ui/empty-state";
+import { ScreenMenu } from "@/app/ui/screen-menu";
 import { ChevronRight, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ScreenHelp } from "@/app/screen-help";
@@ -28,6 +29,7 @@ export default async function TaskTemplatesPage({ searchParams }: { searchParams
   const t = await getTranslations("Events");
 
   const tMenu = await getTranslations("SettingsMenu");
+  const tEmpty = await getTranslations("EmptyStates");
   const tHelp = await getTranslations("Help");
   const tCommon = await getTranslations("Common");
   if (!(await isEventsModuleEnabled(organizationId))) {
@@ -48,11 +50,17 @@ export default async function TaskTemplatesPage({ searchParams }: { searchParams
         title={tMenu("rubrics.retroplanning.label")}
         hint={tPattern("headers.retroplanning")}
         scope={scope}
+        // Lot 74c (UX-08 ; C-69, P-05) : sans modèle, le seul bouton plein est celui de l'état vide ; « Nouveau
+        // modèle » passe au menu « ⋯ » de l'en-tête.
         actions={
-          <Link href={`${PATH}?nouveau=1`} scroll={false} className="button-link button-link-primary">
-            <Plus aria-hidden="true" />
-            {t("newTemplateButton")}
-          </Link>
+          templates.length === 0 ? (
+            <ScreenMenu label={tEmpty("menuLabel", { screen: tMenu("rubrics.retroplanning.label") })} items={[{ label: t("newTemplateButton"), href: `${PATH}?nouveau=1`, keepScroll: true }]} />
+          ) : (
+            <Link href={`${PATH}?nouveau=1`} scroll={false} className="button-link button-link-primary">
+              <Plus aria-hidden="true" />
+              {t("newTemplateButton")}
+            </Link>
+          )
         }
       />
       <ScreenHelp helpKey="eventsTemplates" title={tHelp("eventsTemplates.title")} body={tHelp("eventsTemplates.body")} />

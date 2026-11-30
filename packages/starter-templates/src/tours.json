@@ -84,6 +84,17 @@
           "touch": {
             "fr": "Les prochains d'abord, avec leur statut. Touchez un nom pour ouvrir la fiche.",
             "en": "The next ones first, with their status. Tap a name to open the event."
+          },
+          "empty": {
+            "target": "events-empty",
+            "title": {
+              "fr": "Vos mariages arriveront ici",
+              "en": "Your weddings will appear here"
+            },
+            "body": {
+              "fr": "Chacun avec sa date, son statut et ses tâches faites. « Nouvel évènement » crée le premier.",
+              "en": "Each with its date, its status and its tasks done. “New event” creates the first one."
+            }
           }
         },
         {
@@ -99,6 +110,17 @@
           "touch": {
             "fr": "Touchez « Terminés » pour les mariages passés, « Filtres » pour chercher par statut ou par origine.",
             "en": "Tap “Finished” for past weddings, “Filters” to search by status or origin."
+          },
+          "empty": {
+            "target": "events-empty-other",
+            "title": {
+              "fr": "Reprendre, ou voir d'abord",
+              "en": "Take over, or see first"
+            },
+            "body": {
+              "fr": "Vos mariages sont dans un tableur ou un autre logiciel ? Reprenez vos fichiers. Envie de voir avant ? Ouvrez le mariage d'exemple.",
+              "en": "Your weddings are in a spreadsheet or other software? Take over your files. Want to see first? Open the example wedding."
+            }
           }
         },
         {
@@ -114,6 +136,17 @@
           "touch": {
             "fr": "Touchez une vue pour passer de la liste aux demandes par étape ou au calendrier des mois à venir.",
             "en": "Tap a view to switch from the list to enquiries by stage or to the calendar of the coming months."
+          },
+          "empty": {
+            "target": "events-settings",
+            "title": {
+              "fr": "Les autres commandes",
+              "en": "The other commands"
+            },
+            "body": {
+              "fr": "« Nouvel évènement », « Reprendre et importer » et les réglages sont dans ce menu. Les filtres et les vues reviennent avec le premier évènement.",
+              "en": "“New event”, “Take over and import” and the settings are in this menu. Filters and views come back with the first event."
+            }
           }
         }
       ]
@@ -185,6 +218,17 @@
           "touch": {
             "fr": "Une tâche par ligne, les retards d'abord. Touchez « Fait » quand c'est fait, le titre pour ouvrir la tâche.",
             "en": "One task per row, late ones first. Tap “Done” once it is done, the title to open the task."
+          },
+          "empty": {
+            "target": "tasks-empty",
+            "title": {
+              "fr": "Les tâches arriveront ici",
+              "en": "Tasks will appear here"
+            },
+            "body": {
+              "fr": "Elles naissent avec le rétroplanning de chaque mariage : une ligne par tâche, les retards d'abord, et « Fait » quand c'est fait.",
+              "en": "They come with each wedding's planning: one row per task, late ones first, and “Done” once it is done."
+            }
           }
         },
         {
@@ -234,6 +278,17 @@
           "touch": {
             "fr": "Une pastille par famille ; touchez-en une pour voir ses métiers.",
             "en": "One pill per family; tap one to see its trades."
+          },
+          "empty": {
+            "target": "vendor-empty",
+            "title": {
+              "fr": "Votre carnet arrivera ici",
+              "en": "Your vendor book will appear here"
+            },
+            "body": {
+              "fr": "Une seule fiche par prestataire, réutilisée d'un mariage à l'autre. « Nouveau prestataire » crée la première.",
+              "en": "One record per vendor, reused from one wedding to the next. “New vendor” creates the first one."
+            }
           }
         },
         {
@@ -245,6 +300,17 @@
           "body": {
             "fr": "Nom, lieu et distance, pièces, prestataires avec qui vous avez déjà travaillé : la liste suit à la saisie.",
             "en": "Name, place and distance, documents, vendors you have already worked with: the list follows as you type."
+          },
+          "empty": {
+            "target": "vendor-empty-other",
+            "title": {
+              "fr": "Reprendre votre carnet",
+              "en": "Take over your vendor book"
+            },
+            "body": {
+              "fr": "Votre carnet est dans un tableur ou un export ? Reprenez-le sans rien ressaisir.",
+              "en": "Your vendor book is in a spreadsheet or an export? Take it over without retyping anything."
+            }
           }
         },
         {
@@ -256,6 +322,17 @@
           "body": {
             "fr": "Chaque fiche se propose à un mariage par « Ajouter à un mariage… » : en comparaison, ou retenue sur un poste du budget.",
             "en": "Each record can be offered to a wedding with “Add to a wedding…”: for comparison, or retained on a budget line."
+          },
+          "empty": {
+            "target": "vendor-menu",
+            "title": {
+              "fr": "Les autres commandes",
+              "en": "The other commands"
+            },
+            "body": {
+              "fr": "« Nouveau prestataire », la reprise et les réglages du carnet sont dans ce menu. Les filtres, la carte et les exports reviennent avec la première fiche.",
+              "en": "“New vendor”, the takeover and the book settings are in this menu. Filters, the map and exports come back with the first record."
+            }
           }
         }
       ]
