@@ -57,12 +57,12 @@ test("PRD-EVT-04 — modèle de rétroplanning appliqué, recalcul des échéanc
   await addItem.getByLabel("Intitulé de la tâche").fill("Réserver le lieu");
   await addItem.getByLabel(/Décalage en jours/).fill("-365");
   await addItem.getByRole("button", { name: "Ajouter la tâche au modèle" }).click();
-  await expect(page.getByRole("row", { name: /J-365 Réserver le lieu Planner/ })).toBeVisible();
+  await expect(page.getByRole("row", { name: /J-365 Réserver le lieu Vous/ })).toBeVisible();
   await addItem.getByLabel("Intitulé de la tâche").fill("Envoyer les faire-part");
   await addItem.getByLabel(/Décalage en jours/).fill("-120");
-  await addItem.getByLabel("Responsable").selectOption("clients");
+  await addItem.getByLabel("Qui s'en charge").selectOption("clients");
   await addItem.getByRole("button", { name: "Ajouter la tâche au modèle" }).click();
-  await expect(page.getByRole("row", { name: /J-120 Envoyer les faire-part Mariés/ })).toBeVisible();
+  await expect(page.getByRole("row", { name: /J-120 Envoyer les faire-part Les mariés/ })).toBeVisible();
   await expectNoAxeViolation(page);
   // Le modèle de départ se charge à côté. Lot 63a : un modèle sans type ne s'applique pas de lui-même.
   await page.goto("/events/modeles");

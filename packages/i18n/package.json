@@ -10,7 +10,8 @@
     "./messages/global-error.fr.json": "./src/messages/global-error.fr.json",
     "./messages/global-error.en.json": "./src/messages/global-error.en.json",
     "./messages/vocabulary/clients.fr.json": "./src/messages/vocabulary/clients.fr.json",
-    "./messages/vocabulary/clients.en.json": "./src/messages/vocabulary/clients.en.json"
+    "./messages/vocabulary/clients.en.json": "./src/messages/vocabulary/clients.en.json",
+    "./lexique.json": "./src/lexique.json"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

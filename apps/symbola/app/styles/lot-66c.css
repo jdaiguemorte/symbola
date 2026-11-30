@@ -48,7 +48,7 @@
     @apply flex min-h-11 cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-surface px-3 py-3 text-center;
   }
   .font-pick label:has(input:checked) {
-    @apply border-primary bg-primary-soft;
+    @apply border-ink bg-ground;
   }
   .font-pick label:has(input:focus-visible) {
     @apply outline-2 outline-offset-2 outline-primary;

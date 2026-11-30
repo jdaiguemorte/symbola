@@ -44,17 +44,17 @@
     },
     "allTasks": {
       "faq": {
-        "0": {
+        "4": {
           "q": "Les tâches des clients apparaissent-elles ?",
-          "a": "Oui : elles sont signalées « à faire par les clients », et cochées dès qu'ils les ont faites dans leur espace."
+          "a": "Oui : elles sont signalées « à faire par les clients », et cochées dès qu'ils les ont faites dans leur espace, ouvert par leur lien personnel."
         }
       },
       "title": "Les tâches de tous vos évènements",
-      "body": "Les tâches de tous vos évènements, triées par échéance. Filtrez « En retard » pour rattraper, ou par qui la réalise ; cochez une tâche faite. Cliquez-la pour la modifier sur la fiche de son évènement."
+      "body": "Les tâches de tous vos évènements et de l'agence, en une seule liste : celles d'un évènement et celles qui ne dépendent d'aucun (TVA, assurance, comptabilité, « Hors évènement »). « Nouvelle tâche », en haut, ouvre le panneau d'une tâche, avec ou sans évènement ; sans évènement, elle peut se répéter, et la suivante naît quand elle est faite. Filtrez par Évènement, Qui s'en charge, Période (en retard, cette semaine, les 15 prochains jours, ce mois-ci, entre deux dates), Catégorie et État (à faire, faites, toutes) : chaque filtre posé devient une pastille que « × » retire, et « Effacer les filtres » les retire tous. « Mes tâches » montre les vôtres en un geste. Le décompte dit combien de tâches la liste montre sur combien (« 4 tâches sur 11 à faire · filtrées »). « Grouper par » range la liste par mois, par évènement ou par personne : avec la période « En retard », vous voyez les retards de chacun, avec son compte. Chaque ligne : le titre (un clic ouvre son panneau), l'évènement, l'échéance et son état en toutes lettres, qui s'en charge, « Fait » et le menu « ⋯ » (« Changer la date… », « Confier à… », « Ouvrir l'évènement », « Supprimer »). « Sélectionner » montre une case par ligne et une barre en bas de la liste : « Fait », « Changer la date… » (décaler de N jours ou toutes au même jour), « Confier à… », « Catégorie… » et « Supprimer », chacun pour les tâches cochées, avec « Annuler » pendant dix secondes ; « Terminer » ou Échap en sort. Une tâche cochée par erreur se retrouve avec « État : Faites », la plus récente en tête, avec qui l'a cochée et quand, et « Rouvrir ». Un évènement repris sans tâches est signalé en haut, avec de quoi reprendre sa liste. Sur téléphone, « Filtres » ouvre les filtres en bas de l'écran. « Calendrier » range les mêmes tâches à leur échéance, mois par mois, avec les mêmes filtres."
     },
     "budgetSettings": {
       "faq": {
-        "0": {
+        "1": {
           "q": "Faut-il une répartition par type d'évènement ?",
           "a": "C'est utile si vos évènements se ressemblent par gamme : créez-en plusieurs et choisissez la bonne sur chaque budget."
         }
@@ -68,7 +68,7 @@
     "client2FirstName": "Prénom du second contact (facultatif)",
     "client2LastName": "Nom du second contact (facultatif)",
     "missingFirstName": "Le prénom du premier contact est obligatoire.",
-    "responsibleClients": "Clients",
+    "responsibleClients": "Les clients",
     "programPdfCouple": "Version clients",
     "noActivity": "Aucune activité des clients pour l'instant.",
     "activityFormerClient": "Un client",

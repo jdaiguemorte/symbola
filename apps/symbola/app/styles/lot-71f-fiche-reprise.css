@@ -29,7 +29,7 @@
     @apply mt-1 text-ink-muted;
   }
   .takeover-point-done .takeover-point-icon {
-    @apply text-primary;
+    @apply text-ink;
   }
   .takeover-point-text {
     @apply flex min-w-0 flex-col gap-1;

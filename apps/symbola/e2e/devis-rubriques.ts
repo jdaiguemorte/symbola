@@ -73,7 +73,7 @@ export async function measureScreen(page: Page): Promise<ScreenMeasure> {
       longestRun = Math.max(longestRun, run);
       previous = rect;
     }
-    const primary = all('button, a, input[type="submit"]').filter((element) => getComputedStyle(element).backgroundColor === "rgb(15, 110, 92)");
+    const primary = all('button, a, input[type="submit"]').filter((element) => getComputedStyle(element).backgroundColor === "rgb(1, 65, 207)");
     const inSentence = (link: Element) => getComputedStyle(link).display === "inline" && words(link.parentElement).length > words(link).length;
     const targets = new Set<Element>();
     for (const element of all("button, summary, select, a[href], input:not([type='hidden']):not([type='checkbox']):not([type='radio'])")) {

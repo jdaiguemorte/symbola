@@ -123,3 +123,4 @@ Un fichier par décision structurante, numéroté. Pour changer une décision : 
 - [0122 — Les mots des prestataires et du budget](0122-mots-des-prestataires-et-du-budget.md)
 - [0123 — L'assistant de démarrage ne demande plus le volume annuel](0123-assistant-de-demarrage-sans-volume.md)
 - [0124 — Une CI en deux vitesses : voie rapide sur les PR, suite complète sur main](0124-ci-en-deux-vitesses.md)
+- [0125 — Les couleurs de la marque : bleu pour l'action, crème pour le fond, orange au logo](0125-couleurs-de-la-marque.md)

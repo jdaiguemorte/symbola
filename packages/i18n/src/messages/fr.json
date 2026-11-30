@@ -209,7 +209,7 @@
     "subscriptionModulesNote": "Avec un abonnement, les modules suivent l'offre ; un réglage à la main est repris au prochain changement d'offre.",
     "moduleRequestsTitle": "Demandes d'activation",
     "moduleRequestsIntro": "Les apps qu'une organisation a demandées pendant le pilote. Activer ouvre l'app à la requête suivante et prévient la Propriétaire ; classer ferme la demande sans activer.",
-    "moduleRequestsTable": "Apps demandées, par organisation",
+    "moduleRequestsTable": "Modules demandés, par organisation",
     "moduleRequestsApp": "App",
     "moduleRequestsDate": "Demandée le",
     "moduleRequestsActions": "Actions",
@@ -468,7 +468,7 @@
     },
     "home": {
       "title": "Aujourd'hui",
-      "body": "Ce qui demande votre attention, tous évènements confondus, d'ici quatorze jours. Un point est une chose à faire ou à surveiller d'ici quatorze jours : chaque point est une ligne, et le nombre du haut (« 7 points à traiter d'ici 14 jours, dont 2 en retard ») les compte toutes. Les retards viennent d'abord, du plus ancien au plus récent, puis tout le reste par date, quel que soit qui doit agir. Rien ne passe avant la liste, sauf une alerte qui bloque un envoi ou une obligation (plafond d'e-mails, rappels arrêtés, demande RGPD qui arrive à échéance). « À traiter en premier » montre les sept premiers points, regroupés par nature (relances et messages, tâches, paiements, décisions et signatures, prospects, « À regarder » pour les alertes du radar) ; une partie dit « 4 sur 7 » quand elle n'est pas montrée en entier, et « Tout afficher », au bas de la carte, ouvre le reste sur place. Chaque ligne dit son mariage (un lien vers sa fiche), son échéance en mots et qui doit agir : « Vous », une collègue, « Attend le client » ou le prestataire attendu, avec, sous le titre, le nom et le téléphone de la personne à appeler (sur téléphone, un toucher appelle). Le titre d'une tâche ouvre son panneau par-dessus l'accueil, et « Fermer » vous rend la même ligne ; « Fait » la coche, avec « Annuler » dix secondes ; « Relancer… » aide à joindre un prestataire (son contact, le message prêt à copier), puis note ce que vous avez fait ; « Les revoir » montre les tâches faites aujourd'hui. Dessous, « Mes évènements » : chaque mariage en cours, son compte à rebours et ses points (« 6 points, dont 2 en retard », « Pas encore de tâches », « À jour »). Puis le calendrier : vos évènements, vos rendez-vous, vos tâches de la couleur de leur catégorie et les échéances de paiement des prestataires non réglées ; « ‹ », « Aujourd'hui » et « › » le feuillettent, « Mois », « Semaine » et « Liste » changent la vue, un clic sur un jour en montre le détail. Sur téléphone, la semaine en cours. En bas, « Pour bien démarrer » dit les étapes qui restent ; « Masquer » la retire pour vous, sur tous vos appareils. Dans une agence, « Moi · L'agence », à côté du titre : « Moi » (par défaut) ne garde que ce dont vous vous occupez, vos tâches et les lignes des évènements dont vous êtes planner principal ou qui n'en ont pas ; « L'agence » répond à « qui est en retard dans l'équipe ? » (une ligne par personne : en retard, aujourd'hui, d'ici 14 jours, évènements suivis, et « Voir ses tâches », qui ouvre « Tâches » sur elle, groupé par évènement) et à « quels mariages ont du retard ? » (planner principal, tâches faites, retards, le plus ancien retard ; les évènements à jour sont repliés, « Afficher » les montre). Votre dernier choix est gardé sur cet appareil ; vous n'y voyez que les évènements que vos droits vous ouvrent. Dans un espace neuf, l'écran propose une seule chose : créer votre premier mariage, ou reprendre un mariage en cours si vous suivez déjà vos mariages dans un tableur ou un logiciel. « À envoyer » : un message de la relation préparé par Symbola (relance, rappel, brief…), à envoyer de votre messagerie ; un clic ouvre la fenêtre « Préparer l'e-mail ». Sur téléphone, la barre du bas mène à Aujourd'hui, Évènements, Tâches (avec le nombre de tâches en retard) et Prestataires ; « Plus » ouvre le reste : Contacts, Rendez-vous, Devis et factures, Encaissements, Tous les modules, Paramètres, Tutoriels, Aide, puis votre compte et « Se déconnecter ». Il se ferme par Échap, un glissé vers le bas, un toucher dehors ou le retour arrière. Un module que vous n'avez pas laisse sa place dans la barre à l'entrée suivante de « Plus ». « Reprises en cours » liste en tête les mariages que vous reprenez d'un autre outil, avec ce qui reste ; ils n'entrent pas dans le nombre des points.",
+      "body": "Ce qui demande votre attention, tous évènements confondus, d'ici quatorze jours. Un point est une chose à faire ou à surveiller d'ici quatorze jours : chaque point est une ligne, et le nombre du haut (« 7 points à traiter d'ici 14 jours, dont 2 en retard ») les compte toutes. Les retards viennent d'abord, du plus ancien au plus récent, puis tout le reste par date, quel que soit qui doit agir. Rien ne passe avant la liste, sauf une alerte qui bloque un envoi ou une obligation (plafond d'e-mails, rappels arrêtés, demande RGPD qui arrive à échéance). « À traiter en premier » montre les sept premiers points, regroupés par nature (relances et messages, tâches, paiements, décisions et signatures, prospects, « À regarder » pour les alertes du matin) ; une partie dit « 4 sur 7 » quand elle n'est pas montrée en entier, et « Tout afficher », au bas de la carte, ouvre le reste sur place. Chaque ligne dit son mariage (un lien vers sa fiche), son échéance en mots et qui doit agir : « Vous », une collègue, « Attend le client » ou le prestataire attendu, avec, sous le titre, le nom et le téléphone de la personne à appeler (sur téléphone, un toucher appelle). Le titre d'une tâche ouvre son panneau par-dessus l'accueil, et « Fermer » vous rend la même ligne ; « Fait » la coche, avec « Annuler » dix secondes ; « Relancer… » aide à joindre un prestataire (son contact, le message prêt à copier), puis note ce que vous avez fait ; « Les revoir » montre les tâches faites aujourd'hui. Dessous, « Mes évènements » : chaque mariage en cours, son compte à rebours et ses points (« 6 points, dont 2 en retard », « Pas encore de tâches », « À jour »). Puis le calendrier : vos évènements, vos rendez-vous, vos tâches de la couleur de leur catégorie et les échéances de paiement des prestataires non réglées ; « ‹ », « Aujourd'hui » et « › » le feuillettent, « Mois », « Semaine » et « Liste » changent la vue, un clic sur un jour en montre le détail. Sur téléphone, la semaine en cours. En bas, « Pour bien démarrer » dit les étapes qui restent ; « Masquer » la retire pour vous, sur tous vos appareils. Dans une agence, « Moi · L'agence », à côté du titre : « Moi » (par défaut) ne garde que ce dont vous vous occupez, vos tâches et les lignes des évènements dont vous êtes planner principal ou qui n'en ont pas ; « L'agence » répond à « qui est en retard dans l'équipe ? » (une ligne par personne : en retard, aujourd'hui, d'ici 14 jours, évènements suivis, et « Voir ses tâches », qui ouvre « Tâches » sur elle, groupé par évènement) et à « quels mariages ont du retard ? » (planner principal, tâches faites, retards, le plus ancien retard ; les évènements à jour sont repliés, « Afficher » les montre). Votre dernier choix est gardé sur cet appareil ; vous n'y voyez que les évènements que vos droits vous ouvrent. Dans un espace neuf, l'écran propose une seule chose : créer votre premier mariage, ou reprendre un mariage en cours si vous suivez déjà vos mariages dans un tableur ou un logiciel. « À envoyer » : un message de la relation préparé par Symbola (relance, rappel, brief…), à envoyer de votre messagerie ; un clic ouvre la fenêtre « Préparer l'e-mail ». Sur téléphone, la barre du bas mène à Aujourd'hui, Évènements, Tâches (avec le nombre de tâches en retard) et Prestataires ; « Plus » ouvre le reste : Contacts, Rendez-vous, Devis et factures, Encaissements, Tous les modules, Paramètres, Tutoriels, Aide, puis votre compte et « Se déconnecter ». Il se ferme par Échap, un glissé vers le bas, un toucher dehors ou le retour arrière. Un module que vous n'avez pas laisse sa place dans la barre à l'entrée suivante de « Plus ». « Reprises en cours » liste en tête les mariages que vous reprenez d'un autre outil, avec ce qui reste ; ils n'entrent pas dans le nombre des points.",
       "onScreen": [
         "Ce qui demande votre attention d'ici quatorze jours, tous mariages confondus, les retards d'abord.",
         "« À traiter en premier » regroupe les points par nature ; le titre d'une tâche ouvre son panneau.",
@@ -2003,7 +2003,6 @@
     "vendorSlotAlreadyExists": "Cette ligne existe déjà.",
     "loadStarterVendorSlots": "Charger le modèle de départ",
     "starterVendorSlotsLoaded": "{count, plural, =0 {Le modèle de départ est déjà chargé.} one {# ligne ajoutée depuis le modèle de départ.} other {# lignes ajoutées depuis le modèle de départ.}}",
-    "tasksTitle": "Rétroplanning",
     "taskTemplatesTitle": "Modèles de rétroplanning",
     "taskTemplatesLink": "Modèles de rétroplanning",
     "taskTemplatesIntro": "Chaque tâche d'un modèle a un intitulé, un décalage en jours par rapport à la date de l'évènement (-365 pour J-365, 0 pour le jour J) et un responsable. Appliqué à un évènement daté, le modèle crée les tâches avec leurs échéances.",
@@ -2036,9 +2035,9 @@
     "newTask": "Nouvelle tâche",
     "taskLabel": "Intitulé de la tâche",
     "taskDueDate": "Échéance",
-    "taskResponsible": "Responsable",
-    "responsiblePlanner": "Planner",
-    "responsibleClients": "Mariés",
+    "taskResponsible": "Qui s'en charge",
+    "responsiblePlanner": "Vous",
+    "responsibleClients": "Les mariés",
     "responsibleVendor": "Prestataire",
     "invalidResponsible": "Choisissez un responsable.",
     "addTask": "Ajouter la tâche",
@@ -2173,7 +2172,6 @@
     "tasksViewAll": "Toutes",
     "tasksViewTodo": "À faire",
     "tasksViewOverdue": "En retard",
-    "tasksOwnerFilter": "Qui la réalise",
     "tasksOwnerAll": "Tout le monde",
     "noTasksForFilter": "Aucune tâche pour ce filtre.",
     "taskDetailTitle": "Détail de la tâche",
@@ -2183,7 +2181,6 @@
     "taskColumnLabel": "Tâche",
     "taskColumnEvent": "Mariage",
     "taskColumnDue": "Échéance",
-    "taskColumnResponsible": "Qui la réalise",
     "taskColumnStatus": "Statut",
     "taskStatusDone": "Faite",
     "taskStatusOverdue": "En retard",
@@ -2233,7 +2230,6 @@
     "timelineConfirmLabel": "Confirmer le changement de statut",
     "timelineConfirm": "Passer l'évènement en « {status} » ?",
     "timelineConfirmButton": "Confirmer",
-    "timelineCancel": "Annuler",
     "kpiPlanned": "Budget estimé",
     "kpiBooked": "Lignes pourvues",
     "kpiBookedValue": "{booked} sur {required}",
@@ -2314,7 +2310,7 @@
     "linkNeverOpened": "jamais ouvert",
     "linkRenewalRequested": "Demande un nouveau lien depuis le {date}",
     "linkRubric": {
-      "tasks": "Rétroplanning",
+      "tasks": "Tâches",
       "program": "Programme",
       "vendor_options": "Options de prestataires",
       "budget": "Budget",
@@ -2588,12 +2584,9 @@
     "taskPriorityNormal": "Normale",
     "taskEdit": "Modifier",
     "taskEditLabel": "Modifier « {label} »",
-    "taskPostpone": "Reporter",
-    "taskPostponeLabel": "Reporter « {label} »",
     "taskPostponeTomorrow": "Demain ({date})",
     "taskPostponeNextWeek": "Dans une semaine ({date})",
     "taskPostponeDate": "Choisir une date",
-    "taskPostponeApply": "Reporter à cette date",
     "taskDelete": "Supprimer",
     "taskDeleteLabel": "Supprimer « {label} »",
     "taskReopen": "Rouvrir",
@@ -2603,10 +2596,8 @@
     "taskDueChanged": "Échéance changée.",
     "tasksBulkLabel": "Actions sur les tâches sélectionnées",
     "tasksBulkSelected": "{count, plural, one {# tâche sélectionnée} other {# tâches sélectionnées}}",
-    "tasksBulkShift": "Décaler de…",
     "tasksBulkDays": "Nombre de jours (négatif pour avancer)",
     "tasksBulkShiftApply": "Décaler",
-    "tasksBulkResponsible": "Responsable",
     "tasksBulkCategory": "Catégorie",
     "tasksBulkApply": "Appliquer",
     "tasksBulkDelete": "{count, plural, one {Supprimer la tâche} other {Supprimer les #}}",
@@ -2615,15 +2606,13 @@
     "tasksBulkInvalid": "Cette action n'a pas pu s'appliquer : vérifiez le nombre de jours (entre -366 et 366, sauf 0).",
     "tasksBulkDeleted": "{count, plural, =0 {Aucune tâche supprimée.} one {# tâche supprimée.} other {# tâches supprimées.}}",
     "tasksBulkShifted": "{count, plural, =0 {Aucune tâche décalée.} one {# tâche décalée de {days} jours.} other {# tâches décalées de {days} jours.}}",
-    "tasksBulkResponsibleDone": "{count, plural, =0 {Aucune tâche changée.} one {Responsable changé pour # tâche.} other {Responsable changé pour # tâches.}}",
+    "tasksBulkResponsibleDone": "{count, plural, =0 {Aucune tâche changée.} one {# tâche confiée.} other {# tâches confiées.}}",
     "tasksBulkCategoryDone": "{count, plural, =0 {Aucune tâche changée.} one {Catégorie changée pour # tâche.} other {Catégorie changée pour # tâches.}}",
     "taskDialogTitle": "Modifier la tâche",
     "taskDialogClose": "Fermer",
     "taskDialogBack": "Retour",
     "taskDialogSections": "Rubriques de la tâche",
     "taskDialogMain": "La tâche",
-    "taskDialogMore": "Rang et jalon",
-    "taskDialogCancel": "Annuler",
     "taskDialogSave": "Enregistrer",
     "taskDialogDelete": "Supprimer la tâche",
     "taskDialogOpenEvent": "Ouvrir le rétroplanning de l'évènement",
@@ -2676,7 +2665,8 @@
     "templatePastDueDateMissing": "Choisissez une échéance à venir.",
     "startFromTemplate": "Partir d'un modèle",
     "programColStart": "Début",
-    "programColEnd": "Fin"
+    "programColEnd": "Fin",
+    "tasksTitle": "Rétroplanning"
   },
   "EventsList": {
     "subtitle": "{count, plural, =0 {Aucun évènement à venir} one {# évènement à venir} other {# évènements à venir}}",
@@ -3730,7 +3720,7 @@
       "status": "Statut de l'évènement",
       "label": "Intitulé",
       "dueDate": "Échéance",
-      "responsible": "Responsable",
+      "responsible": "Qui s'en charge",
       "done": "Faite",
       "slotLabel": "Ligne du budget",
       "vendorName": "Prestataire",
@@ -5086,7 +5076,7 @@
         },
         {
           "title": "Regarder le modèle",
-          "body": "Le modèle apparaît dans Paramètres › Évènements › Modèles de rétroplanning : chaque tâche a son délai (par exemple 90 jours avant) et qui la réalise."
+          "body": "Le modèle apparaît dans Paramètres › Évènements › Modèles de rétroplanning : chaque tâche a son délai (par exemple 90 jours avant) et qui s'en charge."
         },
         {
           "title": "Appliquer le modèle",
@@ -5677,7 +5667,6 @@
     "archiveConfirmTitle": "Archiver {vendor} ?",
     "archiveConfirmBody": "La fiche quitte le carnet et n'est plus proposée pour vos évènements. Ses prestations restent sur vos évènements et budgets.",
     "archiveConfirm": "Archiver la fiche",
-    "archiveCancel": "Annuler",
     "tagSave": "Enregistrer l'étiquette",
     "tagsHint": "Cliquez une pastille pour la choisir.",
     "tagGroupOther": "Autres",
@@ -12316,7 +12305,7 @@
         "action": "Ouvrir le jalon"
       },
       "risk_alert": {
-        "label": "Alerte du radar",
+        "label": "Alerte du matin",
         "text": "{summary}",
         "action": "Voir le risque"
       },
@@ -12362,7 +12351,7 @@
     },
     "digest": {
       "tasks": "{count, plural, one {# tâche} other {# tâches}} à faire aujourd'hui, dont {late} en retard.",
-      "risks": "{count, plural, one {# risque détecté} other {# risques détectés}} par le radar."
+      "risks": "{count, plural, one {# risque détecté} other {# risques détectés}} ce matin."
     },
     "settings": {
       "title": "Notifications",
@@ -12450,14 +12439,6 @@
         "description": "Une feuille de route envoyée, non confirmée N jours après son envoi.",
         "alert": "{vendor} n'a pas confirmé sa feuille de route, envoyée il y a {days, plural, one {# jour} other {# jours}} ; seuil : {threshold, plural, one {# jour} other {# jours}}."
       }
-    },
-    "today": {
-      "title": "Risques",
-      "intro": "Le radar passe chaque matin sur les évènements à venir.",
-      "empty": "Aucun risque détecté ce matin.",
-      "off": "Le radar des risques est coupé.",
-      "open": "Agir",
-      "openLabel": "Agir : {label}"
     },
     "settings": {
       "title": "Radar des risques et santé du planning",
@@ -12628,38 +12609,6 @@
     "timeSaved": "Heure enregistrée.",
     "dayReminderLink": "Régler le rappel du jour J ›"
   },
-  "StandaloneTasks": {
-    "edit": "Modifier",
-    "editLabel": "Modifier « {label} »",
-    "editTitle": "Modifier la tâche",
-    "editClose": "Fermer",
-    "editCancel": "Annuler",
-    "editSave": "Enregistrer",
-    "editRecurrenceHint": "La répétition ne change que cette tâche et les suivantes ; celles déjà faites restent telles quelles.",
-    "notFound": "Cette tâche n'existe plus.",
-    "title": "Tâches hors évènement",
-    "intro": "Déclaration de TVA, assurance, comptabilité : ce qui ne dépend d'aucun évènement. Une tâche peut se répéter ; la suivante se crée quand celle-ci est faite, ou à sa date.",
-    "label": "Tâche",
-    "dueDate": "Échéance",
-    "recurrence": "Répétition",
-    "recurrenceNone": "Une seule fois",
-    "recurrenceValue": {
-      "weekly": "Chaque semaine",
-      "monthly": "Chaque mois",
-      "quarterly": "Chaque trimestre",
-      "yearly": "Chaque année"
-    },
-    "add": "Ajouter la tâche",
-    "added": "Tâche ajoutée.",
-    "invalid": "Indiquez un intitulé et une échéance valables.",
-    "empty": "Aucune tâche hors évènement.",
-    "done": "Fait",
-    "doneLabel": "Marquer « {label} » comme faite",
-    "remove": "Supprimer",
-    "removeLabel": "Supprimer « {label} »",
-    "listLabel": "Tâches hors évènement",
-    "todayTag": "Hors évènement"
-  },
   "PlanningHealth": {
     "state": {
       "good": "Bon",
@@ -12730,8 +12679,8 @@
     },
     "stepCount": "{count, plural, one {# restant} other {# restants}}",
     "stepOpen": "Ouvrir",
-    "markDone": "Marquer comme fait",
-    "markTodo": "Remettre à faire",
+    "markDone": "Fait",
+    "markTodo": "Rouvrir",
     "unavailableHelp": "Ce module n'est pas souscrit par l'organisation.",
     "evaluationsTitle": "Évaluer les prestataires",
     "evaluationsHelp": "Votre évaluation reste interne : ni le client, ni le prestataire, ni votre comptable ne la voient.",
@@ -13428,7 +13377,7 @@
       "read_only": "Lecture seule depuis le {date}",
       "cancelled": "Résiliée : accès jusqu'au {date}"
     },
-    "modulesLabel": "Apps ouvertes",
+    "modulesLabel": "Modules ouverts",
     "noModule": "Aucune app",
     "optionsLabel": "Options",
     "noOption": "Aucune option",
@@ -13511,7 +13460,7 @@
     "title": "Tous les modules",
     "subtitle": "Les apps de Symbola : celles de votre organisation, et celles que vous pouvez ajouter.",
     "ownerOnly": "Cet écran est réservé à la Propriétaire de l'organisation.",
-    "listLabel": "Apps de Symbola",
+    "listLabel": "Tous les modules de Symbola",
     "pilotIntro": "<strong>Pendant le pilote</strong>, l'équipe Symbola active les apps pour vous, sans frais. Demandez celle qui vous manque : elle apparaît dans votre menu dès qu'elle est activée.",
     "selfServiceIntro": "Ajoutez une app à votre abonnement : elle est activée tout de suite et se retire à tout moment depuis « Mon abonnement ».",
     "status": {

@@ -52,7 +52,7 @@ export function todayWords(t: TodayTranslator): TodayWords {
   };
 }
 
-const GROUP_BADGE: Record<TodayGroup, string> = { overdue: "badge badge-terracotta", today: "badge badge-sauge", waiting: "badge badge-ambre", upcoming: "badge" };
+const GROUP_BADGE: Record<TodayGroup, string> = { overdue: "badge badge-terracotta", today: "badge badge-sauge", waiting: "badge", upcoming: "badge" };
 
 function whenLabel(item: RankedItem, t: TodayTranslator, locale: Locale): string {
   if (item.group === "overdue") return t("due.overdue", { days: item.daysLate });
