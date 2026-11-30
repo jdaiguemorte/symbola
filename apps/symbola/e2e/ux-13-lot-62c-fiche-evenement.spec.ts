@@ -92,7 +92,7 @@ const SEQUENCES: [string, string, string, string][] = [
   ["22:30", "02:00", "Soirée dansante", "Grande salle"],
 ];
 
-test("UX-13, UX-05 — programme : une ligne par séquence, une seule ligne ouverte, un seul « Enregistrer le programme »", async ({ page }) => {
+test("UX-13, UX-05 — programme : une ligne par moment, une seule ligne ouverte, un seul « Enregistrer le programme »", async ({ page }) => {
   test.setTimeout(120_000);
   const setup = await wedding();
   for (const [startTime, endTime, label, location] of SEQUENCES) await addProgramItem(setup.organizationId, setup.eventId, { startTime, endTime, label, location, vendorSlotIds: [], freeParticipants: [] });
@@ -102,24 +102,25 @@ test("UX-13, UX-05 — programme : une ligne par séquence, une seule ligne ouve
   await page.goto(`/events/${setup.eventId}`);
   await openEventTab(page, "Programme");
 
-  // Chaque séquence est une ligne du tableau (début, fin, durée, séquence, lieu, qui), avec deux actions.
-  const table = page.getByRole("table", { name: "Programme du jour J" });
-  await expect(table.getByRole("columnheader")).toHaveText(["Début", "Fin", "Durée", "Séquence", "Lieu", "Qui", "Actions"]);
+  // Chaque moment est une ligne du tableau (heures, moment, lieu, qui) ; lot 72g : une cible (son titre) et
+  // son menu « ⋯ ».
+  const table = page.getByRole("table", { name: /^Jour J/ });
+  await expect(table.getByRole("columnheader")).toHaveText(["Heures", "Moment", "Lieu", "Qui", "Actions"]);
   await expect(table.getByRole("row")).toHaveCount(SEQUENCES.length + 1);
-  const row = (label: string) => table.getByRole("row").filter({ has: page.locator("strong", { hasText: new RegExp(`^${label}$`) }) });
-  await expect(row("Cérémonie laïque").locator(".program-start")).toHaveText("15:30");
-  await expect(row("Cérémonie laïque").locator(".program-end")).toHaveText("16:15");
+  const row = (label: string) => table.getByRole("row").filter({ has: page.locator(".program-title", { hasText: new RegExp(`^${label}$`) }) });
+  await expect(row("Cérémonie laïque").locator(".program-hours")).toHaveText("15 h 30 – 16 h 15");
   await expect(row("Cérémonie laïque").locator(".program-duration")).toHaveText("45 min");
   await expect(row("Cérémonie laïque").locator(".program-place")).toHaveText("Sous les tilleuls");
-  await expect(row("Cérémonie laïque").getByRole("button")).toHaveCount(2);
-  for (const button of await row("Cérémonie laïque").getByRole("button").all()) {
-    const box = (await button.boundingBox())!;
-    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  const targets = row("Cérémonie laïque").locator("button.program-title, details.line-menu > summary");
+  await expect(targets).toHaveCount(2);
+  for (const target of await targets.all()) {
+    const box = (await target.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
   }
-  // La diffusion, le PDF, l'agenda et l'import d'un chrono restent en tête de la carte, avant la liste.
+  // Lot 72g : « Partager… » et le menu « ⋯ » (PDF, agenda, import, versions) restent en tête, avant la liste.
   const tops = async (locator: ReturnType<Page["locator"]>) => (await locator.first().boundingBox())!.y;
   const listTop = await tops(table);
-  for (const head of [page.getByRole("heading", { name: "Diffusion aux clients et aux prestataires" }), page.getByRole("link", { name: "Télécharger le PDF « mariés »" }), page.getByRole("heading", { name: "Mon calendrier" }), page.getByText("Importer un chrono (tableur)")]) {
+  for (const head of [page.getByRole("button", { name: "Partager…" }), page.getByRole("button", { name: "Autres actions du programme" })]) {
     expect(await tops(head)).toBeLessThan(listTop);
   }
 
@@ -132,27 +133,29 @@ test("UX-13, UX-05 — programme : une ligne par séquence, une seule ligne ouve
   await page.getByRole("button", { name: "Modifier la ligne Cérémonie laïque" }).click();
   const ceremony = page.getByRole("group", { name: "Modifier la ligne Cérémonie laïque" });
   await expect(ceremony).toBeVisible();
-  await ceremony.getByLabel("Séquence", { exact: true }).fill("Cérémonie laïque sous les tilleuls");
+  await ceremony.getByLabel("Moment", { exact: true }).fill("Cérémonie laïque sous les tilleuls");
   await ceremony.getByLabel("Note interne").fill("Alliances chez le témoin");
   await expectNoAxeViolation(page);
+  // Lot 72g : sur téléphone, la ligne ouverte prend l'écran ; « ← Programme » y ramène d'abord.
+  if (isPhone(page)) await page.getByRole("button", { name: "Programme", exact: true }).click();
   await page.getByRole("button", { name: "Modifier la ligne Dîner" }).click();
   await expect(ceremony).toHaveCount(0);
   const dinner = page.getByRole("group", { name: "Modifier la ligne Dîner" });
-  await dinner.getByLabel("Début", { exact: true }).fill("19:45");
+  await dinner.getByRole("textbox", { name: "Début", exact: true }).fill("19:45");
   await dinner.getByRole("button", { name: "Fermer la ligne" }).click();
   await expect(page.getByRole("group", { name: /^Modifier la ligne/ })).toHaveCount(0);
   await expect(row("Cérémonie laïque sous les tilleuls")).toContainText("Modifiée");
   await expect(row("Cérémonie laïque sous les tilleuls")).toContainText("Note interne : Alliances chez le témoin");
 
   // Une séquence ajoutée attend avec les autres ; la barre dit le nombre de lignes, rien n'est écrit.
-  await page.getByRole("button", { name: "Ajouter une séquence" }).click();
-  const added = page.getByRole("group", { name: "Modifier la ligne Nouvelle séquence" });
-  await added.getByLabel("Début", { exact: true }).fill("18:45");
-  await added.getByLabel("Durée (min)").fill("30");
-  await expect(added.getByLabel("Fin", { exact: true })).toHaveValue("19:15");
-  await added.getByLabel("Séquence", { exact: true }).fill("Photos de groupe");
+  await page.getByRole("button", { name: "Ajouter un moment", exact: true }).click();
+  const added = page.getByRole("group", { name: "Modifier la ligne Nouveau moment" });
+  await added.getByRole("textbox", { name: "Début", exact: true }).fill("18:45");
+  await added.getByLabel("Durée", { exact: true }).fill("30");
+  await expect(added.getByLabel("Fin", { exact: true })).toHaveValue("19 h 15");
+  await added.getByLabel("Moment", { exact: true }).fill("Photos de groupe");
   await added.getByRole("button", { name: "Fermer la ligne" }).click();
-  await expect(page.getByText("3 lignes modifiées, pas encore enregistrées.")).toBeVisible();
+  await expect(page.getByText("3 moments modifiés, pas encore enregistrés.")).toBeVisible();
   // Dans la carte du programme, un seul bouton principal : celui de la barre.
   await expect(page.getByRole("button", { name: "Enregistrer le programme" })).toHaveClass(/button-primary/);
   expect((await measureScreen(page)).primary.filter((label) => label !== "Préparer le devis")).toEqual(["Enregistrer le programme"]);
@@ -160,26 +163,27 @@ test("UX-13, UX-05 — programme : une ligne par séquence, une seule ligne ouve
 
   // « Annuler les modifications » rend le programme enregistré.
   await page.getByRole("button", { name: "Annuler les modifications" }).click();
-  await expect(page.getByText(/pas encore enregistrée/)).toHaveCount(0);
+  await expect(page.getByText(/pas encore enregistré/)).toHaveCount(0);
   await expect(row("Cérémonie laïque")).toHaveCount(1);
   await expect(row("Photos de groupe")).toHaveCount(0);
   expect(await saved()).toEqual(before);
 
   // Une ligne incomplète n'est pas envoyée : elle s'ouvre, avec ce qui manque.
-  await page.getByRole("button", { name: "Ajouter une séquence" }).click();
-  await page.getByRole("group", { name: "Modifier la ligne Nouvelle séquence" }).getByLabel("Séquence", { exact: true }).fill("Photos de groupe");
+  await page.getByRole("button", { name: "Ajouter un moment", exact: true }).click();
+  await page.getByRole("group", { name: "Modifier la ligne Nouveau moment" }).getByLabel("Moment", { exact: true }).fill("Photos de groupe");
   await page.getByRole("button", { name: "Enregistrer le programme" }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "Donnez une heure de début et un nom à cette séquence." })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "Donnez une heure de début et un nom à ce moment." })).toBeVisible();
   expect(await saved()).toEqual(before);
-  await page.getByRole("group", { name: "Modifier la ligne Nouvelle séquence" }).getByLabel("Début", { exact: true }).fill("18:45");
+  await page.getByRole("group", { name: "Modifier la ligne Nouveau moment" }).getByRole("textbox", { name: "Début", exact: true }).fill("18:45");
 
   // Deux lignes en un envoi : une modifiée, une ajoutée.
+  if (isPhone(page)) await page.getByRole("button", { name: "Programme", exact: true }).click();
   await page.getByRole("button", { name: "Modifier la ligne Cérémonie laïque" }).click();
   await page.getByRole("group", { name: "Modifier la ligne Cérémonie laïque" }).getByLabel("Note interne").fill("Alliances chez le témoin");
-  await expect(page.getByText("2 lignes modifiées, pas encore enregistrées.")).toBeVisible();
+  await expect(page.getByText("2 moments modifiés, pas encore enregistrés.")).toBeVisible();
   await page.getByRole("button", { name: "Enregistrer le programme" }).click();
-  await expect(page.getByText("Programme enregistré : 2 lignes.")).toBeVisible();
-  await expect(row("Photos de groupe").locator(".program-start")).toHaveText("18:45");
+  await expect(page.getByText("Programme enregistré : 2 moments.")).toBeVisible();
+  await expect(row("Photos de groupe").locator(".program-hours")).toContainText("18 h 45");
   const program = await getEventProgram(setup.organizationId, setup.eventId);
   expect(program.items).toHaveLength(SEQUENCES.length + 1);
   expect(program.items.find((item) => item.label === "Cérémonie laïque")).toMatchObject({ internalNote: "Alliances chez le témoin" });
@@ -239,7 +243,7 @@ test("UX-13, UX-05 — budget : répartition et lignes en tableaux éditables, u
   await expect(page.getByRole("button", { name: "Enregistrer le budget" })).toHaveClass(/button-primary/);
   expect(await lines()).toEqual(before);
   await page.getByRole("button", { name: "Annuler les modifications" }).click();
-  await expect(page.getByText(/pas encore enregistrée/)).toHaveCount(0);
+  await expect(page.getByText(/pas encore enregistré/)).toHaveCount(0);
   expect(await lines()).toEqual(before);
 
   // Les deux lignes partent ensemble ; les cinq montants et l'écart se recalculent comme avant.

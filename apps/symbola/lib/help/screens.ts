@@ -35,6 +35,8 @@ export const HELP_SCREENS: HelpScreen[] = [
   // Événements
   { key: "eventsList", group: "events", audience: "team", module: "events", path: "/events", tour: "events", capture: true },
   { key: "eventsDetail", group: "events", audience: "team", module: "events", path: null, tour: "event", capture: true },
+  // Lot 72g (CHR-06) : l'onglet « Programme » d'un évènement, son aide à lui (commandes, ligne en place, heures, décalage).
+  { key: "eventsProgram", group: "events", audience: "team", module: "events", path: null, capture: false },
   // Lot 29a (ARC-09, JRJ-02) : écran du jour J, ouvert depuis la fiche (installation comprise).
   { key: "dayOf", group: "events", audience: "team", module: "events", path: null, capture: false },
   { key: "eventsNew", group: "events", audience: "team", module: "events", path: "/events/new", capture: true },

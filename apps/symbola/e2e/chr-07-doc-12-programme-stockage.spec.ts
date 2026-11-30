@@ -74,7 +74,9 @@ test("CHR-07 / DAT-14 — diffuser le programme : une version numérotée, ce qu
   const viewport = page.viewportSize();
   await signInByLink(page, setup.email, /\/$/);
   await page.goto(`/events/${setup.eventId}?onglet=programme`);
-  const publication = page.getByRole("region", { name: "Diffusion aux clients et aux prestataires" });
+  // Lot 72g : la diffusion est dans la fenêtre « Partager… ».
+  await page.getByRole("button", { name: "Partager…" }).click();
+  const publication = page.getByRole("dialog", { name: "Partager le programme" }).getByRole("region", { name: "Diffusion aux clients et aux prestataires" });
   await expect(publication).toContainText("Pas encore diffusé");
 
   // Rien n'est encore diffusé : le prestataire ne voit pas le programme.
@@ -84,11 +86,11 @@ test("CHR-07 / DAT-14 — diffuser le programme : une version numérotée, ce qu
   await expect(caterer.getByRole("region", { name: "Vos horaires" })).toContainText("Le programme n'est pas encore diffusé.");
 
   // Version 1.
-  await publication.getByRole("button", { name: "Diffuser le programme (version 1)" }).click();
-  await expect(publication.getByRole("status")).toContainText("Version 1 diffusée");
+  await publication.getByRole("button", { name: "Partager la version 1" }).click();
+  await expect(publication.getByRole("status")).toContainText("Version 1 partagée");
   await expect(publication).toContainText("Dernière diffusion : version 1");
   await expect(publication).toContainText("Aucun changement depuis la dernière diffusion.");
-  await expect(publication.getByRole("button", { name: "Diffuser le programme (version 2)" })).toBeDisabled();
+  await expect(publication.getByRole("button", { name: "Partager la version 2" })).toBeDisabled();
   await expectNoAxeViolation(page);
   await expectNoHorizontalScroll(page);
 
@@ -111,9 +113,10 @@ test("CHR-07 / DAT-14 — diffuser le programme : une version numérotée, ce qu
   await caterer.reload();
   await expect(own.getByRole("list", { name: "Vos horaires" })).toContainText("20:00 — Dîner");
   await page.reload();
-  await expect(publication.getByRole("list", { name: "Changements depuis la version 1" })).toContainText("Séquences modifiées : Dîner");
-  await publication.getByRole("button", { name: "Diffuser le programme (version 2)" }).click();
-  await expect(publication.getByRole("status")).toContainText("Version 2 diffusée");
+  await page.getByRole("button", { name: "Partager…" }).click();
+  await expect(publication.getByRole("list", { name: "Changements depuis la version 1" })).toContainText("Moments modifiés : Dîner");
+  await publication.getByRole("button", { name: "Partager la version 2" }).click();
+  await expect(publication.getByRole("status")).toContainText("Version 2 partagée");
 
   // La nouvelle version est signalée une fois au prestataire.
   await caterer.reload();
@@ -123,8 +126,11 @@ test("CHR-07 / DAT-14 — diffuser le programme : une version numérotée, ce qu
   await expect(own.getByRole("status")).toHaveCount(0);
 
   // Les versions restent, chacune consultable telle qu'elle a été diffusée (aperçu sans téléchargement).
-  await publication.locator("details.program-versions > summary").click();
-  const versions = publication.getByRole("list", { name: "Versions diffusées" });
+  // Lot 72g : « Versions partagées », au menu « ⋯ » du programme.
+  await page.getByRole("dialog", { name: "Partager le programme" }).getByRole("button", { name: "Fermer" }).click();
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Versions partagées/ }).click();
+  const versions = page.getByRole("dialog", { name: "Versions partagées" }).getByRole("list", { name: "Versions diffusées" });
   await expect(versions.getByRole("listitem")).toHaveCount(2);
   const first = versions.getByRole("link", { name: "Aperçu de la version 1 (nouvel onglet)" });
   await expect(first).toHaveAttribute("target", "_blank");

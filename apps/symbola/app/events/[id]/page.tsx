@@ -58,7 +58,9 @@ import { answerSentence } from "@/app/portail/client-decisions";
 import { choiceName, decisionLabel } from "@/app/portail/decision-label";
 import { clientFieldLabelsByAudience, requestAudience } from "@/lib/vocabulary";
 import { AddClientForm } from "./event-origin-forms";
-import { ProgramEditor } from "./program-editor";
+import { ProgramEditor, type ProgramGroup } from "./program-editor";
+import { ProgramShare } from "./program-menu";
+import { programMenuWords, programWords } from "./program-words";
 import { ProgramShiftProposal, type ShiftProposalView } from "./program-shift";
 import { durationText } from "@/lib/program-spans";
 import { programSpanWords } from "@/lib/program-span-words";
@@ -249,6 +251,9 @@ export default async function EventDetailPage({
     const text = formatDateTimeIn(new Date(instant), locale, event.timeZone);
     return event.timeZone === "Europe/Paris" ? text : `${text} (${event.timeZone.replaceAll("_", " ")})`;
   };
+  // Lot 72g : « partagée le 20 nov. », jour et mois courts, dans le fuseau de l'évènement.
+  const shortEventDate = (instant: Date | string) =>
+    new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fr-FR", { day: "numeric", month: "short", timeZone: event.timeZone }).format(new Date(instant)).replace(/[\u00a0\u202f]/g, " ");
   // Lot 12 (L12-EVT-17) : l'ancien onglet « prestataires » est devenu « budget ».
   const asked = query.onglet === "prestataires" ? "budget" : query.onglet;
   // Lot 49 : le module Invités (et l'analyse d'impact) ; sans lui, pas d'onglet ni de chiffre.
@@ -289,12 +294,38 @@ export default async function EventDetailPage({
   // Lot 30b (CHR-06, D7 et D8) : durées partout ; après le changement d'une heure de
   // début, la proposition de décaler les séquences suivantes d'autant.
   const spanWords = await programSpanWords();
-  // Lot 51 (EVT-04) : un groupe par temps fort (dans l'ordre des jours), puis les séquences sans temps
-  // fort ; les durées se calculent dans chaque groupe (la fin d'une séquence sans fin : la suivante).
-  const programGroups = [
-    ...keyMoments.map((moment) => ({ id: moment.id as string | null, label: `${moment.name} — ${formatCalendarDate(moment.date, locale)}` as string | null, items: program.items.filter((item) => item.keyMomentId === moment.id) })),
-    { id: null, label: null, items: program.items.filter((item) => !keyMoments.some((moment) => moment.id === item.keyMomentId)) },
-  ].filter((group) => group.items.length > 0);
+  // Lot 51 (EVT-04) : un groupe par temps fort (dans l'ordre des jours), puis les moments sans temps fort ;
+  // les durées se calculent dans chaque groupe (la fin d'un moment sans fin : le suivant).
+  // Lot 72g (R11 ; page 17) : chaque journée se titre « Veille · vendredi 11 juin 2027 · 2 moments » et finit
+  // par son « Ajouter un moment à la veille » ; un temps fort encore vide garde sa journée (on y ajoute).
+  const tProgram = tab === "programme" ? await getTranslations("ProgramTab") : null;
+  const longDate = (date: string) =>
+    new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  const dayKind = (date: string | null) => {
+    if (!date || !event.eventDate) return "other";
+    const offset = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${event.eventDate}T00:00:00Z`)) / 86_400_000);
+    return offset === -1 ? "eve" : offset === 0 ? "day" : offset === 1 ? "after" : "other";
+  };
+  const groupOf = (id: string | null, name: string, date: string | null, items: typeof program.items): ProgramGroup => ({
+    id,
+    name,
+    heading: tProgram ? (date ? tProgram("dayHeading", { name, date: longDate(date), count: items.length }) : tProgram("dayHeadingUndated", { name, count: items.length })) : name,
+    tableLabel: date ? `${name} · ${longDate(date)}` : name,
+    addLabel: tProgram ? tProgram("addTo", { kind: dayKind(date), name }) : name,
+    shiftOption: tProgram ? tProgram("shiftDayOption", { name, count: items.length }) : name,
+    shiftSubmit: tProgram ? tProgram("shiftSubmit", { count: items.length }) : name,
+    items,
+  });
+  const programGroups: ProgramGroup[] =
+    tab !== "programme"
+      ? []
+      : keyMoments.length === 0
+        ? [groupOf(null, tProgram!("dayMain"), event.eventDate, program.items)]
+        : [
+            ...keyMoments.map((moment) => groupOf(moment.id, moment.name, moment.date, program.items.filter((item) => item.keyMomentId === moment.id))),
+            ...[groupOf(null, tProgram!("dayOther"), null, program.items.filter((item) => !keyMoments.some((moment) => moment.id === item.keyMomentId)))].filter((group) => group.items.length > 0),
+          ];
+  const mainProgramGroup = keyMoments.find((moment) => dayKind(moment.date) === "day")?.id ?? null;
   const responsibleOptions = [...new Set(program.items.flatMap((item) => (item.responsible ? [item.responsible] : [])))].sort((a, b) => a.localeCompare(b, "fr"));
   // Lot 48a (DAT-08) : notes confidentielles, déchiffrées pour leur auteur et la titulaire seuls.
   const eventConfidentialNotes =
@@ -806,7 +837,8 @@ export default async function EventDetailPage({
       {undoneTask ? (
         <UndoTaskNotice key={undoneTask.id} eventId={event.id} taskId={undoneTask.id} message={tToday("undo.taskDone", { label: undoneTask.label })} undoLabel={tToday("undo.action")} returnTo="event" />
       ) : null}
-      <PageTour {...tour} helpKey="eventsDetail" helpTitle={tHelp("eventsDetail.title")} helpBody={tHelp("eventsDetail.body")} />
+      {/* Lot 72g : l'onglet « Programme » a son aide (clé eventsProgram). */}
+      <PageTour {...tour} helpKey={tab === "programme" ? "eventsProgram" : "eventsDetail"} helpTitle={tHelp(tab === "programme" ? "eventsProgram.title" : "eventsDetail.title")} helpBody={tHelp(tab === "programme" ? "eventsProgram.body" : "eventsDetail.body")} />
 
       {/* Lot 33b (HUB-10, D10) : la suppression de l'exemple est proposée au premier évènement réel. */}
       {!event.isDemo && query.exemple === "proposer" && activeDemo ? (
@@ -1467,138 +1499,11 @@ export default async function EventDetailPage({
         </>
       ) : null}
 
-      {/* PRD-EVT-05 : programme du jour J. */}
-      {tab === "programme" ? (
-        <section className="card" aria-labelledby="program-title">
-          <div className="section-head">
-            <h2 id="program-title">{t("programTitle")}</h2>
-            {/* Lot 63b (HUB-14) : importer depuis l'écran (un tableur) ; lot 71e : un PDF de logiciel de
-                planning, par l'assistant commun des imports. */}
-            <Link className="button-link" href={`${tabHref("programme")}&importer=1#importer-programme`} scroll={false}>
-              {t("importHere")}
-            </Link>
-            {!event.isDemo ? (
-              <Link className="button-link" href={`/import?type=program&evenement=${event.id}#import-form`}>
-                {tImportPdf("fromEvent.program")}
-              </Link>
-            ) : null}
-            <SettingsLink href="/events/modeles-programme" back="event" label={t("programTemplatesSettings")} />
-          </div>
-          <ProgramShiftProposal eventId={event.id} proposal={shiftProposal} />
-          <ProgramGaps eventId={event.id} rows={programGapRows} published={Boolean(publication?.latest)} />
-          {/* Lot 65g (CHR-08 ; recette staging du 22/11/2026) : « Importer » ouvre l'import en tête de la
-              carte, au-dessus de la diffusion, au lieu de le déplier plus bas. */}
-          {query.importer === "1" ? <ProgramImportForm eventId={event.id} open /> : null}
-          {/* Lot 62c (UX-13) : en tête de la carte, la diffusion à gauche, les PDF et l'agenda à droite. */}
-          <div className="program-head">
-          {/* Lot 37b (CHR-07, DAT-14 ; D8, D10) : clients et prestataires lisent la dernière version diffusée. */}
-          {publication ? (
-            <section aria-labelledby="program-publication-title" className="program-publication">
-              <h3 id="program-publication-title">{t("programPublicationTitle")}</h3>
-              {publication.latest ? (
-                <p>
-                  {t("programLatestVersion", {
-                    number: publication.latest.number,
-                    date: eventTime(publication.latest.publishedAt),
-                    author: publisherOf(publication.latest.publishedByUserId),
-                  })}
-                </p>
-              ) : (
-                <p>{t("programNeverPublished")}</p>
-              )}
-              {publication.latest?.notifiedAt ? (
-                <p>{t("programNotifiedLine", { number: publication.latest.number, date: eventTime(publication.latest.notifiedAt), count: publication.latest.notifiedCount ?? 0 })}</p>
-              ) : publication.latest && !event.isDemo ? (
-                programRecipients > 0 ? (
-                  <ProgramNotifyForm eventId={event.id} number={publication.latest.number} recipients={programRecipients} />
-                ) : (
-                  <p className="muted">{t("programNotifyNoRecipients")}</p>
-                )
-              ) : null}
-              {publication.latest ? (
-                publication.canPublish ? (
-                  <ul aria-label={t("programChangesTitle", { number: publication.latest.number })}>
-                    {publication.changes.added.length > 0 ? <li>{t("programChangesAdded", { labels: quoted(publication.changes.added) })}</li> : null}
-                    {publication.changes.changed.length > 0 ? <li>{t("programChangesChanged", { labels: quoted(publication.changes.changed) })}</li> : null}
-                    {publication.changes.removed.length > 0 ? <li>{t("programChangesRemoved", { labels: quoted(publication.changes.removed) })}</li> : null}
-                  </ul>
-                ) : (
-                  <p className="muted">{program.items.length === 0 ? t("programPublishEmpty") : t("programNoChanges")}</p>
-                )
-              ) : null}
-              <ProgramPublishForm eventId={event.id} nextNumber={(publication.latest?.number ?? 0) + 1} canPublish={publication.canPublish} incomplete={programIncomplete} />
-              {publication.versions.length > 0 ? (
-                <details className="program-versions">
-                  <summary>{t("programVersionsTitle", { count: publication.versions.length })}</summary>
-                  <ul aria-label={t("programVersionsList")}>
-                    {publication.versions.map((version) => (
-                      <li key={version.number}>
-                        {t("programVersionLine", { number: version.number, date: eventTime(version.publishedAt), author: publisherOf(version.publishedByUserId) })}
-                        {" — "}
-                        <a href={`/events/${event.id}/programme/pdf?version=${version.number}&apercu=1`} target="_blank" rel="noopener">
-                          {t("programVersionPreview", { number: version.number })}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
-            </section>
-          ) : null}
-          <div className="program-tools">
-          <nav aria-label={t("programExports")} className="row-wrap">
-            <a href={`/events/${event.id}/programme/pdf?variant=couple`} className="button-link" download>
-              {t("programExportCouple")}
-            </a>
-            <a href={`/events/${event.id}/programme/pdf?variant=vendors`} className="button-link" download>
-              {t("programExportVendors")}
-            </a>
-          </nav>
-          {/* Lot 38b (HUB-29 ; D11) : le programme, séquence par séquence, dans l'agenda de la personne. */}
-          {!event.isDemo ? (
-            <section aria-labelledby="program-calendar-title" className="stack">
-              <h3 id="program-calendar-title">{tCalendar("title")}</h3>
-              <p className="meta">
-                {programFeed ? tCalendar("programFollowed", { date: eventTime(programFeed.createdAt) }) : tCalendar("programAddHint")}
-              </p>
-              <CalendarAddressForm eventId={event.id} hasActive={programFeed !== null} quiet labels={{ create: tCalendar("programAdd"), renew: tCalendar("programRenew"), revoke: tCalendar("programRevoke"), form: tCalendar("programAdd") }} />
-            </section>
-          ) : null}
-          </div>
-          </div>
-          {/* Lot 48a (PRE-06, D4) : contraintes du lieu, signalées, jamais bloquantes. */}
-          {venueChecks ? <VenueFindings findings={venueChecks.findings} labels={programLabels} headingId="program-venue-title" /> : null}
-          {program.overlaps.length > 0 ? (
-            <section aria-labelledby="program-overlaps-title" className="notice notice-attention program-overlaps">
-              <h3 id="program-overlaps-title">{t("programOverlapsTitle")}</h3>
-              <ul>
-                {/* Lot 67d (CHR-06 ; R09) : une ligne par intervenant, ses chevauchements à la suite. */}
-                {[...new Set(program.overlaps.map((overlap) => overlap.participant))].map((participant) => (
-                  <li key={participant}>
-                    {t("programOverlapsOf", {
-                      participant,
-                      pairs: program.overlaps
-                        .filter((overlap) => overlap.participant === participant)
-                        .map((overlap) => t("programOverlapPair", { first: programLabels.get(overlap.itemIds[0]) ?? "", second: programLabels.get(overlap.itemIds[1]) ?? "" }))
-                        .join(t("programOverlapPairSeparator")),
-                    })}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          <div className="program-sources">
-            {programTemplates.length > 0 ? (
-              <ApplyProgramTemplateForm eventId={event.id} templates={programTemplates} />
-            ) : (
-              <p>
-                {t("noProgramTemplates")} <Link href="/events/modeles-programme">{t("programTemplatesLink")}</Link>
-              </p>
-            )}
-            {/* Lot 51 (EVT-04, CHR-08) : un chrono importé d'un tableur, avec son écran de contrôle. */}
-            {query.importer === "1" ? null : <ProgramImportForm eventId={event.id} open={false} />}
-          </div>
-          {program.items.length === 0 ? <p>{t("noProgramItems")}</p> : null}
+      {/* PRD-EVT-05 : le programme. Lot 72g (CHR-06, CHR-07 ; C-30, P-10 ; page 17) : en tête « Ajouter un
+          moment », « Partager… » et le menu « ⋯ » ; « À vérifier : » au-dessus des journées ; les lieux, les
+          contacts et le rappel du jour J dessous. */}
+      {tab === "programme" && tProgram ? (
+        <section className="card program-card" aria-labelledby="program-title">
           <datalist id="program-responsible-options">
             {responsibleOptions.map((option) => (
               <option key={option} value={option} />
@@ -1609,13 +1514,142 @@ export default async function EventDetailPage({
               <option key={option} value={option} />
             ))}
           </datalist>
-          {/* Lot 62c (UX-13, UX-05 ; D1) : une ligne par séquence, « Modifier » ouvre la ligne en place, un seul « Enregistrer le programme ». */}
           <ProgramEditor
             eventId={event.id}
-            title={t("programTitle")}
             groups={programGroups}
+            mainGroupId={mainProgramGroup}
             vendorSlots={vendorSlots}
             moments={momentChoices}
+            words={programWords(tProgram, {
+              summary: [
+                tProgram("summary", { days: Math.max(1, programGroups.filter((group) => group.items.length > 0).length), moments: program.items.length }),
+                ...(publication?.latest ? [tProgram("sharedOn", { number: publication.latest.number, date: shortEventDate(publication.latest.publishedAt) })] : []),
+              ].join(" · "),
+            })}
+            share={
+              <ProgramShare label={tProgram("share")} title={tProgram("shareTitle")} intro={tProgram("shareIntro")} close={tProgram("close")}>
+                {/* Lot 37b (CHR-07, DAT-14 ; D8, D10) : clients et prestataires lisent la dernière version partagée. */}
+                {publication ? (
+                  <section aria-label={t("programPublicationTitle")} className="program-publication">
+                    {publication.latest ? (
+                      <p>
+                        {t("programLatestVersion", {
+                          number: publication.latest.number,
+                          date: eventTime(publication.latest.publishedAt),
+                          author: publisherOf(publication.latest.publishedByUserId),
+                        })}
+                      </p>
+                    ) : (
+                      <p>{t("programNeverPublished")}</p>
+                    )}
+                    {publication.latest ? (
+                      publication.canPublish ? (
+                        <ul aria-label={t("programChangesTitle", { number: publication.latest.number })}>
+                          {publication.changes.added.length > 0 ? <li>{t("programChangesAdded", { labels: quoted(publication.changes.added) })}</li> : null}
+                          {publication.changes.changed.length > 0 ? <li>{t("programChangesChanged", { labels: quoted(publication.changes.changed) })}</li> : null}
+                          {publication.changes.removed.length > 0 ? <li>{t("programChangesRemoved", { labels: quoted(publication.changes.removed) })}</li> : null}
+                        </ul>
+                      ) : (
+                        <p className="muted">{program.items.length === 0 ? t("programPublishEmpty") : t("programNoChanges")}</p>
+                      )
+                    ) : null}
+                    <ProgramPublishForm eventId={event.id} nextNumber={(publication.latest?.number ?? 0) + 1} canPublish={publication.canPublish} incomplete={programIncomplete} />
+                    {/* Lot 38a (D9) : « Prévenir » se fond dans « Partager… » : la version partagée part par e-mail. */}
+                    {publication.latest?.notifiedAt ? (
+                      <p>{t("programNotifiedLine", { number: publication.latest.number, date: eventTime(publication.latest.notifiedAt), count: publication.latest.notifiedCount ?? 0 })}</p>
+                    ) : publication.latest && !event.isDemo ? (
+                      programRecipients > 0 ? (
+                        <ProgramNotifyForm eventId={event.id} number={publication.latest.number} recipients={programRecipients} />
+                      ) : (
+                        <p className="muted">{t("programNotifyNoRecipients")}</p>
+                      )
+                    ) : null}
+                  </section>
+                ) : null}
+              </ProgramShare>
+            }
+            menu={{
+              words: programMenuWords(tProgram),
+              // Lot 63b (HUB-14) : le tableur s'importe depuis l'écran ; lot 71e : le PDF d'un logiciel de
+              // planning, depuis le même panneau, par l'assistant commun des imports.
+              importHref: `${tabHref("programme")}&importer=1#importer-programme`,
+              pdfCoupleHref: `/events/${event.id}/programme/pdf?variant=couple`,
+              pdfTeamHref: `/events/${event.id}/programme/pdf?variant=vendors`,
+              // Lot 38b (HUB-29 ; D11) : le programme, moment par moment, dans l'agenda de la personne.
+              calendar: !event.isDemo ? (
+                <div className="stack">
+                  <p className="meta">{programFeed ? tCalendar("programFollowed", { date: eventTime(programFeed.createdAt) }) : tCalendar("programAddHint")}</p>
+                  <CalendarAddressForm eventId={event.id} hasActive={programFeed !== null} quiet labels={{ create: tCalendar("programAdd"), renew: tCalendar("programRenew"), revoke: tCalendar("programRevoke"), form: tCalendar("programAdd") }} />
+                </div>
+              ) : null,
+              templateOffered: program.items.length === 0,
+              template:
+                programTemplates.length > 0 ? (
+                  <ApplyProgramTemplateForm eventId={event.id} templates={programTemplates} />
+                ) : (
+                  <p>
+                    {t("noProgramTemplates")} <Link href="/events/modeles-programme">{t("programTemplatesLink")}</Link>
+                  </p>
+                ),
+              versions:
+                publication && publication.versions.length > 0 ? (
+                  <ul aria-label={t("programVersionsList")} className="program-versions">
+                    {publication.versions.map((version) => (
+                      <li key={version.number}>
+                        {t("programVersionLine", { number: version.number, date: eventTime(version.publishedAt), author: publisherOf(version.publishedByUserId) })}
+                        {" — "}
+                        <a href={`/events/${event.id}/programme/pdf?version=${version.number}&apercu=1`} target="_blank" rel="noopener">
+                          {t("programVersionPreview", { number: version.number })}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="meta">{tProgram("versionsEmpty")}</p>
+                ),
+              settingsHref: settingsPanelHref("/events/modeles-programme", "event"),
+            }}
+            notices={
+              <>
+                <ProgramShiftProposal eventId={event.id} proposal={shiftProposal} />
+                <ProgramGaps eventId={event.id} rows={programGapRows} published={Boolean(publication?.latest)} />
+                {/* Lot 65g (CHR-08) puis 72g : « Importer un PDF ou un tableur » ouvre l'import ici, sous l'en-tête. */}
+                {query.importer === "1" ? (
+                  <div className="program-import-panel">
+                    <ProgramImportForm eventId={event.id} open />
+                    {!event.isDemo ? (
+                      <p>
+                        <Link href={`/import?type=program&evenement=${event.id}#import-form`}>{tImportPdf("fromEvent.program")}</Link>
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+                {/* Lot 48a (PRE-06, D4) : contraintes du lieu, signalées, jamais bloquantes. */}
+                {venueChecks ? <VenueFindings findings={venueChecks.findings} labels={programLabels} headingId="program-venue-title" /> : null}
+                {program.overlaps.length > 0 ? (
+                  <section aria-label={tProgram("overlapsLabel")} className="notice notice-attention program-overlaps">
+                    <ul>
+                      {/* Lot 67d (CHR-06 ; R09) : une ligne par intervenant, ses chevauchements à la suite ; lot 72g : « À
+                          vérifier : » en tête, « Les voir » mène au premier moment. */}
+                      {[...new Set(program.overlaps.map((overlap) => overlap.participant))].map((participant) => {
+                        const pairs = program.overlaps.filter((overlap) => overlap.participant === participant);
+                        return (
+                          <li key={participant}>
+                            {tProgram("overlapsLine", {
+                              line: t("programOverlapsOf", {
+                                participant,
+                                pairs: pairs.map((overlap) => t("programOverlapPair", { first: programLabels.get(overlap.itemIds[0]) ?? "", second: programLabels.get(overlap.itemIds[1]) ?? "" })).join(t("programOverlapPairSeparator")),
+                              }),
+                            })}{" "}
+                            <a href={`#program-line-${pairs[0]!.itemIds[0]}`}>{tProgram("overlapsSee")}</a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ) : null}
+              </>
+            }
             awaitEnds={tGapsAll ? { endMissing: tGapsAll("endMissing"), point: tGapsAll("pointWord"), marker: tGapsAll("markerWord") } : null}
           />
           <section aria-labelledby="places-title" className="places">

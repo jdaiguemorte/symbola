@@ -62,14 +62,14 @@ describe("PRD-EVT-05 — Contenu du PDF du programme", () => {
     const model = buildProgramPdfModel({ program, variant: "couple", labels, locale: "fr", heading: "Inès & Sacha", logo: null, organizationName: "Atelier" });
     expect(model.columns).toEqual(["Heure", "Déroulé", "Lieu", "Intervenants"]);
     expect(JSON.stringify(model)).not.toContain("Prévoir les alliances");
-    expect(model.rows[0]).toEqual({ time: "15:00 – 16:00 · 1 h", hours: "15:00 – 16:00", duration: "1 h", label: "Cérémonie", responsible: "Responsable : Camille", location: "Mairie", participants: "Photographe, Officiant", note: null });
+    expect(model.rows[0]).toEqual({ time: "15 h – 16 h · 1 h", hours: "15 h – 16 h", duration: "1 h", label: "Cérémonie", responsible: "Responsable : Camille", location: "Mairie", participants: "Photographe, Officiant", note: null });
   });
 
   it("variante « prestataires » : les notes internes sont présentes", () => {
     const model = buildProgramPdfModel({ program, variant: "vendors", labels, locale: "fr", heading: "Inès & Sacha", logo: null, organizationName: "Atelier" });
     expect(model.columns).toContain("Note interne");
     expect(model.rows[0]?.note).toBe("Prévoir les alliances");
-    expect(model.rows[1]).toMatchObject({ time: "22:45", responsible: null, location: "", participants: "" });
+    expect(model.rows[1]).toMatchObject({ time: "22 h 45", responsible: null, location: "", participants: "" });
   });
 
   it("CHR-06 (lot 30b, D7) — une fin absente vaut le début de la suivante ; la dernière sans fin : son début seul", () => {
@@ -81,7 +81,7 @@ describe("PRD-EVT-05 — Contenu du PDF du programme", () => {
       ],
     };
     const model = buildProgramPdfModel({ program: withGap, variant: "couple", labels, locale: "fr", heading: "Inès", logo: null, organizationName: "Atelier" });
-    expect(model.rows.map((row) => row.time)).toEqual(["14:00 – 15:00 · 1 h", "15:00 – 16:00 · 1 h", "22:45"]);
+    expect(model.rows.map((row) => row.time)).toEqual(["14 h – 15 h · 1 h", "15 h – 16 h · 1 h", "22 h 45"]);
   });
 
   it("porte la date de version (heure de Paris), le nom de l'organisation et son logo", () => {
@@ -114,8 +114,8 @@ describe("PRD-EVT-05 — Contenu du PDF du programme", () => {
     const model = buildProgramPdfModel({ program: vendorPdfProgram(view, "Traiteur", view.version.publishedAt), variant: "couple", labels: { ...labels, participants: "Votre poste" }, locale: "fr", heading: "Inès", logo: null, organizationName: "Atelier", versionLabel: "Version 2" });
     expect(model.columns).toEqual(["Heure", "Déroulé", "Lieu", "Votre poste"]);
     expect(model.rows).toEqual([
-      { time: "15:00 – 16:00 · 1 h", hours: "15:00 – 16:00", duration: "1 h", label: "Cérémonie", responsible: null, location: "", participants: "", note: null },
-      { time: "22:45", hours: "22:45", duration: null, label: "Soirée", responsible: "Responsable : Camille", location: "Orangerie", participants: "Traiteur", note: null },
+      { time: "15 h – 16 h · 1 h", hours: "15 h – 16 h", duration: "1 h", label: "Cérémonie", responsible: null, location: "", participants: "", note: null },
+      { time: "22 h 45", hours: "22 h 45", duration: null, label: "Soirée", responsible: "Responsable : Camille", location: "Orangerie", participants: "Traiteur", note: null },
     ]);
     expect(JSON.stringify(model)).not.toMatch(/Mairie|Photographe|Officiant|alliances/);
   });
@@ -176,20 +176,29 @@ describe("CHR-07, EVT-04 — PDF d'un programme de plusieurs jours, heures lisib
 
   it("une fin absente vaut la séquence suivante du même jour, pas celle d'un autre jour", () => {
     const keys = build(twoDays).rows.find((row) => row.label === "Récupérer les clés");
-    expect(keys).toMatchObject({ hours: "12:00 – 12:15", duration: "15 min" });
+    expect(keys).toMatchObject({ hours: "12 h – 12 h 15", duration: "15 min" });
   });
 
   it("l'heure et la durée sont deux textes : la plage sur une ligne, la durée dessous", () => {
-    expect(build(twoDays).rows.find((row) => row.label === "Installation salle")).toMatchObject({ hours: "07:00 – 11:00", duration: "4 h" });
+    expect(build(twoDays).rows.find((row) => row.label === "Installation salle")).toMatchObject({ hours: "7 h – 11 h", duration: "4 h" });
   });
 
   it("une séquence sans durée n'affiche que son heure, sans « · 0 min »", () => {
     const arrival = build(twoDays).rows.find((row) => row.label === "Arrivée du photographe");
-    expect(arrival).toMatchObject({ time: "11:00", hours: "11:00", duration: null });
+    expect(arrival).toMatchObject({ time: "11 h", hours: "11 h", duration: null });
   });
 
   it("un programme d'un seul jour n'a pas de titre de jour", () => {
     expect(build(program).days?.map((day) => day.heading)).toEqual([null]);
     expect(build({ ...twoDays, items: twoDays.items.filter((entry) => entry.keyMomentId === "jour-j") }).days?.map((day) => day.heading)).toEqual([null]);
+  });
+});
+
+describe("CHR-06 — Les heures du PDF s'écrivent comme à l'écran (lot 72g, critère 4)", () => {
+  it("« 15 h – 16 h » en français, « 3 pm – 4 pm » en anglais, selon la langue de Symbola", () => {
+    const fr = buildProgramPdfModel({ program, variant: "vendors", labels, locale: "fr", heading: "Inès & Sacha", logo: null, organizationName: "Atelier" });
+    const en = buildProgramPdfModel({ program, variant: "vendors", labels, locale: "en", heading: "Inès & Sacha", logo: null, organizationName: "Atelier" });
+    expect(fr.rows.map((row) => row.hours)).toEqual(["15 h – 16 h", "22 h 45"]);
+    expect(en.rows.map((row) => row.hours)).toEqual(["3 pm – 4 pm", "10:45 pm"]);
   });
 });
