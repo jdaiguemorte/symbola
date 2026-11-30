@@ -93,8 +93,8 @@ test("PRD-EVT-03 — lignes du budget par défaut, barre d'avancement et prestat
   await expect(page.getByText("Aucun poste complet sur 10")).toBeVisible();
 
   // Lignes modifiables évènement par évènement.
-  await page.getByLabel("Nouvelle ligne du budget pour cet évènement").fill("Wedding designer");
-  await page.getByRole("button", { name: "Ajouter la ligne", exact: true }).click();
+  await page.getByLabel("Nouveau poste du budget pour cet évènement").fill("Wedding designer");
+  await page.getByRole("button", { name: "Ajouter le poste", exact: true }).click();
   await expect(page.getByRole("button", { name: "Wedding designer", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Papeterie", exact: true }).click();
   await openSlotRubric(page, "Papeterie", "Réglages du poste");

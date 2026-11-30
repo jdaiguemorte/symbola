@@ -29,6 +29,7 @@ import {
   listEventVendorSlots,
   listLinkProfiles,
   listVendorCandidates,
+  matchSlotToVendorType,
   selectVendorCandidate,
   setEventWantedBudget,
   updateEventClientContact,
@@ -39,6 +40,8 @@ import {
 import { completeSetup } from "@/modules/hub/service";
 import { addQuoteLine, addScheduleItem, createCatalogItem, createQuote } from "@/modules/quotes/service";
 import { createVendor } from "@/modules/vendors/service";
+import { slotMatchCatalog } from "@/lib/vendors/add-to-event";
+import { addStarterVendorCatalog } from "@/lib/vendors/catalog";
 
 // Identifiants fixes des deux organisations du jeu (« 7ec37e » : recette).
 export const RECETTE_ORGANIZATION_IDS: Record<string, string> = {
@@ -233,6 +236,10 @@ export async function loadRecette(raw: unknown, options: RecetteOptions = {}): P
     const name = `${RECETTE_PREFIX} ${organisation.nom}`;
     await db.insert(organizations).values({ id: organizationId, name });
     await completeSetup(db, organizationId);
+    // Lot 73g (rejeu de PC-05) : les métiers de départ, comme « Ajouter les métiers de départ » des
+    // Paramètres du carnet ; chaque fiche reçoit ensuite le métier de sa catégorie (correspondance du 73a).
+    await addStarterVendorCatalog(organizationId, "fr");
+    const trades = await slotMatchCatalog(organizationId);
 
     // Comptes de l'équipe : la propriétaire est la titulaire ; les autres, collaborateurs.
     let ownerId: string | null = null;
@@ -289,7 +296,8 @@ export async function loadRecette(raw: unknown, options: RecetteOptions = {}): P
 
       const vendorIds = new Map<string, string>();
       for (const vendor of event.prestataires ?? []) {
-        const saved = await createVendor(organizationId, { name: vendor.nom, typeId: null, contactName: vendor.contact ?? null, email: vendor.email ?? null, phone: vendor.telephone ?? null });
+        const trade = matchSlotToVendorType(vendor.categorie, trades);
+        const saved = await createVendor(organizationId, { name: vendor.nom, typeId: trade?.kind === "type" ? trade.typeId : null, contactName: vendor.contact ?? null, email: vendor.email ?? null, phone: vendor.telephone ?? null });
         if (vendor.id) vendorIds.set(vendor.id, saved.vendor.id);
       }
       for (const task of event.taches ?? []) {

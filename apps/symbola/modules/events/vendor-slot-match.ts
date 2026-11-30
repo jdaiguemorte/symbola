@@ -15,6 +15,9 @@ export type SlotMatchCatalog = {
 export type SlotVendorMatch = { kind: "type"; typeId: string } | { kind: "family"; familyId: string };
 
 const STEM = 5;
+// Lot 73g (rejeu de PC-05) : les mots de liaison ne font pas une ressemblance (« Officiante de cérémonie »
+// ressemblait à « Lieu de réception » par « de »). Même liste dans lib/vendors/slot-type-match.ts.
+const LINK_WORDS = new Set(["de", "du", "des", "la", "le", "les", "et", "en", "au", "aux", "un", "une", "pour", "sur", "avec", "of", "and", "the", "for", "to", "in", "with"]);
 
 function fold(text: string): string {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -23,7 +26,7 @@ function fold(text: string): string {
 function words(text: string): string[] {
   return fold(text)
     .split(" ")
-    .filter((word) => word.length >= 2);
+    .filter((word) => word.length >= 2 && !LINK_WORDS.has(word));
 }
 
 function resembles(slotLabel: string, typeLabel: string): boolean {

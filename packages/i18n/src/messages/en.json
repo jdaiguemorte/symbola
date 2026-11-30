@@ -634,10 +634,10 @@
     },
     "eventsDetail": {
       "title": "Event page",
-      "body": "The whole event, in tabs. The « Summary » opens on a single next step, depending on where the wedding stands: for an enquiry, the quote to send (or, once sent, its follow-up); for a signed wedding without tasks, « Create the task list » (start from the planning or import your spreadsheet list); in preparation, its items for the next fourteen days, the same lines and the same numbers as on « Today », whoever handles them, a step waiting (the schedule three months ahead, the couple's link, the budget simulation) being one more line; for a wedding taken over, « To complete after the takeover »; the day after the big day, « Close the event… ». « Everything is up to date » is never said while a step is waiting. Below, on the left, « Where the wedding stands » (tasks, committed budget, complete items and awaited contracts, the couple's decisions, and « Why these numbers? »), the highlights (« Manage » adds and edits them) and appointments; on the right, after the big day, the next-day report, then « Details » (couple, guests, venues, wanted budget, style, type, « Came through », team calendar, team, notes) and the activity feed. A missing value says « not provided » and « Fill in » opens its section. « Edit details », at the top of « Details » and in the « ⋯ » menu, opens a single window with five sections (Date and venues, Couple, Guests and budget, Style and notes, Type and origin) and one « Save »: everything is saved at once, an error saves nothing and takes you to the field, and « Close » with changes asks « Close without saving? ». A signed wedding's date is not changed there: that is a postponement, « Postpone the event… ». The time zone, shown as « Paris time », only opens on request; the team calendar follows the event type or is set for the event. At the top, the name, date and venue, one action (« Write to the couple », then « Open the big day » a few days before, as set in Settings › Big day checklists) and the « ⋯ » menu for the rest: Messages, View as, the big day screen, Change type…, then, apart, Postpone and Cancel the event. The steps show where the event stands, without being clickable: an ongoing enquiry, signed and in preparation, big day, closed. « The contract is signed… » turns an enquiry into signed, on the signing date, which can be in the past; « Big day » comes by itself on the event day, and « Close the event… » is offered from the next day. « Postpone the event… » asks for the new date: the event is « Postponed » until « Set the new date… », which first lists the tasks that would fall in the past; due dates then follow, except tasks already done and those whose date you set. « Cancel the event… » opens a window that says what will happen and asks for a reason: the data stays, links close, reminders and scheduled deposit invoices stop, and a credit note is offered for each issued invoice; « Keep the event » backs out. « Restore the event… » brings it back as an ongoing enquiry: links reopen, reminders resume. Tabs stay at the top as you scroll; on a narrow screen, those that do not fit are under « More ». Venues are managed in the « Schedule » tab (address, town, times, on-site contact), the first being the reception venue. In the same tab, each sequence of the schedule is a line: “Edit” opens it in place, “Add a sequence” creates one; nothing is sent until you click “Save the schedule”, which says how many lines are waiting, and “Discard changes” brings back the saved schedule. The « Tasks » tab shows the event's tasks, « To do » first, with their filters (who's doing it, period, category, state) and « New task », the event already chosen; under the title, the count and the date the planning's due dates are counted from. A task can be given to you, a colleague, the couple or a retained vendor, who ticks it in their space; its attachments, comments and note stay within the team. Its panel shows its « Place in the planning » (how many days before the big day, and whether it is a key step). Ticked by mistake, a task comes back with « Undo » for ten seconds, then with « Reopen task ». In « Budget and vendors », each row says where the choice stands (« Selected », « 2 being compared », « To find »); « + Add vendors » opens the item's panel: the book's records of the trade first, with the state of their documents, then « Compare » (the item stays open) or « Book » (it fills the item), never automatically; on an item already filled, « Replace » (the previous vendor goes back to the comparison) or « Book as well »; « Undo » reverses the addition for ten seconds. « Search the whole book » opens the book filtered by the item's trade. The item window compares vendors side by side (quote, availability, worked together before, last follow-up, note): « Select », « Set aside », then « Change vendor » or « Unselect », without deleting the line; « Next item » moves on. « Take over the selected vendors (PDF) » reads the vendors export from your previous software: each vendor is found in the directory or created, then selected on the line of their trade, after your check. A tab's « ⋯ » menu (Tasks, Budget, Schedule, Quotes) ends with its « Settings » section: each line says what it sets and for whom, and opens in a panel without leaving the wedding; « See in Settings » comes back with « ‹ Back ». Overlap warnings leave out your clients, who attend every sequence, and are read day by day. PDFs separate the days of a multi-day schedule; the team version puts the internal note under each sequence. A wedding taken over from another tool says « Taken over on … » under its header, with the link to its takeover; while something is missing, « To complete after the takeover » is the Summary's next step: each item says what is missing, with its button, and moves to the bottom once done. « Where do these values come from? » shows the file of each value taken over.",
+      "body": "The whole event, in tabs. The « Summary » opens on a single next step, depending on where the wedding stands: for an enquiry, the quote to send (or, once sent, its follow-up); for a signed wedding without tasks, « Create the task list » (start from the planning or import your spreadsheet list); in preparation, its items for the next fourteen days, the same lines and the same numbers as on « Today », whoever handles them, a step waiting (the schedule three months ahead, the couple's link, the budget simulation) being one more line; for a wedding taken over, « To complete after the takeover »; the day after the big day, « Close the event… ». « Everything is up to date » is never said while a step is waiting. Below, on the left, « Where the wedding stands » (tasks, budget of the booked vendors, complete items and unsigned contracts, the couple's decisions, and « Why these numbers? »), the highlights (« Manage » adds and edits them) and appointments; on the right, after the big day, the next-day report, then « Details » (couple, guests, venues, wanted budget, style, type, « Came through », team calendar, team, notes) and the activity feed. A missing value says « not provided » and « Fill in » opens its section. « Edit details », at the top of « Details » and in the « ⋯ » menu, opens a single window with five sections (Date and venues, Couple, Guests and budget, Style and notes, Type and origin) and one « Save »: everything is saved at once, an error saves nothing and takes you to the field, and « Close » with changes asks « Close without saving? ». A signed wedding's date is not changed there: that is a postponement, « Postpone the event… ». The time zone, shown as « Paris time », only opens on request; the team calendar follows the event type or is set for the event. At the top, the name, date and venue, one action (« Write to the couple », then « Open the big day » a few days before, as set in Settings › Big day checklists) and the « ⋯ » menu for the rest: Messages, View as, the big day screen, Change type…, then, apart, Postpone and Cancel the event. The steps show where the event stands, without being clickable: an ongoing enquiry, signed and in preparation, big day, closed. « The contract is signed… » turns an enquiry into signed, on the signing date, which can be in the past; « Big day » comes by itself on the event day, and « Close the event… » is offered from the next day. « Postpone the event… » asks for the new date: the event is « Postponed » until « Set the new date… », which first lists the tasks that would fall in the past; due dates then follow, except tasks already done and those whose date you set. « Cancel the event… » opens a window that says what will happen and asks for a reason: the data stays, links close, reminders and scheduled deposit invoices stop, and a credit note is offered for each issued invoice; « Keep the event » backs out. « Restore the event… » brings it back as an ongoing enquiry: links reopen, reminders resume. Tabs stay at the top as you scroll; on a narrow screen, those that do not fit are under « More ». Venues are managed in the « Schedule » tab (address, town, times, on-site contact), the first being the reception venue. In the same tab, each sequence of the schedule is a line: “Edit” opens it in place, “Add a sequence” creates one; nothing is sent until you click “Save the schedule”, which says how many lines are waiting, and “Discard changes” brings back the saved schedule. The « Tasks » tab shows the event's tasks, « To do » first, with their filters (who's doing it, period, category, state) and « New task », the event already chosen; under the title, the count and the date the planning's due dates are counted from. A task can be given to you, a colleague, the couple or a retained vendor, who ticks it in their space; its attachments, comments and note stay within the team. Its panel shows its « Place in the planning » (how many days before the big day, and whether it is a key step). Ticked by mistake, a task comes back with « Undo » for ten seconds, then with « Reopen task ». In « Budget and vendors », each row says where the choice stands (« Selected », « 2 being compared », « To find »); « + Add vendors » opens the item's panel: the book's records of the trade first, with the state of their documents, then « Compare » (the item stays open) or « Book » (it fills the item), never automatically; on an item already filled, « Replace » (the previous vendor goes back to the comparison) or « Book as well »; « Undo » reverses the addition for ten seconds. « Search the whole book » opens the book filtered by the item's trade. The item window compares vendors side by side (quote, availability, worked together before, last follow-up, note): « Select », « Set aside », then « Change vendor » or « Unselect », without deleting the line; « Next item » moves on. « Take over the selected vendors (PDF) » reads the vendors export from your previous software: each vendor is found in the directory or created, then selected on the line of their trade, after your check. A tab's « ⋯ » menu (Tasks, Budget, Schedule, Quotes) ends with its « Settings » section: each line says what it sets and for whom, and opens in a panel without leaving the wedding; « See in Settings » comes back with « ‹ Back ». Overlap warnings leave out your clients, who attend every sequence, and are read day by day. PDFs separate the days of a multi-day schedule; the team version puts the internal note under each sequence. A wedding taken over from another tool says « Taken over on … » under its header, with the link to its takeover; while something is missing, « To complete after the takeover » is the Summary's next step: each item says what is missing, with its button, and moves to the bottom once done. « Where do these values come from? » shows the file of each value taken over.",
       "onScreen": [
         "The whole wedding, in tabs; the “Overview” opens on the next thing to do.",
-        "“Where the wedding stands”: tasks, committed budget, open lines and the couple's decisions.",
+        "“Where the wedding stands”: tasks, budget of the booked vendors, open items and the couple's decisions.",
         "“Edit details” opens a single window with a single “Save”.",
         "The header's “⋯” menu: messages, the day, postponing and cancelling."
       ],
@@ -672,7 +672,7 @@
         },
         {
           "q": "How do I follow up with a vendor whose contract isn't signed?",
-          "a": "With “Follow up…”, on the item's row in the budget, in “Today”, the summary or the item window: the window first shows their contact, phone and the message ready (“Copy the message”, “Open in my email”); you follow up your usual way, then note how (phone, email, text, in person; nothing is ticked in advance, copying the message picks “Email”), when, a note if needed and when to come back to it. Symbola sends nothing. The budget row shows “last follow-up” right away; “Undo” removes it for ten seconds. The vendor leaves “Today” until the reminder, and the follow-up goes into the activity feed."
+          "a": "With “Follow up…”, on the item's row in the budget, in “Today”, the summary or the item window: the window first shows their contact, phone and the message ready (“Copy the message”, “Open in my email”); you follow up your usual way, then note how (phone, email, text, in person; nothing is ticked in advance, copying the message picks “Email”), when, a note if needed and when to come back to it. Symbola sends nothing. The item's row shows “last follow-up” right away; “Undo” removes it for ten seconds. The vendor leaves “Today” until the reminder, and the follow-up goes into the activity feed."
         },
         {
           "q": "How do I file and share the event's documents?",
@@ -720,7 +720,7 @@
     },
     "eventsProgramTemplates": {
       "title": "Schedule templates",
-      "body": "Your typical wedding-day schedules, moment by moment. “New template” asks for its name then opens it; click a template to see its lines. A line is added or edited in the right-hand panel, without recreating it. A template is applied from an event's Programme tab; participants named after a budget line are linked to it.",
+      "body": "Your typical wedding-day schedules, moment by moment. “New template” asks for its name then opens it; click a template to see its lines. A line is added or edited in the right-hand panel, without recreating it. A template is applied from an event's Programme tab; participants named after a budget item are linked to it.",
       "faq": [
         {
           "q": "Can I download the schedule?",
@@ -738,17 +738,17 @@
     },
     "budgetSettings": {
       "title": "Budget allocation",
-      "body": "An allocation splits a total budget across your lines, in percentages adding up to 100 %. Create one to suggest estimated amounts when you simulate an event's budget. It is optional: an event has a budget from the start. The alert threshold (90 % by default) raises an alert when an event's committed spending would exceed that share of its envelope.",
+      "body": "An allocation splits a total budget across your lines, in percentages adding up to 100 %. Create one to suggest estimated amounts when you simulate an event's budget. It is optional: an event has a budget from the start. The alert threshold (90 % by default) raises an alert when an event's booked vendors would exceed that share of its envelope.",
       "onScreen": [
         "An allocation splits a total budget across your lines, in percentages that add up to 100%.",
         "It suggests estimated amounts when you simulate a wedding's budget.",
         "It is optional: a wedding has a budget as soon as it is created.",
-        "The alert threshold (90% by default) warns you before committed spending exceeds the envelope."
+        "The alert threshold (90% by default) warns you before the booked vendors exceed the envelope."
       ],
       "faq": [
         {
           "q": "What happens when the alert threshold is reached?",
-          "a": "An alert warns you when a wedding's committed spending would exceed that share of its envelope (90% by default); nothing is blocked."
+          "a": "An alert warns you when a wedding's booked vendors would exceed that share of its envelope (90% by default); nothing is blocked."
         },
         {
           "q": "Do I need one allocation per type of wedding?",
@@ -1021,7 +1021,7 @@
     },
     "vendorBook": {
       "title": "The vendor book",
-      "body": "Each vendor has a single record, reused from one wedding to the next. Families at the top, then the trades of the chosen family; the filter bar (Search, Where? and its radius, Documents, With you, Rating, Tag); each filter set becomes a chip you can remove. Each column header sorts. The name opens the record; “⋯” calls, emails, edits or archives (“Undo” for ten seconds). “Add to a wedding…” (on the row, the record or the selection) picks the wedding and the item, suggested from the trade, then “To compare” or “Booked”; “Undo” reverses it for ten seconds. “Select” acts on several records: add to a wedding (to compare), tag, export, archive. Records without a trade? “Sort the records” suggests a trade from the name, for you to confirm.",
+      "body": "Each vendor has a single record, reused from one wedding to the next. Families at the top, then the trades of the chosen family; the filter bar (Search, Where? and its radius, Documents, With you, Rating, Tag); each filter set becomes a chip you can remove. In “Documents”, “To sort out” lists what's pressing first (to renew, soon, awaited, to check), with the reason. Each column header sorts; “List · Map” switches to the map. The name opens the record; “⋯” calls, emails, edits or archives (“Undo” for ten seconds). “Add to a wedding…” (on the row, the record or the selection) picks the wedding and the item, suggested from the trade, then “To compare” or “Booked”; “Undo” reverses it for ten seconds. “Select” acts on several records: add to a wedding (to compare), tag, export, archive. Records without a trade? “Sort the records” suggests a trade from the name, for you to confirm.",
       "onScreen": [
         "Each vendor has a single record, reused from one wedding to the next.",
         "Families at the top, then trades; each filter you set becomes a removable chip.",
@@ -1053,20 +1053,20 @@
           "a": "Yes: their record is unique and reused. “Add to a wedding…” puts them on a line of another wedding, without retyping anything."
         },
         {
-          "q": "How do I compare several quotes for a line?",
-          "a": "“Add to a wedding…” from the book, or “+ Add vendors” on the budget item: put the vendors you consulted in the comparison, note their quotes in the item window, then book one."
+          "q": "How do I compare several quotes for an item?",
+          "a": "“Add to a wedding…” from the book, or “Add…” on the item's row in the wedding's budget: put the vendors you consulted in the comparison, note their quotes in the item window, then book one."
         },
         {
           "q": "A vendor is missing from the map?",
           "a": "Their address was not recognised: complete it on their record."
         },
         {
-          "q": "Where do I create a vendor type or family?",
-          "a": "In Settings › Vendor types: create your families and types, rename them, put each type in its family, with the fields specific to it."
+          "q": "Where do I create a trade or a vendor family?",
+          "a": "In Settings › Families and trades: create your families and trades, rename them, put each trade in its family, with the fields specific to it."
         },
         {
-          "q": "Two types mean the same thing: how do I bring them together?",
-          "a": "Open one of them in Settings › Vendor types, then “Merge with another type”: its vendors and own fields join the kept type."
+          "q": "Two trades mean the same thing: how do I bring them together?",
+          "a": "Open one of them in Settings › Families and trades, then “Merge with another trade”: its vendors and own fields join the kept trade."
         }
       ]
     },
@@ -1139,12 +1139,12 @@
       ]
     },
     "vendorTypes": {
-      "title": "Supplier families and types",
-      "body": "Each supplier has a type (caterer, florist, venue…), filed in a family that gives its colour on the map. Rename a type, merge two duplicates, move it to another family. Open a type to set its fields (capacity, price, hours…) and choose which ones serve as filters in the book.",
+      "title": "Families and trades",
+      "body": "Each vendor has a trade (caterer, florist, venue…), filed in a family that gives its colour on the map. Rename a trade, merge two duplicates, move it to another family. Open a trade to set its fields (capacity, price, hours…) and choose which ones serve as filters in the book.",
       "faq": [
         {
-          "q": "What happens to the records of a deleted type?",
-          "a": "Before deleting, you choose the type to move them to, or « to sort ». To keep the type's fields, merge it instead."
+          "q": "What happens to the records of a deleted trade?",
+          "a": "Before deleting, you choose the trade to move them to, or “To sort”. To keep the trade's fields, merge it instead."
         }
       ]
     },
@@ -1170,7 +1170,7 @@
     },
     "vendorDetail": {
       "title": "Supplier record",
-      "body": "The record fits on one screen: at the top, their trade, town, your weddings together, their rating and contact, with \"Add to a wedding…\" and the \"⋯\" menu (Edit, Search around, Archive…). A document to renew, or one that ends before a wedding they're booked for, and a changed IBAN show just below, with the action that settles them. On the left, \"With you\": one wedding per line, where it stands and a single amount (what's committed on the item, or the final price once paid off; \"quote\" for a vendor who isn't booked); then their documents. On the right, their details, payment and files, the internal note. A missing value says why, or offers \"Add\". \"Ask the vendor\" places the request on their personal link: Symbola sends nothing more, and the window says if they don't have a link yet. The IBAN is encrypted and only shown masked: if it changes, call the vendor on the number you already know before any payment. A note marked confidential is encrypted and reserved for you and the account owner.",
+      "body": "The record fits on one screen: at the top, their trade, town, your weddings together, their rating and contact, with \"Add to a wedding…\" and the \"⋯\" menu (Edit, Search around, Archive…). A document to renew, or one that ends before a wedding they're booked for, and a changed IBAN show just below, with the action that settles them. On the left, \"With you\": one wedding per line, where it stands and a single amount (the item's actual, or the total paid once paid off; \"quote\" for a vendor who isn't booked); then their documents. On the right, their details, payment and files, the internal note. A missing value says why, or offers \"Add\". \"Ask the vendor\" places the request on their personal link: Symbola sends nothing more, and the window says if they don't have a link yet. The IBAN is encrypted and only shown masked: if it changes, call the vendor on the number you already know before any payment. A note marked confidential is encrypted and reserved for you and the account owner.",
       "faq": [
         {
           "q": "Does archiving erase its history?",
@@ -1868,7 +1868,17 @@
     },
     "vendorClassify": {
       "title": "Sort the records",
-      "body": "One trade per record, suggested from the name: check each suggestion, change it if needed, choose for records without one, then “Save”. A record left without a choice stays “To sort”. After saving, “Review” reopens the screen on the sorted records."
+      "body": "One trade per record, suggested from the name: check each suggestion, change it if needed, choose for records without one, then “Save”. A record left without a choice stays “To sort”. After saving, “Review” reopens the screen on the sorted records.",
+      "faq": [
+        {
+          "q": "Where does the suggested trade come from?",
+          "a": "From a word in the record's name (“Caterer”, “Flowers”…); the “Where the suggestion comes from” column says which. Nothing is saved before “Save the … trades”."
+        },
+        {
+          "q": "What happens to the records I don't sort?",
+          "a": "They stay “To sort”: the families don't show them, but the book keeps the banner that brings you back to this screen."
+        }
+      ]
     }
   },
   "Aide": {
@@ -1969,7 +1979,6 @@
     "taskTableRegion": "Table: {caption}",
     "vendorSlotsTable": "Budget lines",
     "vendorSlotsTitle": "Budget and vendors",
-    "vendorProgress": "{booked, plural, =0 {No line filled} one {# line filled} other {# lines filled}} out of {required}",
     "vendorStatusToFind": "To find",
     "vendorStatusShortlisted": "Comparing",
     "vendorStatusContacted": "Contacted",
@@ -1987,15 +1996,15 @@
     "confirmRetainedVendor": "Retain {vendor} despite the overrun",
     "saveVendorSlot": "Save the line",
     "vendorSlotSaved": "Line saved.",
-    "newVendorSlotLabel": "New budget line for this event",
-    "addVendorSlot": "Add the line",
+    "newVendorSlotLabel": "New budget item for this event",
+    "addVendorSlot": "Add the item",
     "removeVendorSlot": "Remove the line “{label}”",
     "noVendorSlots": "No budget line for this event. Add one, or set your default lines in the settings.",
-    "vendorSlotNotFound": "This budget line cannot be found.",
+    "vendorSlotNotFound": "This budget item cannot be found.",
     "missingVendorName": "Enter the retained vendor's name to enter an amount.",
     "invalidAmount": "Invalid amount. Example: 2,500.50",
     "defaultVendorSlotsTitle": "Default budget lines",
-    "defaultVendorSlotsIntro": "Every new event receives these lines (venue, caterer, photographer…); you track vendors, quotes and amounts (estimated, quoted, committed, paid) on them, then adjust them event by event.",
+    "defaultVendorSlotsIntro": "Every new event receives these lines (venue, caterer, photographer…); you track vendors, quotes and amounts (planned, actual, paid) on them, then adjust them event by event.",
     "noDefaultVendorSlots": "No default line yet.",
     "newDefaultVendorSlotLabel": "New default line",
     "addDefaultVendorSlot": "Add the line",
@@ -2062,13 +2071,13 @@
     "editProgramItem": "Edit line {label}",
     "removeProgramItem": "Delete line {label}",
     "programItemNotFound": "Schedule line not found.",
-    "programParticipantNotFound": "A chosen participant is not a budget line of this event.",
+    "programParticipantNotFound": "A chosen participant is not a budget item of this event.",
     "programStartTime": "Start time",
     "programEndTime": "End time (optional)",
     "programItemLabel": "Line title",
     "programLocation": "Location",
     "programParticipants": "Participants",
-    "programVendorParticipants": "Vendors involved (budget lines)",
+    "programVendorParticipants": "Vendors involved (budget items)",
     "programFreeParticipants": "Other participants (comma-separated)",
     "programInternalNote": "Internal note",
     "programHiddenFromClients": "Hidden from the couple",
@@ -2097,7 +2106,7 @@
     "invalidTime": "Invalid time.",
     "programTemplatesTitle": "Schedule templates",
     "programTemplatesLink": "Schedule templates",
-    "programTemplatesIntro": "A schedule template is a list of moments (times, title, location, participants). Applied to an event, it adds its moments to the schedule; a participant named like one of the event's budget lines is linked to it.",
+    "programTemplatesIntro": "A schedule template is a list of moments (times, title, location, participants). Applied to an event, it adds its moments to the schedule; a participant named like one of the event's budget items is linked to it.",
     "noProgramTemplates": "No schedule template yet.",
     "noProgramTemplateItems": "This template has no line yet.",
     "newProgramTemplateTitle": "New schedule template",
@@ -2189,7 +2198,6 @@
     "allTasksTitle": "Tasks",
     "allTasksSummary": "{count, plural, =0 {No task to do} one {# task to do} other {# tasks to do}} · {overdue} overdue",
     "allTasksEmpty": "Nothing to do: everything is up to date.",
-    "budgetTotals": "Estimated: {estimated} · Committed: {committed}",
     "budgetSuggest": "Suggest estimated amounts, history and attached quotes",
     "plannedAmountFor": "Estimated for “{line}” (€)",
     "savePlanned": "Save the estimated amount",
@@ -2739,7 +2747,7 @@
     "missingName": "The model name is required.",
     "missingItems": "Enter at least one percentage.",
     "totalNot100": "The total of all percentages must be exactly 100%.",
-    "unknownVendorSlot": "This budget line no longer exists.",
+    "unknownVendorSlot": "This budget item no longer exists.",
     "simulationTitle": "Simulation",
     "showLines": "{count, plural, one {Show the line} other {Show the # lines}}",
     "hideLines": "{count, plural, one {Hide the line} other {Hide the # lines}}",
@@ -2781,7 +2789,6 @@
     "remaining": "Remaining to allocate",
     "costPerGuest": "Cost per guest",
     "linesTitle": "Estimated, quoted, committed, paid",
-    "clientLinesTitle": "Estimated, committed, variance",
     "confirmAsPlanned": "Make it the estimated budget",
     "vendorSlot": "Line",
     "notSet": "Not set",
@@ -2820,14 +2827,14 @@
     "envelopeLeft": "Left in the envelope",
     "envelopeThreshold": "Alert threshold",
     "envelopeShare": "{amount} ({percent} %)",
-    "envelopeExceeded": "Committed spending is {amount} over the alert threshold ({percent} % of the envelope).",
+    "envelopeExceeded": "The booked vendors are {amount} over the alert threshold ({percent} % of the envelope).",
     "envelopeMissing": "No envelope yet: enter the wanted budget on the event's page, or simulate the budget.",
     "eventThreshold": "Threshold for this event, as a % of the envelope (empty: the organisation's, {percent} %)",
     "saveThreshold": "Save the threshold",
     "thresholdSaved": "Threshold saved.",
     "thresholdInvalid": "The threshold is a whole number from 1 to 500 %.",
     "thresholdTitle": "Alert threshold",
-    "thresholdIntro": "An alert shows when an event's committed spending would exceed this percentage of its envelope (the client's wanted budget), before you retain the vendor. Each event can adjust it.",
+    "thresholdIntro": "An alert shows when an event's booked vendors would exceed this percentage of its envelope (the client's wanted budget), before you book the vendor. Each event can adjust it.",
     "organizationThreshold": "Alert threshold, as a % of the envelope",
     "vendorColumn": "Vendor",
     "addLine": "Add a line",
@@ -2868,7 +2875,7 @@
     "paymentAmountInvalid": "Enter a positive amount, or a percentage from 0.01 to 100.",
     "paymentLabelRequired": "The instalment label is required.",
     "paymentDateInvalid": "Invalid date.",
-    "paymentPercent": "{percent} % of the committed amount",
+    "paymentPercent": "{percent} % of the booked amount",
     "paymentDue": "due on {date}",
     "paymentOverdue": "overdue since {date}",
     "paymentPaid": "paid on {date}",
@@ -4904,8 +4911,8 @@
         "description": "Import an example event sheet (fictitious PDF) and check the preview before confirming."
       },
       "vendor-quotes": {
-        "title": "Compare several quotes for one budget line",
-        "description": "Consult two example vendors for the same line, record their quotes, then select one."
+        "title": "Compare several quotes for one budget item",
+        "description": "Consult two example vendors for the same item, record their quotes, then book one."
       },
       "documents": {
         "title": "Personalise your quotes and invoices",
@@ -5050,7 +5057,7 @@
         },
         {
           "title": "Retain a vendor",
-          "body": "In the Budget tab, pick a line (the caterer, for example) and enter the retained vendor's name: it becomes “Retained”."
+          "body": "In the Budget tab, pick an item (the caterer, for example) and enter the booked vendor's name: it becomes “Booked”."
         },
         {
           "title": "Tick a task",
@@ -5270,7 +5277,7 @@
       "steps": [
         {
           "title": "Understand",
-          "body": "For one budget line (the caterer of a gala, the venue of a retreat…), you often consult several vendors. Symbola keeps them side by side with their quote and your notes until you select one."
+          "body": "For one budget item (the caterer of a gala, the venue of a retreat…), you often consult several vendors. Symbola keeps them side by side with their quote and your notes until you select one."
         },
         {
           "title": "Prepare",
@@ -5278,7 +5285,7 @@
         },
         {
           "title": "Consult two vendors",
-          "body": "In the example's “Caterer” budget line, add two consulted vendors: pick them from your vendor book or simply type their name."
+          "body": "In the example's “Caterer” budget item, add two consulted vendors: pick them from your vendor book or simply type their name."
         },
         {
           "title": "Record a quote",
@@ -5286,7 +5293,7 @@
         },
         {
           "title": "Retain",
-          "body": "Click “Retain” on the vendor you choose: it becomes “Retained”, the line is committed at its amount, and the other one stays visible as “Dismissed”."
+          "body": "Click “Retain” on the vendor you choose: it becomes “Booked”, its quote amount goes to the item's actual, and the other one stays visible as “Dismissed”."
         },
         {
           "title": "What the clients see",
@@ -5368,7 +5375,7 @@
     "briefSave": "Save the brief",
     "briefSaved": "Brief saved.",
     "empty": "No vendor consulted yet. Add the ones you contact: you will compare their quotes here.",
-    "selectHint": "“Retain” commits the budget line at the quote's amount; the line's other vendors become “Dismissed”. Above the envelope's alert threshold, you are asked to confirm.",
+    "selectHint": "“Retain” puts the quote's amount in the item's actual; the item's other vendors become “Dismissed”. Above the envelope's alert threshold, you are asked to confirm.",
     "addTitle": "Add a vendor consulted for “{slot}”",
     "fromBook": "From my vendor book",
     "fromBookNone": "— Choose a vendor —",
@@ -5412,7 +5419,7 @@
     "addNote": "Add the note",
     "addNoteFor": "Add the note about {vendor}",
     "select": "Retain {vendor}",
-    "engagementAlert": "Retaining this vendor would bring committed spending to {committed}, {over} above the alert threshold ({percent} % of the envelope).",
+    "engagementAlert": "With this vendor, the booked vendors would reach {committed}, {over} above the alert threshold ({percent} % of the envelope).",
     "confirmEngagement": "Retain {vendor} despite the overrun",
     "addToBook": "Add {vendor} to my vendor book",
     "remove": "Remove {vendor}",
@@ -5516,13 +5523,13 @@
     "savePoint": "Save the point",
     "pointSaved": "Point saved.",
     "settingsTitle": "Vendor book settings",
-    "settingsTypesTitle": "Vendor families and types",
-    "settingsTypesIntro": "Sort your types into families, rename them, merge duplicates; open a type to set its fields.",
-    "starterTitle": "Start from the default types",
-    "starterBody": "About ten families and their usual types for your trade (venues, catering, photo…), with their fields, all editable.",
-    "starterAdd": "Add the default types",
-    "typeRemove": "Delete the type {type}",
-    "fieldsEmpty": "No fields for this type.",
+    "settingsTypesTitle": "Families and trades",
+    "settingsTypesIntro": "Sort your trades into families, rename them, merge duplicates; open a trade to set its fields.",
+    "starterTitle": "Start from the default trades",
+    "starterBody": "About ten families and their usual trades for your business (venues, catering, photo…), with their fields, all editable.",
+    "starterAdd": "Add the default trades",
+    "typeRemove": "Delete the trade {type}",
+    "fieldsEmpty": "No fields for this trade.",
     "fieldKind": "Format",
     "fieldIsFilter": "Used as a filter",
     "filterOnFor": "Use {field} as a filter",
@@ -5542,10 +5549,10 @@
       "choice": "Choice list",
       "boolean": "Yes / no"
     },
-    "typeNew": "New type",
-    "typeLabel": "Type name",
-    "typeAdd": "Add the type",
-    "typeAdded": "Type added.",
+    "typeNew": "New trade",
+    "typeLabel": "Trade name",
+    "typeAdd": "Add the trade",
+    "typeAdded": "Trade added.",
     "typeInvalid": "Invalid name or colour.",
     "settingsTagsTitle": "Tags",
     "settingsTagsIntro": "Tags to describe and find your suppliers: a style, a facility, a capacity. File them in groups and choose the families they concern: a florist will not see venue tags.",
@@ -5600,53 +5607,53 @@
     "familiesFilter": "Vendor families",
     "unclassified": "To sort",
     "unclassifiedCount": "To sort · {count}",
-    "familyTypesFilter": "Types in {family}",
+    "familyTypesFilter": "Trades in {family}",
     "mapLegend": "Map legend",
     "settingsDone": {
-      "fusion": "Types merged: the vendors and their own fields joined the kept type.",
-      "type-supprime": "Type deleted; its vendors are where you chose.",
+      "fusion": "Trades merged: the vendors and their own fields joined the kept trade.",
+      "type-supprime": "Trade deleted; its vendors are where you chose.",
       "famille-supprimee": "Family deleted."
     },
     "settingsError": {
-      "type-utilise": "This type has vendors: choose which type to move them to.",
-      "type-introuvable": "Type not found.",
-      "famille-non-vide": "This family still holds types: move them elsewhere first."
+      "type-utilise": "This trade has vendors: choose which trade to move them to.",
+      "type-introuvable": "Trade not found.",
+      "famille-non-vide": "This family still holds trades: move them elsewhere first."
     },
     "familiesTitle": "Families",
-    "familiesIntro": "Families group your types in the vendor book and give the map its colours and pictograms. Rename them, split them or create your own.",
+    "familiesIntro": "Families group your trades in the vendor book and give the map its colours and pictograms. Rename them, split them or create your own.",
     "familyNew": "New family",
     "columnFamily": "Family",
-    "columnTypes": "Types",
+    "columnTypes": "Trades",
     "columnVendors": "Vendors",
     "columnOrder": "Order",
-    "columnType": "Type",
+    "columnType": "Trade",
     "columnFields": "Fields",
     "familyUp": "Move {family} up",
     "familyDown": "Move {family} down",
-    "typesTitle": "Types",
-    "fieldsTitle": "Type fields",
+    "typesTitle": "Trades",
+    "fieldsTitle": "Trade fields",
     "fieldFilterOn": "Filter: yes",
     "fieldFilterOff": "Filter: no",
-    "mergeTitle": "Merge with another type",
+    "mergeTitle": "Merge with another trade",
     "mergeInto": "Merge “{type}” into",
-    "chooseType": "Choose a type",
-    "mergeHint": "The vendors move to the chosen type, their own fields are kept, and this type disappears.",
+    "chooseType": "Choose a trade",
+    "mergeHint": "The vendors move to the chosen trade, their own fields are kept, and this trade disappears.",
     "mergeContinue": "Continue",
     "mergeConfirm": "{count, plural, =0 {No vendor changes.} one {# vendor will move from “{source}” to “{target}”.} other {# vendors will move from “{source}” to “{target}”.}} The fields of “{source}” will be kept, then “{source}” will disappear.",
     "mergeSubmit": "Merge “{source}” into “{target}”",
-    "mergeCancel": "Choose another type",
-    "mergeNone": "No other type to merge with.",
-    "typeRemoveTitle": "Delete the type",
+    "mergeCancel": "Choose another trade",
+    "mergeNone": "No other trade to merge with.",
+    "typeRemoveTitle": "Delete the trade",
     "typeRemoveMoveTo": "{count, plural, one {Move its vendor to} other {Move its # vendors to}}",
-    "typeRemoveNoType": "No type (to sort)",
-    "typeRemoveFieldsHint": "The fields of this type are deleted with it. To keep them, merge instead.",
+    "typeRemoveNoType": "No trade (to sort)",
+    "typeRemoveFieldsHint": "The fields of this trade are deleted with it. To keep them, merge instead.",
     "typeRemoveAndMove": "Delete “{type}” and move its vendors",
-    "familyTypesTitle": "Types in the family",
+    "familyTypesTitle": "Trades in the family",
     "vendorCount": "{count, plural, =0 {no vendor} one {# vendor} other {# vendors}}",
-    "familyEmpty": "This family has no type yet.",
-    "typeNewInFamily": "New type in {family}",
+    "familyEmpty": "This family has no trade yet.",
+    "typeNewInFamily": "New trade in {family}",
     "familyRemove": "Delete the {family} family",
-    "familyRemoveHint": "To delete this family, first move its types to another family.",
+    "familyRemoveHint": "To delete this family, first move its trades to another family.",
     "familyPreview": "Preview on the map",
     "familyLabel": "Family name",
     "familyColor": "Colour on the map",
@@ -5656,12 +5663,12 @@
     "familySaved": "Family saved.",
     "familyInvalid": "Invalid name, colour or pictogram.",
     "typeFamily": "Family",
-    "typeRenameHint": "The vendors of this type follow it when its name or family changes.",
-    "typeSave": "Save the type",
-    "typeSaved": "Type saved.",
+    "typeRenameHint": "The vendors of this trade follow it when its name or family changes.",
+    "typeSave": "Save the trade",
+    "typeSaved": "Trade saved.",
     "typeUnclassified": "To sort",
     "familiesTable": "Families table",
-    "typesTable": "Types table",
+    "typesTable": "Trades table",
     "settingsTravelHow": "It is an estimate, not a route: the straight-line distance is multiplied by a detour factor (roads are not straight), then turned into a duration at an average speed. Adjust both numbers to your area: more detour and a lower speed in mountains or cities.",
     "settingsTravelExample": "Example with these settings: a vendor {crow} km away in a straight line → about {km} km by road, ≈ {minutes} min.",
     "archiveConfirmTitle": "Archive {vendor}?",
@@ -6032,7 +6039,7 @@
       "stage": "Where it stands",
       "amount": "Amount",
       "rating": "Rating",
-      "amountHelp": "Amount: what's committed on the item, or the final price once paid off.",
+      "amountHelp": "Amount: the item's actual, or the total paid once paid off.",
       "quote": "quote {amount}",
       "noAmount": "no quote",
       "afterDay": "after the big day",
@@ -7305,8 +7312,8 @@
       "vendors_vendor_settings": "vendor book settings",
       "vendors_vendor_tag_groups": "tag group",
       "vendors_vendor_tags": "tag",
-      "vendors_vendor_type_fields": "vendor type field",
-      "vendors_vendor_types": "vendor type",
+      "vendors_vendor_type_fields": "trade field",
+      "vendors_vendor_types": "vendor trade",
       "vendors_vendors": "vendor",
       "quotes_payment_entries": "payment entry",
       "quotes_original_documents": "original document",
@@ -11444,7 +11451,7 @@
       "label": "Booked supplier",
       "nobody": "Nobody",
       "submit": "Change the booked supplier",
-      "hint": "Can be changed at any time. The budget commitment follows the new quote (or is released); follow-up tasks of the former supplier that are not started are removed, those started remain. To ask the client to choose again, book nobody and propose again."
+      "hint": "Can be changed at any time. The budget follows the new quote (or the item is freed); follow-up tasks of the former supplier that are not started are removed, those started remain. To ask the client to choose again, book nobody and propose again."
     }
   },
   "VendorAnswer": {
@@ -13866,8 +13873,8 @@
     "retainInstead": "Select instead",
     "cancelChange": "Cancel the change",
     "actionFor": "{name}",
-    "changeHint": "Choose who to select instead of {name}: their committed amount is released and the new vendor's is set.",
-    "releaseHint": "Nobody is selected any more: the committed amount is released and the vendors set aside for them are compared again.",
+    "changeHint": "Choose who to book instead of {name}: the item follows the new vendor's quote.",
+    "releaseHint": "Nobody is booked any more: the item is freed and the vendors set aside for them are compared again.",
     "comparisonLoading": "Loading the comparison…",
     "comparisonError": "The comparison could not be loaded. Try again.",
     "detailsTitle": "Status, quote and notes of each vendor",
@@ -15124,11 +15131,11 @@
       "tasksLate": "{count, plural, one {# late} other {# late}}",
       "tasksNone": "No tasks yet: no opinion",
       "budget": "Budget",
-      "budgetValue": "{committed} committed of {envelope}",
-      "budgetNoEnvelope": "{committed} committed · no envelope set",
+      "budgetValue": "{committed} booked of {envelope}",
+      "budgetNoEnvelope": "{committed} booked · no envelope set",
       "vendors": "Vendors",
       "vendorsValue": "{complete, plural, =0 {No complete item} one {# complete item} other {# complete items}} of {total}",
-      "contractsAwaited": "{count, plural, one {# contract awaited} other {# contracts awaited}}",
+      "contractsAwaited": "{count, plural, one {# unsigned contract} other {# unsigned contracts}}",
       "vendorsNone": "No required item",
       "decisions": "Couple's decisions",
       "decisionsTerm": "Decisions · {term}",
@@ -15136,8 +15143,8 @@
       "decisionsNone": "None pending",
       "why": "Why these numbers?",
       "whyTasks": "Tasks: done out of the total, and those whose due date has passed.",
-      "whyVendors": "Vendors: an item is complete when a vendor is retained and its planned amount is known; a contract is awaited as long as a retained vendor has not signed.",
-      "whyBudget": "Budget: the committed amount (accepted quotes and expenses), compared with the envelope set."
+      "whyVendors": "Vendors: an item is complete when a vendor is booked and its planned amount is known; a contract stays “unsigned” until the booked vendor has signed it.",
+      "whyBudget": "Budget: the amount of the booked vendors (accepted quotes and expenses), compared with the envelope set."
     },
     "keyMoments": {
       "manage": "Manage"
@@ -15548,7 +15555,7 @@
     "notePlaceholder": "What they said, what was agreed…",
     "cancel": "Cancel",
     "save": "Note the follow-up",
-    "requiredLegend": "* required",
+    "requiredLegend": "required",
     "saved": "Follow-up with {vendor} noted.",
     "savedRecall": "Reminder on {date} in “Today”",
     "undo": "Undo",

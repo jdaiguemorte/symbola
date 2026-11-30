@@ -118,7 +118,7 @@ test("BUD-02 — l'alerte précède l'engagement : le dépassement chiffré du s
   const card = candidates.getByRole("listitem", { name: "Les Tables de Flandre" });
   await card.getByRole("button", { name: "Retenir Les Tables de Flandre" }).click();
   await expect(card.getByRole("alert")).toHaveText(
-    "Retenir ce prestataire porterait l'engagé à 29 480,00 €, soit 2 480,00 € au-delà du seuil d'alerte (90 % de l'enveloppe).",
+    "Avec ce prestataire, les prestataires retenus atteindraient 29 480,00 €, soit 2 480,00 € au-delà du seuil d'alerte (90 % de l'enveloppe).",
   );
   // Rien n'est engagé tant que la planner ne confirme pas.
   await expect(card.getByLabel("Statut")).toHaveValue("quote_received");

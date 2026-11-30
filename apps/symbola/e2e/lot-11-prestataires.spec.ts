@@ -139,14 +139,14 @@ test("L11-PRE-01 à L11-PRE-07 / L11-HUB-12 — créer ses fiches, filtrer autou
   const planner = await plannerOrganization();
   await plannerLogin(page, planner.email, "mot-de-passe-presta");
 
-  // Lot 13 (L13-HUB-16) : rubrique « Types de prestataires » des Paramètres.
+  // Lot 13 (L13-HUB-16) : rubrique « Familles et métiers » des Paramètres.
   // Lot 74g : « Prestataires : métiers et familles », depuis l'accueil des Paramètres ; son titre est son libellé.
   await clickMenuLink(page, "Paramètres");
   await openSettingsRubric(page, "Prestataires : métiers et familles");
   await expect(page.getByRole("heading", { level: 1, name: "Prestataires : métiers et familles" })).toBeVisible();
-  await page.getByRole("button", { name: "Ajouter les types de départ" }).click();
+  await page.getByRole("button", { name: "Ajouter les métiers de départ" }).click();
   // Lot 16 (L16-PRE-15) : types en tableau, rangés par famille.
-  await expect(page.getByRole("region", { name: "Tableau des types" }).getByRole("link", { name: "Hôtel / hébergement" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Tableau des métiers" }).getByRole("link", { name: "Hôtel / hébergement" })).toBeVisible();
   await expectNoAxeViolation(page);
 
   // Deux fiches, placées sur la carte depuis leur ville.
@@ -174,7 +174,7 @@ test("L11-PRE-01 à L11-PRE-07 / L11-HUB-12 — créer ses fiches, filtrer autou
   await expect(page.getByRole("heading", { level: 1, name: "Carnet de prestataires" })).toBeVisible();
   // Lot 16 (L16-PRE-14) : la famille, puis le type en second rang.
   await page.getByRole("navigation", { name: "Familles de prestataires" }).getByRole("link", { name: /^Lieux et hébergement/ }).click();
-  await page.getByRole("navigation", { name: "Types de la famille Lieux et hébergement" }).getByRole("link", { name: /^Hôtel \/ hébergement/ }).click();
+  await page.getByRole("navigation", { name: "Métiers de la famille Lieux et hébergement" }).getByRole("link", { name: /^Hôtel \/ hébergement/ }).click();
   // Lot 13 (L13-PRE-12) : barre de filtres ; l'adresse et les nombres
   // s'appliquent en quittant le champ ou avec Entrée.
   // Lot 73b : « Où ? » (sur téléphone, dans le panneau « Filtres ») ; un lieu trie par distance et

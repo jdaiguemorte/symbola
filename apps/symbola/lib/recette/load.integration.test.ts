@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getEventProgram, listEventPlaces, listKeyMoments, listEvents, listEventTasks, listVendorCandidates } from "@/modules/events/service";
-import { findVendors } from "@/modules/vendors/service";
+import { findVendors, listVendorTypes } from "@/modules/vendors/service";
 import { addMinutes, loadRecette, percentages, recetteEmail, RecetteRefusedError } from "./load";
 
 const dataset: unknown = JSON.parse(readFileSync(new URL("../../../../docs/recette/symbola-synthetic-users.json", import.meta.url), "utf8"));
@@ -50,6 +50,11 @@ describe("DAT-10 — Jeu fictif chargeable en une commande", { timeout: 120_000 
     const florists = (await listVendorCandidates(ids["ORG-01"], wedding.id)).filter((candidate) => ["Élodie Perrin Fleurs", "Atelier Verveine", "Les Fleurs du Causse"].includes(candidate.vendorName));
     expect(florists.map((candidate) => candidate.status).sort()).toEqual(["dismissed", "quote_received", "quote_received"]);
     expect((await findVendors({ organizationId: ids["ORG-01"] })).map((vendor) => vendor.name)).toContain("Domaine des Tilleuls");
+    // Lot 73g (rejeu de PC-05) : chaque fiche a le métier de sa catégorie, rangé dans les métiers de départ.
+    const book = await findVendors({ organizationId: ids["ORG-01"] });
+    const tradeOf = new Map((await listVendorTypes(ids["ORG-01"])).map((type) => [type.id, type.label]));
+    expect(tradeOf.get(book.find((vendor) => vendor.name === "Maison Haddad")!.typeId ?? "")).toBe("Traiteur");
+    expect(book.filter((vendor) => vendor.typeId !== null).length).toBeGreaterThan(book.length / 2);
     // Lot 29a (rejeu de SC-08) : le déroulé devient le programme, avec le lieu, l'e-mail des
     // mariés et les prestataires consultés rattachés à leur fiche (coordonnées du jour J). Lot 51
     // (EVT-04) : 28 séquences sur deux jours, rangées sous les trois temps forts du jeu (24 le 12 juin,

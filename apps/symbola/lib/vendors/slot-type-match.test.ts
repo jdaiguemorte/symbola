@@ -12,6 +12,11 @@ describe("BUD-04, PRE-02 — « Choisir un prestataire… » propose d'abord le 
     expect(slotMatchesVendorType("Lieu de réception", "Traiteur")).toBe(false);
   });
 
+  it("les mots de liaison ne font pas une ressemblance (lot 73g)", () => {
+    expect(slotMatchesVendorType("Officiante de cérémonie", "Lieu de réception")).toBe(false);
+    expect(slotMatchesVendorType("Officiante de cérémonie", "Officiant de cérémonie")).toBe(true);
+  });
+
   it("le métier du poste d'abord, puis « Déjà travaillé ensemble », puis l'ordre alphabétique", () => {
     const ranked = rankSlotVendors(
       [
