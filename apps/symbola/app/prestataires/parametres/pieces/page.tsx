@@ -11,6 +11,7 @@ import { archiveDocumentKindAction } from "./actions";
 import { AddKindForm, AlertDaysForm, KindUsageForm } from "./forms";
 import { SettingsHeader } from "@/app/ui/settings-header";
 import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 export default async function VendorDocumentSettingsPage() {
   const { organizationId, enabled } = await vendorSettingsAccess();
@@ -19,10 +20,10 @@ export default async function VendorDocumentSettingsPage() {
   const tHelp = await getTranslations("Help");
   if (!enabled) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.vendorDocuments.label")}</h1>
         <p>{t("unavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const locale = (await getLocale()) === "en" ? "en" : "fr";
@@ -34,7 +35,7 @@ export default async function VendorDocumentSettingsPage() {
     settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: false }),
   ]);
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.vendorDocuments.label")} hint={tPattern("headers.vendorDocuments")} scope={scope} />
       <ScreenHelp helpKey="vendorDocuments" title={tHelp("vendorDocuments.title")} body={tHelp("vendorDocuments.body")} />
       <section className="card" aria-labelledby="alert-days-title">
@@ -61,6 +62,6 @@ export default async function VendorDocumentSettingsPage() {
         </ul>
         <AddKindForm />
       </section>
-    </main>
+    </ScreenMain>
   );
 }

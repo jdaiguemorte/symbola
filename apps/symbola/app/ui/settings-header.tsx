@@ -11,12 +11,22 @@
 //   action est l'objet de l'écran (« Inviter une personne »).
 // Le « ? » de la barre du haut donne l'aide de l'écran : l'en-tête n'en porte pas.
 // Lot 74k : l'en-tête pose aussi l'ouverture à la ligne trouvée par la recherche (setting-line-focus.tsx).
-import type { ReactNode } from "react";
+// Lot 74l : ouverte depuis le panneau d'un écran, la rubrique dit « ‹ Retour à <écran> » (settings-return-link.tsx).
+import { Suspense, type ReactNode } from "react";
+import { getTranslations } from "next-intl/server";
 import { SettingLineFocus } from "./setting-line-focus";
+import { SettingsReturnLink } from "./settings-return-link";
 
-export function SettingsHeader({ title, hint, scope, notice, actions }: { title: string; hint: string; scope: string; notice?: ReactNode; actions?: ReactNode }) {
+const BACK_KEYS = ["tasks", "events", "event", "quotes", "payments", "vendors"] as const;
+
+export async function SettingsHeader({ title, hint, scope, notice, actions }: { title: string; hint: string; scope: string; notice?: ReactNode; actions?: ReactNode }) {
+  const t = await getTranslations("Common");
+  const labels = Object.fromEntries(BACK_KEYS.map((key) => [key, t(`settingsBack.${key}`)])) as Record<(typeof BACK_KEYS)[number], string>;
   return (
     <header className="settings-header">
+      <Suspense fallback={null}>
+        <SettingsReturnLink labels={labels} />
+      </Suspense>
       <div className="settings-header-text">
         <h1>{title}</h1>
         <p className="settings-header-hint">{hint}</p>

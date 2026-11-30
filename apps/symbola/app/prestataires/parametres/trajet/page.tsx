@@ -7,6 +7,7 @@ import { TravelForm } from "../settings-forms";
 import { ScreenHelp } from "@/app/screen-help";
 import { SettingsHeader } from "@/app/ui/settings-header";
 import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 export default async function VendorTravelPage() {
   const { organizationId, enabled } = await vendorSettingsAccess();
@@ -15,10 +16,10 @@ export default async function VendorTravelPage() {
   const tHelp = await getTranslations("Help");
   if (!enabled) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.vendorTravel.label")}</h1>
         <p>{t("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const [settings, saved, tPattern, scope] = await Promise.all([
@@ -28,13 +29,13 @@ export default async function VendorTravelPage() {
     settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: false }),
   ]);
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.vendorTravel.label")} hint={tPattern("headers.vendorTravel")} scope={scope} />
       <ScreenHelp helpKey="vendorTravel" title={tHelp("vendorTravel.title")} body={tHelp("vendorTravel.body")} />
       {/* Lot 18 (L18-PRE-16) : où l'estimation apparaît, et comment elle se calcule. */}
       <p>{t("settingsTravelIntro")}</p>
       <p className="meta">{t("settingsTravelHow")}</p>
       <TravelForm detour={(settings.detourFactorPermille / 1000).toLocaleString("fr-FR")} speed={settings.averageSpeedKmh} saved={saved} invalid={{ speed: tPattern("vendors.speedInvalid") }} />
-    </main>
+    </ScreenMain>
   );
 }

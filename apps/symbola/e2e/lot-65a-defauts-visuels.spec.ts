@@ -75,8 +75,8 @@ test("UX-13 — Dans le panneau des réglages, l'aide se déplie en tête du pan
   await page.goto("/devis");
   // Lot 74c (C-69) : « Devis et factures » vide range « Réglages » dans le menu « ⋯ » de l'en-tête.
   await page.getByRole("button", { name: "Autres actions : Devis et factures" }).click();
-  await page.getByRole("menuitem", { name: "Paramètres des devis" }).click();
-  const panel = page.getByRole("complementary", { name: "Réglages" });
+  await page.getByRole("menuitem", { name: /^Régler les devis et factures…/ }).click();
+  const panel = page.getByRole("complementary", { name: "Réglages de « Devis et factures »" });
   await expect(panel).toBeVisible();
   const help = panel.locator("details.settings-panel-help");
   await expect(help).toHaveCount(1);

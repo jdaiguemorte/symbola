@@ -52,7 +52,6 @@ describe("UX-08 — Le gabarit d'état vide (lot 74c)", () => {
         "clearFilters",
         "openExample",
         "menuLabel",
-        "menuSettings",
       ])
         expect(read(texts, part)).toEqual(expect.any(String));
     });

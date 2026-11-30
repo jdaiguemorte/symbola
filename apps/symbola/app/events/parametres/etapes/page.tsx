@@ -18,6 +18,7 @@ import { isEventsModuleEnabled } from "../../module-access";
 import { addStageAction } from "./actions";
 import { StageList } from "./stage-list";
 import { ContactFormBlock } from "../contact/contact-form-block";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 const REFUSALS = ["label", "too_many", "too_few", "not_found", "not_empty", "destination"] as const;
 
@@ -29,19 +30,19 @@ export default async function PipelineStagesSettingsPage({ searchParams }: { sea
   const title = tMenu("rubrics.pipeline.label");
   if (!auth) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{title}</h1>
         <p>{t("ownerOnly")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const organizationId = auth.user.organizationId;
   if (!(await isEventsModuleEnabled(organizationId))) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{title}</h1>
         <p>{t("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const locale = (await getLocale()) === "en" ? "en" : "fr";
@@ -56,7 +57,7 @@ export default async function PipelineStagesSettingsPage({ searchParams }: { sea
   const refusal = REFUSALS.find((reason) => reason === refus);
 
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader
         title={title}
         hint={tPattern("headers.pipeline")}
@@ -95,6 +96,6 @@ export default async function PipelineStagesSettingsPage({ searchParams }: { sea
       <div id="contact" className="settings-fused-block">
         <ContactFormBlock organizationId={organizationId} />
       </div>
-    </main>
+    </ScreenMain>
   );
 }

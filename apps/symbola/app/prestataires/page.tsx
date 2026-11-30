@@ -30,7 +30,7 @@ import { canSeeEvent } from "@/lib/event-visibility";
 import { loadPageTour, onEmptyScreen } from "@/lib/help/page-tour";
 import { mapAssets } from "@/lib/map/tiles";
 import { PageTour } from "@/app/page-tour";
-import { settingsPanelHref } from "@/app/reglages/panels";
+import { screenSettingsSection } from "@/app/reglages/screen-settings";
 import { countVendorsByFamily, countVendorsByType, findVendors, VENDOR_LIST_LIMIT } from "@/modules/vendors/service";
 import { ensureVendorFamilies } from "@/lib/vendors/catalog";
 import {
@@ -55,7 +55,7 @@ import { documentStateView, shortDayMonth, unclassifiedNotice } from "./book-row
 import { latestBookImport } from "./book-import";
 import { BookBoard, SelectToggle, type BookRowData, type BookRowLabels } from "./book-board";
 import { ScreenMenu } from "@/app/ui/screen-menu";
-import { BookHeaderMenu, FiltersPanel } from "./book-controls";
+import { FiltersPanel } from "./book-controls";
 import { VendorCreateDialog } from "./vendor-create-dialog";
 import { vendorCreateLabels } from "./vendor-create-labels";
 
@@ -149,6 +149,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
   const exportHref = (format: "csv" | "pdf") => `/prestataires/export${queryString(query, { format })}`;
   const back = `/prestataires${queryString(query)}`;
   const bookIsEmpty = emptyState === "book" || emptyState === "noTypes";
+  const settings = await screenSettingsSection("prestataires", { isOwner: auth.user.role === "owner" });
 
   // Lot 73b (maquette 18, « Les filtres ») : la fiche la plus proche hors du rayon, dite sous la liste.
   const nextRadius = RADIUS_CHOICES.find((radius) => radius > filters.radiusKm) ?? null;
@@ -273,7 +274,7 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
                   { label: t("newVendor"), href: `/prestataires${queryString(query, { nouveau: "1" })}`, keepScroll: true },
                   { label: t("importAndTakeOver"), href: "/import?type=vendors#import-form" },
                 ]}
-                sections={[{ title: t("headerMenuSettings"), items: [{ label: t("settingsLink"), href: settingsPanelHref("/prestataires/parametres", "vendors"), keepScroll: true }] }]}
+                sections={[settings]}
               />
               </span>
             ) : (
@@ -282,7 +283,16 @@ export default async function VendorBookPage({ searchParams }: { searchParams: P
                 <Link className={`button-link${notice ? "" : " button-link-primary"}`} href={`/prestataires${queryString(query, { nouveau: "1" })}`} scroll={false} data-tour="vendor-new">
                   {t("newVendor")}
                 </Link>
-                <BookHeaderMenu importHref="/import?type=vendors#import-form" csvHref={exportHref("csv")} pdfHref={exportHref("pdf")} settingsHref={settingsPanelHref("/prestataires/parametres", "vendors")} />
+                {/* Lot 74l : le menu commun ; « Régler le carnet… » ouvre ses quatre rubriques. */}
+                <ScreenMenu
+                  label={t("headerMenu")}
+                  items={[
+                    { label: t("importAndTakeOver"), href: "/import?type=vendors#import-form" },
+                    { label: t("exportCsv"), href: exportHref("csv"), download: true },
+                    { label: t("exportPdf"), href: exportHref("pdf"), download: true },
+                  ]}
+                  sections={[settings]}
+                />
               </>
             )}
           </>

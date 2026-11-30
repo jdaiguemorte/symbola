@@ -74,7 +74,7 @@ export default async function ClassifyVendorsPage({ searchParams }: { searchPara
           withoutProposal={result.withoutProposal}
           withoutFirst={query.sans === "1"}
           types={typeOptions}
-          createTypeHref={settingsPanelHref("/prestataires/parametres", "vendors")}
+          createTypeHref={settingsPanelHref("prestataires", "vendorTypes")}
         />
       )}
     </main>

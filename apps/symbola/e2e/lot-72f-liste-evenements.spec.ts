@@ -103,9 +103,9 @@ test.describe("EVT-07 — La liste des évènements (lot 72f)", () => {
     await expect(page.locator("main .page-header").getByRole("link", { name: /Reprendre et importer|Réglages/ })).toHaveCount(0);
     await page.getByRole("button", { name: /^Autres actions/ }).click();
     await expect(page.getByRole("menuitem", { name: "Reprendre et importer" })).toHaveAttribute("href", /\/import\?type=evenements/);
-    await expect(page.getByRole("menuitem", { name: "Paramètres des évènements" })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: /^Régler les évènements…/ })).toBeVisible();
     await expectNoAxeViolation(page);
-    await page.getByRole("menuitem", { name: "Paramètres des évènements" }).click();
+    await page.getByRole("menuitem", { name: /^Régler les évènements…/ }).click();
     await expect(page).toHaveURL(/\/reglages\/evenements/);
   });
 

@@ -4,7 +4,7 @@
 import { PageHeader } from "@/app/ui/page-header";
 import { EmptyState } from "@/app/ui/empty-state";
 import { ScreenMenu } from "@/app/ui/screen-menu";
-import { settingsPanelHref } from "@/app/reglages/panels";
+import { screenSettingsSection } from "@/app/reglages/screen-settings";
 import { ExampleEntry } from "@/app/events/example-entry";
 import { isEventsModuleEnabled } from "@/app/events/module-access";
 import { ESSENTIALS_HREF, loadEssentials, missingForQuote } from "@/lib/onboarding/essentials";
@@ -16,7 +16,6 @@ import { ScreenHelp } from "@/app/screen-help";
 import { eventNames, listEvents } from "@/modules/events/service";
 import { listQuotes, type QuoteStatus } from "@/modules/quotes/service";
 import { requirePlanner } from "@/lib/guards";
-import { SettingsLink } from "@/app/settings-link";
 import { isQuotesModuleEnabled } from "./module-access";
 import { QUOTE_STATUS_LABEL_KEYS } from "./quote-display";
 import { RevenueTiles } from "./revenue-tiles";
@@ -71,17 +70,9 @@ export default async function QuotesListPage({ searchParams }: { searchParams: P
       <PageHeader
         title={t("allQuotesTitle")}
         subtitle={<span>{t("allQuotesIntro")}</span>}
-        actions={
-          empty ? (
-            <ScreenMenu
-              label={tEmpty("menuLabel", { screen: t("allQuotesTitle") })}
-              items={[]}
-              sections={[{ title: tEmpty("menuSettings"), items: [{ label: t("settingsTitle"), href: settingsPanelHref("/devis/parametres", "quotes"), keepScroll: true }] }]}
-            />
-          ) : (
-            <SettingsLink href="/devis/parametres" back="quotes" label={t("settingsTitle")} />
-          )
-        }
+        // Lot 74c puis 74l (G14, C-11) : le menu « ⋯ », vide ou non ; « Régler les devis et factures… » ouvre
+        // numérotation, échéances et paiement, apparence et catalogue.
+        actions={<ScreenMenu label={tEmpty("menuLabel", { screen: t("allQuotesTitle") })} items={[]} sections={[await screenSettingsSection("devis", { isOwner: auth.user.role === "owner" })]} />}
       />
       <ScreenHelp helpKey="allQuotes" title={tHelp("allQuotes.title")} body={tHelp("allQuotes.body")} />
       {empty ? (

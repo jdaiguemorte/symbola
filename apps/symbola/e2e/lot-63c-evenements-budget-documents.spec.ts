@@ -230,8 +230,8 @@ test("UX-09, UX-13 — Les réglages d'un écran s'ouvrent dans le panneau ; le 
   await page.goto("/events?tab=termines");
   // Lot 72f (G14) : les réglages de la liste des évènements sont au menu « ⋯ », section « Réglages ».
   await page.getByRole("button", { name: /^Autres actions/ }).click();
-  await page.getByRole("menuitem", { name: "Paramètres des évènements" }).click();
-  const panel = page.getByRole("complementary", { name: "Réglages" });
+  await page.getByRole("menuitem", { name: /^Régler les évènements…/ }).click();
+  const panel = page.getByRole("complementary", { name: "Réglages de « Évènements »" });
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("main")).toHaveCount(1);
@@ -239,7 +239,7 @@ test("UX-09, UX-13 — Les réglages d'un écran s'ouvrent dans le panneau ; le 
   await panel.getByRole("button", { name: isPhone(page) ? /Retour aux évènements/ : "Fermer le panneau" }).click();
   await expect(panel).toHaveCount(0);
   await expect(page).toHaveURL(/\/events\?tab=termines$/);
-  // Ouverte directement, l'adresse mène à la page complète des réglages.
+  // Ouverte directement, l'adresse mène à la rubrique entière, avec son retour (lot 74l).
   await page.goto("/reglages/evenements");
-  await expect(page).toHaveURL(/\/events\/parametres$/);
+  await expect(page).toHaveURL(/\/events\/parametres\/types\?retour=evenements$/);
 });
