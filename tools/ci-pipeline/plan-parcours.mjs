@@ -6,6 +6,8 @@
 // - Sur main après une fusion, la nuit, à la demande (workflow_dispatch), ou sur une PR étiquetée
 //   « suite-complete » : la suite complète sous Chromium en quatre parts, les scénarios sous Firefox
 //   et WebKit, et les mesures du temps de réponse (NFR-01, NFR-02) dans leur propre job.
+// - Lot 77 (NFR-02 ; ADR 0126) : à la demande, un essai des mesures seules (`essai` : N jobs des
+//   mesures, chacun sur sa machine), pour l'essai « main contre main » qui fixe la tolérance (D2).
 // Appelé par le job « plan-e2e » de .github/workflows/ci.yml ; testé par plan-parcours.test.mjs.
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
@@ -66,8 +68,17 @@ export function isFullSuite({ event, labels = [] }) {
   return event !== "pull_request" || labels.includes(FULL_SUITE_LABEL);
 }
 
-// changedFiles : chemins depuis la racine du dépôt (git diff --name-only).
-export function planParcours({ event, labels = [], changedFiles = [] }) {
+export const MAX_TRIAL = 10;
+
+// Lot 77 : N jobs des mesures, sans autre parcours (workflow_dispatch avec « essai »).
+export function measuresTrial(count) {
+  return Array.from({ length: count }, (_, index) => ({ ...MEASURES, cle: `mesures-${index + 1}`, partie: `essai des mesures ${index + 1} sur ${count}, serveur chaud` }));
+}
+
+// changedFiles : chemins depuis la racine du dépôt (git diff --name-only). trial : le nombre de jobs de
+// l'essai des mesures demandé (workflow_dispatch seulement), de 1 à MAX_TRIAL.
+export function planParcours({ event, labels = [], changedFiles = [], trial = 0 }) {
+  if (event === "workflow_dispatch" && trial > 0) return { complete: false, matrix: measuresTrial(Math.min(trial, MAX_TRIAL)), fichiers: [], avertissements: [] };
   if (isFullSuite({ event, labels })) return { complete: true, matrix: FULL_SUITE, fichiers: [], avertissements: [] };
   const avertissements = [];
   const inE2e = changedFiles.filter((path) => path.startsWith(E2E_DIR) && !path.slice(E2E_DIR.length).includes("/"));
@@ -92,15 +103,18 @@ function main() {
   const event = process.env.EVENT_NAME ?? "";
   // Hors d'une PR, GitHub donne « null ».
   const labels = JSON.parse(process.env.LABELS || "[]") ?? [];
-  const changedFiles = isFullSuite({ event, labels }) ? [] : changedFilesOfPullRequest();
-  const plan = planParcours({ event, labels, changedFiles });
+  const trial = Number.parseInt(process.env.ESSAI || "0", 10) || 0;
+  const changedFiles = event === "pull_request" && !isFullSuite({ event, labels }) ? changedFilesOfPullRequest() : [];
+  const plan = planParcours({ event, labels, changedFiles, trial });
   const lines = [
     `complete=${plan.complete}`,
     `matrix=${JSON.stringify({ include: plan.matrix })}`,
     `fichiers=${plan.fichiers.join(" ")}`,
   ];
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join("\n")}\n`);
-  const summary = plan.complete
+  const summary = plan.matrix.every((entry) => entry.mode === "mesures")
+    ? ["### Parcours : essai des mesures seules", "", `${plan.matrix.length} jobs des mesures, chacun sur sa machine (lot 77, ADR 0126).`]
+    : plan.complete
     ? ["### Parcours : suite complète", "", `Chromium en ${PARTS} parts, scénarios sous Firefox et WebKit, mesures du temps de réponse dans leur propre job.`]
     : [
         "### Parcours : voie rapide",
