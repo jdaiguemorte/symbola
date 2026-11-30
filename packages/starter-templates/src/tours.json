@@ -298,8 +298,8 @@
             "en": "Filters"
           },
           "body": {
-            "fr": "Nom, lieu et distance, pièces, prestataires avec qui vous avez déjà travaillé : la liste suit à la saisie.",
-            "en": "Name, place and distance, documents, vendors you have already worked with: the list follows as you type."
+            "fr": "Rechercher, Où ? et son rayon, Pièces, Avec vous, Évaluation, Étiquette : chaque filtre posé devient une pastille qui s'enlève, et la liste suit.",
+            "en": "Search, Where? and its radius, Documents, With you, Rating, Tag: each filter set becomes a chip you can remove, and the list follows."
           },
           "empty": {
             "target": "vendor-empty-other",
@@ -320,8 +320,8 @@
             "en": "Add to a wedding"
           },
           "body": {
-            "fr": "Chaque fiche se propose à un mariage par « Ajouter à un mariage… » : en comparaison, ou retenue sur un poste du budget.",
-            "en": "Each record can be offered to a wedding with “Add to a wedding…”: for comparison, or retained on a budget line."
+            "fr": "Le nom ouvre la fiche. « Ajouter à un mariage… » la met en comparaison, ou la retient sur un poste du budget.",
+            "en": "The name opens the record. “Add to a wedding…” puts it in a comparison, or books it on a budget item."
           },
           "empty": {
             "target": "vendor-menu",

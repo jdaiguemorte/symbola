@@ -14,7 +14,7 @@ type Exceptions = Record<string, Record<string, string>>;
 
 const rules = lexique.regles as Rule[];
 const exceptions = Object.fromEntries(Object.entries(exceptionsFile).filter(([id]) => id !== "$comment")) as Exceptions;
-const REASONS = ["sens", "maquettes récentes", "71g", "73g", "à reprendre"] as const;
+const REASONS = ["sens", "maquettes récentes", "71g", "à reprendre"] as const; // « 73g » retiré : le lot 73g a vidé ses exceptions.
 
 /** Les textes d'un catalogue, par clé à points (« Events.taskResponsible »). */
 function flatten(node: unknown, prefix = ""): [string, string][] {

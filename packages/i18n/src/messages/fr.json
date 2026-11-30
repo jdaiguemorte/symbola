@@ -634,10 +634,10 @@
     },
     "eventsDetail": {
       "title": "Fiche de l'évènement",
-      "body": "Tout l'évènement, en onglets. La « Synthèse » s'ouvre sur une seule suite, selon où en est le mariage : pour une demande, le devis à envoyer (ou, envoyé, sa relance) ; pour un mariage signé sans tâches, « Créer la liste des tâches » (partir du rétroplanning ou reprendre la liste de votre tableur) ; en préparation, ses points d'ici quatorze jours, les mêmes lignes et les mêmes nombres que sur « Aujourd'hui », toutes personnes confondues, une étape en attente (le programme à trois mois, le lien des mariés, la simulation du budget) y étant une ligne de plus ; pour un mariage repris, « À compléter après la reprise » ; le lendemain du jour J, « Clôturer l'évènement… ». « Tout est à jour » n'y est jamais dit quand une étape attend. Dessous, à gauche, « Où en est le mariage » (tâches, budget engagé, postes complets et contrats attendus, décisions des mariés, et « Pourquoi ces nombres ? »), les temps forts (« Gérer » les ajoute et les modifie) et les rendez-vous ; à droite, après le jour J, le bilan du lendemain, puis « Informations » (mariés, invités, lieux, budget souhaité, style, type, « Venu par », agenda de l'équipe, équipe, notes) et le fil d'activité. Une valeur absente dit « non renseigné » et « Renseigner » ouvre sa rubrique. « Modifier les informations », en tête d'« Informations » et dans le menu « ⋯ », ouvre une seule fenêtre à cinq rubriques (Date et lieux, Mariés, Invités et budget, Style et notes, Type et origine) et un seul « Enregistrer » : tout s'enregistre d'un coup, une erreur n'enregistre rien et vous mène au champ, et « Fermer » avec des changements demande « Fermer sans enregistrer ? ». La date d'un mariage signé ne s'y change pas : c'est un report, « Reporter l'évènement… ». Le fuseau, dit « Heure de Paris », ne s'ouvre qu'à la demande ; l'agenda de l'équipe suit le type de l'évènement ou se règle pour lui. En tête, le nom, la date et le lieu, une action (« Écrire aux mariés », puis « Ouvrir le Jour J » quelques jours avant, selon le réglage de Paramètres › Listes du jour J) et le menu « ⋯ » pour le reste : Messages, Voir comme, l'écran du jour J, Changer le type…, puis, à part, Reporter et Annuler l'évènement. La frise dit où en est l'évènement, sans se cliquer : une demande en cours, signé et en préparation, jour J, clôturé. « Le contrat est signé… » fait passer une demande en signé, à la date de signature, qui peut être passée ; « Jour J » vient seul le jour de l'évènement, et « Clôturer l'évènement… » est proposé dès le lendemain. « Reporter l'évènement… » demande la nouvelle date : l'évènement est « Reporté » jusqu'à « Fixer la nouvelle date… », qui liste d'abord les tâches qui tomberaient dans le passé ; les échéances suivent alors, sauf les tâches faites et celles dont vous avez fixé la date. « Annuler l'évènement… » ouvre une fenêtre qui dit ce qui va se passer et demande un motif : les données restent, les liens se ferment, les rappels et les factures d'acompte programmées s'arrêtent, et un avoir vous est proposé pour chaque facture émise ; « Garder l'évènement » renonce. « Rétablir l'évènement… » le fait revenir comme demande en cours : les liens se rouvrent, les rappels reprennent. Les onglets restent en haut en défilant ; à l'écran étroit, ceux qui ne tiennent pas sont dans « Plus ». Les lieux se gèrent dans l'onglet « Programme » (adresse, ville, horaires, contact sur place), le premier étant le lieu de réception. Dans ce même onglet, chaque séquence du programme est une ligne : « Modifier » l'ouvre sur place, « Ajouter une séquence » en crée une ; rien ne part tant que vous n'avez pas cliqué « Enregistrer le programme », qui dit combien de lignes attendent, et « Annuler les modifications » rend le programme enregistré. Les chevauchements signalés ne concernent pas vos clients, présents à tous les moments, et se lisent jour par jour. Les PDF séparent les jours d'un programme de plusieurs jours ; la version équipe place la note interne sous chaque moment. L'onglet « Tâches » montre les tâches de l'évènement, « À faire » d'abord, avec leurs filtres (qui s'en charge, période, catégorie, état) et « Nouvelle tâche », l'évènement déjà choisi ; sous le titre, le décompte et la date d'où partent les échéances du rétroplanning. Une tâche se confie à vous, à un collègue, aux mariés ou à un prestataire retenu, qui la coche dans son espace ; ses pièces jointes, ses commentaires et sa note restent dans l'équipe. Son panneau dit sa « Place dans le rétroplanning » (à combien de jours du jour J, et si c'est une étape clé). Cochée par erreur, une tâche se rétablit par « Annuler », pendant dix secondes, puis par « Rouvrir la tâche ». Dans « Budget et prestataires », chaque ligne dit où en est le choix (« Retenu », « 2 en comparaison », « À trouver ») ; « + Ajouter des prestataires » ouvre le panneau du poste : les fiches du carnet du métier d'abord, avec l'état de leurs pièces, puis « Mettre en comparaison » (le poste reste à pourvoir) ou « Retenir » (il pourvoit le poste), jamais d'office ; sur un poste déjà pourvu, « Remplacer » (l'ancien repasse en comparaison) ou « Retenir aussi » ; « Annuler » défait l'ajout pendant dix secondes. « Chercher dans tout le carnet » ouvre le carnet filtré par le métier du poste. La fenêtre du poste compare les prestataires côte à côte (devis, disponibilité, déjà travaillé ensemble, dernière relance, note) : « Retenir », « Écarter », puis « Changer de prestataire » ou « Ne plus retenir », sans supprimer la ligne ; « Poste suivant » enchaîne. « Reprendre les prestataires retenus (PDF) » lit l'export des prestataires de votre ancien logiciel : chaque prestataire est retrouvé dans le carnet ou créé, puis retenu sur la ligne de son métier, après votre contrôle. Le menu « ⋯ » d'un onglet (Tâches, Budget, Programme, Devis) finit par sa section « Réglages » : chaque ligne dit ce qu'elle règle et pour qui, et s'ouvre dans un panneau sans quitter le mariage ; « Voir dans les Paramètres » y revient par « ‹ Retour ». Un mariage repris d'un autre outil dit « Repris le … » sous son en-tête, avec le lien vers sa reprise ; tant qu'il manque quelque chose, « À compléter après la reprise » est la suite de la Synthèse : chaque point dit ce qui manque, avec son bouton, et passe en bas une fois fait. « D'où viennent ces valeurs ? » montre le fichier de chaque valeur reprise.",
+      "body": "Tout l'évènement, en onglets. La « Synthèse » s'ouvre sur une seule suite, selon où en est le mariage : pour une demande, le devis à envoyer (ou, envoyé, sa relance) ; pour un mariage signé sans tâches, « Créer la liste des tâches » (partir du rétroplanning ou reprendre la liste de votre tableur) ; en préparation, ses points d'ici quatorze jours, les mêmes lignes et les mêmes nombres que sur « Aujourd'hui », toutes personnes confondues, une étape en attente (le programme à trois mois, le lien des mariés, la simulation du budget) y étant une ligne de plus ; pour un mariage repris, « À compléter après la reprise » ; le lendemain du jour J, « Clôturer l'évènement… ». « Tout est à jour » n'y est jamais dit quand une étape attend. Dessous, à gauche, « Où en est le mariage » (tâches, budget des prestataires retenus, postes complets et contrats non signés, décisions des mariés, et « Pourquoi ces nombres ? »), les temps forts (« Gérer » les ajoute et les modifie) et les rendez-vous ; à droite, après le jour J, le bilan du lendemain, puis « Informations » (mariés, invités, lieux, budget souhaité, style, type, « Venu par », agenda de l'équipe, équipe, notes) et le fil d'activité. Une valeur absente dit « non renseigné » et « Renseigner » ouvre sa rubrique. « Modifier les informations », en tête d'« Informations » et dans le menu « ⋯ », ouvre une seule fenêtre à cinq rubriques (Date et lieux, Mariés, Invités et budget, Style et notes, Type et origine) et un seul « Enregistrer » : tout s'enregistre d'un coup, une erreur n'enregistre rien et vous mène au champ, et « Fermer » avec des changements demande « Fermer sans enregistrer ? ». La date d'un mariage signé ne s'y change pas : c'est un report, « Reporter l'évènement… ». Le fuseau, dit « Heure de Paris », ne s'ouvre qu'à la demande ; l'agenda de l'équipe suit le type de l'évènement ou se règle pour lui. En tête, le nom, la date et le lieu, une action (« Écrire aux mariés », puis « Ouvrir le Jour J » quelques jours avant, selon le réglage de Paramètres › Listes du jour J) et le menu « ⋯ » pour le reste : Messages, Voir comme, l'écran du jour J, Changer le type…, puis, à part, Reporter et Annuler l'évènement. La frise dit où en est l'évènement, sans se cliquer : une demande en cours, signé et en préparation, jour J, clôturé. « Le contrat est signé… » fait passer une demande en signé, à la date de signature, qui peut être passée ; « Jour J » vient seul le jour de l'évènement, et « Clôturer l'évènement… » est proposé dès le lendemain. « Reporter l'évènement… » demande la nouvelle date : l'évènement est « Reporté » jusqu'à « Fixer la nouvelle date… », qui liste d'abord les tâches qui tomberaient dans le passé ; les échéances suivent alors, sauf les tâches faites et celles dont vous avez fixé la date. « Annuler l'évènement… » ouvre une fenêtre qui dit ce qui va se passer et demande un motif : les données restent, les liens se ferment, les rappels et les factures d'acompte programmées s'arrêtent, et un avoir vous est proposé pour chaque facture émise ; « Garder l'évènement » renonce. « Rétablir l'évènement… » le fait revenir comme demande en cours : les liens se rouvrent, les rappels reprennent. Les onglets restent en haut en défilant ; à l'écran étroit, ceux qui ne tiennent pas sont dans « Plus ». Les lieux se gèrent dans l'onglet « Programme » (adresse, ville, horaires, contact sur place), le premier étant le lieu de réception. Dans ce même onglet, chaque séquence du programme est une ligne : « Modifier » l'ouvre sur place, « Ajouter une séquence » en crée une ; rien ne part tant que vous n'avez pas cliqué « Enregistrer le programme », qui dit combien de lignes attendent, et « Annuler les modifications » rend le programme enregistré. Les chevauchements signalés ne concernent pas vos clients, présents à tous les moments, et se lisent jour par jour. Les PDF séparent les jours d'un programme de plusieurs jours ; la version équipe place la note interne sous chaque moment. L'onglet « Tâches » montre les tâches de l'évènement, « À faire » d'abord, avec leurs filtres (qui s'en charge, période, catégorie, état) et « Nouvelle tâche », l'évènement déjà choisi ; sous le titre, le décompte et la date d'où partent les échéances du rétroplanning. Une tâche se confie à vous, à un collègue, aux mariés ou à un prestataire retenu, qui la coche dans son espace ; ses pièces jointes, ses commentaires et sa note restent dans l'équipe. Son panneau dit sa « Place dans le rétroplanning » (à combien de jours du jour J, et si c'est une étape clé). Cochée par erreur, une tâche se rétablit par « Annuler », pendant dix secondes, puis par « Rouvrir la tâche ». Dans « Budget et prestataires », chaque ligne dit où en est le choix (« Retenu », « 2 en comparaison », « À trouver ») ; « + Ajouter des prestataires » ouvre le panneau du poste : les fiches du carnet du métier d'abord, avec l'état de leurs pièces, puis « Mettre en comparaison » (le poste reste à pourvoir) ou « Retenir » (il pourvoit le poste), jamais d'office ; sur un poste déjà pourvu, « Remplacer » (l'ancien repasse en comparaison) ou « Retenir aussi » ; « Annuler » défait l'ajout pendant dix secondes. « Chercher dans tout le carnet » ouvre le carnet filtré par le métier du poste. La fenêtre du poste compare les prestataires côte à côte (devis, disponibilité, déjà travaillé ensemble, dernière relance, note) : « Retenir », « Écarter », puis « Changer de prestataire » ou « Ne plus retenir », sans supprimer la ligne ; « Poste suivant » enchaîne. « Reprendre les prestataires retenus (PDF) » lit l'export des prestataires de votre ancien logiciel : chaque prestataire est retrouvé dans le carnet ou créé, puis retenu sur la ligne de son métier, après votre contrôle. Le menu « ⋯ » d'un onglet (Tâches, Budget, Programme, Devis) finit par sa section « Réglages » : chaque ligne dit ce qu'elle règle et pour qui, et s'ouvre dans un panneau sans quitter le mariage ; « Voir dans les Paramètres » y revient par « ‹ Retour ». Un mariage repris d'un autre outil dit « Repris le … » sous son en-tête, avec le lien vers sa reprise ; tant qu'il manque quelque chose, « À compléter après la reprise » est la suite de la Synthèse : chaque point dit ce qui manque, avec son bouton, et passe en bas une fois fait. « D'où viennent ces valeurs ? » montre le fichier de chaque valeur reprise.",
       "onScreen": [
         "Tout le mariage, en onglets ; la « Synthèse » s'ouvre sur la prochaine chose à faire.",
-        "« Où en est le mariage » : tâches, budget engagé, postes à pourvoir et décisions des mariés.",
+        "« Où en est le mariage » : tâches, budget des prestataires retenus, postes à pourvoir et décisions des mariés.",
         "« Modifier les informations » ouvre une seule fenêtre et un seul « Enregistrer ».",
         "Le menu « ⋯ » de l'en-tête : messages, jour J, report et annulation."
       ],
@@ -672,7 +672,7 @@
         },
         {
           "q": "Comment relancer un prestataire sans contrat signé ?",
-          "a": "Avec « Relancer… », sur la ligne du poste dans le budget, dans « Aujourd'hui », la synthèse ou la fenêtre du poste : la fenêtre montre d'abord son contact, son téléphone et le message prêt (« Copier le message », « Ouvrir dans ma messagerie ») ; vous relancez par votre moyen habituel, puis vous notez comment (téléphone, e-mail, SMS, de vive voix ; rien n'est coché d'avance, copier le message choisit « E-mail »), quand, une note si besoin et quand y revenir. Symbola n'envoie rien. La ligne du budget dit aussitôt « dernière relance » ; « Annuler » la retire dix secondes. Le prestataire quitte « Aujourd'hui » jusqu'au rappel, et la relance s'inscrit dans le fil d'activité."
+          "a": "Avec « Relancer… », sur la ligne du poste dans le budget, dans « Aujourd'hui », la synthèse ou la fenêtre du poste : la fenêtre montre d'abord son contact, son téléphone et le message prêt (« Copier le message », « Ouvrir dans ma messagerie ») ; vous relancez par votre moyen habituel, puis vous notez comment (téléphone, e-mail, SMS, de vive voix ; rien n'est coché d'avance, copier le message choisit « E-mail »), quand, une note si besoin et quand y revenir. Symbola n'envoie rien. La ligne du poste dit aussitôt « dernière relance » ; « Annuler » la retire dix secondes. Le prestataire quitte « Aujourd'hui » jusqu'au rappel, et la relance s'inscrit dans le fil d'activité."
         },
         {
           "q": "Comment ranger et partager les documents de l'évènement ?",
@@ -720,7 +720,7 @@
     },
     "eventsProgramTemplates": {
       "title": "Modèles de programme",
-      "body": "Vos déroulés types du jour J, moment par moment. « Nouveau modèle » demande son nom puis l'ouvre ; cliquez un modèle pour voir ses lignes. Une ligne s'ajoute ou se modifie dans le panneau de droite, sans être recréée. Un modèle s'applique depuis l'onglet Programme d'un évènement ; les intervenants qui portent le nom d'une ligne du budget y sont reliés.",
+      "body": "Vos déroulés types du jour J, moment par moment. « Nouveau modèle » demande son nom puis l'ouvre ; cliquez un modèle pour voir ses lignes. Une ligne s'ajoute ou se modifie dans le panneau de droite, sans être recréée. Un modèle s'applique depuis l'onglet Programme d'un évènement ; les intervenants qui portent le nom d'un poste du budget y sont reliés.",
       "faq": [
         {
           "q": "Peut-on télécharger le programme ?",
@@ -738,17 +738,17 @@
     },
     "budgetSettings": {
       "title": "Répartition du budget",
-      "body": "Une répartition partage un budget total entre vos lignes, en pourcentages qui font 100 %. Créez-en une pour proposer des montants estimés quand vous simulez le budget d'un évènement. Elle est facultative : un évènement a un budget dès sa création. Le seuil d'alerte (90 % par défaut) déclenche une alerte quand l'engagé d'un évènement dépasserait cette part de son enveloppe.",
+      "body": "Une répartition partage un budget total entre vos lignes, en pourcentages qui font 100 %. Créez-en une pour proposer des montants estimés quand vous simulez le budget d'un évènement. Elle est facultative : un évènement a un budget dès sa création. Le seuil d'alerte (90 % par défaut) déclenche une alerte quand les prestataires retenus d'un évènement dépasseraient cette part de son enveloppe.",
       "onScreen": [
         "Une répartition partage un budget total entre vos lignes, en pourcentages qui font 100 %.",
         "Elle propose des montants estimés quand vous simulez le budget d'un mariage.",
         "Elle est facultative : un mariage a un budget dès sa création.",
-        "Le seuil d'alerte (90 % par défaut) prévient avant que l'engagé ne dépasse l'enveloppe."
+        "Le seuil d'alerte (90 % par défaut) prévient avant que les prestataires retenus ne dépassent l'enveloppe."
       ],
       "faq": [
         {
           "q": "Que se passe-t-il quand le seuil d'alerte est atteint ?",
-          "a": "Une alerte vous prévient quand l'engagé d'un mariage dépasserait cette part de son enveloppe (90 % par défaut) ; rien n'est bloqué."
+          "a": "Une alerte vous prévient quand les prestataires retenus d'un mariage dépasseraient cette part de son enveloppe (90 % par défaut) ; rien n'est bloqué."
         },
         {
           "q": "Faut-il une répartition par type de mariage ?",
@@ -1021,7 +1021,7 @@
     },
     "vendorBook": {
       "title": "Le carnet de prestataires",
-      "body": "Chaque prestataire a une seule fiche, réutilisée d'un mariage à l'autre. Les familles en haut, puis les métiers de la famille choisie ; la barre de filtres (Rechercher, Où ? et son rayon, Pièces, Avec vous, Évaluation, Étiquette) ; chaque filtre posé devient une pastille qui s'enlève. Chaque en-tête de colonne trie. Le nom ouvre la fiche ; « ⋯ » appelle, écrit, modifie ou archive (« Annuler » dix secondes). « Ajouter à un mariage… » (sur la ligne, la fiche ou la sélection) choisit le mariage et le poste, proposé d'après le métier, puis « En comparaison » ou « Retenu » ; « Annuler » défait l'ajout pendant dix secondes. « Sélectionner » agit sur plusieurs fiches : ajout à un mariage (en comparaison), étiquette, export, archivage. Des fiches sans métier ? « Classer les fiches » propose un métier d'après le nom, que vous validez.",
+      "body": "Chaque prestataire a une seule fiche, réutilisée d'un mariage à l'autre. Les familles en haut, puis les métiers de la famille choisie ; la barre de filtres (Rechercher, Où ? et son rayon, Pièces, Avec vous, Évaluation, Étiquette) ; chaque filtre posé devient une pastille qui s'enlève. Dans « Pièces », « À régler » range d'abord ce qui presse (à renouveler, bientôt, à recevoir, à vérifier), avec la raison. Chaque en-tête de colonne trie ; « Liste · Carte » passe à la carte. Le nom ouvre la fiche ; « ⋯ » appelle, écrit, modifie ou archive (« Annuler » dix secondes). « Ajouter à un mariage… » (sur la ligne, la fiche ou la sélection) choisit le mariage et le poste, proposé d'après le métier, puis « En comparaison » ou « Retenu » ; « Annuler » défait l'ajout pendant dix secondes. « Sélectionner » agit sur plusieurs fiches : ajout à un mariage (en comparaison), étiquette, export, archivage. Des fiches sans métier ? « Classer les fiches » propose un métier d'après le nom, que vous validez.",
       "onScreen": [
         "Chaque prestataire a une seule fiche, réutilisée d'un mariage à l'autre.",
         "Les familles en haut, puis les métiers ; chaque filtre posé devient une pastille qui s'enlève.",
@@ -1053,20 +1053,20 @@
           "a": "Oui : sa fiche est unique et se réutilise. « Ajouter à un mariage… » le place sur le poste d'un autre mariage, sans rien ressaisir."
         },
         {
-          "q": "Comment comparer plusieurs devis pour une ligne ?",
-          "a": "« Ajouter à un mariage… » depuis le carnet, ou « + Ajouter des prestataires » sur le poste du budget : mettez les prestataires consultés en comparaison, notez leurs devis dans la fenêtre du poste, puis retenez-en un."
+          "q": "Comment comparer plusieurs devis pour un poste ?",
+          "a": "« Ajouter à un mariage… » depuis le carnet, ou « Ajouter… » sur la ligne du poste dans le budget du mariage : mettez les prestataires consultés en comparaison, notez leurs devis dans la fenêtre du poste, puis retenez-en un."
         },
         {
           "q": "Un prestataire n'apparaît pas sur la carte ?",
           "a": "Son adresse n'a pas été reconnue : complétez-la sur sa fiche."
         },
         {
-          "q": "Où créer un type ou une famille de prestataires ?",
-          "a": "Dans Paramètres › Types de prestataires : créez vos familles et vos types, renommez-les, rangez chaque type dans sa famille, avec les champs qui lui sont propres."
+          "q": "Où créer un métier ou une famille de prestataires ?",
+          "a": "Dans Paramètres › Familles et métiers : créez vos familles et vos métiers, renommez-les, rangez chaque métier dans sa famille, avec les champs qui lui sont propres."
         },
         {
-          "q": "Deux types désignent la même chose, comment les réunir ?",
-          "a": "Ouvrez l'un des deux dans Paramètres › Types de prestataires, puis « Fusionner avec un autre type » : ses fiches et ses champs propres rejoignent le type gardé."
+          "q": "Deux métiers désignent la même chose, comment les réunir ?",
+          "a": "Ouvrez l'un des deux dans Paramètres › Familles et métiers, puis « Fusionner avec un autre métier » : ses fiches et ses champs propres rejoignent le métier gardé."
         }
       ]
     },
@@ -1139,12 +1139,12 @@
       ]
     },
     "vendorTypes": {
-      "title": "Familles et types de prestataires",
-      "body": "Chaque prestataire a un type (traiteur, fleuriste, domaine…), rangé dans une famille qui donne sa couleur sur la carte. Renommez un type, fusionnez deux doublons, déplacez-le dans une autre famille. Ouvrez un type pour régler ses champs (capacité, tarif, horaires…) et choisir ceux qui servent de filtres dans le carnet.",
+      "title": "Familles et métiers",
+      "body": "Chaque prestataire a un métier (traiteur, fleuriste, domaine…), rangé dans une famille qui donne sa couleur sur la carte. Renommez un métier, fusionnez deux doublons, déplacez-le dans une autre famille. Ouvrez un métier pour régler ses champs (capacité, tarif, horaires…) et choisir ceux qui servent de filtres dans le carnet.",
       "faq": [
         {
-          "q": "Que deviennent les fiches d'un type supprimé ?",
-          "a": "Avant la suppression, vous choisissez le type où les déplacer, ou « à classer ». Pour garder les champs du type, fusionnez-le plutôt."
+          "q": "Que deviennent les fiches d'un métier supprimé ?",
+          "a": "Avant la suppression, vous choisissez le métier où les déplacer, ou « À classer ». Pour garder les champs du métier, fusionnez-le plutôt."
         }
       ]
     },
@@ -1170,7 +1170,7 @@
     },
     "vendorDetail": {
       "title": "Fiche d'un prestataire",
-      "body": "La fiche tient en un écran : en tête, son métier, sa ville, vos mariages ensemble, son évaluation et son contact, avec « Ajouter à un mariage… » et le menu « ⋯ » (Modifier, Chercher autour, Archiver…). Une pièce à renouveler, ou qui finit avant un mariage où il est retenu, et un IBAN changé s'affichent juste dessous, avec le geste qui les règle. À gauche, « Avec vous » : un mariage par ligne, où il en est et un seul montant (ce qui est engagé sur le poste, ou le prix final une fois soldé ; « devis » pour un prestataire qui n'est pas retenu) ; puis ses pièces. À droite, ses caractéristiques, le paiement et les fichiers, la note interne. Une valeur absente dit pourquoi, ou propose « Ajouter ». « Demander au prestataire » dépose la demande sur son lien personnel : Symbola n'envoie rien de plus, et la fenêtre dit s'il n'a pas encore de lien. L'IBAN est chiffré et n'apparaît que masqué : s'il change, appelez le prestataire au numéro déjà connu avant tout paiement. Une note marquée confidentielle est chiffrée et réservée à vous et à la titulaire.",
+      "body": "La fiche tient en un écran : en tête, son métier, sa ville, vos mariages ensemble, son évaluation et son contact, avec « Ajouter à un mariage… » et le menu « ⋯ » (Modifier, Chercher autour, Archiver…). Une pièce à renouveler, ou qui finit avant un mariage où il est retenu, et un IBAN changé s'affichent juste dessous, avec le geste qui les règle. À gauche, « Avec vous » : un mariage par ligne, où il en est et un seul montant (le réel du poste, ou le total réglé une fois soldé ; « devis » pour un prestataire qui n'est pas retenu) ; puis ses pièces. À droite, ses caractéristiques, le paiement et les fichiers, la note interne. Une valeur absente dit pourquoi, ou propose « Ajouter ». « Demander au prestataire » dépose la demande sur son lien personnel : Symbola n'envoie rien de plus, et la fenêtre dit s'il n'a pas encore de lien. L'IBAN est chiffré et n'apparaît que masqué : s'il change, appelez le prestataire au numéro déjà connu avant tout paiement. Une note marquée confidentielle est chiffrée et réservée à vous et à la titulaire.",
       "faq": [
         {
           "q": "Archiver efface-t-il son historique ?",
@@ -1868,7 +1868,17 @@
     },
     "vendorClassify": {
       "title": "Classer les fiches",
-      "body": "Un métier par fiche, proposé d'après le nom : vérifiez chaque proposition, changez-la si besoin, choisissez pour les fiches sans proposition, puis « Enregistrer ». Une fiche laissée sans choix reste « À classer ». Après l'enregistrement, « Revoir » rouvre l'écran sur les fiches classées."
+      "body": "Un métier par fiche, proposé d'après le nom : vérifiez chaque proposition, changez-la si besoin, choisissez pour les fiches sans proposition, puis « Enregistrer ». Une fiche laissée sans choix reste « À classer ». Après l'enregistrement, « Revoir » rouvre l'écran sur les fiches classées.",
+      "faq": [
+        {
+          "q": "D'où vient le métier proposé ?",
+          "a": "D'un mot du nom de la fiche (« Traiteur », « Fleurs »…) ; la colonne « D'où vient la proposition » le dit. Rien n'est enregistré avant « Enregistrer les … métiers »."
+        },
+        {
+          "q": "Que deviennent les fiches que je ne classe pas ?",
+          "a": "Elles restent « À classer » : les familles ne les montrent pas, mais le carnet garde le bandeau qui ramène à cet écran."
+        }
+      ]
     }
   },
   "Aide": {
@@ -1969,7 +1979,6 @@
     "taskTableRegion": "Tableau : {caption}",
     "vendorSlotsTable": "Lignes du budget",
     "vendorSlotsTitle": "Budget et prestataires",
-    "vendorProgress": "{booked, plural, =0 {Aucune ligne pourvue} one {# ligne pourvue} other {# lignes pourvues}} sur {required}",
     "vendorStatusToFind": "À trouver",
     "vendorStatusShortlisted": "En comparaison",
     "vendorStatusContacted": "Consulté",
@@ -1987,15 +1996,15 @@
     "confirmRetainedVendor": "Retenir {vendor} malgré le dépassement",
     "saveVendorSlot": "Enregistrer la ligne",
     "vendorSlotSaved": "Ligne enregistrée.",
-    "newVendorSlotLabel": "Nouvelle ligne du budget pour cet évènement",
+    "newVendorSlotLabel": "Nouveau poste du budget pour cet évènement",
     "addVendorSlot": "Ajouter la ligne",
     "removeVendorSlot": "Retirer la ligne « {label} »",
     "noVendorSlots": "Aucune ligne de budget pour cet évènement. Ajoutez-en une, ou définissez vos lignes par défaut dans les paramètres.",
-    "vendorSlotNotFound": "Cette ligne du budget est introuvable.",
+    "vendorSlotNotFound": "Ce poste du budget est introuvable.",
     "missingVendorName": "Indiquez le nom du prestataire retenu pour saisir un montant.",
     "invalidAmount": "Montant invalide. Exemple : 2 500,50",
     "defaultVendorSlotsTitle": "Lignes du budget par défaut",
-    "defaultVendorSlotsIntro": "Chaque nouvel évènement reçoit ces lignes (lieu, traiteur, photographe…) ; vous y suivez prestataires, devis et montants (estimé, réel, engagé, payé), et vous les modifiez ensuite évènement par évènement.",
+    "defaultVendorSlotsIntro": "Chaque nouvel évènement reçoit ces lignes (lieu, traiteur, photographe…) ; vous y suivez prestataires, devis et montants (prévu, réel, réglé), et vous les modifiez ensuite évènement par évènement.",
     "noDefaultVendorSlots": "Aucune ligne par défaut pour l'instant.",
     "newDefaultVendorSlotLabel": "Nouvelle ligne par défaut",
     "addDefaultVendorSlot": "Ajouter la ligne",
@@ -2062,13 +2071,13 @@
     "editProgramItem": "Modifier la ligne {label}",
     "removeProgramItem": "Supprimer la ligne {label}",
     "programItemNotFound": "Ligne du programme introuvable.",
-    "programParticipantNotFound": "Un intervenant choisi n'est pas une ligne du budget de cet évènement.",
+    "programParticipantNotFound": "Un intervenant choisi n'est pas un poste du budget de cet évènement.",
     "programStartTime": "Heure de début",
     "programEndTime": "Heure de fin (facultative)",
     "programItemLabel": "Intitulé de la ligne",
     "programLocation": "Lieu",
     "programParticipants": "Intervenants",
-    "programVendorParticipants": "Prestataires concernés (lignes du budget)",
+    "programVendorParticipants": "Prestataires concernés (postes du budget)",
     "programFreeParticipants": "Autres intervenants (séparés par des virgules)",
     "programInternalNote": "Note interne",
     "programHiddenFromClients": "Cachée des mariés",
@@ -2097,7 +2106,7 @@
     "invalidTime": "Heure invalide.",
     "programTemplatesTitle": "Modèles de programme",
     "programTemplatesLink": "Modèles de programme",
-    "programTemplatesIntro": "Un modèle de programme est une liste de moments (heures, intitulé, lieu, intervenants). Appliqué à un évènement, il ajoute ses moments au programme ; un intervenant qui porte le nom d'une ligne du budget de l'évènement y est relié.",
+    "programTemplatesIntro": "Un modèle de programme est une liste de moments (heures, intitulé, lieu, intervenants). Appliqué à un évènement, il ajoute ses moments au programme ; un intervenant qui porte le nom d'un poste du budget de l'évènement y est relié.",
     "noProgramTemplates": "Aucun modèle de programme pour l'instant.",
     "noProgramTemplateItems": "Ce modèle ne contient encore aucune ligne.",
     "newProgramTemplateTitle": "Nouveau modèle de programme",
@@ -2189,7 +2198,6 @@
     "allTasksTitle": "Tâches",
     "allTasksSummary": "{count, plural, =0 {Aucune tâche à faire} one {# tâche à faire} other {# tâches à faire}} · {overdue} en retard",
     "allTasksEmpty": "Aucune tâche à faire : tout est à jour.",
-    "budgetTotals": "Estimé : {estimated} · Engagé : {committed}",
     "budgetSuggest": "Proposer des montants estimés, historique et devis joints",
     "plannedAmountFor": "Estimé pour « {line} » (€)",
     "savePlanned": "Enregistrer l'estimé",
@@ -2739,7 +2747,7 @@
     "missingName": "Le nom du modèle est obligatoire.",
     "missingItems": "Renseignez au moins un pourcentage.",
     "totalNot100": "Le total des pourcentages doit faire exactement 100 %.",
-    "unknownVendorSlot": "Cette ligne du budget n'existe pas ou plus.",
+    "unknownVendorSlot": "Ce poste du budget n'existe pas ou plus.",
     "simulationTitle": "Simulation",
     "showLines": "{count, plural, one {Voir la ligne} other {Voir les # lignes}}",
     "hideLines": "{count, plural, one {Masquer la ligne} other {Masquer les # lignes}}",
@@ -2781,7 +2789,6 @@
     "remaining": "Reste à répartir",
     "costPerGuest": "Coût par invité",
     "linesTitle": "Estimé, réel, engagé, payé",
-    "clientLinesTitle": "Estimé, engagé, écart",
     "confirmAsPlanned": "En faire le budget estimé",
     "vendorSlot": "Ligne",
     "notSet": "Non renseigné",
@@ -2820,14 +2827,14 @@
     "envelopeLeft": "Reste dans l'enveloppe",
     "envelopeThreshold": "Seuil d'alerte",
     "envelopeShare": "{amount} ({percent} %)",
-    "envelopeExceeded": "L'engagé dépasse de {amount} le seuil d'alerte ({percent} % de l'enveloppe).",
+    "envelopeExceeded": "Les prestataires retenus dépassent de {amount} le seuil d'alerte ({percent} % de l'enveloppe).",
     "envelopeMissing": "Pas encore d'enveloppe : saisissez le budget souhaité sur la fiche de l'évènement, ou simulez le budget.",
     "eventThreshold": "Seuil de cet évènement, en % de l'enveloppe (vide : celui de l'organisation, {percent} %)",
     "saveThreshold": "Enregistrer le seuil",
     "thresholdSaved": "Seuil enregistré.",
     "thresholdInvalid": "Le seuil est un nombre entier de 1 à 500 %.",
     "thresholdTitle": "Seuil d'alerte",
-    "thresholdIntro": "Une alerte s'affiche quand l'engagé d'un évènement dépasserait ce pourcentage de son enveloppe (le budget souhaité du client), avant de retenir le prestataire. Chaque évènement peut l'ajuster.",
+    "thresholdIntro": "Une alerte s'affiche quand les prestataires retenus d'un évènement dépasseraient ce pourcentage de son enveloppe (le budget souhaité du client), avant de retenir le prestataire. Chaque évènement peut l'ajuster.",
     "organizationThreshold": "Seuil d'alerte, en % de l'enveloppe",
     "vendorColumn": "Prestataire",
     "addLine": "Ajouter une ligne",
@@ -2868,7 +2875,7 @@
     "paymentAmountInvalid": "Saisissez un montant positif, ou un pourcentage de 0,01 à 100.",
     "paymentLabelRequired": "Le libellé de l'échéance est obligatoire.",
     "paymentDateInvalid": "Date invalide.",
-    "paymentPercent": "{percent} % de l'engagé",
+    "paymentPercent": "{percent} % du montant retenu",
     "paymentDue": "à payer le {date}",
     "paymentOverdue": "en retard depuis le {date}",
     "paymentPaid": "payée le {date}",
@@ -4904,8 +4911,8 @@
         "description": "Importez une fiche évènement d'exemple (PDF fictif) et vérifiez l'aperçu avant de confirmer."
       },
       "vendor-quotes": {
-        "title": "Comparer plusieurs devis pour une ligne du budget",
-        "description": "Consultez deux prestataires d'exemple pour une même ligne, notez leurs devis, puis retenez-en un."
+        "title": "Comparer plusieurs devis pour un poste du budget",
+        "description": "Consultez deux prestataires d'exemple pour un même poste, notez leurs devis, puis retenez-en un."
       },
       "documents": {
         "title": "Personnaliser vos devis et factures",
@@ -5050,7 +5057,7 @@
         },
         {
           "title": "Retenir un prestataire",
-          "body": "Dans l'onglet Budget, choisissez une ligne (par exemple le traiteur) et saisissez le nom du prestataire retenu : il passe à « Retenu »."
+          "body": "Dans l'onglet Budget, choisissez un poste (par exemple le traiteur) et saisissez le nom du prestataire retenu : il passe à « Retenu »."
         },
         {
           "title": "Cocher une tâche",
@@ -5270,7 +5277,7 @@
       "steps": [
         {
           "title": "Comprendre",
-          "body": "Pour une même ligne du budget (le traiteur d'un gala, le lieu d'un séminaire…), vous consultez souvent plusieurs prestataires. Symbola les garde côte à côte avec leur devis et vos notes, jusqu'à ce que vous en reteniez un."
+          "body": "Pour un même poste du budget (le traiteur d'un gala, le lieu d'un séminaire…), vous consultez souvent plusieurs prestataires. Symbola les garde côte à côte avec leur devis et vos notes, jusqu'à ce que vous en reteniez un."
         },
         {
           "title": "Préparer",
@@ -5278,7 +5285,7 @@
         },
         {
           "title": "Consulter deux prestataires",
-          "body": "Dans la ligne « Traiteur » du budget de l'exemple, ajoutez deux prestataires consultés : choisissez-les dans votre carnet ou tapez simplement leur nom."
+          "body": "Dans le poste « Traiteur » du budget de l'exemple, ajoutez deux prestataires consultés : choisissez-les dans votre carnet ou tapez simplement leur nom."
         },
         {
           "title": "Noter un devis",
@@ -5286,7 +5293,7 @@
         },
         {
           "title": "Retenir",
-          "body": "Cliquez « Retenir » sur le prestataire choisi : il passe à « Retenu », la ligne est engagée à son montant, et l'autre reste visible, « Écarté »."
+          "body": "Cliquez « Retenir » sur le prestataire choisi : il passe à « Retenu », le montant de son devis passe au réel du poste, et l'autre reste visible, « Écarté »."
         },
         {
           "title": "Ce que voient les clients",
@@ -5368,7 +5375,7 @@
     "briefSave": "Enregistrer le besoin",
     "briefSaved": "Besoin enregistré.",
     "empty": "Aucun prestataire consulté pour l'instant. Ajoutez ceux que vous contactez : vous comparerez leurs devis ici.",
-    "selectHint": "« Retenir » engage la ligne du budget au montant du devis ; les autres prestataires de la ligne passent à « Écarté ». Au-delà du seuil d'alerte de l'enveloppe, une confirmation est demandée.",
+    "selectHint": "« Retenir » pose le montant du devis au réel du poste ; les autres prestataires du poste passent à « Écarté ». Au-delà du seuil d'alerte de l'enveloppe, une confirmation est demandée.",
     "addTitle": "Ajouter un prestataire consulté pour « {slot} »",
     "fromBook": "Dans mon carnet",
     "fromBookNone": "— Choisir un prestataire —",
@@ -5412,7 +5419,7 @@
     "addNote": "Ajouter la note",
     "addNoteFor": "Ajouter la note sur {vendor}",
     "select": "Retenir {vendor}",
-    "engagementAlert": "Retenir ce prestataire porterait l'engagé à {committed}, soit {over} au-delà du seuil d'alerte ({percent} % de l'enveloppe).",
+    "engagementAlert": "Avec ce prestataire, les prestataires retenus atteindraient {committed}, soit {over} au-delà du seuil d'alerte ({percent} % de l'enveloppe).",
     "confirmEngagement": "Retenir {vendor} malgré le dépassement",
     "addToBook": "Ajouter {vendor} à mon carnet",
     "remove": "Retirer {vendor}",
@@ -5516,13 +5523,13 @@
     "savePoint": "Enregistrer le point",
     "pointSaved": "Point enregistré.",
     "settingsTitle": "Paramètres du carnet",
-    "settingsTypesTitle": "Familles et types de prestataires",
-    "settingsTypesIntro": "Rangez vos types dans des familles, renommez-les, fusionnez les doublons ; ouvrez un type pour régler ses champs.",
-    "starterTitle": "Partir des types de départ",
-    "starterBody": "Une dizaine de familles et leurs types usuels pour votre métier (lieux, traiteur, photo…), avec leurs champs, tous modifiables.",
-    "starterAdd": "Ajouter les types de départ",
-    "typeRemove": "Supprimer le type {type}",
-    "fieldsEmpty": "Aucun champ pour ce type.",
+    "settingsTypesTitle": "Familles et métiers",
+    "settingsTypesIntro": "Rangez vos métiers dans des familles, renommez-les, fusionnez les doublons ; ouvrez un métier pour régler ses champs.",
+    "starterTitle": "Partir des métiers de départ",
+    "starterBody": "Une dizaine de familles et leurs métiers usuels pour votre activité (lieux, traiteur, photo…), avec leurs champs, tous modifiables.",
+    "starterAdd": "Ajouter les métiers de départ",
+    "typeRemove": "Supprimer le métier {type}",
+    "fieldsEmpty": "Aucun champ pour ce métier.",
     "fieldKind": "Format",
     "fieldIsFilter": "Sert de filtre",
     "filterOnFor": "Faire de {field} un filtre",
@@ -5542,10 +5549,10 @@
       "choice": "Liste de choix",
       "boolean": "Oui / non"
     },
-    "typeNew": "Nouveau type",
-    "typeLabel": "Nom du type",
-    "typeAdd": "Ajouter le type",
-    "typeAdded": "Type ajouté.",
+    "typeNew": "Nouveau métier",
+    "typeLabel": "Nom du métier",
+    "typeAdd": "Ajouter le métier",
+    "typeAdded": "Métier ajouté.",
     "typeInvalid": "Nom ou couleur invalide.",
     "settingsTagsTitle": "Étiquettes",
     "settingsTagsIntro": "Des étiquettes pour décrire et retrouver vos prestataires : un style, un équipement, une capacité. Rangez-les par groupe et choisissez les familles qu'elles concernent : une fleuriste ne verra pas les étiquettes de lieu.",
@@ -5600,53 +5607,53 @@
     "familiesFilter": "Familles de prestataires",
     "unclassified": "À classer",
     "unclassifiedCount": "À classer · {count}",
-    "familyTypesFilter": "Types de la famille {family}",
+    "familyTypesFilter": "Métiers de la famille {family}",
     "mapLegend": "Légende de la carte",
     "settingsDone": {
-      "fusion": "Types fusionnés : les fiches et les champs propres ont rejoint le type gardé.",
-      "type-supprime": "Type supprimé ; ses fiches sont là où vous l'avez choisi.",
+      "fusion": "Métiers fusionnés : les fiches et les champs propres ont rejoint le métier gardé.",
+      "type-supprime": "Métier supprimé ; ses fiches sont là où vous l'avez choisi.",
       "famille-supprimee": "Famille supprimée."
     },
     "settingsError": {
-      "type-utilise": "Ce type a des fiches : choisissez vers quel type les déplacer.",
-      "type-introuvable": "Type introuvable.",
-      "famille-non-vide": "Cette famille contient encore des types : rangez-les d'abord ailleurs."
+      "type-utilise": "Ce métier a des fiches : choisissez vers quel métier les déplacer.",
+      "type-introuvable": "Métier introuvable.",
+      "famille-non-vide": "Cette famille contient encore des métiers : rangez-les d'abord ailleurs."
     },
     "familiesTitle": "Familles",
-    "familiesIntro": "Les familles regroupent vos types dans le carnet et donnent leur couleur et leur pictogramme à la carte. Renommez-les, scindez-les ou créez les vôtres.",
+    "familiesIntro": "Les familles regroupent vos métiers dans le carnet et donnent leur couleur et leur pictogramme à la carte. Renommez-les, scindez-les ou créez les vôtres.",
     "familyNew": "Nouvelle famille",
     "columnFamily": "Famille",
-    "columnTypes": "Types",
+    "columnTypes": "Métiers",
     "columnVendors": "Fiches",
     "columnOrder": "Ordre",
-    "columnType": "Type",
+    "columnType": "Métier",
     "columnFields": "Champs",
     "familyUp": "Monter la famille {family}",
     "familyDown": "Descendre la famille {family}",
-    "typesTitle": "Types",
-    "fieldsTitle": "Champs du type",
+    "typesTitle": "Métiers",
+    "fieldsTitle": "Champs du métier",
     "fieldFilterOn": "Filtre : oui",
     "fieldFilterOff": "Filtre : non",
-    "mergeTitle": "Fusionner avec un autre type",
+    "mergeTitle": "Fusionner avec un autre métier",
     "mergeInto": "Fusionner « {type} » dans",
-    "chooseType": "Choisir un type",
-    "mergeHint": "Les fiches passent au type choisi, les champs propres sont repris, et ce type disparaît.",
+    "chooseType": "Choisir un métier",
+    "mergeHint": "Les fiches passent au métier choisi, les champs propres sont repris, et ce métier disparaît.",
     "mergeContinue": "Continuer",
     "mergeConfirm": "{count, plural, =0 {Aucune fiche ne change.} one {# fiche passera de « {source} » à « {target} ».} other {# fiches passeront de « {source} » à « {target} ».}} Les champs propres à « {source} » seront repris, puis « {source} » disparaîtra.",
     "mergeSubmit": "Fusionner « {source} » dans « {target} »",
-    "mergeCancel": "Choisir un autre type",
-    "mergeNone": "Aucun autre type avec lequel fusionner.",
-    "typeRemoveTitle": "Supprimer le type",
+    "mergeCancel": "Choisir un autre métier",
+    "mergeNone": "Aucun autre métier avec lequel fusionner.",
+    "typeRemoveTitle": "Supprimer le métier",
     "typeRemoveMoveTo": "{count, plural, one {Déplacer sa fiche vers} other {Déplacer ses # fiches vers}}",
-    "typeRemoveNoType": "Aucun type (à classer)",
-    "typeRemoveFieldsHint": "Les champs propres à ce type sont supprimés avec lui. Pour les garder, fusionnez plutôt.",
+    "typeRemoveNoType": "Aucun métier (à classer)",
+    "typeRemoveFieldsHint": "Les champs propres à ce métier sont supprimés avec lui. Pour les garder, fusionnez plutôt.",
     "typeRemoveAndMove": "Supprimer « {type} » et déplacer ses fiches",
-    "familyTypesTitle": "Types de la famille",
+    "familyTypesTitle": "Métiers de la famille",
     "vendorCount": "{count, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}",
-    "familyEmpty": "Cette famille n'a pas encore de type.",
-    "typeNewInFamily": "Nouveau type dans {family}",
+    "familyEmpty": "Cette famille n'a pas encore de métier.",
+    "typeNewInFamily": "Nouveau métier dans {family}",
     "familyRemove": "Supprimer la famille {family}",
-    "familyRemoveHint": "Pour supprimer cette famille, rangez d'abord ses types dans une autre famille.",
+    "familyRemoveHint": "Pour supprimer cette famille, rangez d'abord ses métiers dans une autre famille.",
     "familyPreview": "Aperçu sur la carte",
     "familyLabel": "Nom de la famille",
     "familyColor": "Couleur sur la carte",
@@ -5656,12 +5663,12 @@
     "familySaved": "Famille enregistrée.",
     "familyInvalid": "Nom, couleur ou pictogramme invalide.",
     "typeFamily": "Famille",
-    "typeRenameHint": "Les fiches de ce type le suivent : elles changent de nom ou de famille avec lui.",
-    "typeSave": "Enregistrer le type",
-    "typeSaved": "Type enregistré.",
+    "typeRenameHint": "Les fiches de ce métier le suivent : elles changent de nom ou de famille avec lui.",
+    "typeSave": "Enregistrer le métier",
+    "typeSaved": "Métier enregistré.",
     "typeUnclassified": "À classer",
     "familiesTable": "Tableau des familles",
-    "typesTable": "Tableau des types",
+    "typesTable": "Tableau des métiers",
     "settingsTravelHow": "C'est une estimation, pas un itinéraire : la distance à vol d'oiseau est multipliée par un coefficient de détour (les routes ne vont pas en ligne droite), puis convertie en durée à une vitesse moyenne. Réglez ces deux nombres selon votre région : plus de détour et une vitesse plus basse en montagne ou en ville.",
     "settingsTravelExample": "Exemple avec ces réglages : un prestataire à {crow} km à vol d'oiseau → environ {km} km de route, ≈ {minutes} min.",
     "archiveConfirmTitle": "Archiver {vendor} ?",
@@ -6032,7 +6039,7 @@
       "stage": "Où en est-on",
       "amount": "Montant",
       "rating": "Évaluation",
-      "amountHelp": "Montant : ce qui est engagé sur le poste, ou le prix final une fois soldé.",
+      "amountHelp": "Montant : le réel du poste, ou le total réglé une fois soldé.",
       "quote": "devis {amount}",
       "noAmount": "pas de devis",
       "afterDay": "après le jour J",
@@ -7305,8 +7312,8 @@
       "vendors_vendor_settings": "réglages du carnet",
       "vendors_vendor_tag_groups": "groupe d'étiquettes",
       "vendors_vendor_tags": "étiquette",
-      "vendors_vendor_type_fields": "champ d'un type de prestataire",
-      "vendors_vendor_types": "type de prestataire",
+      "vendors_vendor_type_fields": "champ d'un métier",
+      "vendors_vendor_types": "métier de prestataire",
       "vendors_vendors": "fiche prestataire",
       "quotes_payment_entries": "écriture d'encaissement",
       "quotes_original_documents": "original d'une pièce",
@@ -11444,7 +11451,7 @@
       "label": "Prestataire retenu",
       "nobody": "Personne",
       "submit": "Modifier le prestataire retenu",
-      "hint": "Modifiable à tout moment. L'engagé du budget suit le nouveau devis (ou est libéré) ; les tâches de suivi non commencées de l'ancien prestataire sont retirées, celles commencées restent. Pour redemander un choix au client, ne retenez personne puis proposez de nouveau."
+      "hint": "Modifiable à tout moment. Le budget suit le nouveau devis (ou le poste se libère) ; les tâches de suivi non commencées de l'ancien prestataire sont retirées, celles commencées restent. Pour redemander un choix au client, ne retenez personne puis proposez de nouveau."
     }
   },
   "VendorAnswer": {
@@ -13866,8 +13873,8 @@
     "retainInstead": "Retenir à la place",
     "cancelChange": "Annuler le changement",
     "actionFor": "{name}",
-    "changeHint": "Choisissez qui retenir à la place de {name} : son engagé est libéré, celui du nouveau prestataire est posé.",
-    "releaseHint": "Plus personne n'est retenu : l'engagé est libéré, les prestataires écartés pour lui reviennent en comparaison.",
+    "changeHint": "Choisissez qui retenir à la place de {name} : le poste suit le devis du nouveau prestataire.",
+    "releaseHint": "Plus personne n'est retenu : le poste se libère, les prestataires écartés pour lui reviennent en comparaison.",
     "comparisonLoading": "Chargement de la comparaison…",
     "comparisonError": "La comparaison n'a pas pu être chargée. Réessayez.",
     "detailsTitle": "Statut, devis et notes de chaque prestataire",
@@ -15124,11 +15131,11 @@
       "tasksLate": "{count, plural, one {# en retard} other {# en retard}}",
       "tasksNone": "Pas encore de tâches : pas d'avis",
       "budget": "Budget",
-      "budgetValue": "{committed} engagés sur {envelope}",
-      "budgetNoEnvelope": "{committed} engagés · pas d'enveloppe fixée",
+      "budgetValue": "{committed} retenus sur {envelope}",
+      "budgetNoEnvelope": "{committed} retenus · pas d'enveloppe fixée",
       "vendors": "Prestataires",
       "vendorsValue": "{complete, plural, =0 {Aucun poste complet} one {# poste complet} other {# postes complets}} sur {total}",
-      "contractsAwaited": "{count, plural, one {# contrat attendu} other {# contrats attendus}}",
+      "contractsAwaited": "{count, plural, one {# contrat non signé} other {# contrats non signés}}",
       "vendorsNone": "Aucun poste requis",
       "decisions": "Décisions des mariés",
       "decisionsTerm": "Décisions · {term}",
@@ -15136,8 +15143,8 @@
       "decisionsNone": "Aucune en attente",
       "why": "Pourquoi ces nombres ?",
       "whyTasks": "Tâches : faites sur le total, et celles dont l'échéance est passée.",
-      "whyVendors": "Prestataires : un poste est complet quand un prestataire y est retenu et que son prévu est connu ; un contrat est attendu tant qu'un prestataire retenu n'a pas signé.",
-      "whyBudget": "Budget : la somme engagée (devis acceptés et dépenses), comparée à l'enveloppe fixée."
+      "whyVendors": "Prestataires : un poste est complet quand un prestataire y est retenu et que son prévu est connu ; un contrat reste « non signé » tant que le prestataire retenu ne l'a pas signé.",
+      "whyBudget": "Budget : le montant des prestataires retenus (devis acceptés et dépenses), comparé à l'enveloppe fixée."
     },
     "keyMoments": {
       "manage": "Gérer"
