@@ -56,7 +56,7 @@ test("Lot 20 — centre d'aide, aide des écrans de réglage, rétroplanning", a
   for (const [path, title] of [
     ["/events/parametres/sources", "Sources et motifs"],
     ["/parametres/relances", "Relances des prospects"],
-    ["/prestataires/parametres", "Familles et types de prestataires"],
+    ["/prestataires/parametres", "Familles et métiers"],
     ["/prestataires/parametres/etiquettes", "Étiquettes"],
     ["/prestataires/parametres/trajet", "Estimation des trajets"],
   ] as const) {

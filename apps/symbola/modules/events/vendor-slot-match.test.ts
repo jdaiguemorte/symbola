@@ -42,6 +42,21 @@ describe("PRE-02 — La correspondance d'un poste et d'un métier (lot 73a)", ()
     expect(matchSlotToVendorType("Fleurs", catalog)).toEqual({ kind: "type", typeId: "t-florist" });
   });
 
+  it("les mots de liaison ne font pas une ressemblance : « Officiante de cérémonie » donne l'officiant, pas le lieu (lot 73g)", () => {
+    const venues = {
+      types: [
+        { id: "t-venue", label: "Lieu de réception", starterKey: "venue", familyId: null },
+        { id: "t-officiant", label: "Officiant de cérémonie", starterKey: "officiant", familyId: null },
+      ],
+      families: [],
+      synonyms: [],
+    };
+    expect(matchSlotToVendorType("Officiante de cérémonie", venues)).toEqual({ kind: "type", typeId: "t-officiant" });
+    expect(matchSlotToVendorType("Location de mobilier", venues)).toBeNull();
+    expect(matchSlotToVendorType("Location de mobilier et de vaisselle", catalog)).toBeNull();
+    expect(matchSlotToVendorType("Navette des invités", catalog)).toEqual({ kind: "type", typeId: "t-transport" });
+  });
+
   it("un poste créé à la main sans correspondance ne donne rien : la fenêtre demande de choisir", () => {
     expect(matchSlotToVendorType("Feu d'artifice", catalog)).toBeNull();
     expect(matchSlotToVendorType("", catalog)).toBeNull();

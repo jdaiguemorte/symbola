@@ -226,7 +226,7 @@ test.describe("PRE-01, PRE-05, PRE-08 — Lire une fiche (lot 73d, critères 6 �
     await expect(row).toContainText("9 600,00 €");
     await expect(row).toContainText("après le jour J");
     await expect(row.getByRole("link", { name: "Léa & Maxime" })).toHaveAttribute("href", `/events/${setup.eventId}?onglet=budget&poste=${setup.catererSlot.id}`);
-    await expect(page.getByText("Montant : ce qui est engagé sur le poste, ou le prix final une fois soldé.")).toBeVisible();
+    await expect(page.getByText("Montant : le réel du poste, ou le total réglé une fois soldé.")).toBeVisible();
     await expect(page.locator("main.vendor-sheet")).not.toContainText("Prix final");
 
     // Critère 11 : les fonctions d'avant restent (note interne, fichiers, IBAN, point sur la carte, menu).

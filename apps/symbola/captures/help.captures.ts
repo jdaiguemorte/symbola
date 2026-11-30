@@ -36,11 +36,16 @@ async function login(page: Page, email: string) {
   await signIn(page, email);
 }
 
-// Lot 33b (HUB-09) : le questionnaire, comme une wedding planner ; « Passer » garde les réponses
-// proposées (wedding planner, mariage, franchise en base) et charge les listes et modèles de départ.
+// Lot 33b (HUB-09) : le questionnaire, comme une wedding planner, qui charge les listes et modèles de
+// départ. Lot 74a (C-68) : un seul « Continuer » par question, plus de « Passer » ; les réponses du
+// parcours e2e/hub-09-10-demarrage.spec.ts (wedding planner, mariage, de zéro, franchise en base).
 async function runSetup(page: Page) {
   await page.goto("/demarrage");
-  for (let step = 1; step <= 5; step += 1) await page.getByRole("button", { name: "Passer" }).click();
+  for (let step = 1; step <= 2; step += 1) await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("radio", { name: /Non, je pars de zéro/ }).check();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("radio", { name: /Non, mes prix sont sans TVA/ }).check();
+  await page.getByRole("button", { name: "Continuer" }).click();
   await expect(page).toHaveURL(/\/demarrage\/pret$/);
 }
 

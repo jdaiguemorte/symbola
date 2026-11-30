@@ -109,6 +109,8 @@ export const HELP_SCREENS: HelpScreen[] = [
   { key: "vendorTravel", group: "vendors", audience: "team", module: "vendors", path: "/prestataires/parametres/trajet", capture: true },
   // Lot 48a (PRE-05) : réglages des pièces des prestataires.
   { key: "vendorDocuments", group: "vendors", audience: "team", module: "vendors", path: "/prestataires/parametres/pieces", capture: false },
+  // Lot 73g (PRE-01, HUB-14) : l'écran « Classer les fiches » d'un carnet repris sans métier.
+  { key: "vendorClassify", group: "vendors", audience: "team", module: "vendors", path: "/prestataires/classer", capture: false },
   // Devis et factures
   { key: "allQuotes", group: "quotes", audience: "team", module: "quotes", path: "/devis", capture: true },
   // Lot 48b (BUD-08, PRE-07) : honoraires et commissions d'un évènement.
