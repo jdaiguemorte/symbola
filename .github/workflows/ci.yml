@@ -326,7 +326,7 @@ jobs:
           git worktree add --detach "$dir" "$sha"
           cd "$dir"
           pnpm install --frozen-lockfile
-          pnpm --filter @symbola/app build -- --no-lint
+          pnpm --filter @symbola/app build --no-lint
       - name: Cache de compilation de Next (écriture, sur main)
         if: github.event_name == 'push' && matrix.mode == 'mesures'
         uses: actions/cache/save@v4
