@@ -11,7 +11,9 @@
   500 ms), HUB-12, ARC-20 (tout est testé). Décisions de référence : ADR 0078 (mesures), 0114 et
   0115 (trois séries, médiane, seuil 300 ms), 0124 (mesures dans leur propre job, sur chaque PR).
 - **Statut : spécification validée par Julien le 30/11/2026** (Q52 tranchée : les six propositions
-  du § 7 retenues telles quelles). Rien n'est encore codé ; `ci.yml` et les seuils sont intacts.
+  du § 7 retenues telles quelles). **Réalisé le 30/11/2026** (branche `lot-77-mesure-comparee`,
+  [ADR 0125](../adr/0125-mesure-comparee-a-main.md)) ; résultats de l'essai au § 8. Le seuil de
+  300 ms ne change pas.
 
 ## 1. Le problème, en une phrase
 
@@ -256,3 +258,18 @@ serveur change ; le navigateur, les tests et les données sont les mêmes des de
   compilée de `main` en cache pour rester vers 15 min ? *Proposition : commencer sans cache (plus
   simple), passer au cache si l'essai dépasse 15 min.* **Tranché (Julien, 30/11/2026) : sans cache
   d'abord.**
+
+## 8. Réalisation (30/11/2026)
+
+- **Juge** : `tools/ci-pipeline/jugement-mesures.mjs` (testé par `jugement-mesures.test.mjs`), appelé
+  par `tableau-mesures.mjs`, qui rend le verdict du job des mesures (sortie en erreur si une mesure est
+  refusée).
+- **Mesure en alternance** : `apps/symbola/e2e/mesure.ts` (`measureServer`, `reportServerMeasure`),
+  employée par `nfr-01-02-mesures.spec.ts` et les mesures des paquets 70d, 71f et 73b. Sans
+  `E2E_REFERENCE_URL` (main, la nuit, en local), rien ne change : la valeur seule est jugée au seuil
+  par le test.
+- **CI** : sur une PR, le job des mesures construit l'app de `main` (premier parent du commit de
+  fusion) dans `$RUNNER_TEMP/reference`, sans cache ni ESLint, la démarre sur le port 3100, et passe
+  son adresse aux tests ; à la demande, `essai` (N jobs des mesures seuls) et `reference` (commit
+  mesuré à côté).
+- **Essai « `main` contre `main` »** : voir ci-dessous.
