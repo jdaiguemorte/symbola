@@ -1,0 +1,32 @@
+/* Lot 74l (G14, C-11, P-12, P-22 ; page 33 des maquettes du lot 68) — le panneau « Réglages de « <écran> » » :
+   son titre, « Pour cet écran » et ses rubriques en bascule, la phrase de portée, « Voir dans les
+   Paramètres » en bas ; le « ‹ Retour à <écran> » d'une rubrique ouverte depuis un écran. Jetons de
+   DESIGN.md seulement. */
+@layer components {
+  .settings-panel-title {
+    @apply m-0 text-label font-semibold text-ink;
+  }
+  .settings-panel-rubrics {
+    @apply flex flex-col gap-2;
+  }
+  .settings-panel-for-screen {
+    @apply m-0 text-label text-ink-muted;
+  }
+  /* Les rubriques passent à la ligne plutôt que de déborder (375 px). */
+  .settings-panel-rubrics .segmented {
+    @apply flex flex-wrap;
+  }
+  .settings-panel-notice {
+    @apply m-0 rounded-md bg-ground px-3 py-2 text-label text-ink;
+  }
+  .settings-panel-full {
+    @apply m-0 border-t border-line pt-4;
+  }
+  .settings-return {
+    @apply m-0 basis-full text-label;
+  }
+  /* La section « Réglages » du menu de l'onglet Budget (un <details>, lot 73e) : l'intertitre au-dessus de ses lignes. */
+  .budget-tab-menu .line-menu-panel > a:has(.task-menu-hint) {
+    @apply flex-col items-start justify-center py-2;
+  }
+}

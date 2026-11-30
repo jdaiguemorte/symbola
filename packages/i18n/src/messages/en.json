@@ -634,7 +634,7 @@
     },
     "eventsDetail": {
       "title": "Event page",
-      "body": "The whole event, in tabs. The « Summary » opens on a single next step, depending on where the wedding stands: for an enquiry, the quote to send (or, once sent, its follow-up); for a signed wedding without tasks, « Create the task list » (start from the planning or import your spreadsheet list); in preparation, its items for the next fourteen days, the same lines and the same numbers as on « Today », whoever handles them, a step waiting (the schedule three months ahead, the couple's link, the budget simulation) being one more line; for a wedding taken over, « To complete after the takeover »; the day after the big day, « Close the event… ». « Everything is up to date » is never said while a step is waiting. Below, on the left, « Where the wedding stands » (tasks, committed budget, complete items and awaited contracts, the couple's decisions, and « Why these numbers? »), the highlights (« Manage » adds and edits them) and appointments; on the right, after the big day, the next-day report, then « Details » (couple, guests, venues, wanted budget, style, type, « Came through », team calendar, team, notes) and the activity feed. A missing value says « not provided » and « Fill in » opens its section. « Edit details », at the top of « Details » and in the « ⋯ » menu, opens a single window with five sections (Date and venues, Couple, Guests and budget, Style and notes, Type and origin) and one « Save »: everything is saved at once, an error saves nothing and takes you to the field, and « Close » with changes asks « Close without saving? ». A signed wedding's date is not changed there: that is a postponement, « Postpone the event… ». The time zone, shown as « Paris time », only opens on request; the team calendar follows the event type or is set for the event. At the top, the name, date and venue, one action (« Write to the couple », then « Open the big day » a few days before, as set in Settings › Big day checklists) and the « ⋯ » menu for the rest: Messages, View as, the big day screen, Change type…, then, apart, Postpone and Cancel the event. The steps show where the event stands, without being clickable: an ongoing enquiry, signed and in preparation, big day, closed. « The contract is signed… » turns an enquiry into signed, on the signing date, which can be in the past; « Big day » comes by itself on the event day, and « Close the event… » is offered from the next day. « Postpone the event… » asks for the new date: the event is « Postponed » until « Set the new date… », which first lists the tasks that would fall in the past; due dates then follow, except tasks already done and those whose date you set. « Cancel the event… » opens a window that says what will happen and asks for a reason: the data stays, links close, reminders and scheduled deposit invoices stop, and a credit note is offered for each issued invoice; « Keep the event » backs out. « Restore the event… » brings it back as an ongoing enquiry: links reopen, reminders resume. Tabs stay at the top as you scroll; on a narrow screen, those that do not fit are under « More ». Venues are managed in the « Schedule » tab (address, town, times, on-site contact), the first being the reception venue. In the same tab, each sequence of the schedule is a line: “Edit” opens it in place, “Add a sequence” creates one; nothing is sent until you click “Save the schedule”, which says how many lines are waiting, and “Discard changes” brings back the saved schedule. The « Tasks » tab shows the event's tasks, « To do » first, with their filters (who's doing it, period, category, state) and « New task », the event already chosen; under the title, the count and the date the planning's due dates are counted from. A task can be given to you, a colleague, the couple or a retained vendor, who ticks it in their space; its attachments, comments and note stay within the team. Its panel shows its « Place in the planning » (how many days before the big day, and whether it is a key step). Ticked by mistake, a task comes back with « Undo » for ten seconds, then with « Reopen task ». In « Budget and vendors », each row says where the choice stands (« Selected », « 2 being compared », « To find »); « + Add vendors » opens the item's panel: the book's records of the trade first, with the state of their documents, then « Compare » (the item stays open) or « Book » (it fills the item), never automatically; on an item already filled, « Replace » (the previous vendor goes back to the comparison) or « Book as well »; « Undo » reverses the addition for ten seconds. « Search the whole book » opens the book filtered by the item's trade. The item window compares vendors side by side (quote, availability, worked together before, last follow-up, note): « Select », « Set aside », then « Change vendor » or « Unselect », without deleting the line; « Next item » moves on. « Take over the selected vendors (PDF) » reads the vendors export from your previous software: each vendor is found in the directory or created, then selected on the line of their trade, after your check. Each tab has a « Settings » link to its templates. Overlap warnings leave out your clients, who attend every sequence, and are read day by day. PDFs separate the days of a multi-day schedule; the team version puts the internal note under each sequence. A wedding taken over from another tool says « Taken over on … » under its header, with the link to its takeover; while something is missing, « To complete after the takeover » is the Summary's next step: each item says what is missing, with its button, and moves to the bottom once done. « Where do these values come from? » shows the file of each value taken over.",
+      "body": "The whole event, in tabs. The « Summary » opens on a single next step, depending on where the wedding stands: for an enquiry, the quote to send (or, once sent, its follow-up); for a signed wedding without tasks, « Create the task list » (start from the planning or import your spreadsheet list); in preparation, its items for the next fourteen days, the same lines and the same numbers as on « Today », whoever handles them, a step waiting (the schedule three months ahead, the couple's link, the budget simulation) being one more line; for a wedding taken over, « To complete after the takeover »; the day after the big day, « Close the event… ». « Everything is up to date » is never said while a step is waiting. Below, on the left, « Where the wedding stands » (tasks, committed budget, complete items and awaited contracts, the couple's decisions, and « Why these numbers? »), the highlights (« Manage » adds and edits them) and appointments; on the right, after the big day, the next-day report, then « Details » (couple, guests, venues, wanted budget, style, type, « Came through », team calendar, team, notes) and the activity feed. A missing value says « not provided » and « Fill in » opens its section. « Edit details », at the top of « Details » and in the « ⋯ » menu, opens a single window with five sections (Date and venues, Couple, Guests and budget, Style and notes, Type and origin) and one « Save »: everything is saved at once, an error saves nothing and takes you to the field, and « Close » with changes asks « Close without saving? ». A signed wedding's date is not changed there: that is a postponement, « Postpone the event… ». The time zone, shown as « Paris time », only opens on request; the team calendar follows the event type or is set for the event. At the top, the name, date and venue, one action (« Write to the couple », then « Open the big day » a few days before, as set in Settings › Big day checklists) and the « ⋯ » menu for the rest: Messages, View as, the big day screen, Change type…, then, apart, Postpone and Cancel the event. The steps show where the event stands, without being clickable: an ongoing enquiry, signed and in preparation, big day, closed. « The contract is signed… » turns an enquiry into signed, on the signing date, which can be in the past; « Big day » comes by itself on the event day, and « Close the event… » is offered from the next day. « Postpone the event… » asks for the new date: the event is « Postponed » until « Set the new date… », which first lists the tasks that would fall in the past; due dates then follow, except tasks already done and those whose date you set. « Cancel the event… » opens a window that says what will happen and asks for a reason: the data stays, links close, reminders and scheduled deposit invoices stop, and a credit note is offered for each issued invoice; « Keep the event » backs out. « Restore the event… » brings it back as an ongoing enquiry: links reopen, reminders resume. Tabs stay at the top as you scroll; on a narrow screen, those that do not fit are under « More ». Venues are managed in the « Schedule » tab (address, town, times, on-site contact), the first being the reception venue. In the same tab, each sequence of the schedule is a line: “Edit” opens it in place, “Add a sequence” creates one; nothing is sent until you click “Save the schedule”, which says how many lines are waiting, and “Discard changes” brings back the saved schedule. The « Tasks » tab shows the event's tasks, « To do » first, with their filters (who's doing it, period, category, state) and « New task », the event already chosen; under the title, the count and the date the planning's due dates are counted from. A task can be given to you, a colleague, the couple or a retained vendor, who ticks it in their space; its attachments, comments and note stay within the team. Its panel shows its « Place in the planning » (how many days before the big day, and whether it is a key step). Ticked by mistake, a task comes back with « Undo » for ten seconds, then with « Reopen task ». In « Budget and vendors », each row says where the choice stands (« Selected », « 2 being compared », « To find »); « + Add vendors » opens the item's panel: the book's records of the trade first, with the state of their documents, then « Compare » (the item stays open) or « Book » (it fills the item), never automatically; on an item already filled, « Replace » (the previous vendor goes back to the comparison) or « Book as well »; « Undo » reverses the addition for ten seconds. « Search the whole book » opens the book filtered by the item's trade. The item window compares vendors side by side (quote, availability, worked together before, last follow-up, note): « Select », « Set aside », then « Change vendor » or « Unselect », without deleting the line; « Next item » moves on. « Take over the selected vendors (PDF) » reads the vendors export from your previous software: each vendor is found in the directory or created, then selected on the line of their trade, after your check. A tab's « ⋯ » menu (Tasks, Budget, Schedule, Quotes) ends with its « Settings » section: each line says what it sets and for whom, and opens in a panel without leaving the wedding; « See in Settings » comes back with « ‹ Back ». Overlap warnings leave out your clients, who attend every sequence, and are read day by day. PDFs separate the days of a multi-day schedule; the team version puts the internal note under each sequence. A wedding taken over from another tool says « Taken over on … » under its header, with the link to its takeover; while something is missing, « To complete after the takeover » is the Summary's next step: each item says what is missing, with its button, and moves to the bottom once done. « Where do these values come from? » shows the file of each value taken over.",
       "onScreen": [
         "The whole wedding, in tabs; the “Overview” opens on the next thing to do.",
         "“Where the wedding stands”: tasks, committed budget, open lines and the couple's decisions.",
@@ -985,7 +985,7 @@
     },
     "allQuotes": {
       "title": "Your quotes",
-      "body": "All your quotes and invoices, with their status. At the top, the year's three figures: signed, invoiced (less credit notes) and collected (less cancellations, earnest money included). A quote is created from its event's page; deposit and balance invoices from the signed quote. « Settings » leads to numbering, the catalogue and document appearance.",
+      "body": "All your quotes and invoices, with their status. At the top, the year's three figures: signed, invoiced (less credit notes) and collected (less cancellations, earnest money included). A quote is created from its event's page; deposit and balance invoices from the signed quote. The header's « ⋯ » menu, « Settings » section, opens « Set up quotes and invoices… »: numbering, due dates and payment, document appearance and the catalogue.",
       "faq": [
         {
           "q": "Why can't I create a quote here?",
@@ -1880,7 +1880,6 @@
     "title": "Events",
     "moduleUnavailable": "The Events module is not enabled for your organization.",
     "unauthenticated": "Your session has expired. Sign in again and retry.",
-    "settingsLink": "Event settings",
     "tabsLabel": "Period",
     "tabUpcoming": "Upcoming",
     "tabPast": "Finished",
@@ -2160,7 +2159,6 @@
     "tabClients": "Couple",
     "backToEvents": "← All events",
     "tasksOverdueCount": "{count, plural, one {# overdue} other {# overdue}}",
-    "vendorSlotsSettings": "Default budget line settings",
     "vendorSlotsFilter": "Filter lines",
     "vendorSlotsAll": "All lines ({count})",
     "vendorSlotsToFind": "To fill ({count})",
@@ -2683,7 +2681,6 @@
   "EventsList": {
     "subtitle": "{count, plural, =0 {No upcoming event} one {# upcoming event} other {# upcoming events}}",
     "moreActions": "More actions: take over and import, event settings",
-    "menuSettings": "Settings",
     "searchLabel": "Search",
     "searchPlaceholder": "Name, venue, client…",
     "period": "Period",
@@ -5450,7 +5447,6 @@
   "VendorBook": {
     "title": "Vendor book",
     "moduleUnavailable": "The vendor book is not available for your organization.",
-    "settingsLink": "Vendor book settings",
     "newVendor": "New vendor",
     "backToBook": "Back to the vendor book",
     "allTypes": "All",
@@ -5779,7 +5775,6 @@
     "subtitleImported": "{count, plural, one {# record} other {# records}} · {imported} imported on {date} from “{file}”",
     "select": "Select",
     "headerMenu": "More actions for the book",
-    "headerMenuSettings": "Settings",
     "importAndTakeOver": "Import and take over",
     "filterSearch": "Search",
     "filterSearchPlaceholder": "Name or town",
@@ -6832,16 +6827,13 @@
   },
   "Common": {
     "closePanel": "Close the panel",
-    "moduleSettings": "Settings",
     "filterLabel": "Filter the list",
     "filterCount": "{shown} shown of {total}",
     "cancel": "Cancel",
     "errorLabel": "Error:",
     "attentionLabel": "To check:",
     "requiredLegend": "required",
-    "settingsPanelLabel": "Settings",
     "settingsBack": {
-      "screen": "Back to the screen",
       "events": "Back to events",
       "event": "Back to the event",
       "quotes": "Back to quotes",
@@ -6849,7 +6841,6 @@
       "tasks": "Back to tasks",
       "vendors": "Back to vendors"
     },
-    "settingsPanelOpenAll": "Open all settings",
     "dialogBack": "Back",
     "dialogClose": "Close"
   },
@@ -10280,8 +10271,7 @@
     "clearFilters": "Clear the filters",
     "openExample": "Open an example wedding",
     "reopenExample": "See the example wedding again",
-    "menuLabel": "More actions: {screen}",
-    "menuSettings": "Settings"
+    "menuLabel": "More actions: {screen}"
   },
   "FreeText": {
     "notice": "Do not write health data, opinions or religion here: this field can be read by your team and exported."
@@ -15627,7 +15617,6 @@
     "tabDetail": "Budget details (simulation, excl. VAT, exports)",
     "tabImport": "Import",
     "tabTakeover": "Import booked vendors (PDF)",
-    "tabSettings": "Default item settings",
     "totalsLabel": "Budget totals",
     "planned": "Planned",
     "actualAllSigned": "Actual, all signed",
@@ -15733,9 +15722,6 @@
     "menuShiftHint": "Bring forward or push back every moment of a day",
     "menuVersions": "Shared versions",
     "menuVersionsHint": "What was shared, when, and by whom",
-    "menuSection": "Settings",
-    "menuSettings": "Schedule settings",
-    "menuSettingsHint": "Schedule templates",
     "close": "Close",
     "pdfTitle": "Download the schedule PDF",
     "pdfCouple": "Couple's version",
@@ -15783,5 +15769,53 @@
     "addTo": "Add a moment {kind, select, eve {to the eve} day {to the big day} after {to the day after} other {to “{name}”}}",
     "shiftSubmit": "{count, plural, one {Shift # moment} other {Shift # moments}}",
     "shiftDayOption": "{name} · {count, plural, one {# moment} other {# moments}}"
+  },
+  "SettingsPanel": {
+    "title": "“{screen}” settings",
+    "forScreen": "For this screen",
+    "seeAll": "See in Settings",
+    "seeAllHint": "with a way back here",
+    "menuSection": "Settings · for the whole agency",
+    "screens": {
+      "tasks": "Tasks",
+      "events": "Events",
+      "eventTasks": "Wedding tasks",
+      "eventBudget": "Wedding budget",
+      "eventProgram": "Wedding schedule",
+      "eventQuotes": "Wedding quotes",
+      "quotes": "Quotes and invoices",
+      "payments": "Payments",
+      "vendors": "Vendors"
+    },
+    "lines": {
+      "tasks": {
+        "label": "Set up tasks…",
+        "hint": "Categories, due soon (“Soon”)"
+      },
+      "retroplanning": {
+        "label": "Planning templates…",
+        "hint": "The tasks of your future weddings; weddings under way don't change"
+      },
+      "events": {
+        "label": "Set up events…",
+        "hint": "Types and client terms, sources and reasons, inquiry stages"
+      },
+      "budget": {
+        "label": "Starting budget items for your future weddings…",
+        "hint": "Doesn't change the items of “{event}”"
+      },
+      "program": {
+        "label": "Schedule templates…",
+        "hint": "The schedule of your future weddings; this one doesn't change"
+      },
+      "quotes": {
+        "label": "Set up quotes and invoices…",
+        "hint": "Numbering, due dates and payment; appearance; catalogue"
+      },
+      "vendors": {
+        "label": "Set up the vendor book…",
+        "hint": "Trades and families, tags, insurance and documents, travel"
+      }
+    }
   }
 }

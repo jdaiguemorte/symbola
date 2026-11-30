@@ -4,6 +4,8 @@
 // jamais servir à useTranslations (client-messages.test.ts le vérifie dans tout le code).
 export const SERVER_ONLY_NAMESPACES = [
   "Help",
+  // Lot 74l : le panneau et la section « Réglages » des menus d'écran, assemblés côté serveur.
+  "SettingsPanel",
   "ActivityLog",
   "Emails",
   "Subscription",

@@ -4,14 +4,15 @@
 // programme, sur le composant commun des menus d'écran (lot 70c, `TaskPopover` et `task-menu`, comme la
 // liste des évènements du lot 72f) : « Importer un PDF ou un tableur », « Télécharger le PDF » (qui demande
 // la version), « Ajouter à mon agenda », « Partir d'un modèle de programme » (programme vide seulement),
-// « Décaler tout le programme… », « Versions partagées », puis la section « Réglages ». Chaque choix dit ce
-// qu'il fait. Les fenêtres sont des <dialog> natifs (focus gardé, Échap) ; leur contenu serveur (agenda,
+// « Décaler tout le programme… », « Versions partagées », puis la section « Réglages » (lot 74l : celle de
+// tous les menus d'écran, `ScreenMenuSectionView`). Chaque choix dit ce qu'il fait. Les fenêtres sont des <dialog> natifs (focus gardé, Échap) ; leur contenu serveur (agenda,
 // modèle, versions) arrive tout fait. « Décaler tout le programme… » : la journée, le sens, de combien,
 // l'aperçu des heures changées, puis « Décaler N moments » et « Annuler » dix secondes (lot 70b).
 import Link from "next/link";
 import { useId, useRef, useState, useTransition, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TaskPopover, usePopover } from "@/app/ui/task-popover";
+import { ScreenMenuSectionView, type ScreenMenuSection } from "@/app/ui/screen-menu";
 import { useFeedback } from "@/app/ui/feedback";
 import { formatClockRange, parseDuration } from "@/lib/clock-input";
 import { planDayShift } from "@/lib/program-checks";
@@ -32,9 +33,6 @@ export type ProgramMenuWords = {
   menuShiftHint: string;
   menuVersions: string;
   menuVersionsHint: string;
-  menuSection: string;
-  menuSettings: string;
-  menuSettingsHint: string;
   close: string;
   pdfTitle: string;
   pdfCouple: string;
@@ -72,7 +70,8 @@ export type ProgramMenuProps = {
   template: ReactNode;
   templateOffered: boolean;
   versions: ReactNode;
-  settingsHref: string;
+  // Lot 74l (G14, C-11) : la section « Réglages » commune (« Modèles de programme… »), textes du serveur.
+  settings: ScreenMenuSection;
 };
 
 type Dialog = "pdf" | "calendar" | "template" | "shift" | "versions";
@@ -110,7 +109,7 @@ function Window({ dialogRef, title, close, children }: { dialogRef: RefObject<HT
   );
 }
 
-export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, pdfTeamHref, calendar, template, templateOffered, versions, settingsHref }: ProgramMenuProps) {
+export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, pdfTeamHref, calendar, template, templateOffered, versions, settings }: ProgramMenuProps) {
   const menu = usePopover();
   const button = useRef<HTMLButtonElement>(null);
   const refs = {
@@ -145,12 +144,7 @@ export function ProgramMenu({ eventId, words, days, importHref, pdfCoupleHref, p
           {templateOffered ? <MenuChoice label={words.menuTemplate} hint={words.menuTemplateHint} onSelect={() => open("template")} /> : null}
           {canShift ? <MenuChoice label={words.menuShift} hint={words.menuShiftHint} onSelect={() => open("shift")} /> : null}
           <MenuChoice label={words.menuVersions} hint={words.menuVersionsHint} onSelect={() => open("versions")} />
-          <hr className="task-menu-separator" />
-          <p className="task-menu-section">{words.menuSection}</p>
-          <Link role="menuitem" href={settingsHref} scroll={false} onClick={() => menu.close()}>
-            <span>{words.menuSettings}</span>
-            <span className="task-menu-hint">{words.menuSettingsHint}</span>
-          </Link>
+          <ScreenMenuSectionView section={settings} separator autofocus={false} close={menu.close} />
         </div>
       </TaskPopover>
       <Window dialogRef={refs.pdf} title={words.pdfTitle} close={words.close}>

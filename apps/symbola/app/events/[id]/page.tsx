@@ -78,8 +78,8 @@ import { legacyTaskTabRedirect } from "@/lib/tasks/task-tab";
 import { ensureTaskCategories } from "@/lib/events/task-categories";
 import { PageTour } from "../../page-tour";
 import { loadPageTour } from "@/lib/help/page-tour";
-import { SettingsLink } from "@/app/settings-link";
-import { settingsPanelHref } from "@/app/reglages/panels";
+import { screenSettingsSection } from "@/app/reglages/screen-settings";
+import { ScreenMenu, type ScreenMenuSection } from "@/app/ui/screen-menu";
 import { removeVendorSlotAction } from "./vendor-slot-actions";
 import { AddSlotShortcut, AddVendorSlotForm, VendorSlotForm } from "./vendor-slot-forms";
 import { VendorCandidates } from "./vendor-candidates";
@@ -167,6 +167,9 @@ export default async function EventDetailPage({
 
   const event = await getEvent(organizationId, id);
   if (!event) notFound();
+  // Lot 74l (G14, C-11) : la section « Réglages » des menus « ⋯ » des onglets (textes côté serveur).
+  const isOwner = auth.user.role === "owner";
+  const tEmpty = await getTranslations("EmptyStates");
   // Lot 39b (UX-09, D8) : la version de la fiche, pour l'enregistrement automatique sans écrasement.
   const identityVersion = String((await getEventIdentityState(organizationId, id))?.updatedAt.getTime() ?? 0);
   const [
@@ -261,6 +264,8 @@ export default async function EventDetailPage({
   // Lot 60 : le module Plans de salle (fermé par défaut) ; sans lui, ni lien ni rubrique.
   const floorplans = await isFloorplansAvailable(organizationId, "events");
   const tab: Tab = TABS.includes(asked as Tab) && (asked !== "devis" || quotesAvailable) && (asked !== "invites" || guests !== null) ? (asked as Tab) : "apercu";
+  const budgetSettings: ScreenMenuSection | null =
+    tab === "budget" ? await screenSettingsSection("mariage-budget", { isOwner, eventId: event.id, eventName: eventNames(event.clients, event.name) }) : null;
   const tabHref = (key: Tab, extra: Record<string, string> = {}) =>
     `/events/${event.id}?${new URLSearchParams({ onglet: key, ...extra }).toString()}`;
   const overdueCount = tasks.filter((task) => !task.done && task.dueDateKnown !== false && task.dueDate < today).length;
@@ -1163,9 +1168,18 @@ export default async function EventDetailPage({
                     <Link href={`/import?type=budget_lines&evenement=${event.id}#import-form`}>{tBudgetTab("tabImport")}</Link>
                     {/* Lot 71e : par l'assistant commun des imports (journal, bilan, retrait d'ensemble). */}
                     {vendorsAvailable && !event.isDemo ? <Link href={`/import?type=event_vendors&evenement=${event.id}#import-form`}>{tBudgetTab("tabTakeover")}</Link> : null}
-                    <Link href={settingsPanelHref("/events/parametres", "event")} scroll={false}>
-                      {tBudgetTab("tabSettings")}
-                    </Link>
+                    {/* Lot 74l (P-22, C-11) : la section « Réglages » dit sa portée : les mariages à venir, pas celui-ci. */}
+                    {budgetSettings ? (
+                      <>
+                        <p className="task-menu-section">{budgetSettings.title}</p>
+                        {budgetSettings.items.map((item) => (
+                          <Link key={item.href} href={item.href} scroll={false}>
+                            <span>{item.label}</span>
+                            <span className="task-menu-hint">{item.hint}</span>
+                          </Link>
+                        ))}
+                      </>
+                    ) : null}
                   </div>
                 </details>
               </div>
@@ -1293,7 +1307,7 @@ export default async function EventDetailPage({
           <section className="card split-main" aria-labelledby="vendor-slots-title">
             <div className="section-head">
               <h2 id="vendor-slots-title">{t("vendorSlotsTitle")}</h2>
-              <SettingsLink href="/events/parametres" back="event" label={t("vendorSlotsSettings")} />
+              {budgetSettings ? <ScreenMenu label={tEmpty("menuLabel", { screen: t("vendorSlotsTitle") })} items={[]} sections={[budgetSettings]} /> : null}
             </div>
             <p id="vendor-progress-label">{tSheet("vendorCompletion", slotCompletion)}</p>
             <progress aria-labelledby="vendor-progress-label" value={slotCompletion.complete} max={Math.max(slotCompletion.total, 1)} />
@@ -1402,9 +1416,13 @@ export default async function EventDetailPage({
             <div className="section-head">
               <h2 id="tasks-title">{tLine("tabTitle")}</h2>
               {/* L'action principale de l'onglet (lot 72e : plus de bandeau « Prochaine étape » au-dessus). */}
-              <Link href={taskQuery({ nouvelle: "1" })} scroll={false} className="button-link button-link-primary">
-                {tLine("newTask")}
-              </Link>
+              <div className="row-wrap">
+                <Link href={taskQuery({ nouvelle: "1" })} scroll={false} className="button-link button-link-primary">
+                  {tLine("newTask")}
+                </Link>
+                {/* Lot 74l (G14, C-11) : « Modèles de rétroplanning… » et « Régler les tâches… », avec leur portée. */}
+                <ScreenMenu label={tEmpty("menuLabel", { screen: tLine("tabTitle") })} items={[]} sections={[await screenSettingsSection("mariage-taches", { isOwner, eventId: event.id })]} />
+              </div>
             </div>
             <p className="meta">
               {tLine("tabSummary", { done: tasks.filter((task) => task.done).length, total: tasks.length, late: overdueCount })}
@@ -1607,7 +1625,7 @@ export default async function EventDetailPage({
                 ) : (
                   <p className="meta">{tProgram("versionsEmpty")}</p>
                 ),
-              settingsHref: settingsPanelHref("/events/modeles-programme", "event"),
+              settings: await screenSettingsSection("mariage-programme", { isOwner, eventId: event.id }),
             }}
             notices={
               <>
@@ -1728,7 +1746,7 @@ export default async function EventDetailPage({
         <section className="card" aria-labelledby="event-quotes-title">
           <div className="section-head">
             <h2 id="event-quotes-title">{tQuotes("eventQuotesTitle")}</h2>
-            <SettingsLink href="/devis/parametres" back="event" label={tQuotes("settingsTitle")} />
+            <ScreenMenu label={tEmpty("menuLabel", { screen: tQuotes("eventQuotesTitle") })} items={[]} sections={[await screenSettingsSection("mariage-devis", { isOwner, eventId: event.id })]} />
           </div>
           {quotes.length === 0 ? <p>{tQuotes("noEventQuotes")}</p> : null}
           <ul className="item-list">
