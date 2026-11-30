@@ -10,8 +10,12 @@ function words(label: string): string[] {
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((word) => word.length >= 2);
+    .filter((word) => word.length >= 2 && !LINK_WORDS.has(word));
 }
+
+// Lot 73g (rejeu de PC-05) : les mots de liaison ne font pas une ressemblance. Même liste dans
+// modules/events/vendor-slot-match.ts.
+const LINK_WORDS = new Set(["de", "du", "des", "la", "le", "les", "et", "en", "au", "aux", "un", "une", "pour", "sur", "avec", "of", "and", "the", "for", "to", "in", "with"]);
 
 function stem(word: string): string {
   return word.slice(0, STEM);
