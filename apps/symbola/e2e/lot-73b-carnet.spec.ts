@@ -15,7 +15,7 @@ import { vendorCatalogInput } from "../lib/vendors/catalog";
 import { createVendor, createVendorTag, getVendor, listVendorDocumentKinds, listVendorTypes, requestVendorDocument, seedStarterVendorCatalog } from "../modules/vendors/service";
 import { feedback, readyOrganization, signIn } from "./helpers";
 import { bookFilters, bookResults, closeBookFilters, isPhone } from "./vendor-book";
-import { reportMeasure } from "./mesure";
+import { measureServer, reportServerMeasure } from "./mesure";
 
 async function expectNoAxeViolation(page: Page) {
   const result = await new AxeBuilder({ page }).analyze();
@@ -429,19 +429,9 @@ test.describe("NFR-02 — Un carnet de 500 fiches (lot 73b)", () => {
 
     // Le serveur : la médiane des 95e centiles de trois séries, comme NFR-02 (ADR 0078), seuil inchangé.
     if (testInfo.config.workers !== 1) return;
-    const series: number[] = [];
-    for (let serie = 0; serie < 3; serie += 1) {
-      const times: number[] = [];
-      for (let request = 0; request < 10; request += 1) {
-        const started = performance.now();
-        expect((await page.request.get("/prestataires")).status()).toBe(200);
-        times.push(performance.now() - started);
-      }
-      times.sort((a, b) => a - b);
-      series.push(times[Math.ceil(0.95 * times.length) - 1]!);
-    }
-    series.sort((a, b) => a - b);
-    reportMeasure(testInfo, { mesure: "Lot 73b — NFR-02, carnet de 510 fiches (médiane des 95e centiles de 3 séries)", valeur: series[1]!, seuil: 300, detail: `séries : ${series.map(Math.round).join(", ")} ms` });
-    expect(series[1]!).toBeLessThan(300);
+    // Lot 77 (ADR 0126) : sur une PR, chaque requête part aussi à l'app de main, sur la même machine, en
+    // alternance (après cinq passages de réchauffement des deux côtés), et le tableau du job juge l'écart.
+    const [result] = await measureServer([{ targets: [{ client: page.request, path: "/prestataires", page: "Carnet, 510 fiches" }], rounds: 10 }], { warmup: 0 });
+    reportServerMeasure(testInfo, result!, { mesure: "Lot 73b — NFR-02, carnet de 510 fiches (médiane des 95e centiles de 3 séries)", seuil: 300 });
   });
 });
