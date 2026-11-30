@@ -2,7 +2,6 @@
 
 // PRD-EVT-05 — actions du programme du jour J sur la fiche d'un événement. Lot 62c (D1) : les
 // séquences s'enregistrent ensemble (saveProgramAction), plus ligne par ligne.
-import { offerUndo } from "@/lib/undo";
 import { revalidatePath } from "next/cache";
 import { pendingPreparedEmailIds, withPreparer } from "@/lib/prepared-emails";
 import { redirect } from "next/navigation";
@@ -31,6 +30,7 @@ import {
   ProgramTemplateNotFoundError,
   publishEventProgram,
   removeProgramItem,
+  restoreProgramItem,
   shiftProgramItems,
   TaskLabelRequiredError,
 } from "@/modules/events/service";
@@ -175,16 +175,51 @@ export async function applyProgramTemplateAction(_prevState: ProgramFormState, f
   return { success: true };
 }
 
-export async function removeProgramItemAction(formData: FormData): Promise<void> {
+// Lot 72g (CHR-06, UX-07 ; critère 3) — « Retirer » depuis le menu « ⋯ » d'un moment : le retrait est
+// immédiat et l'écran propose « Annuler » dix secondes (message de retour du lot 70b), qui repasse ici. Le
+// moment doit être de ce mariage, vu par cette organisation (SEC-13) ; sinon rien ne bouge, sans dire
+// pourquoi.
+const momentSchema = z.object({ eventId: z.string().refine(isValidId), itemId: z.string().refine(isValidId) });
+
+export type ProgramMomentState = { ok: true } | { ok: false; error: string };
+
+async function momentOfEvent(organizationId: string, eventId: string, itemId: string, withRemoved: boolean): Promise<boolean> {
+  const program = await getEventProgram(organizationId, eventId).catch((error: unknown) => {
+    if (error instanceof EventNotFoundError) return null;
+    throw error;
+  });
+  if (!program) return false;
+  // Un moment retiré n'est plus au programme : seul son retour vérifie l'évènement à la corbeille.
+  return withRemoved || program.items.some((item) => item.id === itemId);
+}
+
+export async function removeProgramMomentAction(input: { eventId: string; itemId: string }): Promise<ProgramMomentState> {
   const t = await getTranslations("Events");
   const access = await authorize(t);
-  if ("error" in access) return;
-  const eventId = String(formData.get("eventId") ?? "");
-  const itemId = String(formData.get("itemId") ?? "");
-  if (!isValidId(eventId) || !isValidId(itemId)) return;
-  await removeProgramItem(access.organizationId, itemId);
-  await offerUndo({ kind: "programItem", id: itemId });
-  revalidatePath(`/events/${eventId}`);
+  if ("error" in access) return { ok: false, error: access.error };
+  const parsed = momentSchema.safeParse(input);
+  if (!parsed.success || !(await momentOfEvent(access.organizationId, parsed.data.eventId, parsed.data.itemId, false))) return { ok: false, error: t("programItemNotFound") };
+  await removeProgramItem(access.organizationId, parsed.data.itemId);
+  revalidatePath(`/events/${parsed.data.eventId}`);
+  return { ok: true };
+}
+
+export async function restoreProgramMomentAction(input: { eventId: string; itemId: string }): Promise<ProgramMomentState> {
+  const t = await getTranslations("Events");
+  const access = await authorize(t);
+  if ("error" in access) return { ok: false, error: access.error };
+  const parsed = momentSchema.safeParse(input);
+  if (!parsed.success || !(await momentOfEvent(access.organizationId, parsed.data.eventId, parsed.data.itemId, true))) return { ok: false, error: t("programItemNotFound") };
+  const restored = await restoreProgramItem(access.organizationId, parsed.data.itemId);
+  if (!restored) return { ok: false, error: t("programItemNotFound") };
+  // Rendu au bon mariage seulement : un moment d'un autre évènement de l'organisation repart à la corbeille.
+  const back = await getEventProgram(access.organizationId, parsed.data.eventId);
+  if (!back.items.some((item) => item.id === parsed.data.itemId)) {
+    await removeProgramItem(access.organizationId, parsed.data.itemId);
+    return { ok: false, error: t("programItemNotFound") };
+  }
+  revalidatePath(`/events/${parsed.data.eventId}`);
+  return { ok: true };
 }
 
 // Lot 37b (CHR-07, DAT-14 ; D8, ADR 0071) : « Diffuser le programme » fige une version numérotée que

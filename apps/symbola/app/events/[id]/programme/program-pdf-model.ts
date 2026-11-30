@@ -2,7 +2,8 @@
 // être testé : la variante « mariés » ne contient jamais de note interne.
 import { formatCalendarDate, formatDateTime, type Locale } from "@symbola/i18n";
 import { programForVariant, type EventProgram, type ProgramVariant, type PublishedProgramItem, type VendorProgramView } from "@/modules/events/service";
-import { clock, durationText, programSpans, type ProgramSpan, type SpanWords } from "@/lib/program-spans";
+import { clock as wallClock, durationText, programSpans, type ProgramSpan, type SpanWords } from "@/lib/program-spans";
+import { formatClock } from "@/lib/clock-input";
 
 export type ProgramPdfLogo = { data: Buffer; format: "png" | "jpg" };
 
@@ -71,6 +72,8 @@ export function buildProgramPdfModel(input: {
   versionLabel?: string;
 }): ProgramPdfModel {
   const { labels } = input;
+  // Lot 72g (CHR-06 ; J8, critère 4) : les heures s'écrivent « 17 h 30 » (« 5:30 pm » en anglais), comme à l'écran.
+  const clock = (minutes: number) => formatClock(wallClock(minutes), input.locale === "en" ? "en" : "fr");
   const showNotes = input.variant === "vendors";
   const versionDate = input.program.updatedAt ? new Date(input.program.updatedAt) : (input.now ?? new Date());
   // Lot 67d (EVT-04, CHR-07 ; décision du 24/11/2026) : un programme de plusieurs jours se lit jour

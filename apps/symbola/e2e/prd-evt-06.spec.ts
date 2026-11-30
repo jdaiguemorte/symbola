@@ -84,16 +84,18 @@ test("PRD-EVT-06 / UX-11 / SEC-17 — le marié ouvre son lien sans inscription,
 
   await openEventTab(planner, "Programme");
   // Lot 62c (D1) : la séquence s'ajoute dans la liste, puis « Enregistrer le programme ».
-  await planner.getByRole("button", { name: "Ajouter une séquence" }).click();
-  const newLine = planner.getByRole("group", { name: "Modifier la ligne Nouvelle séquence" });
-  await newLine.getByLabel("Début", { exact: true }).fill("15:00");
-  await newLine.getByLabel("Séquence", { exact: true }).fill("Cérémonie");
+  await planner.getByRole("button", { name: "Ajouter un moment", exact: true }).click();
+  const newLine = planner.getByRole("group", { name: "Modifier la ligne Nouveau moment" });
+  await newLine.getByRole("textbox", { name: "Début", exact: true }).fill("15:00");
+  await newLine.getByLabel("Moment", { exact: true }).fill("Cérémonie");
   await newLine.getByLabel("Note interne").fill("Le témoin oublie toujours les alliances");
   await planner.getByRole("button", { name: "Enregistrer le programme" }).click();
-  await expect(planner.getByText("Programme enregistré : 1 ligne.")).toBeVisible();
-  // Lot 37b (CHR-07, D10) : les clients lisent la version diffusée.
-  await planner.getByRole("button", { name: "Diffuser le programme (version 1)" }).click();
-  await expect(planner.getByText("Version 1 diffusée")).toBeVisible();
+  await expect(planner.getByText("Programme enregistré : 1 moment.")).toBeVisible();
+  // Lot 37b (CHR-07, D10) : les clients lisent la version diffusée ; lot 72g : par « Partager… ».
+  await planner.getByRole("button", { name: "Partager…" }).click();
+  await planner.getByRole("button", { name: "Partager la version 1" }).click();
+  await expect(planner.getByRole("status").filter({ hasText: "Version 1 partagée" })).toBeVisible();
+  await planner.getByRole("dialog", { name: "Partager le programme" }).getByRole("button", { name: "Fermer" }).click();
 
   // Le lien personnel d'Inès, profil « Marié(e) » ; montré une seule fois.
   const coupleEmail = `marie-evt06-${randomUUID()}@symbola.test`;

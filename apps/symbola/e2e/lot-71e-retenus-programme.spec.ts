@@ -89,6 +89,9 @@ test("CHR-08 — programme repris d'un PDF : aucune fin inventée, « À complé
   test.setTimeout(240_000);
   const eventId = await wedding(page);
   await page.goto(`/events/${eventId}?onglet=programme`);
+  // Lot 72g : « Importer un PDF ou un tableur », au menu « ⋯ » du programme, puis le PDF.
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Importer un PDF ou un tableur/ }).click();
   await page.getByRole("link", { name: "Reprendre un programme (PDF)" }).click();
   await upload(page, "programme-jour-j.pdf");
   await page.getByRole("button", { name: "C'est bien ce mariage, continuer" }).click();
@@ -111,7 +114,7 @@ test("CHR-08 — programme repris d'un PDF : aucune fin inventée, « À complé
   await page.goto(`/events/${eventId}?onglet=programme`);
   // Aucune fin n'est déduite de la séquence suivante dans l'éditeur non plus.
   const keys = page.locator(".program-line").filter({ hasText: "Récupérer les clés" });
-  await expect(keys).not.toContainText("12:15");
+  await expect(keys).not.toContainText("12 h 15");
   await expect(keys).toContainText("fin non renseignée");
   const gaps = page.locator("#a-completer");
   const title = await gaps.getByRole("heading").innerText();
@@ -121,11 +124,13 @@ test("CHR-08 — programme repris d'un PDF : aucune fin inventée, « À complé
   await expect(gaps.getByRole("heading")).toContainText(`${before - 1} heure`);
 
   // Critère 7 : « Diffuser » sur un programme incomplet ouvre la fenêtre ; « Diffuser quand même » diffuse.
-  await page.getByRole("button", { name: "Diffuser le programme (version 1)" }).click();
+  // Lot 72g : la diffusion est dans la fenêtre « Partager… ».
+  await page.getByRole("button", { name: "Partager…" }).click();
+  await page.getByRole("button", { name: "Partager la version 1" }).click();
   const dialog = page.getByRole("dialog", { name: "Le programme n'est pas complet" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("heure de fin à venir");
   await expectNoAxeViolation(page);
   await dialog.getByRole("button", { name: "Diffuser quand même" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Version 1 diffusée" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Version 1 partagée" })).toBeVisible();
 });

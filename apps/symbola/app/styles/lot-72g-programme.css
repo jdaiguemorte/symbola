@@ -1,0 +1,184 @@
+/* Lot 72g (CHR-06, UX-05, UX-13 ; C-30, P-10, D5, R11 ; page 17 des maquettes du lot 68) — l'onglet
+   « Programme » : en tête le titre, sa ligne de faits, « Ajouter un moment », « Partager… » et le menu « ⋯ » ;
+   une journée par temps fort, finie par son « Ajouter un moment … » ; une ligne = heures, titre (la cible),
+   lieu, qui, menu « ⋯ » ; la ligne ouverte en place ; « À vérifier : » en bandeau doux. Sur téléphone (sous
+   768 px) : « Partager… » et le menu seuls en tête, les lignes sur deux étages, « Ajouter un moment » collé en
+   bas de la liste, la ligne ouverte en page entière avec « ← Programme ». Jetons de
+   DESIGN.md seulement (ADR 0057), aucun style en ligne (CSP). */
+@layer components {
+  /* Le champ d'heure de Symbola (app/ui/time-field.tsx) : le libellé et son champ, l'erreur dessous. */
+  .time-field {
+    @apply flex flex-col;
+  }
+  .field-row > .time-field {
+    @apply flex-[1_1_12rem];
+  }
+  .field-row > .time-field.field-fit {
+    @apply flex-none;
+  }
+  .program-card {
+    @apply flex flex-col gap-6;
+  }
+  .program-head {
+    @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  }
+  .program-head h2 {
+    @apply m-0;
+  }
+  .program-head .meta {
+    @apply m-0 mt-1;
+  }
+  .program-head-actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .program-overlaps ul {
+    @apply m-0 list-none p-0;
+  }
+  .program-overlaps a {
+    @apply font-semibold;
+  }
+  .program-import-panel {
+    @apply flex flex-col gap-2;
+  }
+
+  /* Une journée : son titre, ses lignes, son « Ajouter un moment … ». */
+  .program-editor .program-moment h3 {
+    @apply mt-2 mb-2 text-heading;
+  }
+  .program-table .program-cols {
+    @apply grid-cols-[9rem_minmax(0,1fr)_10rem_10rem_2.75rem];
+  }
+  .program-table .program-time {
+    @apply flex flex-col tabular-nums;
+  }
+  .program-table .program-hours {
+    @apply font-medium text-ink;
+  }
+  /* Le titre est la cible de la ligne : il l'ouvre en place. */
+  button.program-title {
+    @apply min-h-11 min-w-11 border-0 bg-transparent p-0 text-left text-body font-medium text-ink underline-offset-4 shadow-none hover:bg-transparent hover:underline;
+  }
+  .program-add-day {
+    @apply mt-1;
+  }
+  .program-add-day .button-ghost {
+    @apply min-h-11 px-2 !font-medium text-primary;
+  }
+  .program-check {
+    @apply m-0;
+  }
+  .program-check .button-link {
+    @apply ml-1 font-semibold;
+  }
+  /* « ← Programme » : sur téléphone seulement, où la ligne ouverte prend l'écran. */
+  .program-editor .program-line-back {
+    @apply hidden;
+  }
+  .program-editor .program-add-sticky {
+    @apply hidden;
+  }
+
+  /* Les fenêtres du menu : versions, PDF, agenda, modèle, décalage. */
+  .program-window .program-versions {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+  .program-pdf-choices {
+    @apply m-0 flex list-none flex-col gap-3 p-0;
+  }
+  .program-pdf-choices li {
+    @apply flex flex-col gap-1;
+  }
+  .program-window .program-publication {
+    @apply m-0 flex flex-col gap-3 border-0 p-0;
+  }
+  .program-shift-form {
+    @apply flex flex-col gap-4;
+  }
+  .program-shift-direction {
+    @apply m-0 flex flex-row flex-wrap gap-x-6 border-0 bg-transparent p-0;
+  }
+  .program-shift-direction label {
+    @apply flex min-h-11 items-center gap-2;
+  }
+  .program-shift-preview h3 {
+    @apply m-0 mb-2 text-body font-semibold;
+  }
+  .program-shift-preview ul {
+    @apply m-0 flex max-h-64 list-none flex-col gap-1 overflow-auto p-0 tabular-nums;
+  }
+  .program-shift-label {
+    @apply font-medium;
+  }
+
+  @media (max-width: 767px) {
+    .program-head-actions .program-add-head {
+      @apply hidden;
+    }
+    .program-table .edit-list-head {
+      @apply sr-only;
+    }
+    /* Deux étages : heures et menu, puis le titre, puis lieu · qui. */
+    .program-table .program-line {
+      @apply flex flex-wrap items-center gap-x-2 gap-y-0 py-1;
+    }
+    .program-table .program-line .program-time {
+      @apply order-1 flex-row gap-x-2;
+    }
+    .program-table .program-line .row-actions {
+      @apply order-2 ml-auto;
+    }
+    .program-table .program-line .program-main {
+      @apply order-3 basis-full;
+    }
+    /* Le titre, cible de la ligne, de toute la largeur : 44 px de haut et de large, même pour « Dîner ». */
+    .program-table .program-line button.program-title {
+      @apply w-full;
+    }
+    .program-table .program-line .program-place {
+      @apply order-4;
+    }
+    .program-table .program-line .program-who {
+      @apply order-5 flex-row flex-wrap gap-x-2;
+    }
+    .program-table .program-line .program-place:not(:empty) + .program-who:not(:empty)::before {
+      content: "·";
+    }
+    .program-table .program-line .program-place,
+    .program-table .program-line .program-who {
+      @apply pb-2;
+    }
+    .program-table .program-place:empty,
+    .program-table .program-who:empty {
+      @apply hidden;
+    }
+    /* La ligne ouverte en page entière, « ← Programme » en tête ; la barre des modifications reste dessous. */
+    .program-table .program-line-open {
+      @apply fixed inset-0 z-40 m-0 overflow-y-auto rounded-none border-0;
+      /* La place de la barre des modifications, fixée dessous : « Fermer la ligne » reste à portée. */
+      padding-bottom: calc(var(--app-tabbar-height, 0px) + 9rem);
+    }
+    .program-editor .program-line-back {
+      @apply inline-flex min-h-11 self-start;
+    }
+    .program-editor:has(.program-line-open) .edit-bar {
+      @apply fixed right-3 left-3 z-50;
+    }
+    /* Le message de retour (« Annuler », dix secondes) passe au-dessus de la ligne ouverte et de sa barre,
+       comme au-dessus du panneau d'un poste (lot 73c). */
+    body:has(.program-line-open) .feedback-region {
+      @apply z-[60];
+    }
+    /* La barre des modifications attend au-dessus de la barre du bas, sans la couvrir. */
+    .program-editor .edit-bar {
+      bottom: calc(var(--app-tabbar-height, 0px) + 0.75rem);
+    }
+    /* Écart déclaré (lot 72g) : la maquette le colle au-dessus de la barre du bas ; flottant, il couvrait les
+       lignes et la barre (axe-core, taille des cibles). Il attend à la fin de la liste, de toute la largeur. */
+    .program-editor .program-add-sticky {
+      @apply flex;
+    }
+    .program-add-sticky .button-secondary {
+      @apply min-h-11 w-full;
+    }
+  }
+}

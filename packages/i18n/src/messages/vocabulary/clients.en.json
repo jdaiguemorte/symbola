@@ -69,7 +69,6 @@
     "client2LastName": "Second contact's last name (optional)",
     "missingFirstName": "The first contact's first name is required.",
     "responsibleClients": "Clients",
-    "programExportCouple": "Download the “client” PDF",
     "programPdfCouple": "Client version",
     "noActivity": "No activity from the client yet.",
     "activityFormerClient": "A client contact",
@@ -150,5 +149,10 @@
     },
     "dateLocked": "The contract is signed: changing the date means postponing the event.",
     "wantedBudgetHint": "What the clients said they want to spend; the budget envelope is set in the Budget tab."
+  },
+  "ProgramTab": {
+    "pdfCouple": "Client version",
+    "pdfCoupleHint": "Without internal notes or moments hidden from the clients",
+    "menuPdfHint": "Client version, or team version with internal notes"
   }
 }

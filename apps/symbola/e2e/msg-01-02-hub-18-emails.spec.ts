@@ -138,7 +138,9 @@ test("MSG-02 — « Prévenir par e-mail » une version diffusée : l'écran du 
   const setup = await atelier();
   await signIn(page, setup.email, /\/$/);
   await page.goto(`/events/${setup.eventId}?onglet=programme`);
-  const publication = page.getByRole("region", { name: "Diffusion aux clients et aux prestataires" });
+  // Lot 72g : « Prévenir » se fond dans la fenêtre « Partager… ».
+  await page.getByRole("button", { name: "Partager…" }).click();
+  const publication = page.getByRole("dialog", { name: "Partager le programme" }).getByRole("region", { name: "Diffusion aux clients et aux prestataires" });
   const notify = publication.getByRole("form", { name: "Prévenir par e-mail (version 1)" });
   await expect(notify).toContainText("2 destinataires");
   await notify.getByRole("button", { name: "Prévenir par e-mail (version 1)" }).click();

@@ -285,7 +285,10 @@ test("CHR-08 — un chrono s'importe d'un tableur : écran de contrôle, puis s�
   await signInByLink(page, setup.email, /\/$/);
   await page.goto(`/events/${setup.eventId}?onglet=programme`);
   const importer = page.locator("details.program-import");
-  await page.getByText("Importer un chrono (tableur)").click();
+  // Lot 72g : « Importer un PDF ou un tableur », au menu « ⋯ » du programme, ouvre l'import sous l'en-tête.
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Importer un PDF ou un tableur/ }).click();
+  await expect(importer).toHaveAttribute("open", "");
   const csv = ["Temps fort;Date;Début;Fin;Séquence;Note", `Brunch;${addDays(setup.eventDate, 1)};11h;14h;Brunch des mariés;=1+1`, ";;midi;;Déjeuner;"].join("\n");
   await importer.getByLabel("Fichier CSV ou XLSX").setInputFiles({ name: "chrono.csv", mimeType: "text/csv", buffer: Buffer.from(csv, "utf8") });
   await importer.getByRole("button", { name: "Voir avant d'importer" }).click();
@@ -299,5 +302,5 @@ test("CHR-08 — un chrono s'importe d'un tableur : écran de contrôle, puis s�
   await expect(importer).toContainText("1 séquence importée, 1 temps fort créé.");
   const brunch = (await getEventProgram(setup.organizationId, setup.eventId)).items.find((item) => item.label === "Brunch des mariés")!;
   expect(brunch).toMatchObject({ startTime: "11:00", endTime: "14:00", internalNote: "'=1+1" });
-  await expect(page.getByRole("region", { name: /^Brunch — / })).toContainText("Brunch des mariés");
+  await expect(page.getByRole("region", { name: /^Brunch · / })).toContainText("Brunch des mariés");
 });

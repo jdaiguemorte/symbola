@@ -91,17 +91,19 @@ test("PRE-02 — Lot 65g : un poste vide se supprime depuis sa ligne, après con
   await expect(table.getByRole("row").filter({ hasText: "Traiteur" }).first()).toBeVisible();
 });
 
-test("CHR-08 — Lot 65g : « Importer » ouvre l'import du programme en tête de la carte, au-dessus de la diffusion", async ({ page }) => {
+test("CHR-08 — Lot 65g : « Importer » ouvre l'import du programme en tête de la carte, au-dessus des journées", async ({ page }) => {
   test.setTimeout(90_000);
   const setup = await wedding();
   await signIn(page, setup.email);
   await page.goto(`/events/${setup.eventId}?onglet=programme`);
-  await page.getByRole("link", { name: "Importer", exact: true }).click();
+  // Lot 72g : « Importer un PDF ou un tableur », au menu « ⋯ » du programme.
+  await page.getByRole("button", { name: "Autres actions du programme" }).click();
+  await page.getByRole("menuitem", { name: /^Importer un PDF ou un tableur/ }).click();
   await expect(page).toHaveURL(/importer=1/);
   const file = page.getByLabel("Fichier CSV ou XLSX");
   await expect(file).toBeVisible();
   await expect(file).toHaveCount(1);
   const importTop = (await page.locator("#importer-programme").boundingBox())!.y;
-  const headingTop = (await page.getByRole("heading", { name: "Modèle de programme à appliquer" }).or(page.locator(".program-sources")).first().boundingBox())!.y;
+  const headingTop = (await page.locator(".program-moment h3").first().boundingBox())!.y;
   expect(importTop).toBeLessThan(headingTop);
 });
