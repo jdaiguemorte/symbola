@@ -1,0 +1,118 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — L'écran « Aujourd'hui »",
+  "description": "Pour la wedding planner. Le lundi matin : elle repère ce qui presse, coche une tâche puis l'annule, ouvre un mariage depuis une ligne, crée une tâche avec « Créer » (scénario SC-03). Compte : Camille Roussel, titulaire de « [Recette] Atelier Camille R. » (jeu fictif). Le jeu suppose qu'on est le 05/04/2027 : chargé plus tôt, l'accueil montre peu de points (au moins le contrat de Maison Haddad à faire signer) ; l'étape S2 crée la tâche à cocher. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["HUB-07", "HUB-08", "UX-01", "UX-07", "CHR-10", "PAR-03", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir « Aujourd'hui » sur téléphone",
+      "url": "./",
+      "instructions": "Se connecter avec le compte de Camille Roussel (lien de connexion dans Mailpit). Mettre le navigateur en largeur de téléphone (375 px), puis ouvrir l'écran avec le bouton « Ouvrir l'écran ».",
+      "exigences": ["HUB-08", "NFR-01"],
+      "checks": [
+        {"id": "S1.1", "label": "L'écran s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S1.2", "label": "Le titre est « Aujourd'hui » et le compteur dit combien de points sont à traiter", "expected": "« … point(s) à traiter d'ici 14 jours »"},
+        {"id": "S1.3", "label": "La carte « À traiter en premier » est visible sans défiler", "expected": "« À traiter en premier »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Créer une tâche avec le bouton « Créer »",
+      "instructions": "Cliquer « Créer » (ou la touche N sur ordinateur), choisir « Tâche ». D'abord cliquer « Créer la tâche » sans rien remplir. Ensuite saisir : Tâche = Déclaration de TVA ; Évènement = Aucun évènement ; Échéance = dans 3 jours ; puis « Créer la tâche ». Revenir sur « Aujourd'hui ».",
+      "exigences": ["HUB-07", "CHR-10", "UX-10"],
+      "checks": [
+        {"id": "S2.1", "label": "Le menu demande « Que voulez-vous créer ? » et propose « Tâche »", "expected": "« Que voulez-vous créer ? »", "required": false},
+        {"id": "S2.2", "label": "Sans nom ni date, les deux champs sont signalés", "expected": "« Donnez un nom à la tâche, par exemple « Réserver la navette ». » et « Choisissez une date d'échéance. »"},
+        {"id": "S2.3", "label": "La création est confirmée", "expected": "« Tâche créée : Déclaration de TVA »"},
+        {"id": "S2.4", "label": "Sur « Aujourd'hui », la ligne porte l'étiquette « Hors évènement »", "expected": "« Hors évènement »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Cocher la tâche par erreur, puis l'annuler",
+      "instructions": "Sur la ligne Déclaration de TVA, cliquer « Fait », puis tout de suite « Annuler » dans le message qui apparaît (moins de 10 secondes).",
+      "exigences": ["UX-07", "PAR-03"],
+      "checks": [
+        {"id": "S3.1", "label": "Le message confirme la tâche faite et propose « Annuler »", "expected": "« Tâche faite : Déclaration de TVA » avec le bouton « Annuler »"},
+        {"id": "S3.2", "label": "Après « Annuler », la tâche revient à sa place dans la liste"},
+        {"id": "S3.3", "label": "L'action a demandé deux gestes au plus (cocher, annuler)"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Ouvrir le panneau d'une tâche puis le fermer",
+      "instructions": "Cliquer sur le titre Déclaration de TVA, lire le panneau, puis cliquer « Fermer ».",
+      "exigences": ["HUB-08"],
+      "checks": [
+        {"id": "S4.1", "label": "Le panneau s'ouvre par-dessus l'accueil, sans quitter l'écran"},
+        {"id": "S4.2", "label": "« Fermer » rend la même ligne, au même endroit de la liste"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Relancer le traiteur qui n'a pas signé",
+      "instructions": "Sur la ligne du contrat de Maison Haddad, lire les coordonnées sous le titre, puis cliquer « Relancer… ». Lire la fenêtre, puis la fermer sans rien envoyer.",
+      "exigences": ["HUB-08", "PAR-03"],
+      "checks": [
+        {"id": "S5.1", "label": "La ligne dit le mariage, l'échéance et qui doit agir", "expected": "Lien Léa & Maxime ; qui doit agir : « Attend … » (ici : Attend Maison Haddad)"},
+        {"id": "S5.2", "label": "Le nom et le téléphone de la personne à appeler sont sous le titre", "expected": "Karim Haddad · 01 99 00 01 01"},
+        {"id": "S5.3", "label": "« Relancer… » donne son contact et un message prêt à copier", "expected": "« Relancer… »"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Ouvrir le mariage depuis la ligne",
+      "instructions": "Cliquer le lien « Léa & Maxime » de la ligne, puis le lien de retour en haut de la fiche.",
+      "exigences": ["HUB-08", "UX-01"],
+      "checks": [
+        {"id": "S6.1", "label": "La fiche du mariage de Léa et Maxime s'ouvre"},
+        {"id": "S6.2", "label": "Le lien de retour, en haut de la fiche, ramène à l'accueil", "expected": "Lien « Aujourd'hui » précédé d'une flèche"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Lire « Mes évènements » et le calendrier",
+      "instructions": "Faire défiler l'accueil jusqu'à « Mes évènements », puis jusqu'au calendrier.",
+      "exigences": ["HUB-08"],
+      "checks": [
+        {"id": "S7.1", "label": "Chaque évènement en cours a son compte à rebours et ses points", "expected": "Par exemple « Pas encore de tâches » ou « À jour »"},
+        {"id": "S7.2", "label": "Sur téléphone, le calendrier montre la semaine en cours", "required": false}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Saisir une dépense au montant illisible",
+      "instructions": "Cliquer « Créer », choisir « Dépense », choisir Léa & Maxime, saisir le montant abc et valider.",
+      "exigences": ["HUB-07", "UX-10"],
+      "checks": [
+        {"id": "S8.1", "label": "Le montant est refusé avec un exemple de saisie", "expected": "« Montant illisible : écrivez par exemple 1 250,50. »"},
+        {"id": "S8.2", "label": "Les autres champs déjà saisis sont conservés"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Utiliser la barre du bas sur téléphone",
+      "instructions": "Toujours en 375 px, toucher « Plus » dans la barre du bas, puis fermer le panneau avec Échap ou en touchant à côté.",
+      "exigences": ["UX-01"],
+      "checks": [
+        {"id": "S9.1", "label": "La barre du bas mène à Aujourd'hui, Évènements, Tâches et Prestataires"},
+        {"id": "S9.2", "label": "« Plus » ouvre le reste : Contacts, Rendez-vous, Devis et factures, Paramètres, Aide…"},
+        {"id": "S9.3", "label": "Le panneau se ferme par Échap ou par un toucher dehors", "required": false}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Masquer « Pour bien démarrer », puis annuler",
+      "instructions": "En bas de l'accueil, cliquer « Masquer » dans « Pour bien démarrer », puis « Annuler » dans le message. Si le bloc n'apparaît pas (démarrage déjà fini), cocher N/A.",
+      "exigences": ["HUB-11", "UX-07"],
+      "checks": [
+        {"id": "S10.1", "label": "Le message confirme le masquage et propose « Annuler »", "expected": "« « Pour bien démarrer » est masqué. »"},
+        {"id": "S10.2", "label": "Après « Annuler », le bloc revient"}
+      ]
+    }
+  ]
+}

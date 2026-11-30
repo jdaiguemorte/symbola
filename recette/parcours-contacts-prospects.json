@@ -1,0 +1,117 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Contacts et prospects",
+  "description": "Pour la wedding planner. Elle cherche une cliente, ajoute une note, crée un contact (avec une erreur), fusionne un doublon, saisit un nouveau prospect avec le contrôle de disponibilité de la date, puis le fait avancer dans le pipeline jusqu'à « Gagné » (scénario SC-02, étape 1). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif : les clientes Léa Martin et Maxime Dubois sont des contacts ; aucun doublon : le parcours en crée un). Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["CRM-02", "CRM-03", "CRM-04", "CRM-07", "UX-02", "DAT-12", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir les contacts",
+      "url": "contacts",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir l'écran.",
+      "exigences": ["CRM-03", "NFR-01"],
+      "checks": [
+        {"id": "S1.1", "label": "La liste s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S1.2", "label": "Le sous-titre rappelle qu'une personne n'existe qu'une fois", "expected": "« Chaque personne n'existe qu'une fois dans votre espace. »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Chercher une personne inconnue, puis Léa",
+      "instructions": "Dans « Nom, e-mail ou téléphone », chercher Zoé Introuvable puis « Chercher ». Ensuite chercher lea.",
+      "exigences": ["CRM-03"],
+      "checks": [
+        {"id": "S2.1", "label": "Une recherche sans résultat le dit clairement", "expected": "« Aucun contact ne correspond. »"},
+        {"id": "S2.2", "label": "Léa Martin est trouvée"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Ouvrir la fiche de Léa et ajouter une note",
+      "instructions": "Ouvrir la fiche de Léa Martin. Dans « Votre note », écrire Préfère être appelée après 18 h, puis « Ajouter la note ».",
+      "exigences": ["CRM-03", "UX-02"],
+      "checks": [
+        {"id": "S3.1", "label": "La fiche montre l'identité, les coordonnées et l'historique", "expected": "« Identité et coordonnées », « Historique »"},
+        {"id": "S3.2", "label": "Le mariage de Léa et Maxime apparaît dans ses évènements"},
+        {"id": "S3.3", "label": "La note est ajoutée", "expected": "« Note ajoutée. »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Créer un contact avec une adresse déjà prise",
+      "instructions": "Cliquer « Ajouter un contact », nature « Personne », Prénom = Léa, Nom = Martin-Bis, E-mail = LEA.MARTIN@EXEMPLE.TEST, puis « Ajouter le contact ».",
+      "exigences": ["DAT-12", "UX-10"],
+      "checks": [
+        {"id": "S4.1", "label": "La même adresse, même en majuscules, est refusée", "expected": "« Cette adresse e-mail est déjà celle d'un autre contact de votre espace. »"},
+        {"id": "S4.2", "label": "Un lien ouvre le contact existant", "expected": "« Ouvrir ce contact »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Créer deux fiches avec le même téléphone",
+      "instructions": "Créer le contact Inès Garnier, téléphone 06 12 34 56 78. Puis le contact Inès Garnier-Roux, téléphone +33 6 12 34 56 78. Revenir à la liste des contacts.",
+      "exigences": ["DAT-12"],
+      "checks": [
+        {"id": "S5.1", "label": "Les deux contacts sont créés"},
+        {"id": "S5.2", "label": "La liste signale un doublon possible", "expected": "« Un doublon possible à vérifier »"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Fusionner les deux fiches",
+      "instructions": "Cliquer le lien du doublon, puis « Comparer et fusionner ». Choisir le nom Inès Garnier, cocher « J'ai vérifié : ces deux fiches sont la même personne. », puis « Fusionner ».",
+      "exigences": ["DAT-12"],
+      "checks": [
+        {"id": "S6.1", "label": "Le motif du doublon est donné", "expected": "« Même téléphone »"},
+        {"id": "S6.2", "label": "La fusion demande de cocher la vérification avant d'agir"},
+        {"id": "S6.3", "label": "Une seule fiche reste, avec les valeurs choisies"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Saisir un prospect à une date déjà prise",
+      "url": "events/new",
+      "instructions": "Choisir « Une demande en cours ». Nom = Inès & Karim ; Date = 12/06/2027 ; Client = choisir Inès Garnier dans la recherche. Lire l'alerte, puis créer l'évènement.",
+      "exigences": ["CRM-04", "CRM-02"],
+      "checks": [
+        {"id": "S7.1", "label": "L'alerte signale le mariage déjà prévu ce jour-là, sans bloquer", "expected": "« Le … , vous avez déjà : … Vous pouvez enregistrer quand même. » (ici : Léa & Maxime (confirmé))"},
+        {"id": "S7.2", "label": "Le client choisi est confirmé", "expected": "« Contact choisi : … »"},
+        {"id": "S7.3", "label": "L'évènement est créé comme demande en cours", "expected": "« Évènement créé »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Retrouver le prospect dans le pipeline",
+      "url": "events/pipeline",
+      "instructions": "Ouvrir le pipeline (vue « Colonnes » des évènements).",
+      "exigences": ["CRM-02", "CRM-04"],
+      "checks": [
+        {"id": "S8.1", "label": "Inès & Karim est dans la première colonne du pipeline"},
+        {"id": "S8.2", "label": "Sa carte signale la date déjà prise", "expected": "« Date déjà prise »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Déplacer le prospect, puis le déclarer perdu sans motif",
+      "instructions": "Sur la carte, « Déplacer Inès & Karim » vers « Premier échange ». Puis le déplacer vers « Perdu » et valider sans motif ; renoncer.",
+      "exigences": ["CRM-02"],
+      "checks": [
+        {"id": "S9.1", "label": "Le déplacement est confirmé", "expected": "« … déplacé vers « Premier échange ». »"},
+        {"id": "S9.2", "label": "« Perdu » sans motif est refusé", "expected": "« Choisissez le motif de perte. »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Faire gagner le prospect",
+      "instructions": "Déplacer la carte vers « Gagné », puis « Confirmer l'évènement ».",
+      "exigences": ["CRM-02", "EVT-05"],
+      "checks": [
+        {"id": "S10.1", "label": "Une confirmation est demandée", "expected": "« Confirmer l'évènement de … ? »"},
+        {"id": "S10.2", "label": "La carte quitte le pipeline et le mariage apparaît dans la liste des évènements"}
+      ]
+    }
+  ]
+}

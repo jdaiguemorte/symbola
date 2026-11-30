@@ -1,0 +1,120 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Prestataires et carnet",
+  "description": "Pour la wedding planner. Elle parcourt son carnet, crée une fiche, rattache une fleuriste au mariage de Léa & Maxime, envoie un brief à trois fleuristes et note la relance du traiteur sans contrat (scénarios SC-03 et SC-05). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif : 12 fiches, sans ville). Les e-mails partent dans Mailpit (http://localhost:8025/). Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["PRE-01", "PRE-02", "PRE-03", "PRE-05", "PRE-09", "PRE-10", "BUD-05", "HUB-08"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir le carnet de prestataires",
+      "url": "prestataires",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir l'écran.",
+      "exigences": ["PRE-01"],
+      "checks": [
+        {"id": "S1.1", "label": "Le titre est « Carnet de prestataires »", "expected": "« Carnet de prestataires »", "required": false},
+        {"id": "S1.2", "label": "Le sous-titre compte les fiches et rappelle qu'une fiche sert à tous les mariages", "expected": "« 12 fiches · une seule par prestataire, réutilisée d'un mariage à l'autre »"},
+        {"id": "S1.3", "label": "Les fiches sans ville le disent", "expected": "« ville non renseignée »", "required": false}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Filtrer le carnet par famille de métiers",
+      "instructions": "Choisir une famille de métiers dans les pastilles (par exemple celle des fleuristes), puis « Effacer les filtres ».",
+      "exigences": ["PRE-01"],
+      "checks": [
+        {"id": "S2.1", "label": "La liste ne garde que les fiches de la famille choisie"},
+        {"id": "S2.2", "label": "« Effacer les filtres » remet les 12 fiches", "expected": "« Effacer les filtres »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Créer une fiche vide, puis une vraie fiche",
+      "instructions": "Cliquer « Nouveau prestataire ». D'abord « Créer la fiche » sans rien remplir. Puis Nom = Les Bulles de Chloé ; Métier = « À classer » ; E-mail = bulles@ ; valider ; corriger l'e-mail en bulles@exemple.test et « Créer la fiche ».",
+      "exigences": ["PRE-01", "UX-10"],
+      "checks": [
+        {"id": "S3.1", "label": "Le nom est demandé avec un exemple", "expected": "« Donnez le nom du prestataire, par exemple « Maison Haddad ». »"},
+        {"id": "S3.2", "label": "Le métier est demandé, « À classer » étant permis", "expected": "« Choisissez son métier, ou « À classer » si vous ne le savez pas encore. »"},
+        {"id": "S3.3", "label": "Une adresse e-mail incomplète est refusée", "expected": "« Écrivez une adresse e-mail complète, par exemple contact@exemple.fr. »"},
+        {"id": "S3.4", "label": "La fiche est créée et s'ouvre avec le nom en titre"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Créer une fiche en double",
+      "instructions": "Cliquer « Nouveau prestataire », Nom = Maison Haddad, Métier = Traiteur, puis « Créer la fiche ». Abandonner ensuite la création.",
+      "exigences": ["PRE-01"],
+      "checks": [
+        {"id": "S4.1", "label": "Le doublon est signalé", "expected": "« Une fiche « Maison Haddad » existe déjà. »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Lire la fiche de Maison Haddad",
+      "instructions": "Ouvrir la fiche Maison Haddad depuis le carnet.",
+      "exigences": ["PRE-01", "PRE-09"],
+      "checks": [
+        {"id": "S5.1", "label": "L'en-tête dit le métier et le nombre de mariages avec vous", "expected": "Traiteur · … · 1 mariage avec vous"},
+        {"id": "S5.2", "label": "Un seul bouton principal propose « Ajouter à un mariage… »", "expected": "« Ajouter à un mariage… »"},
+        {"id": "S5.3", "label": "Le contact Karim Haddad et son téléphone 01 99 00 01 01 sont visibles"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Ajouter Élodie Perrin Fleurs au mariage, en comparaison",
+      "instructions": "Ouvrir la fiche Élodie Perrin Fleurs, « Ajouter à un mariage… ». Mariage = Léa & Maxime ; garder le poste proposé ; d'abord « Ajouter au mariage » sans choisir comment ; puis « En comparaison » et « Ajouter au mariage ».",
+      "exigences": ["PRE-02", "BUD-05"],
+      "checks": [
+        {"id": "S6.1", "label": "Le poste du budget est proposé d'après le métier"},
+        {"id": "S6.2", "label": "Sans mode choisi, l'ajout est refusé", "expected": "« Choisissez comment l'ajouter. »"},
+        {"id": "S6.3", "label": "L'ajout est confirmé avec « Annuler » et « Ouvrir le poste »", "expected": "« Ajouté à « … », en comparaison. »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Envoyer un brief aux fleuristes",
+      "instructions": "Sur la fiche de Léa & Maxime, onglet « Budget et prestataires », poste des fleurs : lien « Demander des devis (brief, envoi aux prestataires) ». Écrire un besoin court, « Enregistrer le brief », puis « Vérifier les destinataires » et confirmer l'envoi.",
+      "exigences": ["PRE-03"],
+      "checks": [
+        {"id": "S7.1", "label": "Le brief est enregistré", "expected": "« Brief enregistré. »"},
+        {"id": "S7.2", "label": "Un écran de contrôle dit à combien de prestataires part le brief avant l'envoi", "expected": "« Le brief part à … prestataires »"},
+        {"id": "S7.3", "label": "Un e-mail par fleuriste est arrivé dans Mailpit, sans les autres destinataires visibles"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Relancer le traiteur sans contrat",
+      "instructions": "Sur la ligne Traiteur du budget, cliquer « Relancer… ». D'abord « Noter la relance » sans choisir de moyen ; puis « Copier le message » et « Noter la relance ».",
+      "exigences": ["PRE-10", "HUB-08"],
+      "checks": [
+        {"id": "S8.1", "label": "La fenêtre rappelle ce qui manque", "expected": "Contrat « Traiteur » de Léa & Maxime, non signé"},
+        {"id": "S8.2", "label": "Sans moyen de relance, l'enregistrement est refusé", "expected": "« Choisissez comment vous l'avez relancé. »"},
+        {"id": "S8.3", "label": "Copier le message choisit « E-mail » et la relance est notée", "expected": "« Relance de Maison Haddad notée. »"},
+        {"id": "S8.4", "label": "Symbola n'a rien envoyé lui-même : Mailpit ne reçoit aucun e-mail de relance", "expected": "« Symbola n'envoie rien : vous écrivez ou appelez vous-même. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Classer les fiches sans métier",
+      "instructions": "Revenir au carnet. Si le bandeau des fiches sans métier apparaît, cliquer « Classer les … fiches », donner Bar à cocktails (ou un autre métier) à Les Bulles de Chloé, puis enregistrer. Sinon, cocher N/A.",
+      "url": "prestataires",
+      "exigences": ["PRE-01"],
+      "checks": [
+        {"id": "S9.1", "label": "Le métier est enregistré et la fiche quitte la liste « à classer »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Régler le trajet avec une valeur impossible",
+      "url": "prestataires/parametres/trajet",
+      "instructions": "Saisir un coefficient de détour de 5 et « Enregistrer » ; puis remettre 1,3.",
+      "exigences": ["PRE-05"],
+      "checks": [
+        {"id": "S10.1", "label": "Un coefficient de 5 est refusé", "expected": "« Coefficient entre 1 et 3, vitesse entre 5 et 130 km/h. »"},
+        {"id": "S10.2", "label": "La valeur 1,3 est enregistrée"}
+      ]
+    }
+  ]
+}

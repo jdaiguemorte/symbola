@@ -1,0 +1,122 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — La fiche d'un mariage (synthèse, programme, documents, report)",
+  "description": "Pour la wedding planner. Elle ouvre la liste des évènements puis la fiche de Léa & Maxime : synthèse, informations, programme du jour J, documents ; puis elle reporte et annule un mariage d'essai. Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). Ne pas annuler Léa & Maxime : cela fermerait les liens des mariés et du payeur utilisés par d'autres parcours. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["EVT-02", "EVT-03", "EVT-04", "EVT-05", "EVT-07", "CHR-06", "CHR-07", "DOC-01", "UX-09", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir la liste des évènements",
+      "url": "events",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir l'écran.",
+      "exigences": ["EVT-02"],
+      "checks": [
+        {"id": "S1.1", "label": "Les quatre évènements du jeu sont listés, dont Léa & Maxime au 12/06/2027"},
+        {"id": "S1.2", "label": "Un seul bouton principal propose « Nouvel évènement »", "expected": "« Nouvel évènement »"},
+        {"id": "S1.3", "label": "Les vues Liste, Colonnes et Calendrier sont proposées", "required": false}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Ouvrir la fiche de Léa et Maxime",
+      "instructions": "Cliquer Léa & Maxime. Recharger la page (F5) pour mesurer l'affichage de la synthèse.",
+      "exigences": ["EVT-03", "NFR-01"],
+      "checks": [
+        {"id": "S2.1", "label": "La synthèse s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S2.2", "label": "L'en-tête dit la date, le compte à rebours et le lieu", "expected": "samedi 12 juin 2027 · dans … jours · Domaine des Tilleuls"},
+        {"id": "S2.3", "label": "La frise montre l'avancement « Signé, en préparation »", "expected": "« Signé, en préparation »"},
+        {"id": "S2.4", "label": "La synthèse commence par la ou les prochaines actions", "expected": "« Prochaine action » ou « Prochaines actions »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Modifier les informations du mariage",
+      "instructions": "Cliquer « Modifier les informations ». Dans « Invités et budget », changer le nombre d'invités à 118, puis « Enregistrer ». Essayer ensuite de changer la date dans « Date et lieux ».",
+      "exigences": ["EVT-03", "EVT-05"],
+      "checks": [
+        {"id": "S3.1", "label": "La fenêtre regroupe les informations en rubriques", "expected": "Date et lieux, Mariés, Invités et budget, Style et notes, Type et origine"},
+        {"id": "S3.2", "label": "Le nouveau nombre d'invités est enregistré et affiché dans la synthèse"},
+        {"id": "S3.3", "label": "La date d'un mariage signé n'est pas modifiable ici", "expected": "« Le contrat est signé : changer la date, c'est reporter le mariage. »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Ajouter un moment au programme du jour J",
+      "instructions": "Onglet « Programme ». Cliquer « Ajouter un moment », saisir Début = 25h, valider ; corriger en 1730, Durée = 30 min, Moment = Photos de groupe. Cliquer « Enregistrer le programme ».",
+      "exigences": ["CHR-06", "CHR-07"],
+      "checks": [
+        {"id": "S4.1", "label": "Une heure impossible est refusée avec un exemple", "expected": "« Écrivez l'heure, par exemple 17 h 30 ou 17:30. »"},
+        {"id": "S4.2", "label": "La saisie 1730 se lit 17 h 30", "expected": "17 h 30"},
+        {"id": "S4.3", "label": "Le programme est enregistré", "expected": "« Programme enregistré : … moments. »"},
+        {"id": "S4.4", "label": "Un chevauchement est signalé sans bloquer, s'il y en a un", "required": false}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Télécharger le programme en PDF",
+      "instructions": "Dans le menu « ⋯ » du programme, choisir « Télécharger le PDF », version des mariés puis version de l'équipe.",
+      "exigences": ["CHR-07"],
+      "checks": [
+        {"id": "S5.1", "label": "Les deux PDF se téléchargent et s'ouvrent"},
+        {"id": "S5.2", "label": "La version des mariés ne montre pas les notes internes de l'équipe"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Ajouter un document au mariage",
+      "instructions": "Onglet « Documents ». Intitulé = Plan d'accès ; d'abord joindre un fichier .docx et « Envoyer le document » ; ensuite joindre un PDF de moins de 20 Mo.",
+      "exigences": ["DOC-01", "SEC-21"],
+      "checks": [
+        {"id": "S6.1", "label": "Un fichier Word est refusé", "expected": "« Ce type de fichier n'est pas accepté : un PDF ou une image. »"},
+        {"id": "S6.2", "label": "Le PDF est ajouté à la liste", "expected": "« Document ajouté. »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Créer un mariage d'essai le même jour",
+      "url": "events/new",
+      "instructions": "Créer un évènement « Signé, en préparation », Nom = Essai report, Date = 12/06/2027, Client = Essai Report, Type = Mariage. Lire l'alerte, puis créer l'évènement (Continuer, puis « Créer l'évènement »).",
+      "exigences": ["EVT-07"],
+      "checks": [
+        {"id": "S7.1", "label": "Une alerte signale l'autre mariage du même jour, sans bloquer", "expected": "« Le 12/06/2027, vous avez déjà : Léa & Maxime (confirmé). Vous pouvez enregistrer quand même. »"},
+        {"id": "S7.2", "label": "L'évènement est créé malgré l'alerte", "expected": "« Évènement créé »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Reporter le mariage d'essai",
+      "instructions": "Sur la fiche Essai report, menu « ⋯ », « Reporter l'évènement… ». D'abord cliquer « Reporter l'évènement » sans date ; puis cocher « Date à définir » et confirmer.",
+      "exigences": ["EVT-05"],
+      "checks": [
+        {"id": "S8.1", "label": "Sans date ni « Date à définir », le report est refusé", "expected": "« Indiquez la nouvelle date, ou cochez « Date à définir ». »"},
+        {"id": "S8.2", "label": "La fiche indique que l'ancienne date n'est plus la bonne", "expected": "« Reporté » et « le … n'est plus la date »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Annuler puis rétablir le mariage d'essai",
+      "instructions": "Menu « ⋯ », « Annuler l'évènement… ». D'abord valider sans motif ; puis choisir un motif et cliquer « Annuler l'évènement ». Ensuite « Rétablir l'évènement… » et confirmer.",
+      "exigences": ["EVT-05", "UX-07"],
+      "checks": [
+        {"id": "S9.1", "label": "Le motif est obligatoire"},
+        {"id": "S9.2", "label": "L'annulation est confirmée", "expected": "« Évènement annulé : … »"},
+        {"id": "S9.3", "label": "Le rétablissement est confirmé et l'évènement revient en Option", "expected": "« Évènement rétabli : … »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Faire gagner un prospect dans le pipeline",
+      "url": "events/pipeline",
+      "instructions": "Sur la carte Anniversaire, ouvrir « Déplacer Anniversaire » et choisir « Perdu » sans motif, puis renoncer. Ensuite choisir « Gagné » et « Confirmer l'évènement ».",
+      "exigences": ["CRM-02", "EVT-05"],
+      "checks": [
+        {"id": "S10.1", "label": "« Perdu » sans motif est refusé", "expected": "« Choisissez le motif de perte. »"},
+        {"id": "S10.2", "label": "« Gagné » demande confirmation", "expected": "« Confirmer l'évènement de Anniversaire ? »"},
+        {"id": "S10.3", "label": "La carte quitte le pipeline et l'évènement passe en confirmé"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Devis, signature, factures et encaissements",
+  "description": "Pour la wedding planner. Elle tente d'envoyer le devis en brouillon du jeu, complète ce qui manque (TVA, SIREN, mentions, modes de paiement), vérifie l'aperçu client, envoie, fait signer les deux mariés, émet la facture d'acompte et note l'encaissement ; puis elle commence un nouveau devis depuis le catalogue (scénarios SC-01 et SC-02). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif : brouillon D-2026-0001 de 4 500 € pour Léa & Maxime, acompte 30 % et solde 70 %). En local, la signature est fictive (aucune valeur légale) et les e-mails arrivent dans Mailpit (http://localhost:8025/) ; ne pas redémarrer le serveur entre l'envoi et la signature. Données fictives de l'entreprise : SIREN 123 456 782, adresse 1 rue des Essais, 24000 Périgueux. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["FAC-01", "FAC-02", "FAC-03", "FAC-05", "FAC-06", "FAC-07", "FAC-09", "FAC-12", "FAC-13", "DAT-04", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir la liste des devis et factures",
+      "url": "devis",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir l'écran.",
+      "exigences": ["FAC-01", "NFR-01"],
+      "checks": [
+        {"id": "S1.1", "label": "La liste s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S1.2", "label": "Le brouillon du jeu est listé", "expected": "D-2026-0001, « Brouillon — version 1 », 4 500,00 €"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Tenter d'envoyer le devis avant d'avoir réglé l'entreprise",
+      "instructions": "Ouvrir D-2026-0001 et cliquer « Envoyer le devis ».",
+      "exigences": ["FAC-03", "FAC-06"],
+      "checks": [
+        {"id": "S2.1", "label": "L'envoi est refusé tant que le régime de TVA manque", "expected": "« Indiquez d'abord votre régime de TVA : il détermine les mentions et la TVA du devis. »"},
+        {"id": "S2.2", "label": "Le devis reste en brouillon, rien n'est parti dans Mailpit"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Compléter la fiche de l'entreprise",
+      "url": "parametres/entreprise",
+      "instructions": "Choisir « Changer de régime… » et passer en franchise de TVA. Saisir SIREN = 123 456 782, l'adresse fictive (1 rue des Essais, 24000 Périgueux), puis SIRET = 1234 et « Enregistrer la fiche » ; corriger le SIRET en le vidant, puis enregistrer.",
+      "exigences": ["FAC-06", "HUB-23"],
+      "checks": [
+        {"id": "S3.1", "label": "Le changement de régime est confirmé", "expected": "« Régime de TVA mis à jour. »"},
+        {"id": "S3.2", "label": "Un SIRET trop court est refusé sans perdre la saisie", "expected": "« Le SIRET doit compter 14 chiffres. »"},
+        {"id": "S3.3", "label": "La barre du bas confirme que tout est enregistré", "expected": "« Tout est enregistré · à … »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Remplir les mentions des documents",
+      "url": "parametres/mentions",
+      "instructions": "Remplir assureur (Assurances Fictives), numéro de contrat (RC-0001), médiateur (Médiateur fictif), site du médiateur = mediateur (sans https) et conditions générales de vente (un court texte). Cliquer « Enregistrer les informations » ; corriger le site en https://mediateur.example et enregistrer.",
+      "exigences": ["FAC-06"],
+      "checks": [
+        {"id": "S4.1", "label": "Un site du médiateur qui n'est pas une adresse web est refusé", "expected": "« Site du médiateur : une adresse web, par exemple https://mediateur.example. »"},
+        {"id": "S4.2", "label": "Les informations sont enregistrées", "expected": "« Informations enregistrées. »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Charger les modes de paiement",
+      "url": "devis/parametres",
+      "instructions": "Cliquer « Charger les modes de départ » s'il est proposé (sinon cocher N/A).",
+      "exigences": ["FAC-09"],
+      "checks": [
+        {"id": "S5.1", "label": "Les modes de paiement de départ apparaissent, dont le virement bancaire"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Voir la proposition comme le client",
+      "instructions": "Rouvrir D-2026-0001 depuis « Devis et factures », cliquer « Voir la proposition comme le client ».",
+      "exigences": ["FAC-02"],
+      "checks": [
+        {"id": "S6.1", "label": "Un bandeau dit qu'il s'agit d'un aperçu sans effet", "expected": "« Aperçu : la proposition telle que la voit le client. Rien ne s'enregistre. »"},
+        {"id": "S6.2", "label": "Les deux prestations et le total de 4 500,00 € sont affichés"},
+        {"id": "S6.3", "label": "Aucune information interne (marge, notes) n'apparaît"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Envoyer le devis",
+      "instructions": "Revenir au devis et cliquer « Envoyer le devis ». Ouvrir le PDF du devis.",
+      "exigences": ["FAC-03", "FAC-06", "DAT-04"],
+      "checks": [
+        {"id": "S7.1", "label": "L'envoi est confirmé et la version est figée", "expected": "« Devis envoyé : cette version est figée. »"},
+        {"id": "S7.2", "label": "Le statut devient « Envoyé — version 1 »"},
+        {"id": "S7.3", "label": "Le PDF porte la mention de franchise de TVA", "expected": "TVA non applicable, art. 293 B du CGI"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Essayer de modifier le devis envoyé",
+      "instructions": "Tenter de changer une ligne du devis envoyé (quantité ou prix).",
+      "exigences": ["DAT-04"],
+      "checks": [
+        {"id": "S8.1", "label": "La modification est refusée et une nouvelle version est proposée", "expected": "« Cette version a été envoyée et ne peut plus être modifiée : créez une nouvelle version. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Faire signer les deux mariés",
+      "instructions": "Rubrique « Contrat et signature », formulaire « Faire signer » : Signataire 1 = Léa Martin, lea.martin@exemple.test ; Signataire 2 = Maxime Dubois, maxime.dubois@exemple.test ; adresse de facturation fictive. Lire l'écran de contrôle, puis « Envoyer à 2 personnes ».",
+      "exigences": ["FAC-05"],
+      "checks": [
+        {"id": "S9.1", "label": "Un écran de contrôle dit à combien de personnes part l'envoi", "expected": "« Cet envoi part à 2 personnes »"},
+        {"id": "S9.2", "label": "Le devis attend les signatures", "expected": "« En attente de signature. »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Signer comme Léa, puis comme Maxime",
+      "url": "http://localhost:8025/",
+      "instructions": "Dans Mailpit, ouvrir l'e-mail de signature de Léa et cliquer le lien ; sur la page, cliquer « Signer le devis ». Recommencer avec l'e-mail de Maxime. Revenir sur le devis côté planner.",
+      "exigences": ["FAC-05", "PAR-02"],
+      "checks": [
+        {"id": "S10.1", "label": "La page avertit que la signature est fictive en local", "expected": "Titre « Signature du devis D-2026-0001 »", "required": false},
+        {"id": "S10.2", "label": "Chaque signataire voit la confirmation", "expected": "« Vous avez signé ce devis. »"},
+        {"id": "S10.3", "label": "Côté planner, le devis est signé par tous", "expected": "« Devis signé par tous les signataires. » et « Signé — version 1 »"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Retrouver la facture d'acompte",
+      "instructions": "Sur le devis signé, ouvrir « Facturer ». Si la facture d'acompte n'est pas déjà émise, cliquer « Émettre la facture d'acompte « Acompte » ». Ouvrir son PDF.",
+      "exigences": ["FAC-07", "FAC-12", "DAT-04"],
+      "checks": [
+        {"id": "S11.1", "label": "La facture d'acompte existe, sans autre saisie", "expected": "F-2026-0001, 1 350,00 € (30 % de 4 500 €)"},
+        {"id": "S11.2", "label": "Le numéro suit la série sans trou"},
+        {"id": "S11.3", "label": "Le PDF reprend SIREN, adresse, mentions et la franchise de TVA"}
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Noter l'encaissement de l'acompte",
+      "url": "devis/encaissements",
+      "instructions": "Sur l'échéance « Acompte », cliquer « Marquer payée », Mode de paiement = Virement bancaire, puis « Marquer payée ».",
+      "exigences": ["FAC-09", "FAC-13"],
+      "checks": [
+        {"id": "S12.1", "label": "L'écran « Encaissements à venir » liste l'acompte et le solde", "expected": "« Encaissements à venir »", "required": false},
+        {"id": "S12.2", "label": "L'acompte est marqué payé avec son mode", "expected": "Payée le … (Virement bancaire)"},
+        {"id": "S12.3", "label": "Le solde de 3 150,00 € reste à encaisser"}
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Commencer un nouveau devis depuis le catalogue",
+      "instructions": "Cliquer « Créer », « Devis », choisir Léa & Maxime, puis « Créer le devis ». Dans « Lignes et totaux », « Ajouter un article du catalogue » : Coordination du brunch du dimanche, quantité 1, « Ajouter la ligne ». Laisser en brouillon et revenir à la liste.",
+      "exigences": ["FAC-01", "PAR-01"],
+      "checks": [
+        {"id": "S13.1", "label": "Le devis est créé en brouillon avec le numéro suivant", "expected": "« Devis D-2026-0002 créé, en brouillon. »"},
+        {"id": "S13.2", "label": "La ligne du catalogue est ajoutée à 350,00 €", "expected": "« Ligne ajoutée. »"},
+        {"id": "S13.3", "label": "Le brouillon est retrouvé à l'identique dans la liste"}
+      ]
+    }
+  ]
+}

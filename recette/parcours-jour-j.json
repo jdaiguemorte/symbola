@@ -1,0 +1,122 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Jour J sur téléphone",
+  "description": "Pour la wedding planner. La veille, elle prépare le jour J (programme, contacts) et garde l'écran sur son téléphone ; le jour même, elle lit « Maintenant » et « Ensuite », appelle le traiteur, passe en mode avion, note un incident et retrouve tout à jour au retour du réseau (scénario SC-08). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). Le mariage de Léa & Maxime est le 12/06/2027 : pour voir « Maintenant », le parcours crée un mariage d'essai daté d'aujourd'hui. À jouer en largeur de téléphone (375 px) ou sur un vrai téléphone. Le mode hors ligne ne marche que sur l'app compilée (staging, ou next build puis next start en local) : avec le serveur de développement, cocher N/A aux contrôles hors ligne. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["JRJ-01", "JRJ-02", "JRJ-03", "JRJ-04", "JRJ-05", "JRJ-07", "NFR-01", "NFR-09", "UX-05"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Créer un mariage d'essai daté d'aujourd'hui",
+      "url": "events/new",
+      "instructions": "« Signé, en préparation ». Nom = Jour J d'essai ; Date = aujourd'hui ; Client = Essai Jourj ; Type = Mariage. Choisir « Aucun rétroplanning » si proposé, puis créer l'évènement.",
+      "exigences": ["EVT-01"],
+      "checks": [
+        {"id": "S1.1", "label": "Le mariage est créé au statut signé", "expected": "« Évènement créé »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Écrire le programme autour de l'heure actuelle",
+      "instructions": "Onglet « Programme ». Ajouter Cocktail : début il y a 30 minutes, durée 1 h. Ajouter Dîner : début dans 1 h, durée 2 h. « Enregistrer le programme ».",
+      "exigences": ["CHR-06"],
+      "checks": [
+        {"id": "S2.1", "label": "Le programme est enregistré", "expected": "« Programme enregistré : … moments. »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Ajouter un contact du jour J",
+      "instructions": "Dans « Contacts du jour J » : Nom = Karim Haddad, Rôle = Traiteur, Téléphone = abc, « Ajouter le contact ». Corriger le téléphone en 01 99 00 01 01 et ajouter.",
+      "exigences": ["JRJ-03", "UX-10"],
+      "checks": [
+        {"id": "S3.1", "label": "Un téléphone illisible est refusé", "expected": "« Donnez un numéro de téléphone (chiffres, espaces, +, points ou tirets). »"},
+        {"id": "S3.2", "label": "Le contact est ajouté", "expected": "« Contact ajouté. »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Ouvrir le Jour J",
+      "instructions": "Sur la fiche, menu « ⋯ », « Ouvrir le Jour J ». Recharger la page (F5) pour mesurer l'affichage.",
+      "exigences": ["JRJ-01", "NFR-01"],
+      "checks": [
+        {"id": "S4.1", "label": "L'écran du Jour J s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S4.2", "label": "La carte « Maintenant » montre le cocktail avec le temps restant", "expected": "« Maintenant », « Encore … »"},
+        {"id": "S4.3", "label": "La carte « Ensuite » montre le dîner avec son heure", "expected": "« Ensuite », « À …, dans … »"},
+        {"id": "S4.4", "label": "Rien ne dépasse en largeur (pas de défilement horizontal)"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Appeler le traiteur depuis les contacts",
+      "instructions": "Toucher « Contacts » dans la barre du bas, puis le lien d'appel de Karim Haddad (ne pas aller au bout de l'appel).",
+      "exigences": ["JRJ-03"],
+      "checks": [
+        {"id": "S5.1", "label": "Les numéros d'urgence sont listés en tête", "expected": "« Urgences »"},
+        {"id": "S5.2", "label": "Le lien « Appeler » ouvre le composeur avec le bon numéro, en un toucher", "expected": "« Appeler »"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Essayer de garder le Jour J sans réseau",
+      "instructions": "Couper le réseau (mode avion, ou outils de développement › Hors ligne). Toucher « Garder sur cet appareil ». Puis rétablir le réseau.",
+      "exigences": ["JRJ-02", "UX-10"],
+      "checks": [
+        {"id": "S6.1", "label": "Sans réseau, la copie est refusée avec une explication", "expected": "« Sans réseau, le jour J ne peut pas être gardé. Réessayez avec du réseau. »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Garder le Jour J sur le téléphone, avec du réseau",
+      "instructions": "Réseau rétabli, toucher « Garder sur cet appareil ».",
+      "exigences": ["JRJ-02", "NFR-09"],
+      "checks": [
+        {"id": "S7.1", "label": "La copie se fait et donne sa date", "expected": "« Prêt hors ligne. Mis à jour le … »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Rouvrir le Jour J en mode avion",
+      "instructions": "Couper le réseau, fermer l'onglet, rouvrir l'app. Choisir Jour J d'essai dans la liste des jours J gardés.",
+      "exigences": ["JRJ-02", "NFR-09"],
+      "checks": [
+        {"id": "S8.1", "label": "L'écran hors ligne liste les jours J gardés", "expected": "« Jours J sur cet appareil »"},
+        {"id": "S8.2", "label": "Le Jour J s'ouvre et dit qu'il s'agit de la copie", "expected": "« Sans réseau : vous lisez la copie du … »"},
+        {"id": "S8.3", "label": "Le programme et les contacts sont lisibles hors ligne"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Noter un incident hors ligne",
+      "instructions": "Toucher « Incident ». Ce qui se passe = Le DJ a oublié la rallonge ; « Enregistrer ».",
+      "exigences": ["JRJ-07"],
+      "checks": [
+        {"id": "S9.1", "label": "L'incident est noté avec son heure", "expected": "« Incident noté à … »"},
+        {"id": "S9.2", "label": "Il apparaît dans la main courante", "expected": "« Main courante »"},
+        {"id": "S9.3", "label": "Une ligne signale les actions en attente du réseau", "expected": "« Hors ligne : … actions en attente, envoyées au retour du réseau. »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Rétablir le réseau",
+      "instructions": "Rétablir le réseau et attendre quelques secondes. Ouvrir ensuite la fiche Jour J d'essai sur un autre appareil (ou un autre navigateur connecté avec le même compte).",
+      "exigences": ["JRJ-02", "JRJ-07"],
+      "checks": [
+        {"id": "S10.1", "label": "La ligne de synchronisation passe à « À jour »", "expected": "« À jour »"},
+        {"id": "S10.2", "label": "L'incident est présent une seule fois, sans doublon"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Vérifier la lisibilité en plein soleil",
+      "instructions": "Regarder l'écran principal du Jour J en luminosité réduite.",
+      "exigences": ["JRJ-01", "UX-05"],
+      "checks": [
+        {"id": "S11.1", "label": "Le texte de « Maintenant » reste très lisible (contraste fort, grands caractères)"},
+        {"id": "S11.2", "label": "Les boutons de la barre du bas se touchent sans viser (grandes cibles)", "required": false}
+      ]
+    }
+  ]
+}

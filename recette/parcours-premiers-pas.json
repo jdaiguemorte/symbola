@@ -1,0 +1,136 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Premiers pas et premier mariage",
+  "description": "Pour la wedding planner. Elle crée son espace, répond au questionnaire de démarrage, lit « Votre espace est prêt » puis crée son premier mariage avec son rétroplanning (scénario SC-01). Compte : une adresse NEUVE en @exemple.test (par exemple prenom.essai@exemple.test) ; le jeu fictif ne sert pas ici, son espace a déjà fait son démarrage. En local, le lien de connexion arrive dans Mailpit (http://localhost:8025/). Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging, sans rien changer d'autre.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["HUB-01", "HUB-02", "HUB-09", "HUB-10", "HUB-11", "EVT-01", "CHR-01", "CHR-02", "DAT-07", "UX-10", "PAR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Demander un lien pour créer son espace",
+      "url": "inscription",
+      "instructions": "Dans une fenêtre privée, ouvrir l'écran. D'abord, saisir l'adresse camille@atelier (sans point après @) et cliquer « Recevoir mon lien ». Ensuite, corriger avec votre adresse neuve en @exemple.test et cliquer de nouveau.",
+      "exigences": ["HUB-01", "SEC-07"],
+      "checks": [
+        {"id": "S1.1", "label": "Le titre de l'écran est « Créer votre espace Symbola »", "expected": "« Créer votre espace Symbola »", "required": false},
+        {"id": "S1.2", "label": "L'adresse sans point après @ est refusée avec un message clair", "expected": "« Saisissez une adresse e-mail valide. »"},
+        {"id": "S1.3", "label": "Avec une adresse correcte, l'écran confirme l'envoi du lien", "expected": "« Un lien vient de partir à cette adresse. Il est valable quinze minutes. »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Ouvrir le lien reçu par e-mail",
+      "url": "http://localhost:8025/",
+      "instructions": "Dans Mailpit, ouvrir l'e-mail reçu et cliquer sur le lien. Si l'écran de connexion propose d'enregistrer une clé d'accès, choisir « Passer ».",
+      "exigences": ["HUB-01"],
+      "checks": [
+        {"id": "S2.1", "label": "L'e-mail est arrivé avec le bon objet", "expected": "« Votre lien de connexion à Symbola »"},
+        {"id": "S2.2", "label": "Le lien ouvre le questionnaire de démarrage, sans mot de passe à créer", "expected": "Écran « Préparer votre espace · question 1 sur … »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Essayer de passer une question sans répondre",
+      "instructions": "Répondre aux deux premières questions (métier : Wedding planner ; évènements : Mariage, déjà cochés), puis à la question « Avez-vous déjà des mariages en cours ? » cliquer « Continuer » sans rien cocher.",
+      "exigences": ["HUB-09"],
+      "checks": [
+        {"id": "S3.1", "label": "« Wedding planner » et « Mariage » sont déjà cochés", "required": false},
+        {"id": "S3.2", "label": "Sans réponse, la question reste affichée avec un message sous la question", "expected": "« Choisissez une réponse. »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Finir le questionnaire en partant de zéro",
+      "instructions": "Choisir « Non, je pars de zéro », puis à la question sur la TVA choisir « Non, mes prix sont sans TVA » (franchise de TVA) et continuer.",
+      "exigences": ["HUB-09", "HUB-10"],
+      "checks": [
+        {"id": "S4.1", "label": "La question « Où les suivez-vous aujourd'hui ? » est sautée", "expected": "La TVA devient la question 4 sur 4"},
+        {"id": "S4.2", "label": "On arrive sur l'écran « Votre espace est prêt »", "expected": "Titre « Votre espace est prêt, … » avec votre prénom"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Lire ce que l'espace a préparé",
+      "url": "demarrage/pret",
+      "instructions": "Lire le bloc qui résume les réponses et ce qu'elles ont préparé, sans rien cliquer.",
+      "exigences": ["HUB-10", "HUB-11"],
+      "checks": [
+        {"id": "S5.1", "label": "Un rétroplanning de mariage est annoncé avec son nombre de tâches et un lien « Voir les tâches »", "expected": "« Voir les tâches »"},
+        {"id": "S5.2", "label": "Un budget de départ est annoncé avec son nombre de postes et un lien « Voir les postes »", "expected": "« Voir les postes »"},
+        {"id": "S5.3", "label": "Un seul bouton principal propose de créer le premier mariage", "expected": "« Créer votre premier mariage »"},
+        {"id": "S5.4", "label": "« Modifier mes réponses » est proposé pour revenir en arrière", "expected": "« Modifier mes réponses »", "required": false}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Envoyer le formulaire du mariage vide",
+      "url": "events/new",
+      "instructions": "Cliquer « Créer votre premier mariage » (ou ouvrir l'écran), puis tenter d'envoyer le formulaire sans rien remplir.",
+      "exigences": ["EVT-01", "UX-10"],
+      "checks": [
+        {"id": "S6.1", "label": "Le titre de l'écran est « Nouvel évènement »", "expected": "« Nouvel évènement »", "required": false},
+        {"id": "S6.2", "label": "Un résumé dit combien de champs manquent", "expected": "« Erreur : 2 champs à remplir avant de créer l'évènement. »"},
+        {"id": "S6.3", "label": "Le choix de l'avancement est demandé", "expected": "« Choisissez où en est cet évènement. »"},
+        {"id": "S6.4", "label": "Le nom est demandé avec un exemple", "expected": "« Donnez un nom à l'évènement, par exemple « Léa & Maxime ». »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Créer le mariage signé de Chloé et Hugo",
+      "instructions": "Où en est-il ? « Signé, en préparation ». Nom : Chloé & Hugo. Date : 18/09/2027. Client : Chloé Bernard. Type : Mariage. Lire l'annonce du rétroplanning, puis cliquer « Continuer ».",
+      "exigences": ["EVT-01", "CHR-01"],
+      "checks": [
+        {"id": "S7.1", "label": "Aucun des deux choix d'avancement n'était coché d'avance", "required": false},
+        {"id": "S7.2", "label": "L'écran annonce le rétroplanning qui sera créé, avec son nombre de tâches", "expected": "« Avec le rétroplanning « … » · … tâches, dont … tombent avant aujourd'hui »"},
+        {"id": "S7.3", "label": "Un lien « Changer » permet de choisir un autre modèle", "expected": "« Changer »", "required": false}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Dire quelles tâches passées sont déjà faites",
+      "instructions": "À l'étape 2, marquer une tâche « Déjà fait » et une autre « À faire », garder « D'ici 4 semaines » pour répartir les autres, puis cliquer « Créer l'évènement ».",
+      "exigences": ["CHR-02", "DAT-07"],
+      "checks": [
+        {"id": "S8.1", "label": "Le titre dit combien de tâches tombaient avant aujourd'hui", "expected": "« … tâches tombaient avant aujourd'hui »"},
+        {"id": "S8.2", "label": "« D'ici 4 semaines » est choisi par défaut", "expected": "« D'ici 4 semaines »"},
+        {"id": "S8.3", "label": "Le compteur suit les choix", "expected": "« … faites · … à faire · … sans réponse »"},
+        {"id": "S8.4", "label": "La création est confirmée", "expected": "« Évènement créé »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir le rétroplanning généré",
+      "instructions": "Sur la fiche de Chloé & Hugo, ouvrir l'onglet « Tâches », puis recharger la page (F5) pour mesurer l'affichage.",
+      "exigences": ["CHR-01", "NFR-01"],
+      "checks": [
+        {"id": "S9.1", "label": "Le rétroplanning s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S9.2", "label": "Aucune tâche n'est en retard", "expected": "Le résumé indique « 0 en retard »"},
+        {"id": "S9.3", "label": "Les dates sont comptées depuis le jour du mariage", "expected": "« dates comptées depuis le 18 septembre 2027 »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Ouvrir le budget de départ",
+      "instructions": "Ouvrir l'onglet « Budget et prestataires » de la fiche.",
+      "exigences": ["HUB-10", "BUD-01"],
+      "checks": [
+        {"id": "S10.1", "label": "Les postes de départ annoncés à l'écran « prêt » sont présents"},
+        {"id": "S10.2", "label": "Aucun montant n'est inventé : les montants sont vides ou à zéro"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Fermer l'onglet puis revenir sur téléphone",
+      "url": "events",
+      "instructions": "Fermer l'onglet. Rouvrir l'app en largeur de téléphone (375 px, ou sur un vrai téléphone en vous connectant avec la même adresse) et ouvrir « Évènements ».",
+      "exigences": ["HUB-02", "PAR-01"],
+      "checks": [
+        {"id": "S11.1", "label": "Chloé & Hugo est dans la liste avec sa date du 18/09/2027"},
+        {"id": "S11.2", "label": "Rien n'a été perdu : les tâches marquées « Déjà fait » le sont toujours"},
+        {"id": "S11.3", "label": "L'écran se lit sans défilement horizontal en 375 px", "required": false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Paramètres et réglages d'écran",
+  "description": "Pour la wedding planner. Elle cherche un réglage, modifie la fiche de l'entreprise (avec la barre d'enregistrement et la sortie sans enregistrer), invite une collègue, règle ses notifications et la marque des e-mails, met un évènement à la corbeille puis le restaure, ouvre les réglages d'un écran depuis son menu et réduit le menu. Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). Les e-mails arrivent dans Mailpit (http://localhost:8025/). Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["UX-13", "UX-07", "UX-09", "HUB-04", "HUB-15", "HUB-17", "HUB-18", "HUB-23", "NFR-19"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir les Paramètres et chercher un réglage",
+      "url": "parametres",
+      "instructions": "Ouvrir l'écran. Dans « Chercher un réglage », taper siret xyz, puis effacer et taper TVA.",
+      "exigences": ["UX-13"],
+      "checks": [
+        {"id": "S1.1", "label": "Les rubriques sont rangées par groupes, dont « Votre entreprise »", "expected": "« Votre entreprise »"},
+        {"id": "S1.2", "label": "Une recherche sans réponse le dit clairement", "expected": "« Aucun réglage ne porte ce nom. »"},
+        {"id": "S1.3", "label": "TVA fait apparaître la ou les rubriques qui en parlent"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Modifier la fiche de l'entreprise sans enregistrer, puis quitter",
+      "url": "parametres/entreprise",
+      "instructions": "Changer la ville et le téléphone, lire la barre du bas, puis cliquer un autre lien du menu sans enregistrer. Choisir « Rester sur la page ».",
+      "exigences": ["UX-09", "HUB-23"],
+      "checks": [
+        {"id": "S2.1", "label": "La barre du bas compte et nomme les modifications", "expected": "« 2 modifications à enregistrer : … »"},
+        {"id": "S2.2", "label": "Quitter sans enregistrer demande confirmation", "expected": "« Quitter sans enregistrer ? »"},
+        {"id": "S2.3", "label": "« Rester sur la page » garde les saisies", "expected": "« Rester sur la page »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Enregistrer la fiche avec un SIRET faux, puis juste",
+      "instructions": "Saisir SIRET = 1234 et cliquer « Enregistrer la fiche ». Vider le SIRET et enregistrer.",
+      "exigences": ["HUB-23", "UX-10"],
+      "checks": [
+        {"id": "S3.1", "label": "Le SIRET faux est refusé et les autres saisies restent", "expected": "« Le SIRET doit compter 14 chiffres. »"},
+        {"id": "S3.2", "label": "La barre confirme l'enregistrement avec l'heure", "expected": "« Tout est enregistré · à … »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Inviter une collègue",
+      "url": "parametres/equipe",
+      "instructions": "Cliquer « Inviter une personne ». D'abord Adresse e-mail = sophie@ ; puis l'adresse de Camille elle-même ; enfin sophie.essai@exemple.test, rôle Planner, et « Envoyer l'invitation ».",
+      "exigences": ["HUB-04"],
+      "checks": [
+        {"id": "S4.1", "label": "Une adresse incomplète est refusée", "expected": "« Cette adresse e-mail n'est pas valide. »"},
+        {"id": "S4.2", "label": "Sa propre adresse est refusée", "expected": "« Cette personne fait déjà partie de votre équipe. »"},
+        {"id": "S4.3", "label": "L'invitation est envoyée et listée en attente", "expected": "« Invitation envoyée. Elle apparaît ci-dessous jusqu'à ce qu'elle soit acceptée. »"},
+        {"id": "S4.4", "label": "L'e-mail d'invitation est arrivé dans Mailpit"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Couper une notification par e-mail",
+      "url": "parametres/notifications",
+      "instructions": "Décocher la case E-mail de la ligne « Devis signé ». Recharger la page.",
+      "exigences": ["HUB-15"],
+      "checks": [
+        {"id": "S5.1", "label": "La case s'enregistre seule, sans bouton", "expected": "« Enregistré » avec une coche, sur la ligne"},
+        {"id": "S5.2", "label": "Après rechargement, la case est toujours décochée"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Régler la marque des e-mails",
+      "url": "parametres/emails/marque",
+      "instructions": "Nom affiché de l'expéditeur = Camille <Atelier> ; « Enregistrer ». Corriger en Camille de l'Atelier, choisir la police « Avec empattement » et enregistrer.",
+      "exigences": ["HUB-18"],
+      "checks": [
+        {"id": "S6.1", "label": "Un nom avec « < » est refusé", "expected": "« Le nom affiché tient en … caractères, sans « < », « > » ni guillemets. »"},
+        {"id": "S6.2", "label": "Le réglage corrigé est enregistré"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Mettre un évènement à la corbeille, puis annuler",
+      "instructions": "Ouvrir la fiche du Baptême (évènement du jeu, sans pièce). Cliquer « Supprimer l'évènement », puis « Annuler » dans le message.",
+      "exigences": ["UX-07", "HUB-17"],
+      "checks": [
+        {"id": "S7.1", "label": "Le message dit où retrouver l'évènement et pendant combien de temps", "expected": "« Évènement mis à la corbeille. » et « À retrouver dans la Corbeille des Paramètres pendant 30 jours. »"},
+        {"id": "S7.2", "label": "« Annuler » rend l'évènement tel qu'il était"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Restaurer un évènement depuis la corbeille",
+      "url": "parametres/corbeille",
+      "instructions": "Remettre le Baptême à la corbeille (sans annuler), ouvrir la corbeille, cliquer « Restaurer … ».",
+      "exigences": ["HUB-17"],
+      "checks": [
+        {"id": "S8.1", "label": "Le Baptême est listé dans la corbeille"},
+        {"id": "S8.2", "label": "La restauration est confirmée", "expected": "« C'est restauré, tel que c'était. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir les réglages de l'écran Tâches depuis son menu",
+      "url": "taches",
+      "instructions": "Sur l'écran Tâches, ouvrir le menu « ⋯ » du haut, puis « Régler les tâches… ». Lire le panneau, puis le fermer.",
+      "exigences": ["UX-13"],
+      "checks": [
+        {"id": "S9.1", "label": "Le menu a une section de réglages pour toute l'agence", "expected": "« Réglages · pour toute l'agence »"},
+        {"id": "S9.2", "label": "Le panneau s'ouvre par-dessus l'écran", "expected": "« Réglages de « Tâches » »"},
+        {"id": "S9.3", "label": "Un lien mène à la rubrique complète", "expected": "« Voir dans les Paramètres »", "required": false}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Réduire puis agrandir le menu (ordinateur)",
+      "instructions": "En largeur d'ordinateur, cliquer « Réduire le menu », recharger la page, puis « Agrandir le menu ».",
+      "exigences": ["UX-01"],
+      "checks": [
+        {"id": "S10.1", "label": "Le menu réduit reste réduit après rechargement"},
+        {"id": "S10.2", "label": "« Agrandir le menu » le remet en entier", "expected": "« Agrandir le menu »"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Relire les Paramètres avec un zoom à 200 %",
+      "url": "parametres",
+      "instructions": "Mettre le zoom du navigateur à 200 % et parcourir l'écran, puis revenir à 100 %.",
+      "exigences": ["NFR-19"],
+      "checks": [
+        {"id": "S11.1", "label": "Tout reste lisible, sans texte coupé ni chevauchement"},
+        {"id": "S11.2", "label": "Aucune fonction n'est perdue (menu, recherche, liens)"}
+      ]
+    }
+  ]
+}
