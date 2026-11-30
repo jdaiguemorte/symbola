@@ -2665,7 +2665,8 @@
     "templatePastDueDateMissing": "Choose an upcoming due date.",
     "startFromTemplate": "Start from a template",
     "programColStart": "Start",
-    "programColEnd": "End"
+    "programColEnd": "End",
+    "tasksTitle": "Planning timeline"
   },
   "EventsList": {
     "subtitle": "{count, plural, =0 {No upcoming event} one {# upcoming event} other {# upcoming events}}",

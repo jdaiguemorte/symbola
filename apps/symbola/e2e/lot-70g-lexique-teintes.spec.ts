@@ -36,7 +36,7 @@ async function agence() {
     await withActor({ kind: "member", id: owner.id }, async () => {
       await addEventTask(organization.id, event.id, { label: "Choisir le fleuriste", dueDate: addDays(today, -3), responsible: "planner", assigneeUserId: owner.id });
       await addEventTask(organization.id, event.id, { label: "Envoyer les faire-part", dueDate: addDays(today, 4), responsible: "clients" });
-      await addStandaloneTask(organization.id, { label: "Déclaration de TVA du trimestre", dueDate: addDays(today, 6) });
+      await addStandaloneTask(organization.id, { label: "Déclaration de TVA du trimestre", dueDate: addDays(today, 6), recurrence: "quarterly" });
     });
     return { email, eventId: event.id };
   } finally {

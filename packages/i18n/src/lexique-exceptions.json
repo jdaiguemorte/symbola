@@ -7,6 +7,9 @@
     "DayOf.responsible": "sens : la personne d'un moment du programme, pas d'une tâche",
     "Calendar.responsible": "sens : la personne d'un moment du programme, pas d'une tâche"
   },
+  "retroplanning-onglet": {
+    "Events.tasksTitle": "sens : titre de la section des tâches du portail des mariés, dont les textes ne changent pas (lot 70, § 6)"
+  },
   "planner-valeur": {
     "EventsList.planner": "sens : le rôle de planner principal d'un évènement (lot 52), pas une valeur de « Qui s'en charge »",
     "EventsList.columnPlanner": "sens : le rôle de planner principal d'un évènement (lot 52), pas une valeur de « Qui s'en charge »",

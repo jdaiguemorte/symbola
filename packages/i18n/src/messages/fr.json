@@ -2665,7 +2665,8 @@
     "templatePastDueDateMissing": "Choisissez une échéance à venir.",
     "startFromTemplate": "Partir d'un modèle",
     "programColStart": "Début",
-    "programColEnd": "Fin"
+    "programColEnd": "Fin",
+    "tasksTitle": "Rétroplanning"
   },
   "EventsList": {
     "subtitle": "{count, plural, =0 {Aucun évènement à venir} one {# évènement à venir} other {# évènements à venir}}",
