@@ -15168,7 +15168,9 @@
       "ambiguous_amount": "{field}, montant ambigu",
       "required_missing": "{field} non renseigné",
       "excluded_by_filter": "écartée par votre choix",
-      "other": "{field}, valeur non reconnue"
+      "other": "{field}, valeur non reconnue",
+      "event_not_found": "mariage introuvable",
+      "duplicate_row": "ligne en double, ignorée"
     },
     "writeFailed": "Erreur : l'import n'a pas été fait. Rien n'a été écrit. Vos choix sont gardés.",
     "retry": "Réessayer"

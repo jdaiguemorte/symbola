@@ -512,6 +512,7 @@ export async function confirmImport(input: {
   const updatedRows = new Set(
     applied.items.filter((item) => item.action === "updated" && item.rowIndex !== null && !createdRows.has(item.rowIndex)).map((item) => item.rowIndex),
   );
+  const written = new Set(importable.map((row) => row.rowIndex));
   const figures: ImportFigures = budgetPlan ? budgetPlan.figures : { kind: "rows", rows: rows.length };
   const result: ImportResult = {
     created: createdRows.size,
@@ -520,9 +521,15 @@ export async function confirmImport(input: {
     rejected: matches.rows.length - rows.length,
     // Lot 71g : chaque ligne non reprise, par son numéro et ses motifs, pour le bilan (sans valeur).
     rowsAside: matches.rows
-      .filter((row) => row.errors.length > 0)
+      .filter((row) => !written.has(row.rowIndex))
       .slice(0, ROWS_ASIDE_LIMIT)
-      .map((row) => ({ line: row.lineNumber, reasons: row.errors.map((error) => ({ fieldKey: error.fieldKey, code: error.code })) })),
+      .map((row) => ({
+        line: row.lineNumber,
+        reasons:
+          row.errors.length > 0
+            ? row.errors.map((error) => ({ fieldKey: error.fieldKey, code: error.code }))
+            : [{ fieldKey: "", code: row.ignored ? "duplicate_row" : "event_not_found" }],
+      })),
     figures,
     ...(budgetPlan ? { choices: budgetChoices(matches.rows, set.matching, budgetWrite?.links ?? []) } : {}),
   };

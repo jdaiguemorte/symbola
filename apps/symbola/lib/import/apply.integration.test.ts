@@ -37,6 +37,7 @@ import {
   type ImportEntityType,
 } from "@/modules/hub/service";
 import { createCatalogItem, listCatalogItems } from "@/modules/quotes/service";
+import { setImportRowsAside } from "./corrections";
 import { getImportPreview, getUndoPreview, undoImport } from "./apply";
 import { decideMatches, getImportMatchesView } from "./matching";
 import { confirmWithAnswers } from "@/lib/test-fixtures/import-answers";
@@ -120,15 +121,17 @@ describe("IMP-05 — Aperçu et annulation", () => {
         "Léa;Martin;31/02/2027;;\n",
     );
 
-    // Un rapprochement proposé et pas encore décidé bloque la confirmation.
+    // Un rapprochement proposé et pas encore décidé bloque la confirmation ; lot 71g : une ligne à corriger
+    // (une date qui n'existe pas) aussi, tant qu'elle n'est ni corrigée ni laissée de côté.
     const blocked = await getImportPreview(planner.organizationId, importId);
-    expect(blocked?.blockers).toEqual(["matches_undecided"]);
+    expect(blocked?.blockers).toEqual(["matches_undecided", "rows_to_fix"]);
     expect(await confirmWithAnswers({ ...planner, importId, defaultProspectSourceId: planner.sourceId })).toEqual({
       status: "blocked",
-      blockers: ["matches_undecided"],
+      blockers: ["matches_undecided", "rows_to_fix"],
     });
 
     await acceptAllMatches(planner, importId);
+    expect(await setImportRowsAside(planner.organizationId, importId, { rowIndexes: "all", aside: true })).toBe(true);
     const preview = await getImportPreview(planner.organizationId, importId);
     expect(preview).toMatchObject({ counts: { creations: 2, updates: 1 }, rejectedCount: 1, blockers: [] });
     expect(preview?.updates[0]?.match?.candidateId).toBe(existing);
@@ -152,7 +155,7 @@ describe("IMP-05 — Aperçu et annulation", () => {
 
     expect(await confirmWithAnswers({ ...planner, importId, defaultProspectSourceId: randomUUID() })).toEqual({ status: "invalid_default_source" });
     const confirmed = await confirmWithAnswers({ ...planner, importId, defaultProspectSourceId: other.id });
-    expect(confirmed).toEqual({ status: "applied", result: { created: 2, updated: 1, unchanged: 0, rejected: 0, figures: { kind: "rows", rows: 3 } } });
+    expect(confirmed).toEqual({ status: "applied", result: { created: 2, updated: 1, unchanged: 0, rejected: 0, rowsAside: [], figures: { kind: "rows", rows: 3 } } });
 
     // Mise à jour : seules les cellules remplies remplacent, le champ libre s'ajoute.
     const updated = await getEvent(planner.organizationId, existing);
@@ -213,7 +216,10 @@ describe("IMP-05 — Aperçu et annulation", () => {
     await getImportMatchesView(planner.organizationId, importId);
     await withOrganization(db, planner.organizationId, (tx) => tx.update(events).set({ isDemo: true }).where(eq(events.id, second)));
 
-    expect(await confirmWithAnswers({ ...planner, importId })).toEqual({ status: "applied", result: { created: 1, updated: 0, unchanged: 0, rejected: 1, figures: expect.any(Object) } });
+    expect(await confirmWithAnswers({ ...planner, importId })).toEqual({
+      status: "applied",
+      result: { created: 1, updated: 0, unchanged: 0, rejected: 1, rowsAside: [{ line: 3, reasons: [{ fieldKey: "", code: "event_not_found" }] }], figures: expect.any(Object) },
+    });
     expect((await listEventTasks(planner.organizationId, first)).map((task) => task.label)).toEqual(["Réserver le traiteur"]);
   });
 

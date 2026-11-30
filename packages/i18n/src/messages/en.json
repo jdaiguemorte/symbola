@@ -15168,7 +15168,9 @@
       "ambiguous_amount": "{field}, ambiguous amount",
       "required_missing": "{field} not provided",
       "excluded_by_filter": "set aside by your choice",
-      "other": "{field}, value not recognised"
+      "other": "{field}, value not recognised",
+      "event_not_found": "wedding not found",
+      "duplicate_row": "duplicate line, ignored"
     },
     "writeFailed": "Error: the import wasn't done. Nothing was written. Your choices are kept.",
     "retry": "Try again"
