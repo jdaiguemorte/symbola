@@ -17,6 +17,7 @@ import { ensureEventTypes } from "@/lib/events/event-types";
 import { isEventsModuleEnabled } from "../../module-access";
 import { AddEventTypeForm, EventTypeList } from "../event-type-forms";
 import { ClientTermsBlock } from "../termes/client-terms-block";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 export default async function EventTypesSettingsPage() {
   const auth = await requirePlanner();
@@ -26,10 +27,10 @@ export default async function EventTypesSettingsPage() {
   if (!(await isEventsModuleEnabled(organizationId))) {
     const tEvents = await getTranslations("Events");
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.eventTypes.label")}</h1>
         <p>{tEvents("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const tHelp = await getTranslations("Help");
@@ -39,7 +40,7 @@ export default async function EventTypesSettingsPage() {
   const menu = { menu: tPattern.raw("list.rowMenu") as string, remove: tPattern("list.remove"), reset: tPattern("list.reset") };
 
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.eventTypes.label")} hint={tPattern("headers.eventTypes")} scope={scope} />
       <ScreenHelp helpKey="eventTypes" title={tHelp("eventTypes.title")} body={`${tHelp("eventTypes.body")} ${tHelp("clientTerms.body")}`} />
       <div className="settings-fused-block">
@@ -57,6 +58,6 @@ export default async function EventTypesSettingsPage() {
       <div id="termes" className="settings-fused-block">
         <ClientTermsBlock organizationId={organizationId} saved={saved} menu={menu} />
       </div>
-    </main>
+    </ScreenMain>
   );
 }

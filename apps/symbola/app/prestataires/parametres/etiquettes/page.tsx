@@ -21,6 +21,7 @@ import { SettingsHeader } from "@/app/ui/settings-header";
 import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { ListFilter } from "@/app/ui/list-filter";
 import { SidePanel } from "@/app/ui/side-panel";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 const BASE = "/prestataires/parametres/etiquettes";
 
@@ -32,10 +33,10 @@ export default async function VendorTagsPage({ searchParams }: { searchParams: P
   const tCommon = await getTranslations("Common");
   if (!enabled) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.vendorTags.label")}</h1>
         <p>{t("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const catalog = await organizationTagCatalog(organizationId, (await getLocale()) === "en" ? "en" : "fr");
@@ -60,7 +61,7 @@ export default async function VendorTagsPage({ searchParams }: { searchParams: P
 
   const [tPattern, scope] = await Promise.all([getTranslations("SettingsPattern"), settingsScopeLine({ scope: "agency", editors: "team", saving: "none", isOwner: false })]);
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.vendorTags.label")} hint={tPattern("headers.vendorTags")} scope={scope} />
       <ScreenHelp helpKey="vendorTags" title={tHelp("vendorTags.title")} body={tHelp("vendorTags.body")} />
       <p>{t("settingsTagsIntro")}</p>
@@ -148,6 +149,6 @@ export default async function VendorTagsPage({ searchParams }: { searchParams: P
           <TagForm key={openedTag.id} tag={openedTag} groups={groups} families={families} />
         </SidePanel>
       ) : null}
-    </main>
+    </ScreenMain>
   );
 }

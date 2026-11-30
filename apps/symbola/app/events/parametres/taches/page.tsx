@@ -16,6 +16,7 @@ import { requirePlanner } from "@/lib/guards";
 import { ensureTaskCategories } from "@/lib/events/task-categories";
 import { isEventsModuleEnabled } from "../../module-access";
 import { AddTaskCategoryForm, TaskCategoryList, TaskSoonDaysSetting } from "../task-category-forms";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 export default async function TaskCategoriesSettingsPage() {
   const auth = await requirePlanner();
@@ -25,10 +26,10 @@ export default async function TaskCategoriesSettingsPage() {
   if (!(await isEventsModuleEnabled(organizationId))) {
     const tEvents = await getTranslations("Events");
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.taskCategories.label")}</h1>
         <p>{tEvents("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const tHelp = await getTranslations("Help");
@@ -44,7 +45,7 @@ export default async function TaskCategoriesSettingsPage() {
   const scope = await settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: auth.user.role === "owner" });
 
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.taskCategories.label")} hint={tPattern("headers.taskCategories")} scope={scope} />
       <ScreenHelp helpKey="taskCategories" title={tHelp("taskCategories.title")} body={tHelp("taskCategories.body")} />
       <section className="card" aria-label={tPattern("tasks.soonTitle")}>
@@ -67,6 +68,6 @@ export default async function TaskCategoriesSettingsPage() {
         <h2 id="task-priority-title">{t("priorityTitle")}</h2>
         <p>{t("priorityBody")}</p>
       </section>
-    </main>
+    </ScreenMain>
   );
 }

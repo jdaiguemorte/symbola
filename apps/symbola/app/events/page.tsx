@@ -224,7 +224,7 @@ export default async function EventsListPage({ searchParams }: { searchParams: P
 
   return (
     <main className="events-list-screen">
-      <EventsHeader view={calendarView ? "calendar" : "list"} upcoming={counts.upcoming} keep={keep} empty={empty} />
+      <EventsHeader view={calendarView ? "calendar" : "list"} upcoming={counts.upcoming} keep={keep} empty={empty} isOwner={auth.user.role === "owner"} />
       {/* Lot 74d (C-69) : la ligne « Découvrir » ne paraît pas sur la liste vide. */}
       <PageTour {...onEmptyScreen(tour, empty)} helpKey="eventsList" helpTitle={tHelp("eventsList.title")} helpBody={tHelp("eventsList.body")} helpExtra={trialHelp} />
 

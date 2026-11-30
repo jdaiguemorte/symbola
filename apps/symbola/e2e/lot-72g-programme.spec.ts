@@ -77,7 +77,7 @@ test("CHR-06 — en tête deux commandes et un menu ; l'ajout à la fin d'une jo
   // Aucune fonction d'avant ne manque : import, PDF des deux versions, agenda, décalage, versions, réglages.
   await openProgramMenu(page);
   const menu = page.getByRole("menu", { name: "Autres actions du programme" });
-  for (const name of ["Importer un PDF ou un tableur", "Télécharger le PDF", "Ajouter à mon agenda", "Décaler tout le programme…", "Versions partagées", "Réglages du programme"]) {
+  for (const name of ["Importer un PDF ou un tableur", "Télécharger le PDF", "Ajouter à mon agenda", "Décaler tout le programme…", "Versions partagées", "Modèles de programme…"]) {
     await expect(menu.getByRole("menuitem", { name: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) })).toBeVisible();
   }
   // « Partir d'un modèle » : seulement quand le programme est vide.

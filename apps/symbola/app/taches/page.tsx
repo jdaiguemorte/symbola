@@ -15,6 +15,8 @@ import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatCalendarDate, formatMonth, formatShortCalendarDate, parisToday, type Locale } from "@symbola/i18n";
 import { PageHeader } from "@/app/ui/page-header";
+import { ScreenMenu } from "@/app/ui/screen-menu";
+import { screenSettingsSection } from "@/app/reglages/screen-settings";
 import { PageTour } from "@/app/page-tour";
 import { loadPageTour } from "@/lib/help/page-tour";
 import { eventNames, listEvents, listTasks } from "@/modules/events/service";
@@ -77,6 +79,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   const tLine = await getTranslations("TaskLine");
   const tEvents = await getTranslations("Events");
   const tHelp = await getTranslations("Help");
+  const tEmpty = await getTranslations("EmptyStates");
   if (!(await isEventsModuleEnabled(organizationId))) {
     return (
       <main>
@@ -192,6 +195,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   const panel = panelFromQuery(query, isValidId);
   const memberAssign = activeMembers.map((member) => ({ value: `member:${member.id}`, label: member.me ? tLine("you") : member.name, initials: member.initials ?? nameInitials(member.name) }));
   const isNew = empty === "new";
+  const settings = await screenSettingsSection("taches", { isOwner: auth.user.role === "owner" });
   const tour = await loadPageTour(auth.user.id, "tasks", query.visite, { empty: Boolean(empty) });
 
   const listTools = (
@@ -214,15 +218,20 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
         title={tEvents("allTasksTitle")}
         subtitle={<span>{t("subtitle")}</span>}
         // C-37 : dans un espace neuf, l'état vide porte la seule action principale (« Nouvel évènement »).
+        // Lot 74l (G14, C-11) : le menu « ⋯ » de l'écran, vide ou non : « Régler les tâches… » et « Modèles de
+        // rétroplanning… », chacun avec sa portée.
         actions={
-          isNew ? null : (
-            <>
-              <TaskFiltersPhoneButtons count={chips.length} mine={mine} />
-              <Link href={href({ nouvelle: "1", ...(view.event.kind === "event" ? { evenement: view.event.eventId } : {}) })} scroll={false} className="button-link button-link-primary task-new-button">
-                {tLine("newTask")}
-              </Link>
-            </>
-          )
+          <>
+            {isNew ? null : (
+              <>
+                <TaskFiltersPhoneButtons count={chips.length} mine={mine} />
+                <Link href={href({ nouvelle: "1", ...(view.event.kind === "event" ? { evenement: view.event.eventId } : {}) })} scroll={false} className="button-link button-link-primary task-new-button">
+                  {tLine("newTask")}
+                </Link>
+              </>
+            )}
+            <ScreenMenu label={tEmpty("menuLabel", { screen: tEvents("allTasksTitle") })} items={[]} sections={[settings]} />
+          </>
         }
       />
       {/* Lot 74d (B17, C-06) : « Tâches » a sa visite, proposée par la ligne, jamais sur l'écran vide. */}

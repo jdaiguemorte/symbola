@@ -14,6 +14,7 @@ import { SettingsHeader } from "@/app/ui/settings-header";
 import { savedIndicatorLabels, settingsScopeLine } from "@/lib/settings/settings-header-texts";
 import { CatalogItemForm } from "./catalog-item-form";
 import { CatalogList } from "./catalog-list";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 export default async function QuoteCatalogPage({ searchParams }: { searchParams: Promise<{ visite?: string }> }) {
   const auth = await requirePlanner();
@@ -27,10 +28,10 @@ export default async function QuoteCatalogPage({ searchParams }: { searchParams:
 
   if (!(await isQuotesModuleEnabled(organizationId))) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.catalog.label")}</h1>
         <p>{t("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
 
@@ -43,7 +44,7 @@ export default async function QuoteCatalogPage({ searchParams }: { searchParams:
   const [tPattern, saved, scope] = await Promise.all([getTranslations("SettingsPattern"), savedIndicatorLabels(), settingsScopeLine({ scope: "agency", editors: "team", saving: "auto", isOwner: auth.user.role === "owner" })]);
 
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.catalog.label")} hint={tPattern("wave3.headers.catalog")} scope={scope} />
       <PageTour
         {...onEmptyScreen(await loadPageTour(auth.user.id, "quotes", (await searchParams).visite), items.length === 0)}
@@ -85,6 +86,6 @@ export default async function QuoteCatalogPage({ searchParams }: { searchParams:
         </h2>
         <CatalogItemForm defaultVatRateBasisPoints={defaultRate} />
       </section>
-    </main>
+    </ScreenMain>
   );
 }

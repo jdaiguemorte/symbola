@@ -48,9 +48,11 @@ test("PRD-EVT-05 — programme du jour J depuis un modèle, chevauchement signal
   await page.goto("/events");
   // Lot 20 (décision 1) : par les réglages, puis la rubrique. Lot 72f (G14) : au menu « ⋯ », section « Réglages ».
   await page.getByRole("button", { name: /^Autres actions/ }).click();
-  await page.getByRole("menuitem", { name: "Paramètres des évènements" }).click();
-  // Lot 63c (ADR 0107) : les réglages s'ouvrent dans le panneau ; ses autres rubriques sont sur la page complète.
-  await page.getByRole("link", { name: "Ouvrir tous les réglages" }).click();
+  await page.getByRole("menuitem", { name: /^Régler les évènements…/ }).click();
+  // Lot 63c (ADR 0107) : les réglages s'ouvrent dans le panneau ; lot 74l : « Voir dans les Paramètres » ouvre la
+  // rubrique entière, avec un retour à l'écran.
+  await page.getByRole("complementary", { name: "Réglages de « Évènements »" }).getByRole("link", { name: "Voir dans les Paramètres" }).click();
+  await expect(page.getByRole("link", { name: "‹ Retour aux évènements" })).toHaveAttribute("href", "/events");
   // Lot 74g : une rubrique d'un autre groupe s'ouvre depuis l'accueil des Paramètres.
   await openSettingsRubric(page, "Programme du jour J : modèles");
   await expect(page).toHaveURL(/\/events\/modeles-programme$/);

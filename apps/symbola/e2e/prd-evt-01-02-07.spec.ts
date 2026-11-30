@@ -45,9 +45,10 @@ test("PRD-EVT-07 — la planner paramètre ses sources et motifs de perte, puis 
   // de la liste ; la page complète garde son adresse.
   // Lot 72f (G14) : au menu « ⋯ » de l'en-tête, section « Réglages ».
   await page.getByRole("button", { name: /^Autres actions/ }).click();
-  await page.getByRole("menuitem", { name: "Paramètres des évènements" }).click();
-  await expect(page.getByRole("complementary", { name: "Réglages" })).toBeVisible();
-  await expect(page.getByRole("complementary", { name: "Réglages" }).getByRole("heading", { level: 1 })).toBeVisible();
+  await page.getByRole("menuitem", { name: /^Régler les évènements…/ }).click();
+  // Lot 74l (G14) : « Régler les évènements… » ouvre le panneau « Réglages de « Évènements » ».
+  await expect(page.getByRole("complementary", { name: "Réglages de « Évènements »" })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Réglages de « Évènements »" }).getByRole("heading", { level: 1 })).toBeVisible();
   await page.goto("/events/parametres");
   await expect(page).toHaveURL(/\/events\/parametres$/);
   // Lot 13 (L13-HUB-16) : sources et motifs ont leur rubrique.

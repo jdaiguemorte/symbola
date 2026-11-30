@@ -85,7 +85,7 @@ test.describe("UX-08 — Les écrans vides d'un espace neuf (lot 74c)", () => {
     await page.keyboard.press("Enter");
     await expect(page.getByRole("menuitem", { name: "Nouvel évènement" })).toHaveAttribute("href", "/events/new");
     await expect(page.getByRole("menuitem", { name: "Reprendre et importer" })).toHaveAttribute("href", /\/import\?type=evenements/);
-    await expect(page.getByRole("menuitem", { name: "Paramètres des évènements" })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: /^Régler les évènements…/ })).toBeVisible();
     await expectNoAxeViolation(page);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("menuitem", { name: "Nouvel évènement" })).toBeHidden();

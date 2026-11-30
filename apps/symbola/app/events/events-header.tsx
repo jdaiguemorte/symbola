@@ -6,8 +6,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/app/ui/page-header";
-import { settingsPanelHref } from "@/app/reglages/panels";
-import { EventsHeaderMenu } from "./events-list-controls";
+import { screenSettingsSection } from "@/app/reglages/screen-settings";
 import { ScreenMenu } from "@/app/ui/screen-menu";
 
 export type EventsView = "list" | "pipeline" | "calendar";
@@ -42,10 +41,13 @@ const VIEWS: { view: EventsView; key: "viewList" | "viewColumns" | "viewCalendar
 // Lot 74c (UX-08 ; C-69, P-05, P-08 ; page 24 des maquettes du lot 68) : tant que l'espace n'a aucun évènement,
 // ni vues ni bouton plein dans l'en-tête ; « Nouvel évènement », « Reprendre et importer » et les réglages passent
 // au menu « ⋯ » commun (le seul bouton plein est celui de l'état vide).
-export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(), empty = false }: { view: EventsView; upcoming?: number; keep?: URLSearchParams; empty?: boolean }) {
+// Lot 74l (G14, C-11) : la section « Réglages » dit ce qu'elle règle (« Régler les évènements… ») et ouvre le
+// panneau des réglages de la liste (types et termes, sources et motifs, étapes des demandes).
+export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(), empty = false, isOwner }: { view: EventsView; upcoming?: number; keep?: URLSearchParams; empty?: boolean; isOwner: boolean }) {
   const t = await getTranslations("Events");
   const tList = await getTranslations("EventsList");
   const tEmpty = await getTranslations("EmptyStates");
+  const settings = await screenSettingsSection("evenements", { isOwner });
   if (empty) {
     return (
       <PageHeader
@@ -59,7 +61,7 @@ export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(
               { label: t("newEvent"), href: "/events/new" },
               { label: t("importAndTakeOver"), href: "/import?type=evenements#import-form" },
             ]}
-            sections={[{ title: tEmpty("menuSettings"), items: [{ label: t("settingsLink"), href: settingsPanelHref("/events/parametres", "events"), keepScroll: true }] }]}
+            sections={[settings]}
           />
           </span>
         }
@@ -85,14 +87,13 @@ export async function EventsHeader({ view, upcoming, keep = new URLSearchParams(
           </Link>
           {/* Lot 63b (HUB-14), 71b (I6) : « Reprendre et importer » ; les réglages s'ouvrent dans le panneau. */}
           <span className="events-header-menu" data-tour="events-settings">
-            <EventsHeaderMenu
+            <ScreenMenu
               label={tList("moreActions")}
-              views={VIEWS.filter((entry) => entry.view !== view).map((entry) => ({ href: viewHref(entry.view, keep), label: t(entry.key) }))}
-              importHref="/import?type=evenements#import-form"
-              importLabel={t("importAndTakeOver")}
-              section={tList("menuSettings")}
-              settingsHref={settingsPanelHref("/events/parametres", "events")}
-              settingsLabel={t("settingsLink")}
+              items={[
+                ...VIEWS.filter((entry) => entry.view !== view).map((entry) => ({ href: viewHref(entry.view, keep), label: t(entry.key), phoneOnly: true })),
+                { label: t("importAndTakeOver"), href: "/import?type=evenements#import-form" },
+              ]}
+              sections={[settings]}
             />
           </span>
         </>
