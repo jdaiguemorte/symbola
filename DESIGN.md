@@ -316,22 +316,22 @@ Symbola est l'outil de travail d'un organisateur d'évènements. L'interface s'e
 
 Le ton est celui d'un bon assistant : il dit ce qui presse, il ne décore pas. Une seule couleur porte l'action. Les autres couleurs ont un sens et un seul.
 
-**Ce fichier est le Design System de Symbola** (ADR 0116, porte 4 du lot 68). Il réunit les jetons (ADR 0057, inchangés), les règles de forme, les composants et leurs états, les motifs de parcours et le lexique. Il est tiré des 33 maquettes validées du lot 68 (`docs/maquette/lot-68/`) ; sa page de référence, `docs/maquette/lot-68/34-design-system-reference.html`, montre chaque composant et ses états en 1 440 et en 375 px. La liste de contrôle des autres écrans est dans `docs/audits/2026-11-ux-parcours/13-design-system.md`.
+**Ce fichier est le Design System de Symbola** (ADR 0116, porte 4 du lot 68). Il réunit les jetons (ADR 0057 ; couleurs de la marque, ADR 0125), les règles de forme, les composants et leurs états, les motifs de parcours et le lexique. Il est tiré des 33 maquettes validées du lot 68 (`docs/maquette/lot-68/`) ; sa page de référence, `docs/maquette/lot-68/34-design-system-reference.html`, montre chaque composant et ses états en 1 440 et en 375 px. La liste de contrôle des autres écrans est dans `docs/audits/2026-11-ux-parcours/13-design-system.md`.
 
 Comment le lire :
 
 - Chaque règle cite entre parenthèses ce qui la fonde : un constat de l'audit (`C-nn`, `docs/audits/2026-11-ux-parcours/04-synthese.md`), un principe (`P-nn`, même fichier, § 7), une décision de la porte 2 (`D2` à `D11`) ou un choix des maquettes (`M1` à `M13`, `R1` à `R18`, `A1` à `A7`, `E1` à `E9`, `V1` à `V14`, `B1` à `B17`, `G1` à `G16`, notes `07` à `12` du même dossier). Les règles des lots 61 à 63 encore valables gardent leur numéro de lot.
 - Quand une maquette récente contredit une règle plus ancienne, la maquette l'emporte (décision de Julien du 26/11/2026), à condition qu'aucune fonction majeure ne disparaisse.
 - Les valeurs écrites dans les maquettes hors des jetons (une taille de 26 px, un gris #FAFBFC, une ombre vers le haut) ne sont pas des règles : un écran réalisé emploie le jeton le plus proche (voir « Ne pas faire »).
-- Les couleurs de la marque passeront à un trio bleu vif, orange et crème. Leurs valeurs ne sont pas connues : ce fichier n'en donne aucune et fixe seulement les rôles (§ « Colors », « La future marque »).
+- Les couleurs de la marque sont posées depuis le lot 70g (ADR 0125, décision de Julien du 30/11/2026) : bleu électrique #0141CF pour l'action, crème ivoire #F7F3EC pour le fond, orange vif #FD6600 pour le logo seul (§ « Colors », « La marque »).
 
 ## Colors
 
 Une teinte, un sens (P-21, C-83). La répartition suit l'option **A, « orange de marque seulement »**, retenue à la porte 2 (`06-decisions-porte-2.md`, § 6) et appliquée en rôles aux jetons actuels.
 
-- **Émeraude (`primary`, #0F6E5C)** : la couleur d'action, et rien d'autre. Bouton principal, lien, entrée active du menu, onglet ouvert, case cochée, interrupteur ouvert, focus. Sa version claire (`primary-soft`) ne sert plus qu'au fond de l'entrée active du menu ; sa version foncée (`primary-strong`) marque le survol et l'appui. Elle ne dit jamais « fait », « enregistré », « réussi » ni « avancé » : ni statut, ni titre de tâche, ni barre d'avancement, ni bandeau d'information, ni option active d'une bascule (porte 2, § 6 ; page 5 des maquettes ; M8). Un lien est toujours souligné (C-83).
+- **Bleu (`primary`, #0141CF)** : la couleur d'action, et rien d'autre. Bouton principal, lien, entrée active du menu, onglet ouvert, case cochée, interrupteur ouvert, focus. Sa version claire (`primary-soft`) ne sert plus qu'au fond de l'entrée active du menu ; sa version foncée (`primary-strong`) marque le survol et l'appui. Elle ne dit jamais « fait », « enregistré », « réussi » ni « avancé » : ni statut, ni titre de tâche, ni barre d'avancement, ni bandeau d'information, ni option active d'une bascule (porte 2, § 6 ; page 5 des maquettes ; M8). Un lien est toujours souligné (C-83).
 - **Encre (`ink`, #14181F)** : texte et titres ; titre-lien d'un objet dans une liste, souligné d'un trait `line-strong` (C-83, page 5) ; option active d'une bascule ou d'un filtre, pleine, texte blanc (M8) ; fond du message de retour (M5) ; étape franchie d'une frise, barre d'avancement, ligne suivante d'une page de reprise (volets 2 et 3) ; bord haut des barres d'enregistrement et de sélection (M2). `ink-muted` pour les informations secondaires. Les deux passent le contraste de 4,5:1 sur `surface` et `ground`.
-- **Fond (`ground`, #F6F7F9) et surface (`surface`, #FFFFFF)** : le fond de page est gris très clair, les cartes sont blanches. `ground` sert aussi de fond aux pastilles neutres, au bandeau d'information (bordé de `line`) et à la ligne survolée d'un menu. `line` trace les bords des cartes et les séparateurs. `line-strong` trace le bord des champs et des boutons secondaires : 3:1 au moins sur `surface` et `ground`, comme l'exige WCAG 2.2 AA pour un composant.
+- **Fond (`ground`, #F7F3EC) et surface (`surface`, #FFFFFF)** : le fond de page est crème, les cartes sont blanches. `ground` sert aussi de fond aux pastilles neutres, au bandeau d'information (bordé de `line`) et à la ligne survolée d'un menu. `line` trace les bords des cartes et les séparateurs. `line-strong` trace le bord des champs et des boutons secondaires : 3:1 au moins sur `surface` et `ground`, comme l'exige WCAG 2.2 AA pour un composant.
 - **Ambre (`attention`, #9A5B00)** : **ce que la planner doit regarder ou compléter elle-même**. « À vérifier : » (un doublon possible, un chevauchement, une valeur déduite), « À compléter » (un mariage repris, une heure de fin manquante) (volet 2, page 9 ; volet 3, page 17). **L'ambre ne dit plus l'attente d'un tiers ni l'échéance proche** : elles deviennent neutres, avec leur mot et leur icône (porte 2, § 6 ; page 5). Il ne sert plus à « Mariés » ni à « Priorité haute ».
 - **Rouge (`critical`, #B3261E)** : le vrai retard (« En retard de 4 jours » et « ! »), une pièce expirée (V9), une erreur (« Erreur : »), et le danger : le bouton de danger (fond blanc, bord et texte rouges) et l'entrée de danger d'un menu « ⋯ », seule et en dernier. **Jamais sur une commande répétée à chaque ligne** (C-34) ; jamais pour une date d'import ni pour une valeur absente (P-01, P-02) ; jamais « À trouver » en rouge (V12). Le compteur du menu (« 2 en retard ») reste rouge, parce qu'il compte des retards.
 - **Nuit (`night`, #0E1217)** : le mode Jour J. Fond sombre, texte `night-ink`, accent `night-accent` pour l'action en cours. Contraste de 7:1 au moins sur l'écran principal. Deux jetons de nuit servent aussi au message de retour, sur l'encre : `night-accent` pour son bouton (9,7:1) et `night-ink-muted` pour son texte secondaire (8,4:1) (M5).
@@ -358,15 +358,23 @@ Un statut ne repose jamais sur la couleur seule : il porte toujours un mot, et u
 | Valeur absente | « non renseigné » | — | `ink-muted` | P-02, P-06 |
 | Avancement | « 14 sur 20 » | — | barre `ink` sur `line` | volet 3, E7 |
 
-### La future marque : rôles, sans valeurs
+### La marque : bleu, orange, crème
 
-Le trio bleu vif, orange et crème remplacera l'émeraude et le fond. Les valeurs sont à donner par Julien. Ce qui est déjà fixé, quelles qu'elles soient (porte 2, § 6 ; synthèse, § 8) :
+Les trois couleurs de la marque, données le 27/11 et posées le 30/11/2026 (ADR 0125), suivent la répartition A (porte 2, § 6 ; synthèse, § 8) :
 
-- **Le bleu prend le rôle de `primary`** et de lui seul : action, liens, entrée active, onglet ouvert, focus. Ni statut positif, ni avancement, ni bandeau. Pour les boutons et les liens, une nuance assez foncée pour 4,5:1 avec un texte blanc et sur le fond ; un bleu « vif » clair ne sert qu'au logo (H-MA-17).
-- **L'orange reste au logo, aux illustrations et aux écrans vides.** Jamais dans une liste, jamais sur un bouton, jamais comme couleur de texte sur fond clair. S'il porte du texte, c'est une encre foncée sur l'orange (H-MA-17, H-VI-16). Il ne se confond ni avec l'ambre de « À vérifier » ni avec le rouge du retard : chaque état garde son mot et son icône.
-- **Le crème sert de fond de page et de bandeau d'information.** Jamais de fond d'alerte : « À vérifier » et « Erreur » gardent leurs fonds. Sur un fond crème, un bandeau d'information se lit par son bord et son icône, pas par sa teinte.
-- **Ce qui ne change pas** : l'encre et ses rôles (bascules, message de retour, frise, avancement), le rouge du retard et du danger, les jetons de nuit du Jour J.
-- **À recalculer sur les vraies valeurs** : tous les contrastes de `design-tokens.test.ts`, celui de `night-accent` sur l'encre si l'accent du message de retour suit le bleu, le bord des champs sur le crème, l'ambre et l'orange côte à côte.
+| Couleur | Jeton | Valeur | Rôle | Contrastes (calculés par `design-tokens.test.ts`) |
+| --- | --- | --- | --- | --- |
+| Bleu électrique | `primary` | #0141CF | L'action, et rien d'autre (§ « Colors ») | blanc dessus 7,9:1 ; sur le crème 7,1:1 ; sur le blanc 7,9:1 |
+| Bleu clair | `primary-soft` | #E8EEFB | Le fond de l'entrée active d'un menu, seul | bleu dessus 6,8:1 ; `ink-muted` dessus 5,2:1 |
+| Bleu foncé | `primary-strong` | #0134A8 | Survol et appui d'un bouton principal | blanc dessus 10,2:1 |
+| Crème ivoire | `ground` | #F7F3EC | Le fond de page et du bandeau d'information | encre 16,1:1 ; `ink-muted` 5,5:1 ; ambre 4,9:1 ; rouge 5,9:1 ; bord des champs (`line-strong`) 3,07:1 |
+| Orange vif | `brand-accent` | #FD6600 | Le logo et l'icône de l'application, seuls | encre dessus 6,0:1 ; blanc dessus 2,97:1 (jamais de texte blanc) |
+
+- **Le bleu tient le rôle de `primary`** et de lui seul : action, liens, entrée active, onglet ouvert, focus. Ni statut positif, ni avancement, ni bandeau.
+- **L'orange ne sort pas du logo.** Jamais dans une liste, jamais sur un bouton, jamais comme couleur de texte sur fond clair ; s'il porte du texte, c'est l'encre (H-MA-17, H-VI-16). À côté de l'ambre, il ne s'en distingue pas par la clarté (1,8:1) : il n'entre donc dans aucune liste, et chaque état garde son mot et son icône. Le test des jetons refuse `brand-accent` ailleurs que dans le logo (`app-shell.tsx`) et l'icône (`brand-icon.tsx`). Les illustrations et les écrans vides pourront le prendre quand ils existeront ; aucun n'en a aujourd'hui.
+- **Le crème est le fond de page et le fond du bandeau d'information.** Jamais un fond d'alerte : « À vérifier » et « Erreur » gardent leurs fonds. Sur le crème, un bandeau d'information se lit par son bord (`line`) et son icône, pas par sa teinte. Le bord des champs (`line-strong`) y garde 3:1, de justesse (3,07:1) : il ne s'éclaircit pas.
+- **Ce qui ne change pas** : l'encre et ses rôles (bascules, message de retour, frise, avancement), l'ambre, le rouge du retard et du danger, les jetons de nuit du Jour J ; `night-accent` garde 9,7:1 sur l'encre pour le bouton du message de retour.
+- **Hors de l'app** : le manifeste de l'application installable (`theme_color`), son icône et le favicon suivent les jetons (`brand-colors.ts`) ; le portail des mariés prend le bleu quand l'organisation n'a pas choisi de couleur ; les PDF et les e-mails gardent la couleur de l'organisation (ADR 0046) ou le gris par défaut, jamais la marque de Symbola.
 
 ## Typography
 
@@ -559,7 +567,7 @@ Les enchaînements que l'on retrouve d'un module à l'autre. Un nouvel écran le
 
 ## Lexique
 
-Un mot par objet, une graphie, un verbe par geste (P-15 ; C-85 à C-90). Le français fait foi ; les mots anglais suivent dans les fichiers de traduction (C1). La colonne « On n'écrit plus » nourrit le contrôle automatique des textes (`packages/i18n/src/lexique.test.ts`, lot 70g), qui fonctionne en cliquet.
+Un mot par objet, une graphie, un verbe par geste (P-15 ; C-85 à C-90). Le français fait foi ; les mots anglais suivent dans les fichiers de traduction (C1). La colonne « On n'écrit plus » nourrit le contrôle automatique des textes (`packages/i18n/src/lexique.json` et `lexique.test.ts`, lot 70g), qui fonctionne en cliquet : une occurrence nouvelle fait échouer le test ; celles qui restent sont dans `lexique-exceptions.json`, chacune avec sa raison (un autre sens du mot, une maquette plus récente, le paquet qui la retire, ou un reste à reprendre) ; une exception qui ne sert plus fait aussi échouer le test. Une ligne ajoutée à ce tableau s'ajoute à `lexique.json`.
 
 ### Les rôles et les personnes
 
@@ -595,8 +603,8 @@ Un mot par objet, une graphie, un verbe par geste (P-15 ; C-85 à C-90). Le fran
 | Repris ; À compléter | Champs importés | Ce qui vient d'un fichier, et ce qu'il reste à compléter | volet 2 |
 | Doublon possible | rapprochement, ressemblance 63 %, propositions sûres | Avec ce qui rapproche les deux en mots | C-57, C-90 |
 | Ce qui n'a pas été repris ; lignes à corriger | rapport des écarts, lignes rejetées | Vérifier, bilan | C-90 |
-| Alertes du matin | le radar, Alerte du radar | « Chaque matin, Symbola cherche les risques des évènements à venir » | C-90 |
-| Temps bloqué autour de l'évènement | Plage occupée | Paramètres, rendez-vous | C-90 |
+| Alertes du matin | le radar, Alerte du radar | « Chaque matin, Symbola cherche les risques des évènements à venir ». Les Paramètres gardent « Radar des risques » et « le radar » (pages 29 et 30, plus récentes : exception du contrôle) | C-90, G10 |
+| Temps bloqué autour de l'évènement | Plage occupée | Paramètres, rendez-vous. Les pages 16 et 29, plus récentes, gardent « Plages occupées » (exception du contrôle) | C-90 |
 | fichier de sauvegarde Symbola | JSON | Export, restauration | C-90 |
 | Tous les modules ; ce que comprend votre abonnement | Apps, vos modules | | C-10, C-90 |
 | Paramètres (le lieu) ; Réglages de « … » (le panneau d'un écran) ; Régler … | Réglages pour ouvrir les Paramètres | « Paramètres » nomme le menu et ses rubriques ; « Réglages » ne nomme que la section du menu « ⋯ » et le panneau d'un écran | C-87, C-11, G14 |
