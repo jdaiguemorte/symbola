@@ -9,7 +9,20 @@ on:
     branches: [main]
   # Lot 76 : la suite complète à la demande (sur n'importe quelle branche), et chaque nuit sur main
   # (dates du jour, parcours instables), même sans fusion.
+  # Lot 77 (NFR-02 ; ADR 0125) : à la demande, « essai » joue N jobs des mesures seuls (chacun sur sa
+  # machine) et « reference » mesure à côté, sur la même machine, l'app d'un autre commit ; ensemble,
+  # ils font l'essai « main contre main » qui fixe la tolérance de l'écart (D2) :
+  # gh workflow run CI --ref <branche> -f essai=10 -f reference=<commit de main>
   workflow_dispatch:
+    inputs:
+      essai:
+        description: "Lot 77 : nombre de jobs des mesures seuls, de 1 à 10 (vide : la suite complète)"
+        required: false
+        default: ""
+      reference:
+        description: "Lot 77 : commit ou branche dont l'app est mesurée à côté, sur la même machine (vide : aucune)"
+        required: false
+        default: ""
   schedule:
     - cron: "30 1 * * *"
 
@@ -156,6 +169,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          ESSAI: ${{ inputs.essai }}
         run: node tools/ci-pipeline/plan-parcours.mjs
 
   e2e:
@@ -231,6 +245,10 @@ jobs:
       E2E_SERVER_COMMAND: NODE_ENV=test pnpm exec next start -p 3000 2>&1 | tee -a e2e-server.log
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Lot 77 : le commit d'une PR est sa fusion dans main ; son premier parent, main, est la
+          # référence du job des mesures.
+          fetch-depth: 2
       # Lot 16 (L16-SEC-01, ADR 0037) : clé de chiffrement de la double
       # authentification, générée pour ce job (aucune valeur commitée).
       - name: Clé de l'app (liens magiques scellés, lot 33) et secrets du fournisseur d'identité
@@ -280,6 +298,35 @@ jobs:
             next-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Construire l'app (next build)
         run: pnpm --filter @symbola/app build
+      # Lot 77 (NFR-02 ; décisions D1 à D6 de Q52 ; ADR 0125) : sur une PR, le job des mesures construit
+      # aussi l'app de main (le premier parent du commit de fusion de la PR ; à la demande, le commit
+      # « reference »), dans un dossier à part, avec ses propres dépendances. Elle tourne à côté de
+      # celle de la PR, sur la même machine, la même base et la même session : chaque requête mesurée
+      # part aux deux, en alternance, et la PR est jugée sur son écart avec main. Sans cache de l'app
+      # de main (D6) : elle est compilée ici, sans le cache de compilation, qui ne sert pas à un autre
+      # dossier (essai du 30/11/2026 : 72 s avec lui, 69 s sans, 46 s dans son dossier d'origine), et
+      # sans ESLint, joué sur main par son propre job. Si elle ne se construit pas ou ne démarre pas
+      # (schéma changé par la PR…), les mesures sont jugées sur leur valeur seule, comme avant le lot 77.
+      - name: "Mesures — référence, construire l'app de main (même machine)"
+        id: reference
+        if: matrix.mode == 'mesures' && (github.event_name == 'pull_request' || inputs.reference != '')
+        continue-on-error: true
+        env:
+          REFERENCE_DEMANDEE: ${{ inputs.reference }}
+        run: |
+          if [ -n "$REFERENCE_DEMANDEE" ]; then
+            git fetch --no-tags --depth=1 origin "$REFERENCE_DEMANDEE"
+            sha=$(git rev-parse FETCH_HEAD)
+          else
+            sha=$(git rev-parse HEAD^1)
+          fi
+          dir="$RUNNER_TEMP/reference"
+          echo "REFERENCE_COMMIT=$sha" >> "$GITHUB_ENV"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          git worktree add --detach "$dir" "$sha"
+          cd "$dir"
+          pnpm install --frozen-lockfile
+          pnpm --filter @symbola/app build -- --no-lint
       - name: Cache de compilation de Next (écriture, sur main)
         if: github.event_name == 'push' && matrix.mode == 'mesures'
         uses: actions/cache/save@v4
@@ -346,6 +393,18 @@ jobs:
         run: |
           nohup sh -c "$E2E_SERVER_COMMAND" > /dev/null 2>&1 &
           timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3000/login; do sleep 1; done'
+      # Lot 77 : l'app de main sur le port 3100, réchauffée par les tests de mesure eux-mêmes (trois
+      # passages des deux côtés avant les séries). Son adresse publique reste celle de la PR : la
+      # connexion passe par l'app de la PR, et la session (même base, même nom de machine) sert aux deux.
+      - name: "Mesures — référence, démarrer l'app de main (port 3100)"
+        if: matrix.mode == 'mesures' && steps.reference.outcome == 'success'
+        continue-on-error: true
+        working-directory: ${{ steps.reference.outputs.dir }}/apps/symbola
+        run: |
+          nohup sh -c "NODE_ENV=test pnpm exec next start -p 3100 2>&1 | tee -a $GITHUB_WORKSPACE/apps/symbola/e2e-reference.log" > /dev/null 2>&1 &
+          timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3100/login; do sleep 1; done'
+          echo "E2E_REFERENCE_URL=http://localhost:3100" >> "$GITHUB_ENV"
+          echo "REFERENCE_ETAT=active" >> "$GITHUB_ENV"
       - name: Mesures — réchauffer le serveur par le socle (375 px)
         if: matrix.mode == 'mesures'
         timeout-minutes: 15
@@ -379,12 +438,26 @@ jobs:
           E2E_MESURES: "1"
           E2E_MESURES_FICHIER: ${{ github.workspace }}/mesures.jsonl
         run: pnpm --filter @symbola/app test:e2e ${{ matrix.projets }} --grep-invert=nfr-01-02-mesures --global-timeout=$(( (${{ matrix.limite }} - 2) * 60000 ))
-      - name: Mesures — tableau des valeurs, seuils et marges (résumé du job)
+      # Lot 77 : le tableau rend aussi le verdict (tools/ci-pipeline/jugement-mesures.mjs) : avec la
+      # référence, l'écart avec main et le poids des pages P0 ; sans elle, la valeur seule au seuil. Il
+      # écrit le processeur de la machine, pour les relevés futurs.
+      - name: Mesures — tableau et verdict (résumé du job)
         if: always() && matrix.mode == 'mesures'
-        run: node tools/ci-pipeline/tableau-mesures.mjs "$GITHUB_WORKSPACE/mesures.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          REFERENCE_VOULUE: ${{ github.event_name == 'pull_request' || inputs.reference != '' }}
+        run: |
+          set -o pipefail
+          export PROCESSEUR="$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1), $(nproc) cœurs"
+          if [ -z "${REFERENCE_ETAT:-}" ] && [ "$REFERENCE_VOULUE" = "true" ]; then export REFERENCE_ETAT=indisponible; fi
+          node tools/ci-pipeline/tableau-mesures.mjs "$GITHUB_WORKSPACE/mesures.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Journaux du serveur sans adresse e-mail ni téléphone (SEC-20)
-        run: pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-server.log"
+        run: |
+          pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-server.log"
+          # Lot 77 : et ceux de l'app de main, quand elle a tourné à côté.
+          if [ -f "$GITHUB_WORKSPACE/apps/symbola/e2e-reference.log" ]; then
+            pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-reference.log"
+          fi
       # Lot 76 : publiées après tout échec, y compris un parcours arrêté par sa limite de durée.
       - name: Traces des parcours en échec
         if: always()
