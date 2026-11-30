@@ -384,7 +384,9 @@ describe("HUB-14 — Retirer toute la reprise (lot 71d, décision I10, critère 
     const planner = await createPlanner();
     const { sheetId, eventId, takeoverId } = await sheetTakeover(planner);
     await addBudget(planner, takeoverId, eventId);
-    const later = new Date(NOW.getTime() + 95 * DAY_MS);
+    // L'heure d'application vient de l'horloge de la base (aujourd'hui), pas de NOW : « 95 jours plus tard » se
+    // compte depuis la plus tardive des deux (le 30/11/2026, NOW + 95 jours tombait pile sur la limite des 90).
+    const later = new Date(Math.max(NOW.getTime(), Date.now()) + 95 * DAY_MS);
     expect((await takeoverRemoval(planner.organizationId, sheetId, later))?.expired).toEqual(["budget.csv", "fiche-evenement-complete.pdf"]);
     expect(await undoTakeover({ ...planner, importId: sheetId, now: later })).toEqual({ status: "expired", files: ["budget.csv", "fiche-evenement-complete.pdf"] });
     expect(await getEvent(planner.organizationId, eventId)).not.toBeNull();
