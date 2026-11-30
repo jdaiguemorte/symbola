@@ -36,10 +36,10 @@
     @apply inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-label;
   }
   .is-done > .import-loading-mark {
-    @apply border-primary bg-primary-soft text-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .is-current > .import-loading-mark {
-    @apply border-primary bg-primary text-on-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .import-loading-actions {
     @apply m-0 flex justify-end;
@@ -110,7 +110,7 @@
     @apply flex flex-wrap gap-2;
   }
   .match-compare .match-choices button[aria-pressed="true"] {
-    @apply border-primary bg-primary-soft text-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .matches-list {
     @apply m-0 grid list-none gap-4 p-0;
@@ -138,7 +138,7 @@
 
   /* Pastille du filtre « Import du JJ/MM » sur la liste des prestataires. */
   .import-filter-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-primary bg-primary-soft px-3 py-1 text-label font-semibold text-primary;
+    @apply inline-flex items-center gap-2 rounded-full border border-line-strong bg-ground px-3 py-1 text-label font-semibold text-ink;
   }
 }
 

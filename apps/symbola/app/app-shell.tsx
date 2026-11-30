@@ -103,7 +103,7 @@ function Logo() {
         cy="28"
         r="11"
         fill="none"
-        className="stroke-primary"
+        className="stroke-brand-accent"
         strokeWidth="3"
       />
     </svg>

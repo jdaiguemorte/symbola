@@ -69,7 +69,7 @@ async function measure(page: Page) {
     const targets = [...all(main, "button, select, summary, input:not([type='hidden'])"), ...all(document.querySelector(".settings-nav") ?? main, "button, input, a")];
     return {
       primary: all(main, 'button, a, input[type="submit"]')
-        .filter((element) => getComputedStyle(element).backgroundColor === "rgb(15, 110, 92)")
+        .filter((element) => getComputedStyle(element).backgroundColor === "rgb(1, 65, 207)")
         .map((element) => (element.textContent ?? "").trim()),
       wideShortFields: fields.filter((field) => ["number", "date", "time"].includes(field.getAttribute("type") ?? "") && field.getBoundingClientRect().width > 260).length,
       stacked,

@@ -170,7 +170,7 @@
     @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line font-semibold text-ink;
   }
   .tutorials-stage-done .tutorials-stage-mark {
-    @apply border-primary bg-primary text-on-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .tutorials-stage-body {
     @apply flex min-w-0 flex-1 flex-col gap-2;

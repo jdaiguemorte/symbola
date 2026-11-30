@@ -90,7 +90,7 @@ export function VendorMap({ points, assets, label, missingTilesNotice, controls,
         if (disposed) return;
         if (around) {
           // Jeton primary de DESIGN.md, lu dans le thème : la carte ne lit pas les variables CSS.
-          const primary = getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim() || "#0F6E5C";
+          const primary = getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim() || "#0141CF";
           map.addSource("around", {
             type: "geojson",
             data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [circlePolygon(around, around.radiusKm)] } },

@@ -3,11 +3,11 @@ version: alpha
 name: Symbola
 description: Design System de la suite Symbola (ADR 0116) — jetons, règles de forme, composants, motifs de parcours et lexique. Interface calme, éditoriale et précise, pensée pour le bureau du planner et le téléphone du terrain.
 colors:
-  primary: "#0F6E5C"
+  primary: "#0141CF"
   on-primary: "#FFFFFF"
-  primary-soft: "#E3F1EE"
-  primary-strong: "#0B5A4B"
-  ground: "#F6F7F9"
+  primary-soft: "#E8EEFB"
+  primary-strong: "#0134A8"
+  ground: "#F7F3EC"
   surface: "#FFFFFF"
   ink: "#14181F"
   ink-muted: "#5A6372"
@@ -24,6 +24,7 @@ colors:
   night-ink-muted: "#A9B3C1"
   night-accent: "#5FD3B8"
   on-night-accent: "#0E1217"
+  brand-accent: "#FD6600"
 typography:
   display:
     fontFamily: Space Grotesk

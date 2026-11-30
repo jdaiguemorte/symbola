@@ -36,7 +36,7 @@
   }
   /* Panneau latéral des réglages : l'aide de l'écran se déplie dans le panneau, en tête. */
   .settings-panel-help {
-    @apply mb-4 rounded-md bg-primary-soft px-4 py-3 text-label text-ink;
+    @apply mb-4 rounded-md border border-line bg-ground px-4 py-3 text-label text-ink;
   }
   .settings-panel-help > summary {
     @apply cursor-pointer font-medium text-primary;
@@ -103,7 +103,7 @@
     @apply whitespace-nowrap font-medium text-ink-muted;
   }
   .slot-comparison .is-retained {
-    @apply bg-primary-soft;
+    @apply bg-ground;
   }
   .slot-comparison .is-dismissed {
     @apply text-ink-muted;

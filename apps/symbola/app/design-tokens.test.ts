@@ -161,9 +161,15 @@ describe("UX-14 — Contrastes des jetons (WCAG 2.2 AA)", () => {
     ["attention", "attention-soft"],
     ["critical", "critical-soft"],
     ["critical", "surface"],
+    ["critical", "ground"],
+    ["attention", "ground"],
     ["night-ink", "night"],
     ["night-ink-muted", "night-surface"],
     ["on-night-accent", "night-accent"],
+    // Lot 70g (ADR 0125) : le bouton du message de retour, en night-accent sur l'encre (M5).
+    ["night-accent", "ink"],
+    // Lot 70g (ADR 0125) : s'il porte un texte, l'orange de la marque le porte en encre.
+    ["ink", "brand-accent"],
   ])("texte %s sur %s : 4,5:1 au moins", (text, background) => {
     expect(contrast(color(text), color(background))).toBeGreaterThanOrEqual(4.5);
   });
@@ -177,5 +183,44 @@ describe("UX-14 — Contrastes des jetons (WCAG 2.2 AA)", () => {
 
   it("le mode Jour J vise 7:1 sur l'écran principal", () => {
     expect(contrast(color("night-ink"), color("night"))).toBeGreaterThanOrEqual(7);
+  });
+});
+
+// Lot 70g (ADR 0125) — les couleurs de la marque, répartition A (porte 2, § 6) : le bleu est
+// l'action, le crème le fond, l'orange ne sort pas du logo.
+describe("UX-14 — Les couleurs de la marque gardent leur rôle (lot 70g, ADR 0125)", () => {
+  const color = (name: string) => section("colors")[name] as string;
+
+  it("le bleu de la marque est la couleur d'action, et le crème le fond de page", () => {
+    expect(color("primary")).toBe("#0141CF");
+    expect(color("ground")).toBe("#F7F3EC");
+    expect(color("brand-accent")).toBe("#FD6600");
+  });
+
+  it("l'orange ne porte jamais de texte blanc : moins de 4,5:1", () => {
+    expect(contrast(color("on-primary"), color("brand-accent"))).toBeLessThan(4.5);
+  });
+
+  it("l'orange et l'ambre ne se distinguent pas par la clarté (moins de 3:1) : l'orange n'entre donc dans aucune liste", () => {
+    expect(contrast(color("attention"), color("brand-accent"))).toBeLessThan(3);
+  });
+
+  it("l'orange ne sert qu'au logo : aucune feuille de style ni aucun écran ne l'emploie ailleurs", () => {
+    const appRoot = resolve(import.meta.dirname, "..");
+    const allowed = new Set(["app/app-shell.tsx", "app/brand-icon.tsx", "app/brand-colors.ts", "app/globals.css", "app/design-tokens.test.ts"]);
+    const offenders: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (["node_modules", ".next", "e2e", "test-results"].includes(entry.name)) continue;
+        const full = resolve(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(tsx?|css)$/.test(entry.name) && readFileSync(full, "utf8").includes("brand-accent")) {
+          const relative = full.slice(appRoot.length + 1);
+          if (!allowed.has(relative)) offenders.push(relative);
+        }
+      }
+    };
+    for (const dir of ["app", "lib", "modules"]) walk(resolve(appRoot, dir));
+    expect(offenders).toEqual([]);
   });
 });
