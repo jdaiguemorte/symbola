@@ -10,7 +10,7 @@
 // `filtered` (« 0 … sur N avec ces filtres », action « Effacer les filtres »), `done` (tout est passé ou fait).
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 export type EmptyStateKey = "events" | "tasks" | "contacts" | "vendors" | "quotes" | "documents" | "taskTemplates" | "programTemplates" | "quoteTemplates" | "messageTemplates" | "payments" | "trash";
 export type EmptyStateVariant = "empty" | "filtered" | "done";
@@ -72,8 +72,8 @@ type Props = {
   tour?: string;
 };
 
-export function EmptyState({ screen, variant = "empty", values, title, actionHref, action, primary = true, prerequisite, other, example, helpHref, tour }: Props) {
-  const t = useTranslations("EmptyStates");
+export async function EmptyState({ screen, variant = "empty", values, title, actionHref, action, primary = true, prerequisite, other, example, helpHref, tour }: Props) {
+  const t = await getTranslations("EmptyStates");
   const id = `vide-${screen}`;
   const helpKey = EMPTY_STATE_HELP[screen];
   const help = helpHref ?? (helpKey ? `/aide/ecrans/${helpKey}` : "/aide");
@@ -122,8 +122,8 @@ export function EmptyState({ screen, variant = "empty", values, title, actionHre
 }
 
 // « Effacer les filtres » : un bouton secondaire, le seul bouton plein reste celui de l'en-tête.
-export function ClearFiltersLink({ href }: { href: string }) {
-  const t = useTranslations("EmptyStates");
+export async function ClearFiltersLink({ href }: { href: string }) {
+  const t = await getTranslations("EmptyStates");
   return (
     <Link href={href} className="button-link">
       {t("clearFilters")}
