@@ -43,7 +43,8 @@ export const DEFAULT_PDF_LIMITS: PdfLimits = { maxBytes: 10 * 1024 * 1024, maxPa
 
 export type PdfFailureReason = "not_pdf" | "too_large" | "encrypted" | "too_many_pages" | "no_text" | "unreadable" | "timeout";
 
-export type PdfReadResult = { ok: true; pages: PdfPage[] } | { ok: false; reason: PdfFailureReason };
+// Lot 71g : `pages`, le nombre de pages du fichier quand il en a trop (le message le dit).
+export type PdfReadResult = { ok: true; pages: PdfPage[] } | { ok: false; reason: PdfFailureReason; pages?: number };
 
 const PDF_SIGNATURE = [0x25, 0x50, 0x44, 0x46, 0x2d]; // %PDF-
 
@@ -99,7 +100,7 @@ export async function readPdfText(bytes: Uint8Array, limits: PdfLimits = DEFAULT
         } catch (error) {
           return { ok: false, reason: error instanceof Error && error.name === "PasswordException" ? "encrypted" : "unreadable" };
         }
-        if (document.numPages > limits.maxPages) return { ok: false, reason: "too_many_pages" };
+        if (document.numPages > limits.maxPages) return { ok: false, reason: "too_many_pages", pages: document.numPages };
         const pages: PdfPage[] = [];
         for (let number = 1; number <= document.numPages; number += 1) {
           const page = await document.getPage(number);

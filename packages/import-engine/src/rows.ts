@@ -4,7 +4,7 @@
 // dont un champ obligatoire manque ou dont une valeur est invalide porte ses
 // motifs : elle sera rejetée au rapport des écarts (IMP-04), jamais écrite.
 import { normalizeLabel, profileColumn, type MappableField } from "./mapping";
-import { parseAmountCents, parseDate, parsePercentageBasisPoints } from "./values";
+import { ambiguousAmountReadings, parseAmountCents, parseDate, parsePercentageBasisPoints } from "./values";
 
 export type ImportValue = string | number | boolean | null;
 
@@ -12,6 +12,8 @@ export type RowErrorCode =
   | "required_missing"
   | "invalid_date"
   | "invalid_amount"
+  // Lot 71g (maquette 12) : « 1.950 » se lit 1 950 € ou 1,95 € ; la planner choisit à l'écran.
+  | "ambiguous_amount"
   | "invalid_percentage"
   | "invalid_boolean"
   | "invalid_choice"
@@ -99,6 +101,11 @@ export function parseImportRows(input: {
           break;
         }
         case "amount": {
+          if (ambiguousAmountReadings(raw, profile?.decimalStyle)) {
+            errors.push({ fieldKey: field.key, code: "ambiguous_amount", value: raw });
+            values[field.key] = null;
+            break;
+          }
           const cents = parseAmountCents(raw, profile?.decimalStyle);
           if (cents === null) errors.push({ fieldKey: field.key, code: "invalid_amount", value: raw });
           values[field.key] = cents;

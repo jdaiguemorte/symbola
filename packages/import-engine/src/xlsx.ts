@@ -14,6 +14,12 @@ const BUILTIN_DATE_FORMATS = new Set([14, 15, 16, 17, 27, 28, 29, 30, 31, 32, 33
 const BUILTIN_DATETIME_FORMATS = new Set([22]);
 const BUILTIN_TIME_FORMATS = new Set([18, 19, 20, 21, 45, 46, 47]);
 
+// Paquet iWork (Numbers, Pages, Keynote) : un zip sans [Content_Types].xml, aux entrées « Index/… »
+// (format récent) ou « index.xml » (format ancien), souvent avec un aperçu « QuickLook/… ».
+export function isIworkPackage(zip: ZipArchive): boolean {
+  return zip.names().some((name) => name.startsWith("Index/") || name === "index.xml" || name === "index.apxl" || name.startsWith("QuickLook/"));
+}
+
 // Identifie un classeur à partir de [Content_Types].xml ; refuse avec une
 // indication les formats proches qu'on ne lit pas.
 export function assertReadableWorkbook(zip: ZipArchive): void {
@@ -21,6 +27,8 @@ export function assertReadableWorkbook(zip: ZipArchive): void {
   if (contentTypes === null) {
     const mimetype = zip.readText("mimetype");
     if (mimetype?.includes("opendocument.spreadsheet")) throw new ReadError("unsupported_format", "ods");
+    // Lot 71g (HUB-14, P-18) : un fichier de Numbers, Pages ou Keynote (paquet iWork) : dit tel quel.
+    if (isIworkPackage(zip)) throw new ReadError("unsupported_format", "iwork");
     throw new ReadError("unsupported_format");
   }
   assertNoDoctype(contentTypes);

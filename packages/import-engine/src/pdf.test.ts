@@ -26,7 +26,7 @@ describe("IMP-08 — Lecture des fiches PDF (ADR 0034)", () => {
     expect(await readPdfText(encoder.encode("Nom;Ville\nA;B"))).toEqual({ ok: false, reason: "not_pdf" });
     const pdf = readImportCorpusFile("logiciel-tiers/fiche-evenement-complete.pdf");
     expect(await readPdfText(pdf, { maxBytes: 100, maxPages: 3, timeoutMs: 10_000 })).toEqual({ ok: false, reason: "too_large" });
-    expect(await readPdfText(pdf, { maxBytes: 1_000_000, maxPages: 0, timeoutMs: 10_000 })).toEqual({ ok: false, reason: "too_many_pages" });
+    expect(await readPdfText(pdf, { maxBytes: 1_000_000, maxPages: 0, timeoutMs: 10_000 })).toEqual({ ok: false, reason: "too_many_pages", pages: 1 });
   });
 
   it("un PDF abîmé est refusé comme illisible, sans faire échouer l'appelant", async () => {
