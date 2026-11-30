@@ -16,7 +16,9 @@
 import { appendFileSync } from "node:fs";
 import { expect, type APIRequestContext, type TestInfo } from "@playwright/test";
 
-export type PageWeight = { page: string; valeur: number; reference?: number };
+// Lot 77 : le poids d'une page (octets du HTML reçu), et, avec une référence, son écart de temps (médiane
+// de ses écarts requête par requête).
+export type PageWeight = { page: string; valeur: number; reference?: number; ecart?: number };
 export type Measure = {
   mesure: string;
   valeur: number;
@@ -45,7 +47,8 @@ const REFERENCE_WARMUP = 5;
 export function reportMeasure(testInfo: TestInfo, measure: Measure): void {
   const unit = measure.unite ?? "ms";
   const value = Math.round(measure.valeur);
-  const reference = typeof measure.reference === "number" ? `, main sur la même machine ${measure.reference} ${unit}, écart ${value - measure.reference} ${unit}` : "";
+  const gap = typeof measure.ecart === "number" ? `écart jugé ${measure.ecart} ${unit}${measure.ecartPage ? ` (${measure.ecartPage})` : ""}` : `écart ${typeof measure.reference === "number" ? value - measure.reference : 0} ${unit}`;
+  const reference = typeof measure.reference === "number" ? `, main sur la même machine ${measure.reference} ${unit}, ${gap}` : "";
   const text = `${measure.mesure} : ${value} ${unit} (seuil ${measure.seuil} ${unit}, marge ${measure.seuil - value} ${unit}${reference})${measure.detail ? ` — ${measure.detail}` : ""}`;
   console.log(`Mesure — ${text}`);
   testInfo.annotations.push({ type: "mesure", description: text });
@@ -167,7 +170,11 @@ export async function measureServer(groups: Group[], options: { series?: number;
       // contre main », son écart allait de -41 à +87 ms sur le carnet, à app égale.
       const gaps = pairs[index]!.map((values, position) => ({ valeur: Math.round(median(values)), page: groups[index]!.targets[position]!.page ?? groups[index]!.targets[position]!.path }));
       const worst = gaps.reduce((max, gap) => (gap.valeur > max.valeur ? gap : max));
-      return { ...result, ecart: worst };
+      const poids = result.poids.map((weight) => {
+        const gap = gaps.find((candidate) => candidate.page === weight.page);
+        return gap ? { ...weight, ecart: gap.valeur } : weight;
+      });
+      return { ...result, poids, ecart: worst };
     }
     const { sansReference } = state[index]!;
     return { ...result, reference: null, poids: result.poids.map(({ page, valeur }) => ({ page, valeur })), ...(REFERENCE_URL && sansReference ? { sansReference } : {}) };

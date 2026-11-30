@@ -8,8 +8,9 @@
 //   pas démarré) : sur sa valeur seule, sous le seuil, comme avant le lot 77. Le seuil ne change pas.
 // Lu par tableau-mesures.mjs (résumé et verdict du job des mesures) ; testé par jugement-mesures.test.mjs.
 
-// D2 : l'écart permis entre la PR et main, le plus grand des deux (valeur d'attente de la décision ;
-// l'essai « main contre main » la confirme ou la remplace, ADR 0126).
+// D2 : l'écart permis entre la PR et main, le plus grand des deux. L'essai « main contre main » du
+// 30/11/2026 (dix machines, app égale) l'a gardée : elle vaut au moins trois fois l'écart type dû au
+// hasard pour chaque mesure (au plus 6,1 ms, pour « Tâches » avec 500 tâches) ; ADR 0126.
 export const TIME_TOLERANCE = { ms: 20, part: 0.08 };
 
 // D4 : la hausse de poids permise sur une page des parcours P0, au-delà de l'une ou de l'autre.

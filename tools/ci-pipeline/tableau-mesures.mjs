@@ -56,7 +56,8 @@ export function measuresTable(text, options = {}) {
     rows.push(`| ${VERDICT[judged.verdict]} ${measure.mesure}${detail}${passes} | ${measure.valeur} ${unit} | ${main} | ${gap} | ${measure.seuil} ${unit} | ${margin} ${unit} (${share} %) |`);
     for (const weight of measure.poids ?? []) {
       const diff = typeof weight.reference === "number" ? weight.valeur - weight.reference : null;
-      weights.push(`| ${weight.page}${measure.p0 ? " (P0)" : ""} | ${weight.valeur} | ${weight.reference ?? "—"} | ${diff === null ? "—" : `${diff > 0 ? "+" : ""}${diff}`} |`);
+      const time = typeof weight.ecart === "number" ? `${weight.ecart > 0 ? "+" : ""}${weight.ecart} ${unit}` : "—";
+      weights.push(`| ${weight.page}${measure.p0 ? " (P0)" : ""} | ${weight.valeur} | ${weight.reference ?? "—"} | ${diff === null ? "—" : `${diff > 0 ? "+" : ""}${diff}`} | ${time} |`);
     }
     for (const reason of judged.raisons) reasons.push(`- ${VERDICT[judged.verdict]} ${measure.mesure} : ${reason}.`);
   }
@@ -68,7 +69,7 @@ export function measuresTable(text, options = {}) {
     "| Mesure | PR (95e centile) | main (même machine) | Écart jugé | Seuil | Marge |",
     "| --- | ---: | ---: | ---: | ---: | ---: |",
     ...rows,
-    ...(weights.length > 0 ? ["", "#### Poids des pages (octets du HTML reçu)", "", "| Page | PR | main | Écart |", "| --- | ---: | ---: | ---: |", ...weights] : []),
+    ...(weights.length > 0 ? ["", "#### Page par page : poids (octets du HTML reçu) et écart de temps (médiane des écarts par paires)", "", "| Page | PR | main | Écart de poids | Écart de temps |", "| --- | ---: | ---: | ---: | ---: |", ...weights] : []),
     ...(reasons.length > 0 ? ["", ...reasons] : []),
     "",
   ].join("\n");

@@ -109,7 +109,8 @@ describe("NFR-01, NFR-02 — Le tableau des mesures et leur verdict (lots 76 et 
     expect(table).toContain("| Mesure | PR (95e centile) | main (même machine) | Écart jugé | Seuil | Marge |");
     expect(table).toContain(`| ✅ ${P0} — séries : 270, 262, 255 ms | 262 ms | 250 ms | +12 ms ; tolérance 20 ms | 300 ms | 38 ms (13 %) |`);
     expect(table).toContain("| ✅ HUB-12 — recherche | 152 ms | 149 ms | +3 ms ; tolérance 20 ms | 500 ms | 348 ms (70 %) |");
-    expect(table).toContain("| Aujourd'hui (P0) | 561318 | 560865 | +453 |");
+    expect(table).toContain("| Aujourd'hui (P0) | 561318 | 560865 | +453 | — |");
+    expect(measuresTable(JSON.stringify({ mesure: P0, valeur: 232, seuil: 300, reference: 225, ecart: 31, ecartPage: "Devis", p0: true, poids: [{ page: "Devis", valeur: 600_000, reference: 600_100, ecart: 31 }] }))).toContain("| Devis (P0) | 600000 | 600100 | -100 | +31 ms |");
     expect(measuresRefused(text)).toBe(false);
   });
 
