@@ -30,11 +30,15 @@
     @apply flex-col items-start justify-center py-2;
   }
   /* « Tâches » sur téléphone : « Filtres », « Mes tâches » et le menu « ⋯ » tiennent sur la ligne du titre (la
-     première tâche reste à 140 px du haut de l'écran, critère 9 du 70c). */
+     première tâche reste à 140 px du haut de l'écran et à 200 px du haut de la page, critère 9 du 70c). */
   @media (max-width: 767px) {
     .task-screen .page-header .page-actions,
     .task-screen .task-filters-phone {
-      @apply flex-nowrap;
+      @apply flex-nowrap gap-1;
+    }
+    /* « Mes tâches » sur une ligne : l'en-tête garde ses 44 px (la première tâche à 200 px au plus, 70c). */
+    .task-screen .task-mine {
+      @apply whitespace-nowrap;
     }
   }
 }
