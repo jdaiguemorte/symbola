@@ -14,6 +14,7 @@ import { LoadStarterListsForm } from "../starter-lists-form";
 import { ScreenHelp } from "@/app/screen-help";
 import { SettingsHeader } from "@/app/ui/settings-header";
 import { settingsScopeLine } from "@/lib/settings/settings-header-texts";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 export default async function SourcesSettingsPage() {
   const auth = await requirePlanner();
@@ -26,10 +27,10 @@ export default async function SourcesSettingsPage() {
   const tHelp = await getTranslations("Help");
   if (!(await isEventsModuleEnabled(organizationId))) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.sourcesReasons.label")}</h1>
         <p>{t("moduleUnavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
   const [sources, reasons, tPattern, scope] = await Promise.all([
@@ -40,7 +41,7 @@ export default async function SourcesSettingsPage() {
   ]);
 
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.sourcesReasons.label")} hint={tPattern("headers.sourcesReasons")} scope={scope} />
       <ScreenHelp helpKey="eventsSources" title={tHelp("eventsSources.title")} body={tHelp("eventsSources.body")} />
       {sources.length === 0 || reasons.length === 0 ? (
@@ -76,6 +77,6 @@ export default async function SourcesSettingsPage() {
         <LossReasonForm />
       </section>
 
-    </main>
+    </ScreenMain>
   );
 }

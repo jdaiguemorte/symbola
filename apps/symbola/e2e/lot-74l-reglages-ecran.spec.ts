@@ -150,7 +150,7 @@ test.describe("UX-13, G14, C-11 — Le bouton « Réglages » des écrans (lot 7
       { path: "/devis/encaissements", menu: "Autres actions : Encaissements", line: /^Régler les devis et factures…/, panel: "Encaissements", rubrics: ["Numérotation, échéances et paiement", "Apparence des devis et factures", "Catalogue des prestations"] },
       { path: "/prestataires", menu: "Autres actions du carnet", line: /^Régler le carnet…/, panel: "Prestataires", rubrics: ["Prestataires : métiers et familles", "Prestataires : étiquettes", "Prestataires : assurances et pièces", "Prestataires : trajets"] },
       { path: `/events/${setup.eventId}?onglet=taches`, menu: /^Autres actions : Tâches/, line: /^Modèles de rétroplanning…/, panel: "Tâches du mariage", rubrics: ["Rétroplanning : modèles", "Tâches : catégories et échéances"] },
-      { path: `/events/${setup.eventId}?onglet=devis`, menu: /^Autres actions : Devis/, line: /^Régler les devis et factures…/, panel: "Devis du mariage", rubrics: ["Numérotation, échéances et paiement", "Apparence des devis et factures", "Catalogue des prestations"] },
+      { path: `/events/${setup.eventId}?onglet=devis`, menu: "Autres actions : Mes devis et factures", line: /^Régler les devis et factures…/, panel: "Devis du mariage", rubrics: ["Numérotation, échéances et paiement", "Apparence des devis et factures", "Catalogue des prestations"] },
       { path: `/events/${setup.eventId}?onglet=programme`, menu: "Autres actions du programme", line: /^Modèles de programme…/, panel: "Programme du mariage", rubrics: [] },
     ];
     for (const entry of cases) {

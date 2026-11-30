@@ -15,6 +15,7 @@ import { currentQuoteSeller, DOCUMENT_INTRO_MAX_LENGTH, DOCUMENT_TERMS_MAX_LENGT
 import { isQuotesModuleEnabled } from "../../module-access";
 import { DocumentSettingsForm } from "./document-settings-form";
 import { sampleContextFor } from "./sample-context";
+import { ScreenMain } from "@/app/ui/screen-main";
 
 // Partie opaque de la clé du logo : change à chaque remplacement.
 function logoVersion(logoKey: string | null): string | null {
@@ -30,10 +31,10 @@ export default async function DocumentsSettingsPage() {
 
   if (!(await isQuotesModuleEnabled(organizationId))) {
     return (
-      <main>
+      <ScreenMain>
         <h1>{tMenu("rubrics.quoteDocuments.label")}</h1>
         <p>{t("unavailable")}</p>
-      </main>
+      </ScreenMain>
     );
   }
 
@@ -68,7 +69,7 @@ export default async function DocumentsSettingsPage() {
   };
 
   return (
-    <main className="stack">
+    <ScreenMain className="stack">
       <SettingsHeader title={tMenu("rubrics.quoteDocuments.label")} hint={tPattern("wave3.headers.quoteDocuments")} scope={scope} />
       <ScreenHelp helpKey="quotesDocuments" title={tHelp("quotesDocuments.title")} body={tHelp("quotesDocuments.body")} />
 
@@ -96,6 +97,6 @@ export default async function DocumentsSettingsPage() {
         logoUrl={version ? `/logo?v=${encodeURIComponent(version)}` : null}
         pattern={{ bar, fieldLabels }}
       />
-    </main>
+    </ScreenMain>
   );
 }
