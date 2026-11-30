@@ -44,17 +44,17 @@
     },
     "allTasks": {
       "faq": {
-        "0": {
+        "4": {
           "q": "Do the client's tasks appear here?",
-          "a": "Yes: they are marked \"for the client\", and ticked as soon as the client completes them in their space."
+          "a": "Yes: they are marked \"for the client\", and ticked as soon as the client completes them in their space, opened by their personal link."
         }
       },
       "title": "Tasks across all your events",
-      "body": "The tasks of all your events, sorted by due date. Filter « Overdue » to catch up, or by who does it; tick a task when done. Click it to edit it on its event's page."
+      "body": "The tasks of all your events and of your business, in one list: those of an event and those tied to none (VAT, insurance, accounting, \"No event\"). \"New task\", at the top, opens a task's panel, with or without an event; without an event, it can repeat, and the next one is created when it is done. Filter by Event, Who's doing it, Period (late, this week, next 15 days, this month, between two dates), Category and State (to do, done, all): each applied filter becomes a chip that \"×\" removes, and \"Clear filters\" removes them all. \"My tasks\" shows yours in one click. The count says how many tasks the list shows out of how many (\"4 tasks out of 11 to do · filtered\"). \"Group by\" sorts the list by month, by event or by person: with the \"Late\" period, you see each person's late tasks, with their count. Each line: the title (a click opens its panel), the event, the due date and its state in words, who's doing it, \"Done\" and the \"⋯\" menu (\"Change date…\", \"Assign to…\", \"Open event\", \"Delete\"). \"Select\" shows a box on each line and a bar at the bottom of the list: \"Done\", \"Change date…\" (shift by N days or all on the same day), \"Assign to…\", \"Category…\" and \"Delete\", each for the ticked tasks, with \"Undo\" for ten seconds; \"Done selecting\" or Esc leaves it. A task ticked by mistake is found with \"State: Done\", most recent first, with who ticked it and when, and \"Reopen\". An imported event with no tasks is flagged at the top, with a way to bring in its list. On a phone, \"Filters\" opens the filters at the bottom of the screen. \"Calendar\" places the same tasks on their due date, month by month, with the same filters."
     },
     "budgetSettings": {
       "faq": {
-        "0": {
+        "1": {
           "q": "Do I need one allocation per type of event?",
           "a": "It helps if your events fall into price ranges: create several and choose the right one on each budget."
         }
