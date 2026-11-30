@@ -98,7 +98,7 @@ test("PRD-EVT-05 — programme du jour J depuis un modèle, chevauchement signal
   await newLine.getByLabel("Fin", { exact: true }).fill("17:00");
   await newLine.getByLabel("Moment", { exact: true }).fill("Photos des invités");
   await newLine.getByLabel("Lieu", { exact: true }).fill("Parc du château");
-  await newLine.getByRole("group", { name: "Prestataires concernés (lignes du budget)" }).getByLabel("Photographe").check();
+  await newLine.getByRole("group", { name: "Prestataires concernés (postes du budget)" }).getByLabel("Photographe").check();
   await newLine.getByLabel("Autres intervenants (séparés par des virgules)").fill("Témoin");
   await newLine.getByLabel("Note interne").fill("Prévoir les alliances");
   // Lot 62c (D1) : rien n'est écrit avant « Enregistrer le programme », qui dit le nombre de lignes.

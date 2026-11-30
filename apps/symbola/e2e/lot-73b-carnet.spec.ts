@@ -205,7 +205,7 @@ test.describe("PRE-11, PRE-05 — Les filtres (lot 73b, critères 4, 5 et 6)", (
     await page.goto("/prestataires");
     const families = page.getByRole("navigation", { name: "Familles de prestataires" });
     await families.getByRole("link", { name: /^Photo et vidéo · 2/ }).click();
-    const trades = page.getByRole("navigation", { name: "Types de la famille Photo et vidéo" });
+    const trades = page.getByRole("navigation", { name: "Métiers de la famille Photo et vidéo" });
     await expect(trades.getByRole("link", { name: "Tous les métiers · 2" })).toHaveAttribute("aria-current", "true");
     await expect(trades.getByRole("link", { name: "Photographe · 2" })).toBeVisible();
     const results = bookResults(page);

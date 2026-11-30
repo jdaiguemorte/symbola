@@ -23,7 +23,7 @@ async function login(page: Page, email: string, _password: string) {
 
 const families = (page: Page) => page.getByRole("navigation", { name: "Familles de prestataires" });
 const panel = (page: Page, title: string) => page.getByRole("complementary", { name: title });
-const typesTable = (page: Page) => page.getByRole("region", { name: "Tableau des types" });
+const typesTable = (page: Page) => page.getByRole("region", { name: "Tableau des métiers" });
 
 test("L16-PRE-14 / L16-PRE-15 — types rangés par famille, renommés, fusionnés, familles scindées", async ({ page }) => {
   test.slow();
@@ -60,7 +60,7 @@ test("L16-PRE-14 / L16-PRE-15 — types rangés par famille, renommés, fusionn�
   await expectNoAxeViolation(page);
 
   await families(page).getByRole("link", { name: "Beauté et tenues · 3" }).click();
-  const second = page.getByRole("navigation", { name: "Types de la famille Beauté et tenues" });
+  const second = page.getByRole("navigation", { name: "Métiers de la famille Beauté et tenues" });
   await expect(second.getByRole("link", { name: "Tous les métiers · 3" })).toHaveAttribute("aria-current", "true");
   await expect(second.getByRole("link", { name: "Coiffeur(se) · 1" })).toBeVisible();
   const results = bookResults(page);
@@ -74,9 +74,9 @@ test("L16-PRE-14 / L16-PRE-15 — types rangés par famille, renommés, fusionn�
   await page.goto("/prestataires/parametres");
   await expect(page.getByRole("heading", { level: 1, name: "Prestataires : métiers et familles" })).toBeVisible();
   await typesTable(page).getByRole("link", { name: "Maquillage", exact: true }).click();
-  await panel(page, "Maquillage").getByLabel("Nom du type").fill("Coiffure et maquillage");
-  await panel(page, "Maquillage").getByRole("button", { name: "Enregistrer le type" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Type enregistré." })).toBeVisible();
+  await panel(page, "Maquillage").getByLabel("Nom du métier").fill("Coiffure et maquillage");
+  await panel(page, "Maquillage").getByRole("button", { name: "Enregistrer le métier" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Métier enregistré." })).toBeVisible();
   await expectNoAxeViolation(page);
 
   // Fusionner « Coiffeur(se) » dans « Coiffure et maquillage ».
@@ -87,7 +87,7 @@ test("L16-PRE-14 / L16-PRE-15 — types rangés par famille, renommés, fusionn�
   await hair.getByRole("button", { name: "Continuer" }).click();
   await expect(panel(page, "Coiffeur(se)")).toContainText("1 fiche passera de « Coiffeur(se) » à « Coiffure et maquillage ».");
   await panel(page, "Coiffeur(se)").getByRole("button", { name: "Fusionner « Coiffeur(se) » dans « Coiffure et maquillage »" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Types fusionnés" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Métiers fusionnés" })).toBeVisible();
   await expect(typesTable(page).getByRole("link", { name: "Coiffeur(se)", exact: true })).toHaveCount(0);
 
   // Les familles appartiennent à l'organisation : « Tenues » créée, « Beauté et tenues » renommée « Beauté ».
@@ -102,8 +102,8 @@ test("L16-PRE-14 / L16-PRE-15 — types rangés par famille, renommés, fusionn�
   await page.goto("/prestataires/parametres");
   await typesTable(page).getByRole("link", { name: "Robe de mariée", exact: true }).click();
   await panel(page, "Robe de mariée").getByLabel("Famille").selectOption({ label: "Tenues" });
-  await panel(page, "Robe de mariée").getByRole("button", { name: "Enregistrer le type" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Type enregistré." })).toBeVisible();
+  await panel(page, "Robe de mariée").getByRole("button", { name: "Enregistrer le métier" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Métier enregistré." })).toBeVisible();
   await page.goto("/prestataires/parametres");
   await page.getByRole("region", { name: "Tableau des familles" }).getByRole("link", { name: "Beauté et tenues" }).click();
   await panel(page, "Beauté et tenues").getByLabel("Nom de la famille").fill("Beauté");
@@ -114,9 +114,9 @@ test("L16-PRE-14 / L16-PRE-15 — types rangés par famille, renommés, fusionn�
   await page.goto("/prestataires/parametres");
   await typesTable(page).getByRole("link", { name: "Mannequin", exact: true }).click();
   const model = panel(page, "Mannequin");
-  await model.getByLabel("Déplacer sa fiche vers").selectOption({ label: "Aucun type (à classer)" });
+  await model.getByLabel("Déplacer sa fiche vers").selectOption({ label: "Aucun métier (à classer)" });
   await model.getByRole("button", { name: "Supprimer « Mannequin » et déplacer ses fiches" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Type supprimé" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Métier supprimé" })).toBeVisible();
   await expectNoAxeViolation(page);
 
   // Le carnet suit : deux familles, et la fiche sans type reste « à classer ».
