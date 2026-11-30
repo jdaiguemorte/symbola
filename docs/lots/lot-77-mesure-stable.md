@@ -11,7 +11,9 @@
   500 ms), HUB-12, ARC-20 (tout est testé). Décisions de référence : ADR 0078 (mesures), 0114 et
   0115 (trois séries, médiane, seuil 300 ms), 0124 (mesures dans leur propre job, sur chaque PR).
 - **Statut : spécification validée par Julien le 30/11/2026** (Q52 tranchée : les six propositions
-  du § 7 retenues telles quelles). Rien n'est encore codé ; `ci.yml` et les seuils sont intacts.
+  du § 7 retenues telles quelles). **Réalisé le 30/11/2026** (branche `lot-77-mesure-comparee`,
+  [ADR 0126](../adr/0126-mesure-comparee-a-main.md)) ; résultats de l'essai au § 8. Le seuil de
+  300 ms ne change pas.
 
 ## 1. Le problème, en une phrase
 
@@ -214,7 +216,7 @@ Fichiers touchés, indicatifs :
 | `apps/symbola/e2e/nfr-01-02-mesures.spec.ts`, `lot-70d-…`, `lot-71f-…`, `lot-73b-…` | si une adresse de référence est donnée : requêtes en alternance, médiane de la PR et de la référence, écart ; poids de chaque page |
 | `apps/symbola/e2e/mesure.ts` | une mesure porte aussi la valeur de référence, l'écart et le poids |
 | `tools/ci-pipeline/tableau-mesures.mjs` (+ son test) | colonnes PR, `main`, écart, poids ; verdict selon la règle du § 4 |
-| `docs/adr/0125-…` (numéro à confirmer) | la règle de jugement |
+| `docs/adr/0126-mesure-comparee-a-main.md` | la règle de jugement |
 | `docs/lots/lot-77-mesure-stable.md` | résultats de l'essai `main` contre `main` et des premières PR |
 
 Le serveur de `main` et celui de la PR partagent la base du job, les données de l'atelier des
@@ -256,3 +258,33 @@ serveur change ; le navigateur, les tests et les données sont les mêmes des de
   compilée de `main` en cache pour rester vers 15 min ? *Proposition : commencer sans cache (plus
   simple), passer au cache si l'essai dépasse 15 min.* **Tranché (Julien, 30/11/2026) : sans cache
   d'abord.**
+
+## 8. Réalisation (30/11/2026)
+
+Détail et chiffres : [ADR 0126](../adr/0126-mesure-comparee-a-main.md).
+
+- **Juge** : `tools/ci-pipeline/jugement-mesures.mjs` (testé par `jugement-mesures.test.mjs`), appelé
+  par `tableau-mesures.mjs`, qui rend le verdict du job des mesures (sortie en erreur si une mesure est
+  refusée).
+- **Mesure en alternance** : `apps/symbola/e2e/mesure.ts` (`measureServer`, `reportServerMeasure`),
+  employée par `nfr-01-02-mesures.spec.ts` et les mesures des paquets 70d, 71f et 73b. Sans
+  `E2E_REFERENCE_URL` (main, la nuit, en local), rien ne change : la valeur seule est jugée au seuil
+  par le test.
+- **CI** : sur une PR, le job des mesures prépare l'app de `main` (premier parent du commit de
+  fusion) dans `$RUNNER_TEMP/reference`, reprise du cache écrit par `main` pour ce commit exact, ou
+  compilée à défaut ; il démarre deux serveurs neufs mesurés côte à côte (`main` sur 3100, la PR sur
+  3300), le serveur des parcours (3000) gardant le socle, les connexions et les tâches de fond. À la
+  demande : `essai` (N jobs des mesures seuls) et `reference` (commit mesuré à côté).
+- **Ce que les essais ont changé à la spécification** (trois essais « `main` contre `main` » de dix
+  jobs) :
+  - l'écart jugé n'est pas celui des médianes des 95e centiles, qui allait de −57 à +59 ms à app
+    égale, mais, page par page, la médiane des écarts requête par requête, et la page la plus
+    ralentie (0 à +18 ms à app égale) ;
+  - les deux côtés mesurés sont deux serveurs neufs : le serveur des parcours, mesuré contre un
+    serveur neuf, faussait l'écart de −68 à +63 ms ;
+  - la recherche est cadencée sous sa limite de 120 requêtes par minute et par compte ;
+  - D6 : sans cache, le job a pris 13 min 53 à 23 min 17 (vingt jobs) ; l'app de `main` est donc
+    gardée en cache ; avec lui, 12 min 15 à 16 min 17 (dix jobs, 13,9 min en moyenne).
+- **D2** : la tolérance de 20 ms ou 8 % est gardée ; elle vaut au moins trois fois l'écart type dû au
+  hasard pour chaque mesure (au plus 6,1 ms) ; aucun des 50 écarts du dernier essai ne la dépasse
+  (critère 1 : 10 jobs sur 10).

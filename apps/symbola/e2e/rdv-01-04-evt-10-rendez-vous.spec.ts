@@ -101,7 +101,16 @@ test("RDV-01 à RDV-04, EVT-10 — un type en moins d'une minute, une réservati
   await lea.goto(link.replace(/^https?:\/\/[^/]+/, ""));
   await expect(lea).toHaveURL(/\/rdv$/);
   await lea.getByRole("button", { name: "Reporter" }).click();
-  await lea.locator("button.booking-time").nth(1).click();
+  // Lot 77 : le report va à un autre jour, choisi explicitement. Avec les réglages de départ d'un type
+  // (prévenance de 24 h, créneaux de 9 h à 17 h toutes les 30 min, du lundi au vendredi), le premier
+  // jour proposé n'a plus qu'un créneau quand le parcours tourne entre 16 h 30 et 17 h, heure de Paris,
+  // du lundi au jeudi : Léa le prend, et le report, ouvert sur ce jour, n'avait aucune autre heure
+  // (« button.booking-time » n° 2 introuvable ; main et la PR #242 le 30/11/2026 vers 17 h).
+  await expect(lea.locator(".booking-grid")).toBeVisible();
+  const otherDays = lea.locator("button.booking-day-available");
+  if ((await otherDays.count()) === 0) await lea.getByRole("button", { name: "Mois suivant" }).click();
+  await otherDays.first().click();
+  await lea.locator("button.booking-time").first().click();
   await lea.getByRole("button", { name: /^Confirmer le report/ }).click();
   await expect(lea.getByRole("status")).toContainText("votre rendez-vous est déplacé");
   await expectNoAxeViolation(lea);

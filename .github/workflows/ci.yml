@@ -9,7 +9,20 @@ on:
     branches: [main]
   # Lot 76 : la suite complète à la demande (sur n'importe quelle branche), et chaque nuit sur main
   # (dates du jour, parcours instables), même sans fusion.
+  # Lot 77 (NFR-02 ; ADR 0126) : à la demande, « essai » joue N jobs des mesures seuls (chacun sur sa
+  # machine) et « reference » mesure à côté, sur la même machine, l'app d'un autre commit ; ensemble,
+  # ils font l'essai « main contre main » qui fixe la tolérance de l'écart (D2) :
+  # gh workflow run CI --ref <branche> -f essai=10 -f reference=<commit de main>
   workflow_dispatch:
+    inputs:
+      essai:
+        description: "Lot 77 : nombre de jobs des mesures seuls, de 1 à 10 (vide : la suite complète)"
+        required: false
+        default: ""
+      reference:
+        description: "Lot 77 : commit ou branche dont l'app est mesurée à côté, sur la même machine (vide : aucune)"
+        required: false
+        default: ""
   schedule:
     - cron: "30 1 * * *"
 
@@ -156,6 +169,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          ESSAI: ${{ inputs.essai }}
         run: node tools/ci-pipeline/plan-parcours.mjs
 
   e2e:
@@ -231,6 +245,10 @@ jobs:
       E2E_SERVER_COMMAND: NODE_ENV=test pnpm exec next start -p 3000 2>&1 | tee -a e2e-server.log
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Lot 77 : le commit d'une PR est sa fusion dans main ; son premier parent, main, est la
+          # référence du job des mesures.
+          fetch-depth: 2
       # Lot 16 (L16-SEC-01, ADR 0037) : clé de chiffrement de la double
       # authentification, générée pour ce job (aucune valeur commitée).
       - name: Clé de l'app (liens magiques scellés, lot 33) et secrets du fournisseur d'identité
@@ -269,6 +287,44 @@ jobs:
             echo "::warning::Dépendances système de Playwright indisponibles (miroirs Ubuntu) : navigateurs installés sans elles."
             pnpm --filter @symbola/app exec playwright install ${{ matrix.navigateurs }}
           }
+      # Lot 77 (NFR-02 ; décisions D1 à D6 de Q52 ; ADR 0126) : sur une PR, le job des mesures fait
+      # tourner l'app de main (le premier parent du commit de fusion de la PR ; à la demande, le commit
+      # « reference ») à côté de celle de la PR, sur la même machine, la même base et la même session :
+      # chaque requête mesurée part aux deux, en alternance, et la PR est jugée sur son écart avec main.
+      # L'app de main compilée est reprise du cache, écrit par le job des mesures de main pour chacun de
+      # ses commits (D6 : le job, compilation comprise, dépassait 15 min à l'essai) ; mise de côté
+      # avant la compilation de la PR, qui occupe le même dossier. Sans elle (cache pas encore écrit,
+      # commit demandé à la main), l'app de main est compilée plus bas. Si elle ne démarre pas (schéma
+      # changé par la PR…), les mesures sont jugées sur leur valeur seule, comme avant le lot 77.
+      - name: "Mesures — référence, le commit de main"
+        id: reference-commit
+        if: matrix.mode == 'mesures' && (github.event_name == 'pull_request' || inputs.reference != '')
+        continue-on-error: true
+        env:
+          REFERENCE_DEMANDEE: ${{ inputs.reference }}
+        run: |
+          if [ -n "$REFERENCE_DEMANDEE" ]; then
+            git fetch --no-tags --depth=1 origin "$REFERENCE_DEMANDEE"
+            sha=$(git rev-parse FETCH_HEAD)
+          else
+            sha=$(git rev-parse HEAD^1)
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "REFERENCE_COMMIT=$sha" >> "$GITHUB_ENV"
+      - name: "Mesures — référence, l'app compilée de main (cache)"
+        id: reference-cache
+        if: steps.reference-commit.outputs.sha != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            apps/symbola/.next
+            !apps/symbola/.next/cache
+            !apps/symbola/.next/standalone
+          key: next-app-${{ runner.os }}-${{ steps.reference-commit.outputs.sha }}
+      - name: "Mesures — référence, l'app de main mise de côté"
+        if: steps.reference-cache.outputs.cache-hit == 'true'
+        run: mv apps/symbola/.next "$RUNNER_TEMP/next-main"
       # Lot 76 : le cache de compilation de Next (.next/cache) est repris de la dernière exécution
       # sur main ; il n'est écrit que sur main, par un seul job, pour ne pas encombrer les caches.
       - name: Cache de compilation de Next (lecture)
@@ -280,6 +336,43 @@ jobs:
             next-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Construire l'app (next build)
         run: pnpm --filter @symbola/app build
+      # Lot 77 : sur main, l'app compilée (sans le cache de compilation ni la sortie autonome) est
+      # gardée pour les PR qui partiront de ce commit ; lors d'un essai à la demande aussi, pour qu'un
+      # essai suivant puisse la reprendre comme référence.
+      - name: "Mesures — l'app compilée de main gardée pour les PR (sur main)"
+        if: (github.event_name == 'push' || inputs.essai != '') && matrix.mode == 'mesures'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            apps/symbola/.next
+            !apps/symbola/.next/cache
+            !apps/symbola/.next/standalone
+          key: next-app-${{ runner.os }}-${{ github.sha }}
+      # Lot 77 : l'app de main dans un dossier à part, avec ses propres sources et dépendances. Reprise
+      # du cache, elle tourne d'un autre dossier que celui où elle a été compilée (essai du 30/11/2026 :
+      # elle démarre et sert pages et polices) ; il n'y manque que le « worker » de la carte, copié par
+      # la compilation dans public/. Sinon, elle est compilée ici, sans le cache de compilation, qui ne
+      # sert pas à un autre dossier (essai du 30/11/2026 : 72 s avec lui, 69 s sans, 46 s dans son
+      # dossier d'origine), et sans ESLint, joué sur main par son propre job.
+      - name: "Mesures — référence, préparer l'app de main (même machine)"
+        id: reference
+        if: steps.reference-commit.outputs.sha != ''
+        continue-on-error: true
+        run: |
+          dir="$RUNNER_TEMP/reference"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          git worktree add --detach "$dir" "$REFERENCE_COMMIT"
+          cd "$dir"
+          pnpm install --frozen-lockfile
+          if [ -d "$RUNNER_TEMP/next-main" ]; then
+            mv "$RUNNER_TEMP/next-main" apps/symbola/.next
+            node apps/symbola/scripts/copy-map-worker.mjs
+            echo "::notice::Mesures : l'app de main (${REFERENCE_COMMIT:0:8}) reprise du cache."
+          else
+            echo "::notice::Mesures : l'app de main (${REFERENCE_COMMIT:0:8}) n'est pas en cache ; compilée ici."
+            pnpm --filter @symbola/app build --no-lint
+          fi
       - name: Cache de compilation de Next (écriture, sur main)
         if: github.event_name == 'push' && matrix.mode == 'mesures'
         uses: actions/cache/save@v4
@@ -346,6 +439,28 @@ jobs:
         run: |
           nohup sh -c "$E2E_SERVER_COMMAND" > /dev/null 2>&1 &
           timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3000/login; do sleep 1; done'
+      # Lot 77 (ADR 0126) : avec la référence, deux serveurs neufs sont mesurés, côte à côte : l'app de
+      # main (port 3100) et une seconde app de la PR (port 3300). Le serveur des parcours (port 3000)
+      # garde le socle, les connexions et les tâches de fond (il tient le verrou des tâches
+      # périodiques, lib/scheduler-lock.ts, pris avant que les deux autres démarrent) ; les deux
+      # serveurs mesurés ne reçoivent que les requêtes mesurées, les mêmes, en alternance, après le
+      # même réchauffement. Aux essais « main contre main », mesurer le serveur des parcours contre un
+      # serveur neuf faussait l'écart des deux côtés : -68 ms (le serveur des parcours, plus chaud),
+      # puis +63 ms (il traitait les tâches de fond pendant sa mesure) et +57 ms (tas mémoire chargé
+      # par le socle, sur les machines les plus lentes). Les adresses publiques restent celles du
+      # serveur des parcours : la connexion passe par lui, et la session (même base, même nom de
+      # machine) sert aux trois.
+      - name: "Mesures — référence, démarrer l'app de main (port 3100) et une app de la PR à mesurer (port 3300)"
+        if: matrix.mode == 'mesures' && steps.reference.outcome == 'success'
+        continue-on-error: true
+        run: |
+          timeout 30 bash -c 'until [ "$(PGPASSWORD="$POSTGRES_ADMIN_PASSWORD" psql -h localhost -U "$POSTGRES_ADMIN_USER" -d "$POSTGRES_DB" -tAc "select count(*) from pg_locks where locktype = '"'"'advisory'"'"' and granted")" -ge 1 ]; do sleep 1; done'
+          (cd "${{ steps.reference.outputs.dir }}/apps/symbola" && nohup sh -c "NODE_ENV=test pnpm exec next start -p 3100 2>&1 | tee -a $GITHUB_WORKSPACE/apps/symbola/e2e-reference.log" > /dev/null 2>&1 &)
+          (cd apps/symbola && nohup sh -c "NODE_ENV=test pnpm exec next start -p 3300 2>&1 | tee -a e2e-mesure.log" > /dev/null 2>&1 &)
+          timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3100/login && curl -sf -o /dev/null http://localhost:3300/login; do sleep 1; done'
+          echo "E2E_REFERENCE_URL=http://localhost:3100" >> "$GITHUB_ENV"
+          echo "E2E_MESURE_URL=http://localhost:3300" >> "$GITHUB_ENV"
+          echo "REFERENCE_ETAT=active" >> "$GITHUB_ENV"
       - name: Mesures — réchauffer le serveur par le socle (375 px)
         if: matrix.mode == 'mesures'
         timeout-minutes: 15
@@ -379,12 +494,28 @@ jobs:
           E2E_MESURES: "1"
           E2E_MESURES_FICHIER: ${{ github.workspace }}/mesures.jsonl
         run: pnpm --filter @symbola/app test:e2e ${{ matrix.projets }} --grep-invert=nfr-01-02-mesures --global-timeout=$(( (${{ matrix.limite }} - 2) * 60000 ))
-      - name: Mesures — tableau des valeurs, seuils et marges (résumé du job)
+      # Lot 77 : le tableau rend aussi le verdict (tools/ci-pipeline/jugement-mesures.mjs) : avec la
+      # référence, l'écart avec main et le poids des pages P0 ; sans elle, la valeur seule au seuil. Il
+      # écrit le processeur de la machine, pour les relevés futurs.
+      - name: Mesures — tableau et verdict (résumé du job)
         if: always() && matrix.mode == 'mesures'
-        run: node tools/ci-pipeline/tableau-mesures.mjs "$GITHUB_WORKSPACE/mesures.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          REFERENCE_VOULUE: ${{ github.event_name == 'pull_request' || inputs.reference != '' }}
+        run: |
+          set -o pipefail
+          export PROCESSEUR="$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1), $(nproc) cœurs"
+          if [ -z "${REFERENCE_ETAT:-}" ] && [ "$REFERENCE_VOULUE" = "true" ]; then export REFERENCE_ETAT=indisponible; fi
+          node tools/ci-pipeline/tableau-mesures.mjs "$GITHUB_WORKSPACE/mesures.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Journaux du serveur sans adresse e-mail ni téléphone (SEC-20)
-        run: pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-server.log"
+        run: |
+          pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-server.log"
+          # Lot 77 : et ceux des deux serveurs mesurés côte à côte, quand ils ont tourné.
+          for log in e2e-reference.log e2e-mesure.log; do
+            if [ -f "$GITHUB_WORKSPACE/apps/symbola/$log" ]; then
+              pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/$log"
+            fi
+          done
       # Lot 76 : publiées après tout échec, y compris un parcours arrêté par sa limite de durée.
       - name: Traces des parcours en échec
         if: always()

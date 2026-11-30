@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FAST_LANE, FULL_SUITE, MEASURES, planParcours } from "./plan-parcours.mjs";
+import { FAST_LANE, FULL_SUITE, MAX_TRIAL, MEASURES, planParcours } from "./plan-parcours.mjs";
 
 describe("ARC-20, SEC-36 — CI en deux vitesses : quels parcours jouer (lot 76, ADR 0124)", () => {
   it("sur main, la nuit et à la demande : la suite complète (Chromium en quatre parts, Firefox et WebKit, mesures à part)", () => {
@@ -53,23 +53,20 @@ describe("ARC-20, SEC-36 — CI en deux vitesses : quels parcours jouer (lot 76,
   });
 });
 
-describe("NFR-01, NFR-02 — Le tableau des mesures et de leur marge (lot 76)", async () => {
-  const { measuresTable } = await import("./tableau-mesures.mjs");
-
-  it("donne la valeur, le seuil et la marge de chaque mesure, même réussie ; une reprise garde la dernière valeur", () => {
-    const text = [
-      { mesure: "NFR-02 — pages", valeur: 312, seuil: 300, unite: "ms" },
-      { mesure: "NFR-02 — pages", valeur: 229, seuil: 300, unite: "ms", detail: "séries : 240, 229, 218 ms" },
-      { mesure: "HUB-12 — recherche", valeur: 152, seuil: 500, unite: "ms" },
-    ].map((line) => JSON.stringify(line)).join("\n");
-    const table = measuresTable(text);
-    expect(table).toContain("| Mesure | Valeur | Seuil | Marge |");
-    expect(table).toContain("| ✅ NFR-02 — pages — séries : 240, 229, 218 ms (2 passages, le dernier) | 229 ms | 300 ms | 71 ms (24 %) |");
-    expect(table).toContain("| ✅ HUB-12 — recherche | 152 ms | 500 ms | 348 ms (70 %) |");
+describe("NFR-02 — L'essai des mesures seules, à la demande (lot 77, D2, ADR 0126)", () => {
+  it("joue N jobs des mesures, chacun avec sa clé, et rien d'autre ; dix au plus", () => {
+    const plan = planParcours({ event: "workflow_dispatch", trial: 3 });
+    expect(plan.complete).toBe(false);
+    expect(plan.matrix.map((entry) => entry.cle)).toEqual(["mesures-1", "mesures-2", "mesures-3"]);
+    expect(plan.matrix.every((entry) => entry.mode === "mesures" && entry.projets === MEASURES.projets)).toBe(true);
+    expect(planParcours({ event: "workflow_dispatch", trial: 25 }).matrix).toHaveLength(MAX_TRIAL);
   });
 
-  it("marque une mesure au-dessus du seuil, et dit quand aucune mesure n'a été relevée", () => {
-    expect(measuresTable(JSON.stringify({ mesure: "Lot 71f", valeur: 396, seuil: 300, unite: "ms" }))).toContain("| ❌ Lot 71f | 396 ms | 300 ms | -96 ms (-32 %) |");
-    expect(measuresTable("")).toMatch(/Aucune mesure relevée/);
+  it("sans essai demandé, ou hors d'une demande, le plan ne change pas", () => {
+    expect(planParcours({ event: "workflow_dispatch" }).matrix).toBe(FULL_SUITE);
+    expect(planParcours({ event: "push", trial: 3 }).matrix).toBe(FULL_SUITE);
+    expect(planParcours({ event: "pull_request", trial: 3 }).matrix).toEqual([FAST_LANE, MEASURES]);
   });
 });
+
+// Le tableau des mesures et leur verdict (lots 76 et 77) : jugement-mesures.test.mjs.
