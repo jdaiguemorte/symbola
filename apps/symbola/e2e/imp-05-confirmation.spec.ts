@@ -53,7 +53,7 @@ test("IMP-05 — aperçu, confirmation, champ libre sur la fiche, journal et ann
   // Lot 16 (IMP-11) : « Un autre fichier », puis le contenu. Lot 71b (I6) : « Une autre liste ».
   await page.getByRole("navigation", { name: "Que voulez-vous importer ?" }).getByRole("link", { name: /Une autre liste/ }).click();
   await page.getByLabel("Évènements et leurs clients (une ligne par évènement)").check();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({
     name: "mariages.csv",
     mimeType: "text/csv",
     buffer: Buffer.from(
@@ -84,6 +84,11 @@ test("IMP-05 — aperçu, confirmation, champ libre sur la fiche, journal et ann
   await expect(page.getByText("Ligne 2 : Élodie Durand, le 12 juin 2027")).toBeVisible();
   await expectNoAxeViolation(page);
 
+  // Lot 71g (P-03, maquette 12) : la date impossible de Léa se corrige à l'écran, ou se laisse de côté.
+  const fix = page.getByRole("region", { name: "Lignes à corriger" });
+  await expect(fix).toContainText("Cette date n'existe pas. Choisissez la bonne date.");
+  await page.getByRole("button", { name: "Laisser cette ligne de côté" }).click();
+  await expect(fix).toHaveCount(0);
   await page.getByLabel("Source pour les évènements sans source").selectOption({ label: "Instagram" });
   await page.getByRole("button", { name: "Importer 2 évènements" }).click();
   await expect(page).toHaveURL(/\/journal$/);
@@ -92,14 +97,14 @@ test("IMP-05 — aperçu, confirmation, champ libre sur la fiche, journal et ann
   await expect(page.getByRole("link", { name: "Voir les 2 évènements" })).toBeVisible();
   // Lot 63b (HUB-14, UX-07) : le bilan d'abord ; le détail du journal est replié.
   await page.getByText("Détails du journal (fichier, auteur, dates)").click();
-  await expect(page.getByText("1 création, 1 mise à jour, aucune ligne inchangée, 1 ligne rejetée")).toBeVisible();
+  await expect(page.getByText("1 création, 1 mise à jour, aucune ligne inchangée, 1 ligne non reprise")).toBeVisible();
   // L'auteur de l'import, dans la page (le menu affiche aussi l'e-mail connecté).
   await expect(page.getByRole("main").getByText(email)).toBeVisible();
   await expectNoAxeViolation(page);
 
   // La colonne gardée en champ libre est visible sur la fiche mise à jour.
   await page.goto(`/events/${existingEventId}`);
-  const imported = page.getByRole("region", { name: "Champs importés" });
+  const imported = page.getByRole("region", { name: "Repris du fichier" });
   await expect(imported).toContainText("E-mail");
   await expect(imported).toContainText("elodie@example.org");
   await expectNoAxeViolation(page);
@@ -117,7 +122,7 @@ test("IMP-05 — aperçu, confirmation, champ libre sur la fiche, journal et ann
   await expectNoAxeViolation(page);
 
   await page.goto(`/events/${existingEventId}`);
-  await expect(page.getByRole("region", { name: "Champs importés" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Repris du fichier" })).toHaveCount(0);
   await page.goto("/events");
   await expect(page.getByText("Inès")).toHaveCount(0);
 });

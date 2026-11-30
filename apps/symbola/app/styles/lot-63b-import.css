@@ -195,6 +195,10 @@
   .rows-to-fix-actions {
     @apply mt-3 flex flex-wrap items-center gap-4;
   }
+  /* À 375 px, chaque ligne a son « Laisser cette ligne de côté » ; le bouton pour toutes est à l'ordinateur. */
+  .rows-to-fix-all {
+    @apply hidden md:block;
+  }
   .rows-aside {
     @apply m-0 mt-2 pl-4;
   }

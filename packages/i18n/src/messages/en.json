@@ -876,7 +876,7 @@
     },
     "importFile": {
       "title": "Import and take over",
-      "body": "What belongs to no wedding: your contacts, your vendor book, the lists of your workspace (client sources, catalogue, loss reasons). An ongoing wedding is taken over from its takeover page, which says which files to drop and in which order. An import left halfway is shown at the top of the screen, with \"Continue\". As soon as you click, a window shows how the reading is going. Nothing is saved before you confirm, and an import can be removed from its summary.",
+      "body": "What belongs to no wedding: your contacts, your vendor book, the lists of your workspace (client sources, catalogue, loss reasons). An ongoing wedding is taken over from its takeover page, which says which files to drop and in which order. An import left halfway is shown at the top of the screen, with \"Continue\". As soon as you click, a window shows how the reading is going. Nothing is saved before you confirm, and an import can be removed from its summary. A file dropped in the wrong place is recognised by its content (a budget, a schedule, an event sheet): the message says so under the drop zone and offers to send it to the right place, without dropping it again.",
       "faq": [
         {
           "q": "What happens to my file?",
@@ -893,7 +893,7 @@
     },
     "importColumns": {
       "title": "Recognising columns",
-      "body": "A table shows each column of your file with two examples, what it becomes on the record (a field by its name, “A note on the record” or “Do not import”) and its status: recognised, chosen, ignored or to choose. Columns to choose come first. On the right, the preview shows the first row of the file as a record and follows your choices. An uncertain suggestion is never chosen for you."
+      "body": "A table shows each column of your file with two examples, what it becomes on the record (a field by its name, “A note on the record” or “Do not import”) and its status: recognised, chosen, ignored or to choose. Columns to choose come first. On the right, the preview shows the first row of the file as a record and follows your choices. An uncertain suggestion is never chosen for you. An error shows under the column concerned, which gets the focus; your other choices stay as they are, and from two errors a summary at the top links to each. The “Example” column shows the value of the first line. When your export had swapped two columns, Symbola says so and puts them back; “Back to the suggestion” undoes your change."
     },
     "importMatches": {
       "title": "Matching existing records",
@@ -3828,6 +3828,7 @@
       "required_missing_column": "the “{column}” column is empty (required field “{field}”)",
       "invalid_date": "{field}: invalid date ({value})",
       "invalid_amount": "{field}: invalid amount ({value})",
+      "ambiguous_amount": "{field}: ambiguous amount ({value})",
       "invalid_percentage": "{field}: invalid percentage ({value})",
       "invalid_boolean": "{field}: unrecognised value, expected yes or no ({value})",
       "invalid_choice": "{field}: unrecognised value ({value})",
@@ -15126,7 +15127,7 @@
     },
     "rows": {
       "title": "Lines to fix",
-      "summary": "{count, plural, one {Error: # of {total} lines can't be imported as it is. Fix it here, or leave it aside: the other {rest} will be imported.} other {Error: # of {total} lines can't be imported as they are. Fix them here, or leave them aside: the other {rest} will be imported.}}",
+      "summary": "{count, plural, one {Error: # of {total} lines can't be imported as it is. Fix it here, or leave it aside: {rest, plural, =0 {no other line will be imported.} one {the other one will be imported.} other {the other # will be imported.}}} other {Error: # of {total} lines can't be imported as they are. Fix them here, or leave them aside: {rest, plural, =0 {no other line will be imported.} one {the other one will be imported.} other {the other # will be imported.}}}}",
       "counter": "Review · {n} of {count} to fix",
       "headers": {
         "line": "Line",

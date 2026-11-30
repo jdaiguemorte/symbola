@@ -31,18 +31,24 @@ export type RowsToFixTexts = {
 
 export function RowsToFix({ importId, rows, texts, focusRow }: { importId: string; rows: FixRow[]; texts: RowsToFixTexts; focusRow: number | null }) {
   const [current, setCurrent] = useState(() => Math.max(0, rows.findIndex((row) => row.rowIndex === focusRow)));
+  const [moved, setMoved] = useState(false);
   const tableRef = useRef<HTMLTableElement>(null);
+  const index = Math.min(current, rows.length - 1);
+  // Le premier champ (ou bouton) d'une ligne, hors des champs cachés du formulaire.
+  const focusRowField = (rowIndex: number) =>
+    tableRef.current?.querySelector<HTMLElement>(`[data-row="${rowIndex}"] input:not([type="hidden"]), [data-row="${rowIndex}"] .rows-to-fix-choices button`)?.focus();
   // Une correction refusée : le focus revient au champ de sa ligne.
   useEffect(() => {
-    if (focusRow === null) return;
-    tableRef.current?.querySelector<HTMLElement>(`[data-row="${focusRow}"] input, [data-row="${focusRow}"] button`)?.focus();
+    if (focusRow !== null) focusRowField(focusRow);
   }, [focusRow]);
-  const index = Math.min(current, rows.length - 1);
+  // « Ligne suivante » : le focus va au champ de la ligne affichée.
+  useEffect(() => {
+    if (moved && rows[index]) focusRowField(rows[index].rowIndex);
+  }, [index, moved, rows]);
 
   const next = () => {
-    const following = (index + 1) % rows.length;
-    setCurrent(following);
-    requestAnimationFrame(() => tableRef.current?.querySelector<HTMLElement>(`[data-row="${rows[following]!.rowIndex}"] input, [data-row="${rows[following]!.rowIndex}"] button`)?.focus());
+    setMoved(true);
+    setCurrent((index + 1) % rows.length);
   };
 
   return (

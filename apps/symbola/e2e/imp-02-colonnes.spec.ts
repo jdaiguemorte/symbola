@@ -35,7 +35,7 @@ test("IMP-02 — propositions de colonnes, confirmation d'une colonne à faible 
   // Lot 16 (IMP-11) : « Un autre fichier », puis le contenu. Lot 71b (I6) : « Une autre liste ».
   await page.getByRole("navigation", { name: "Que voulez-vous importer ?" }).getByRole("link", { name: /Une autre liste/ }).click();
   await page.getByLabel("Articles du catalogue").check();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({
     name: "tarifs.csv",
     mimeType: "text/csv",
     buffer: Buffer.from("Intitulé;Unité;Montant\nCoordination jour J;forfait;1 500,00\nHeure supplémentaire;heure;75,00\n", "utf-8"),
@@ -48,7 +48,9 @@ test("IMP-02 — propositions de colonnes, confirmation d'une colonne à faible 
   await expect(page.getByRole("heading", { name: "Import de « tarifs.csv »" })).toBeVisible();
   const toDecide = page.getByRole("region", { name: "Colonnes du fichier et ce qu'elles deviennent" });
   const amount = toDecide.getByRole("row").filter({ hasText: "Montant" });
-  await expect(amount).toContainText("1 500,00 · 75,00");
+  // Lot 71g (maquette 12) : « Exemple (ligne 2) », la valeur de la première ligne du fichier.
+  await expect(toDecide.getByRole("columnheader", { name: "Exemple (ligne 2)" })).toBeVisible();
+  await expect(amount).toContainText("1 500,00");
   await expect(amount).toContainText("Prix unitaire HT ? (");
   await expect(amount).toContainText("à confirmer");
   await expect(amount).toContainText("À choisir");

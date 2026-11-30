@@ -52,7 +52,7 @@ test("IMP-03 — rapprochements validés, refusés et ajoutés à la main", asyn
   // Lot 16 (IMP-11) : « Un autre fichier », puis le contenu. Lot 71b (I6) : « Une autre liste ».
   await page.getByRole("navigation", { name: "Que voulez-vous importer ?" }).getByRole("link", { name: /Une autre liste/ }).click();
   await page.getByLabel("Articles du catalogue").check();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({
     name: "tarifs-2027.csv",
     mimeType: "text/csv",
     buffer: Buffer.from("Intitulé;Unité;Prix HT\nFleurs;bouquet;85\nAnimation DJ;soirée;950\nBorne photo;jour;400\n", "utf-8"),
@@ -79,8 +79,8 @@ test("IMP-03 — rapprochements validés, refusés et ajoutés à la main", asyn
   // Lot 67a (HUB-14 ; recette du 24/11, R04) : « Continuer » sans décider reste sur l'écran, qui le dit.
   await continueButton.click();
   await expect(page).toHaveURL(/\/rapprochements\?filtre=a-verifier&reste=1/);
-  await expect(page.getByRole("alert").filter({ hasText: "2 rapprochements attendent votre décision" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Étapes de l'import" }).getByRole("listitem").filter({ hasText: "Doublons" })).toContainText("2 rapprochements à décider");
+  await expect(page.getByRole("alert").filter({ hasText: "2 doublons possibles attendent votre décision" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Étapes de l'import" }).getByRole("listitem").filter({ hasText: "Doublons" })).toContainText("2 doublons possibles à décider");
   await expectNoAxeViolation(page);
 
   // Valider un rapprochement, en refuser un autre.

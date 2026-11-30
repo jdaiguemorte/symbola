@@ -59,7 +59,7 @@ test("HUB-14 — import de prestataires : chargement visible, colonnes avec aper
   await page.getByRole("button", { name: "Autres actions du carnet" }).click();
   await page.getByRole("menuitem", { name: "Reprendre et importer" }).click();
   await expect(page).toHaveURL(/\/import\?type=vendors/);
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({
     name: "prestataires-2026.csv",
     mimeType: "text/csv",
     buffer: Buffer.from(

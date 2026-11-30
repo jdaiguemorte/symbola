@@ -1,5 +1,5 @@
 // IMP-01 — étape « fichier » de l'import : un CSV Excel français est lu
-// (encodage, séparateur, en-tête reconnus, aperçu), un ancien .xls est
+// (en-tête reconnu, aperçu ; lot 71g : sans mot technique à l'écran), un ancien .xls est
 // refusé avec un message clair, l'import en cours s'abandonne et reste au
 // journal. En taille ordinateur et en 375 px, axe-core sur chaque écran.
 import { randomUUID } from "node:crypto";
@@ -50,20 +50,22 @@ test("IMP-01 — un CSV Excel est lu, un .xls refusé, l'import en cours abandon
   // Lot 16 (IMP-11) : « Un autre fichier » propose le choix détaillé des contenus.
   await page.getByRole("navigation", { name: "Que voulez-vous importer ?" }).getByRole("link", { name: /Une autre liste/ }).click();
   await page.getByLabel("Évènements et leurs clients (une ligne par évènement)").check();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles(corpusFile("libreoffice.xls", "application/vnd.ms-excel"));
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles(corpusFile("libreoffice.xls", "application/vnd.ms-excel"));
   await page.getByRole("button", { name: "Lire le fichier" }).click();
-  await expect(page.getByText("Ce format de fichier n'est pas accepté")).toContainText("ancien fichier Excel (.xls)");
+  // Lot 71g (P-18, maquette 12) : « Erreur : », ce qui ne va pas et quoi faire, sous la zone de dépôt.
+  await expect(page.getByRole("alert").filter({ hasText: "Erreur : c'est un ancien fichier Excel (.xls)" })).toContainText("Enregistrez-le au format Excel (.xlsx)");
+  await expect(page.getByRole("button", { name: "Choisir un autre fichier" })).toBeVisible();
   await expectNoAxeViolation(page);
 
   // Un CSV d'Excel français (Windows-1252, point-virgule) est reconnu.
   await page.getByLabel("Évènements et leurs clients (une ligne par évènement)").check();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles(corpusFile("excel-fr-windows1252.csv", "text/csv"));
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles(corpusFile("excel-fr-windows1252.csv", "text/csv"));
   await page.getByRole("button", { name: "Lire le fichier" }).click();
   await expect(page.getByRole("heading", { name: "Import de « excel-fr-windows1252.csv »" })).toBeVisible();
   // Lot 16 (IMP-11) : ce qui a été reconnu du fichier se déplie à l'étape « Colonnes ».
   await page.getByText(/^Fichier lu :/).click();
-  await expect(page.getByText("Windows-1252 (Excel sous Windows)")).toBeVisible();
-  await expect(page.getByText("point-virgule")).toBeVisible();
+  // Lot 71g (C-60, maquette 12) : ni encodage ni séparateur à l'écran ; Symbola les lit seul.
+  await expect(page.getByText("Windows-1252 (Excel sous Windows)")).toHaveCount(0);
   await expect(page.getByText("ligne 1", { exact: true })).toBeVisible();
   await expect(page.getByRole("definition").filter({ hasText: "3 lignes" })).toBeVisible();
   await expect(page.getByRole("columnheader", { name: "Prénom mariée" })).toBeVisible();
@@ -74,7 +76,7 @@ test("IMP-01 — un CSV Excel est lu, un .xls refusé, l'import en cours abandon
   // « Abandonner cet import… » est un bouton qui ouvre la fenêtre de danger de niveau 2 ; le message de
   // retour le dit.
   await page.getByRole("button", { name: "Abandonner cet import…" }).click();
-  await page.getByRole("dialog", { name: "Abandonner l'import « excel-fr-windows1252.csv » ?" }).getByRole("button", { name: "Abandonner l'import" }).click();
+  await page.getByRole("dialog", { name: "Abandonner cet import : « excel-fr-windows1252.csv » ?" }).getByRole("button", { name: "Abandonner cet import" }).click();
   await expect(page).toHaveURL(/\/import\?abandonne=1$/);
   await expect(feedback(page)).toContainText("Import abandonné : rien n'a été importé.");
   const entry = page.getByRole("row").filter({ hasText: "excel-fr-windows1252.csv" });

@@ -279,7 +279,7 @@ test("SEC-36 — abus : une autre organisation, un lien ou une autre origine ne 
   await vendorContext.close();
 });
 
-test("CHR-08 — un chrono s'importe d'un tableur : écran de contrôle, puis séquences et temps forts créés", async ({ page }) => {
+test("CHR-08 — un programme s'importe d'un tableur : écran de contrôle, puis moments et temps forts créés", async ({ page }) => {
   test.setTimeout(120_000);
   const setup = await wedding({ eventDate: addDays(parisToday(), 30) });
   await signInByLink(page, setup.email, /\/$/);
@@ -292,14 +292,14 @@ test("CHR-08 — un chrono s'importe d'un tableur : écran de contrôle, puis s�
   const csv = ["Temps fort;Date;Début;Fin;Séquence;Note", `Brunch;${addDays(setup.eventDate, 1)};11h;14h;Brunch des mariés;=1+1`, ";;midi;;Déjeuner;"].join("\n");
   await importer.getByLabel("Fichier CSV ou XLSX").setInputFiles({ name: "chrono.csv", mimeType: "text/csv", buffer: Buffer.from(csv, "utf8") });
   await importer.getByRole("button", { name: "Voir avant d'importer" }).click();
-  await expect(importer).toContainText("1 séquence lue");
+  await expect(importer).toContainText("1 moment lu");
   await expect(importer).toContainText("Ligne 3 : heure de début illisible");
   await expect(importer).toContainText("Temps forts créés : Brunch");
   await expect(importer).toContainText("1 cellule commençant par =, +, - ou @ a été gardée en texte.");
   expect((await getEventProgram(setup.organizationId, setup.eventId)).items).toHaveLength(4);
   await expectNoAxeViolation(page);
-  await importer.getByRole("button", { name: "Importer 1 séquence" }).click();
-  await expect(importer).toContainText("1 séquence importée, 1 temps fort créé.");
+  await importer.getByRole("button", { name: "Importer 1 moment" }).click();
+  await expect(importer).toContainText("1 moment importé, 1 temps fort créé.");
   const brunch = (await getEventProgram(setup.organizationId, setup.eventId)).items.find((item) => item.label === "Brunch des mariés")!;
   expect(brunch).toMatchObject({ startTime: "11:00", endTime: "14:00", internalNote: "'=1+1" });
   await expect(page.getByRole("region", { name: /^Brunch · / })).toContainText("Brunch des mariés");

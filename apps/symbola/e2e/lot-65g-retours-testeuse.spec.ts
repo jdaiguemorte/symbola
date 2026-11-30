@@ -46,7 +46,7 @@ test("HUB-14, BUD-04 — Lot 65g : le budget de la testeuse s'importe depuis l'�
   await page.getByRole("link", { name: "Reprendre et importer", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/import\\?type=budget_lines&evenement=${setup.eventId}`));
   await expect(page.getByText("Les lignes iront dans l'évènement « Mélanie & Valentin »", { exact: false })).toBeVisible();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({
     name: "budget-mariage.csv",
     mimeType: "text/csv",
     buffer: Buffer.from(

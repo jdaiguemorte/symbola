@@ -98,9 +98,10 @@ export function NewImportForm({
         progress={state.reading && !pending ? { current: sheets ? "file" : "matches", rows: state.reading.rows, recognized: state.reading.recognized, columns: state.reading.columns } : { current: "file" }}
         onClose={() => setLoading(null)}
       />
+      {/* Lot 71g (P-16) : envoyé par onSubmit, sans « action » : React ne vide pas le formulaire après la
+          réponse, le fichier choisi reste là pour « Le reprendre comme… » (rien à redéposer). */}
       <form
         ref={formRef}
-        action={formAction}
         id="import-form"
         onChange={(event) => {
           // Un autre fichier choisi : l'ancien message ne vaut plus.
@@ -117,9 +118,12 @@ export function NewImportForm({
             setLocal(heavy);
             return;
           }
+          event.preventDefault();
           setLocal(null);
           setDismissed(null);
           setLoading({ fileName: files.length > 1 ? t("loading.files", { count: files.length }) : (files[0]?.name ?? null) });
+          const data = new FormData(event.currentTarget);
+          startTransition(() => formAction(data));
         }}
       >
         {/* Lot 16 (IMP-11) : une reprise choisie par sa tuile n'a plus de choix à faire. */}

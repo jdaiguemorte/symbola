@@ -876,7 +876,7 @@
     },
     "importFile": {
       "title": "Reprendre et importer",
-      "body": "Ce qui n'appartient à aucun mariage : vos contacts, votre carnet de prestataires, les listes de votre espace (sources des clients, catalogue, motifs de perte). Un mariage en cours se reprend par sa page de reprise, qui dit quels fichiers déposer et dans quel ordre. Un import laissé en plan est rappelé en tête de l'écran, avec « Continuer ». Dès le clic, une fenêtre montre où en est la lecture. Rien n'est enregistré avant la confirmation, et un import se retire depuis son bilan.",
+      "body": "Ce qui n'appartient à aucun mariage : vos contacts, votre carnet de prestataires, les listes de votre espace (sources des clients, catalogue, motifs de perte). Un mariage en cours se reprend par sa page de reprise, qui dit quels fichiers déposer et dans quel ordre. Un import laissé en plan est rappelé en tête de l'écran, avec « Continuer ». Dès le clic, une fenêtre montre où en est la lecture. Rien n'est enregistré avant la confirmation, et un import se retire depuis son bilan. Un fichier déposé au mauvais endroit est reconnu à son contenu (un budget, un programme, une fiche) : le message le dit sous la zone de dépôt et propose de l'envoyer à la bonne place, sans le redéposer.",
       "faq": [
         {
           "q": "Que devient mon fichier ?",
@@ -893,7 +893,7 @@
     },
     "importColumns": {
       "title": "Reconnaître les colonnes",
-      "body": "Un tableau montre chaque colonne de votre fichier avec deux exemples, ce qu'elle devient sur la fiche (un champ par son nom, « Une note sur la fiche » ou « Ne pas importer ») et son état : reconnue, choisie, ignorée ou à choisir. Les colonnes à choisir viennent d'abord. À droite, l'aperçu montre la première ligne du fichier en fiche et suit vos choix. Une proposition peu sûre n'est jamais choisie d'office."
+      "body": "Un tableau montre chaque colonne de votre fichier avec deux exemples, ce qu'elle devient sur la fiche (un champ par son nom, « Une note sur la fiche » ou « Ne pas importer ») et son état : reconnue, choisie, ignorée ou à choisir. Les colonnes à choisir viennent d'abord. À droite, l'aperçu montre la première ligne du fichier en fiche et suit vos choix. Une proposition peu sûre n'est jamais choisie d'office. Une erreur s'affiche sous la colonne en cause, qui reçoit le focus ; vos autres choix restent tels quels, et à partir de deux erreurs un résumé en tête renvoie à chacune. La colonne « Exemple » montre la valeur de la première ligne. Quand votre export avait inversé deux colonnes, Symbola le dit et les remet à l'endroit ; « Revenir à la proposition » défait votre changement."
     },
     "importMatches": {
       "title": "Rapprocher des éléments existants",
@@ -3822,12 +3822,13 @@
     "gapsSaveColumns": "Enregistrer les choix",
     "gapsRejectedRow": "Ligne {line} : {reasons}",
     "rejectedReasonHeader": "Motif du rejet",
-    "rejectedFileSuffix": "lignes-rejetees",
+    "rejectedFileSuffix": "lignes-non-reprises",
     "rowError": {
       "required_missing": "{field} : champ obligatoire manquant",
       "required_missing_column": "la colonne « {column} » est vide (champ obligatoire « {field} »)",
       "invalid_date": "{field} : date invalide ({value})",
       "invalid_amount": "{field} : montant invalide ({value})",
+      "ambiguous_amount": "{field} : montant ambigu ({value})",
       "invalid_percentage": "{field} : pourcentage invalide ({value})",
       "invalid_boolean": "{field} : valeur non reconnue, attendu oui ou non ({value})",
       "invalid_choice": "{field} : valeur non reconnue ({value})",
@@ -15126,7 +15127,7 @@
     },
     "rows": {
       "title": "Lignes à corriger",
-      "summary": "{count, plural, one {Erreur : # ligne sur {total} ne peut pas être reprise telle quelle. Corrigez-la ici, ou laissez-la de côté : les {rest} autres seront reprises.} other {Erreur : # lignes sur {total} ne peuvent pas être reprises telles quelles. Corrigez-les ici, ou laissez-les de côté : les {rest} autres seront reprises.}}",
+      "summary": "{count, plural, one {Erreur : # ligne sur {total} ne peut pas être reprise telle quelle. Corrigez-la ici, ou laissez-la de côté : {rest, plural, =0 {aucune autre ne sera reprise.} one {l'autre sera reprise.} other {les # autres seront reprises.}}} other {Erreur : # lignes sur {total} ne peuvent pas être reprises telles quelles. Corrigez-les ici, ou laissez-les de côté : {rest, plural, =0 {aucune autre ne sera reprise.} one {l'autre sera reprise.} other {les # autres seront reprises.}}}}",
       "counter": "Vérifier · {n} sur {count} à corriger",
       "headers": {
         "line": "Ligne",

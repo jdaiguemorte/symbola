@@ -241,7 +241,7 @@ export default async function ImportConfirmationPage({
             }}
           />
           <div className="rows-to-fix-actions">
-            <form action={setImportRowsAsideAction}>
+            <form action={setImportRowsAsideAction} className="rows-to-fix-all">
               <input type="hidden" name="importId" value={importId} />
               <input type="hidden" name="rows" value="all" />
               <button type="submit">{tErrors("rows.setAsideAll", { count: fixRows.length })}</button>
