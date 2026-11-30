@@ -119,8 +119,13 @@ P0 ; mesurée contre la branche du lot :
 - **Une attente de 30 ms** ajoutée à la page « Budget » n'a rien changé à son temps de réponse,
   ni à la mesure : React calcule la page en parallèle de ses mises en page, qui lisent la base pendant
   plusieurs dizaines de millisecondes, et l'attente s'y recouvre. Ce n'était pas un ralentissement.
-- **30 ms de calcul** (qui occupent le processeur) sur « Budget » et « Devis » : résultat dans la PR
-  du lot 77, avec l'écart de temps page par page.
+- **30 ms de calcul** (qui occupent le processeur) sur « Budget » et « Devis » : écarts de +37 et
+  +31 ms sur ces deux pages, les sept autres pages P0 entre −3 et +2 ms ; la PR est refusée, page
+  « Budget » nommée (et par le poids de « Contacts »).
+- Un passage précédent, 30 ms de calcul sur « Budget » seule, sur une machine lente (AMD EPYC 7763),
+  n'a rien vu : l'app de `main` y était, sur tout le passage, plus lente et instable (séries P0 à 369,
+  350 et 288 ms contre 306, 311 et 300 pour la PR), de 36 à 85 ms selon les mesures ; cause non
+  établie (voir ci-dessous).
 
 ## Ce qui reste hors d'atteinte
 
@@ -131,6 +136,12 @@ P0 ; mesurée contre la branche du lot :
   sur `main`.
 - **Une lecture en double ou en boucle** qui ne coûte presque rien sur l'atelier fictif passe ; D5
   la comptera plus tard.
+- **Un passage où l'un des deux serveurs mesurés est durablement plus lent** que l'autre fausse
+  l'écart : vu une fois sur quatorze passages où les deux apps étaient identiques ou presque (côté
+  `main` plus lent de 36 à 85 ms, sur une machine AMD EPYC 7763, cause non établie). Dans ce sens,
+  une hausse de la PR passe (faux négatif), et le seuil de 300 ms sur `main` reste le filet ; dans
+  l'autre, une PR saine serait refusée, et la relancer change de machine. Si cela revient, comparer
+  aussi les deux serveurs à vide avant les séries (une page témoin) dira lequel est en cause.
 
 ## Conséquences
 
