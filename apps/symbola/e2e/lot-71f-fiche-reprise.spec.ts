@@ -17,7 +17,7 @@ import { addEventVendorSlot, addProgramItem, addVendorCandidate, createProspect,
 import { markTakeoverStepImported, settleTakeoverStep } from "../modules/hub/service";
 import { enterTakeoverEvent, type TakeoverActor } from "../lib/takeover/flow";
 import { readyOrganization, signIn, eventInfoWindow, saveEventInfo } from "./helpers";
-import { reportMeasure } from "./mesure";
+import { measureServer, reportServerMeasure } from "./mesure";
 
 const expect = baseExpect.configure({ timeout: 20_000 });
 
@@ -232,23 +232,9 @@ test.describe("EVT-02 — La fiche d'un mariage repris (lot 71f)", () => {
       if (warm >= 6 && performance.now() - start < 200) break;
       await page.waitForTimeout(500);
     }
-    const series: number[] = [];
-    for (let round = 0; round < 3; round += 1) {
-      const times: number[] = [];
-      for (let repeat = 0; repeat < 8; repeat += 1) {
-        for (const url of urls) {
-          const start = performance.now();
-          const response = await page.request.get(url);
-          await response.body();
-          times.push(performance.now() - start);
-          expect(response.status(), url).toBe(200);
-        }
-      }
-      times.sort((a, b) => a - b);
-      series.push(Math.round(times[Math.ceil(times.length * 0.95) - 1]!));
-    }
-    const median = [...series].sort((a, b) => a - b)[1]!;
-    reportMeasure(testInfo, { mesure: "Lot 71f — NFR-02, liste de 200 évènements, marque et filtre « Origine » (médiane des 95e centiles de 3 séries)", valeur: median, seuil: 300, detail: `séries : ${series.join(", ")} ms` });
-    expect(median, `95e centiles : ${series.join(", ")} ms`).toBeLessThan(300);
+    // Lot 77 (ADR 0125) : sur une PR, chaque requête part aussi à l'app de main, sur la même machine, en
+    // alternance (après trois passages de réchauffement des deux côtés), et le tableau du job juge l'écart.
+    const [result] = await measureServer([{ targets: urls.map((path, index) => ({ client: page.request, path, ...(index === 0 ? { page: "Évènements, 200 évènements" } : {}) })), rounds: 8 }], { warmup: 0 });
+    reportServerMeasure(testInfo, result!, { mesure: "Lot 71f — NFR-02, liste de 200 évènements, marque et filtre « Origine » (médiane des 95e centiles de 3 séries)", seuil: 300 });
   });
 });

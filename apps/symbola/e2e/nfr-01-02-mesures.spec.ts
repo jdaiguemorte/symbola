@@ -13,7 +13,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { atelier40c, type Atelier40c } from "./atelier-40c";
 import { signIn } from "./helpers";
-import { reportMeasure } from "./mesure";
+import { measureServer, median, reportMeasure, reportServerMeasure, type Target } from "./mesure";
 
 const LCP_LIMIT_MS = 2500;
 const GESTURE_LIMIT_MS = 200;
@@ -34,16 +34,6 @@ let setup: Atelier40c;
 let session!: Awaited<ReturnType<BrowserContext["storageState"]>>;
 let coupleSession!: Awaited<ReturnType<BrowserContext["storageState"]>>;
 const lines: string[] = [];
-
-function percentile(values: number[], rank: number): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.min(sorted.length - 1, Math.ceil((rank / 100) * sorted.length) - 1)]!;
-}
-
-function median(values: number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)]!;
-}
 
 async function throttled(page: Page): Promise<void> {
   const cdp = await page.context().newCDPSession(page);
@@ -190,51 +180,38 @@ test("NFR-02, HUB-12 — 95 % des requêtes des parcours P0 en moins de 300 ms ;
   const coupleContext = await browser.newContext({ storageState: coupleSession, locale: "fr-FR" });
   try {
     const request = context.request;
-    const planner = ["/", "/taches", `/events/${setup.eventId}`, `/events/${setup.eventId}?onglet=taches`, `/budget/${setup.eventId}`, "/devis", "/contacts", `/jour-j/${setup.eventId}`];
-    const urls: [typeof request, string][] = [...planner.map((url): [typeof request, string] => [request, url]), [coupleContext.request, "/portail"]];
-    // Un premier passage réveille le serveur (connexions, caches) ; il ne compte pas.
-    for (const [client, url] of urls) await client.get(url);
+    // Lot 77 (D4) : chaque page porte son nom, pour le poids (octets du HTML reçu) comparé à main.
+    const planner: [string, string][] = [
+      ["Aujourd'hui", "/"],
+      ["Tâches", "/taches"],
+      ["Synthèse de l'évènement", `/events/${setup.eventId}`],
+      ["Rétroplanning", `/events/${setup.eventId}?onglet=taches`],
+      ["Budget", `/budget/${setup.eventId}`],
+      ["Devis", "/devis"],
+      ["Contacts", "/contacts"],
+      ["Jour J", `/jour-j/${setup.eventId}`],
+    ];
+    const pages: Target[] = [...planner.map(([page, path]): Target => ({ client: request, path, page })), { client: coupleContext.request, path: "/portail", page: "Portail des mariés" }];
+    const searches: Target[] = ["Inès", "Sacha", "traiteur", "Salon", "lieu", "plan de table", "Inès Sacha", "photographe", "faire-part", "dégustation"].map((query) => ({ client: request, path: `/recherche/instantanee?q=${encodeURIComponent(query)}` }));
+    // Un premier passage réveille le serveur (connexions, caches) ; il ne compte pas (lot 77 : trois,
+    // pareils des deux côtés, avec une référence).
     // Lot 65 (décision de Julien du 22/11/2026, ADR 0078) : trois séries ; le seuil vaut pour la
     // médiane de leurs 95e centiles. Une série seule, sur une machine de CI partagée, variait de 212 à
-    // 343 ms d'une version à l'autre, sur main comme ailleurs.
-    const pageSeries: number[] = [];
-    const searchSeries: number[] = [];
-    let pageCount = 0;
-    let searchCount = 0;
-    for (let series = 0; series < SERIES; series += 1) {
-      const pages: number[] = [];
-      for (let round = 0; round < 8; round += 1) {
-        for (const [client, url] of urls) {
-          const start = performance.now();
-          const response = await client.get(url);
-          await response.body();
-          pages.push(performance.now() - start);
-          expect(response.status(), url).toBe(200);
-        }
-      }
-      const searches: number[] = [];
-      for (const query of ["Inès", "Sacha", "traiteur", "Salon", "lieu", "plan de table", "Inès Sacha", "photographe", "faire-part", "dégustation"]) {
-        for (let round = 0; round < 2; round += 1) {
-          const start = performance.now();
-          const response = await request.get(`/recherche/instantanee?q=${encodeURIComponent(query)}`);
-          await response.body();
-          searches.push(performance.now() - start);
-          expect(response.status(), query).toBe(200);
-        }
-      }
-      pageSeries.push(Math.round(percentile(pages, 95)));
-      searchSeries.push(Math.round(percentile(searches, 95)));
-      pageCount = pages.length;
-      searchCount = searches.length;
-    }
-    const pagesP95 = median(pageSeries);
-    const searchP95 = median(searchSeries);
-    lines.push(`| Serveur : pages des parcours P0, médiane des 95e centiles de ${SERIES} séries (${pageCount} requêtes chacune : ${pageSeries.join(", ")} ms) | ${pagesP95} ms | ${SERVER_P95_LIMIT_MS} ms |`);
-    lines.push(`| Serveur : recherche, médiane des 95e centiles de ${SERIES} séries (${searchCount} requêtes chacune : ${searchSeries.join(", ")} ms) | ${searchP95} ms | ${SEARCH_P95_LIMIT_MS} ms |`);
-    reportMeasure(testInfo, { mesure: `NFR-02 — serveur : pages des parcours P0 (médiane des 95e centiles de ${SERIES} séries)`, valeur: pagesP95, seuil: SERVER_P95_LIMIT_MS, detail: `séries : ${pageSeries.join(", ")} ms, ${pageCount} requêtes chacune` });
-    reportMeasure(testInfo, { mesure: `HUB-12 — serveur : recherche (médiane des 95e centiles de ${SERIES} séries)`, valeur: searchP95, seuil: SEARCH_P95_LIMIT_MS, detail: `séries : ${searchSeries.join(", ")} ms, ${searchCount} requêtes chacune` });
-    expect(pagesP95).toBeLessThan(SERVER_P95_LIMIT_MS);
-    expect(searchP95).toBeLessThan(SEARCH_P95_LIMIT_MS);
+    // 343 ms d'une version à l'autre, sur main comme ailleurs. Lot 77 (ADR 0125) : sur une PR, chaque
+    // requête part aussi à l'app de main, sur la même machine, en alternance.
+    const [pageResult, searchResult] = await measureServer(
+      [
+        { targets: pages, rounds: 8 },
+        { targets: searches, rounds: 2, warmup: 0 },
+      ],
+      { series: SERIES, warmup: 1 },
+    );
+    const pagesP95 = median(pageResult!.series);
+    const searchP95 = median(searchResult!.series);
+    lines.push(`| Serveur : pages des parcours P0, médiane des 95e centiles de ${SERIES} séries (${pageResult!.requests} requêtes chacune : ${pageResult!.series.join(", ")} ms) | ${pagesP95} ms | ${SERVER_P95_LIMIT_MS} ms |`);
+    lines.push(`| Serveur : recherche, médiane des 95e centiles de ${SERIES} séries (${searchResult!.requests} requêtes chacune : ${searchResult!.series.join(", ")} ms) | ${searchP95} ms | ${SEARCH_P95_LIMIT_MS} ms |`);
+    reportServerMeasure(testInfo, pageResult!, { mesure: `NFR-02 — serveur : pages des parcours P0 (médiane des 95e centiles de ${SERIES} séries)`, seuil: SERVER_P95_LIMIT_MS, p0: true });
+    reportServerMeasure(testInfo, searchResult!, { mesure: `HUB-12 — serveur : recherche (médiane des 95e centiles de ${SERIES} séries)`, seuil: SEARCH_P95_LIMIT_MS });
   } finally {
     await context.close();
     await coupleContext.close();

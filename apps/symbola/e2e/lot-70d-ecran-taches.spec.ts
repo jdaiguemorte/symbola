@@ -13,7 +13,7 @@ import { parisToday } from "@symbola/i18n";
 import { addEventTask, addStandaloneTask, changeEventStatus, createProspect, createProspectSource, listTasks, updateEventTask } from "../modules/events/service";
 import { createTakeover } from "../modules/hub/service";
 import { feedback, readyOrganization, signIn } from "./helpers";
-import { reportMeasure } from "./mesure";
+import { measureServer, reportServerMeasure } from "./mesure";
 
 function addDays(date: string, days: number): string {
   const value = new Date(`${date}T00:00:00Z`);
@@ -497,24 +497,9 @@ test.describe("Lot 70d — l'écran « Tâches »", () => {
     await expect(page.locator(".task-lines .task-line")).toHaveCount(499);
     const request = page.context().request;
     const urls = ["/taches", `/taches?periode=retard&grouper=qui`, `/taches?qui=${setup.bastienId}&periode=15j`, `/taches?evenement=${setup.lea}&grouper=evenement`, "/taches?etat=faites"];
-    for (const url of urls) await request.get(url);
-    const series: number[] = [];
-    for (let round = 0; round < 3; round += 1) {
-      const times: number[] = [];
-      for (let repeat = 0; repeat < 4; repeat += 1) {
-        for (const url of urls) {
-          const start = performance.now();
-          const response = await request.get(url);
-          await response.body();
-          times.push(performance.now() - start);
-          expect(response.status(), url).toBe(200);
-        }
-      }
-      const sorted = [...times].sort((a, b) => a - b);
-      series.push(Math.round(sorted[Math.ceil(0.95 * sorted.length) - 1]!));
-    }
-    const median = [...series].sort((a, b) => a - b)[1]!;
-    reportMeasure(testInfo, { mesure: "Lot 70d — NFR-02, « Tâches » avec 500 tâches (médiane des 95e centiles de 3 séries)", valeur: median, seuil: 300, detail: `séries : ${series.join(", ")} ms` });
-    expect(median).toBeLessThan(300);
+    // Un premier passage ne compte pas ; lot 77 (ADR 0125) : sur une PR, chaque requête part aussi à
+    // l'app de main, sur la même machine, en alternance, et le tableau du job juge l'écart.
+    const [result] = await measureServer([{ targets: urls.map((path, index) => ({ client: request, path, ...(index === 0 ? { page: "Tâches, 500 tâches" } : {}) })), rounds: 4 }], { warmup: 1 });
+    reportServerMeasure(testInfo, result!, { mesure: "Lot 70d — NFR-02, « Tâches » avec 500 tâches (médiane des 95e centiles de 3 séries)", seuil: 300 });
   });
 });

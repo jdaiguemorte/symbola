@@ -140,4 +140,23 @@ describe("NFR-18, NFR-19 — Scénarios sous trois navigateurs, de 360 à 1 920 
     // les refuse sur http://localhost (lib/cookie-security.ts).
     expect(ciWorkflow).toMatch(/\n      APP_PUBLIC_URL: http:\/\/localhost:3000\n/);
   });
+
+  it("NFR-02 (lot 77, ADR 0125) : le job des mesures d'une PR mesure aussi l'app de main, sur la même machine, et le tableau rend le verdict", () => {
+    // La référence : le premier parent du commit de fusion de la PR (ou le commit demandé), construit
+    // dans un dossier à part, démarré sur le port 3100, son adresse passée aux tests de mesure.
+    expect(ciWorkflow).toMatch(/if: matrix\.mode == 'mesures' && \(github\.event_name == 'pull_request' \|\| inputs\.reference != ''\)/);
+    expect(ciWorkflow).toMatch(/sha=\$\(git rev-parse HEAD\^1\)/);
+    expect(ciWorkflow).toMatch(/git worktree add --detach "\$dir" "\$sha"/);
+    expect(ciWorkflow).toMatch(/NODE_ENV=test pnpm exec next start -p 3100/);
+    expect(ciWorkflow).toMatch(/E2E_REFERENCE_URL=http:\/\/localhost:3100/);
+    // Une référence qui ne se construit pas ou ne démarre pas ne fait pas échouer le job : les mesures
+    // sont alors jugées sur leur valeur seule (REFERENCE_ETAT=indisponible).
+    expect(ciWorkflow.match(/continue-on-error: true/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(ciWorkflow).toMatch(/export REFERENCE_ETAT=indisponible/);
+    // Le verdict du tableau fait échouer le job (pipefail : la sortie passe par tee).
+    expect(ciWorkflow).toMatch(/set -o pipefail\n.*\n.*\n\s*node tools\/ci-pipeline\/tableau-mesures\.mjs/);
+    // L'essai « main contre main » à la demande.
+    expect(ciWorkflow).toMatch(/workflow_dispatch:\n    inputs:\n      essai:/);
+    expect(ciWorkflow).toMatch(/ESSAI: \$\{\{ inputs\.essai \}\}/);
+  });
 });
