@@ -229,12 +229,13 @@ describe("SEC-13, SEC-21 — Abus et contrôle des fichiers (lot 71e)", () => {
     expect((await undoImport({ organizationId: other.organizationId, userId, importId })).status).toBe("not_found");
   });
 
+  // Lot 71g (HUB-14, P-16) : un PDF d'une autre sorte dit ce qu'il est (`wrong_kind`), pour être repris à sa ligne.
   it("le fichier de test de l'antivirus, un fichier qui n'est pas un PDF, et un PDF d'une autre sorte sont refusés sans rien garder", async () => {
     const { organizationId, eventId } = await wedding();
     const eicar = new TextEncoder().encode("X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*");
     expect(await startPdfImport(db, { organizationId, userId, entityType: "program", fileName: "x.pdf", bytes: eicar, targetEventId: eventId })).toEqual({ status: "rejected", reason: "infected" });
     expect(await startPdfImport(db, { organizationId, userId, entityType: "program", fileName: "x.pdf", bytes: new TextEncoder().encode("Heure;Titre\n10:00;Arrivée"), targetEventId: eventId })).toEqual({ status: "rejected", reason: "not_pdf" });
-    expect(await startPdfImport(db, { organizationId, userId, entityType: "program", fileName: "x.pdf", bytes: vendorsPdf, targetEventId: eventId })).toEqual({ status: "rejected", reason: "not_program_pdf" });
-    expect(await startPdfImport(db, { organizationId, userId, entityType: "event_vendors", fileName: "x.pdf", bytes: programPdf, targetEventId: eventId })).toEqual({ status: "rejected", reason: "not_event_vendors_pdf" });
+    expect(await startPdfImport(db, { organizationId, userId, entityType: "program", fileName: "x.pdf", bytes: vendorsPdf, targetEventId: eventId })).toMatchObject({ status: "rejected", reason: "wrong_kind", misplaced: { kind: "event_vendors" } });
+    expect(await startPdfImport(db, { organizationId, userId, entityType: "event_vendors", fileName: "x.pdf", bytes: programPdf, targetEventId: eventId })).toMatchObject({ status: "rejected", reason: "wrong_kind", misplaced: { kind: "program" } });
   });
 });

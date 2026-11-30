@@ -48,7 +48,7 @@ test("IMP-07 — reprendre ses prestataires depuis l'export Excel de l'outil act
   await page.getByRole("navigation", { name: "Que voulez-vous importer ?" }).getByRole("link", { name: /Un carnet de prestataires/ }).click();
   // Corpus de test (Playwright est lancé depuis apps/symbola).
   await page
-    .getByLabel("Fichier (CSV, Excel .xlsx ou JSON)")
+    .getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola")
     .setInputFiles(path.resolve(process.cwd(), "../../packages/testing/import-corpus/files/logiciel-tiers/prestataires.xlsx"));
   await page.getByRole("button", { name: "Lire le fichier" }).click();
 
@@ -92,7 +92,7 @@ test("IMP-07 — reprendre ses prestataires depuis l'export Excel de l'outil act
   await page.getByRole("button", { name: "Importer 25 prestataires" }).click();
   // Lot 63b (HUB-14, UX-07) : le bilan d'abord ; le détail du journal est replié.
   await page.getByText("Détails du journal (fichier, auteur, dates)").click();
-  await expect(page.getByText("24 créations, 1 mise à jour, aucune ligne inchangée, aucune ligne rejetée")).toBeVisible();
+  await expect(page.getByText("24 créations, 1 mise à jour, aucune ligne inchangée, aucune ligne non reprise")).toBeVisible();
   await expect(page.getByRole("link", { name: "Vérifier les 25 prestataires" })).toBeVisible();
   // Lot 15 (GEO-01) : le placement sur la carte se fait ensuite, avec son avancement.
   const placement = page.getByRole("region", { name: "Placement sur la carte" });
@@ -103,7 +103,7 @@ test("IMP-07 — reprendre ses prestataires depuis l'export Excel de l'outil act
   await page.goto(`/prestataires/${existingId}`);
   // Lot 73d : le site s'écrit par son adresse dans « Caractéristiques ».
   await expect(page.getByRole("region", { name: "Caractéristiques" }).getByRole("link", { name: "www.domaine-tilleuls.example.org" })).toHaveAttribute("href", "https://www.domaine-tilleuls.example.org");
-  const imported = page.getByRole("region", { name: "Champs importés" });
+  const imported = page.getByRole("region", { name: "Repris du fichier" });
   await expect(imported).toContainText("Code APE");
   await expect(imported).toContainText("5510Z");
   // Lot 73d : la fiche se modifie dans la fenêtre unique, complète (« Plus de détails » ouvert).

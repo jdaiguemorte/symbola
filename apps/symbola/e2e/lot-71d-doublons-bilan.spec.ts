@@ -86,7 +86,7 @@ const actions = (page: Page) => page.getByRole("group", { name: "Actions de l'é
 // budget.csv déposé depuis la page de reprise, colonnes et questions passées.
 async function toDoublons(page: Page, takeoverId: string) {
   await page.goto(`/import?type=budget_lines&reprise=${takeoverId}`);
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({ name: "budget.csv", mimeType: "text/csv", buffer: readFileSync(BUDGET_CSV) });
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({ name: "budget.csv", mimeType: "text/csv", buffer: readFileSync(BUDGET_CSV) });
   await page.getByRole("button", { name: "Lire le fichier" }).click();
   await expect(page).toHaveURL(/\/import\/[0-9a-f-]{36}\/(colonnes|questions)$/, { timeout: 30_000 });
   if (page.url().endsWith("/colonnes")) {

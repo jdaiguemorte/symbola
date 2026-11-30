@@ -17,7 +17,7 @@ export function rejectedRowsCsv(input: { headers: string[]; reasonHeader: string
   return `﻿${lines.join("\r\n")}\r\n`;
 }
 
-// Nom du fichier téléchargé : « <nom d'origine>-lignes-rejetees.csv »,
+// Nom du fichier téléchargé : « <nom d'origine>-lignes-non-reprises.csv »,
 // sans caractère qui casserait l'en-tête Content-Disposition.
 export function rejectedRowsFileName(fileName: string, suffix: string): string {
   const base = fileName.replace(/\.[^.]+$/, "").replace(/[^\p{L}\p{N} _.-]/gu, "_").slice(0, 100) || "import";

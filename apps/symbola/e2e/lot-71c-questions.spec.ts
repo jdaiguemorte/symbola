@@ -229,13 +229,13 @@ test.describe("HUB-14 — L'assistant qui demande (lot 71c)", () => {
     await dropFile(page, { name: "budget.csv", mimeType: "text/csv", buffer: readFileSync(BUDGET_CSV) });
     if (isPhone(page)) await expect(page.getByText(/^Étape \d sur \d · Questions$/)).toBeVisible();
     await page.getByRole("button", { name: "Abandonner cet import…" }).click();
-    const dialog = page.getByRole("dialog", { name: "Abandonner l'import « budget.csv » ?" });
+    const dialog = page.getByRole("dialog", { name: "Abandonner cet import : « budget.csv » ?" });
     await expect(dialog).toContainText("rien n'a encore été importé");
     await expectNoAxeViolation(page);
     await dialog.getByRole("button", { name: "Continuer l'import" }).click();
     await expect(dialog).toBeHidden();
     await page.getByRole("button", { name: "Abandonner cet import…" }).click();
-    await dialog.getByRole("button", { name: "Abandonner l'import" }).click();
+    await dialog.getByRole("button", { name: "Abandonner cet import" }).click();
     await expect(page).toHaveURL(new RegExp(`/reprise/${takeoverId}\\?abandonne=1`), { timeout: 30_000 });
     await expect(feedback(page)).toContainText("Import abandonné : rien n'a été importé.");
   });

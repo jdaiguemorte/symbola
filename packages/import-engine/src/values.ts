@@ -135,6 +135,25 @@ export function parseAmountCents(value: string, style: DecimalStyle = "comma"): 
   return parts.negative ? -cents : cents;
 }
 
+// Lot 71g (HUB-14, P-03 ; maquette 12, « Lignes à corriger ») — un montant que le séparateur ne
+// tranche pas : « 1.950 » dans une colonne à virgule décimale se lit 1 950 € ou 1,95 €. Les deux
+// lectures, en centimes (milliers d'abord), ou null quand la valeur ne prête pas à doute. Seule forme
+// retenue : un seul séparateur, celui des milliers de la colonne, suivi de trois chiffres exactement.
+export function ambiguousAmountReadings(value: string, style: DecimalStyle = "comma"): [number, number] | null {
+  const parts = amountParts(value);
+  if (!parts) return null;
+  const thousandsSeparator = style === "comma" ? "." : ",";
+  const match = new RegExp(`^(\\d{1,3})\\${thousandsSeparator}(\\d{3})$`).exec(parts.digits);
+  if (!match) return null;
+  const sign = parts.negative ? -1 : 1;
+  const integer = Number(match[1]);
+  const thousands = (integer * 1000 + Number(match[2])) * 100;
+  const decimal = integer * 100 + Math.round(Number(match[2]) / 10);
+  // « 1.950 » : 1,95 € ; « 1.955 » n'a pas de lecture à deux décimales exacte : pas de doute.
+  if (Number(match[2]) % 10 !== 0) return null;
+  return [sign * thousands, sign * decimal];
+}
+
 // Pourcentage en points de base (2000 = 20 %) : « 20 », « 20 % », « 5,5 »,
 // « 0,2 » n'est pas réinterprété (un taux de 0,2 % reste 0,2 %).
 export function parsePercentageBasisPoints(value: string): number | null {

@@ -1,4 +1,6 @@
 export { readImportFile } from "./read";
+// Lot 71g (HUB-14, P-16) : la sorte d'un fichier, lue dans son contenu.
+export { bestTableKind, detectImportKind, recognizedHeaders, TABLE_KIND_MIN_COLUMNS, type DetectOptions, type ImportDetection, type PdfImportKind } from "./detect";
 export { neutralizeCell, neutralizeTexts, needsNeutralization } from "./neutralize";
 export { appNameCase } from "./name-case";
 export { parseDelimited } from "./csv";
@@ -24,6 +26,7 @@ export {
   type MappableField,
 } from "./mapping";
 export {
+  ambiguousAmountReadings,
   detectDateOrder,
   detectDecimalStyle,
   looksLikeEmail,

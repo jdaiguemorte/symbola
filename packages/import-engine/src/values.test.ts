@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { parseImportRows } from "./rows";
 import {
+  ambiguousAmountReadings,
   detectDateOrder,
   detectDecimalStyle,
   looksLikeEmail,
@@ -86,5 +88,37 @@ describe("IMP-02 — Les dates et montants au format français sont reconnus", (
     expect(looksLikePhone("+33 6 12 34 56 78")).toBe(true);
     expect(looksLikePhone("06.12.34.56.78")).toBe(true);
     expect(looksLikePhone("2027")).toBe(false);
+  });
+});
+
+// Lot 71g (HUB-14, P-03 ; maquette 12, « Lignes à corriger ») : « 1.950 » se lit 1 950 € ou 1,95 €.
+describe("HUB-14 — Montant ambigu (lot 71g)", () => {
+  it("donne les deux lectures d'un point suivi de trois chiffres dans une colonne à virgule décimale", () => {
+    expect(ambiguousAmountReadings("1.950")).toEqual([195000, 195]);
+    expect(ambiguousAmountReadings("12.500 €")).toEqual([1250000, 1250]);
+    expect(ambiguousAmountReadings("1,950", "dot")).toEqual([195000, 195]);
+  });
+
+  it("ne voit aucun doute là où le séparateur tranche", () => {
+    for (const value of ["1 950,00 €", "1.950,00", "1950", "19,50", "1.95", "1.955", "1.234.567"]) expect(ambiguousAmountReadings(value), value).toBeNull();
+  });
+
+  it("à la lecture des lignes, un montant ambigu est une erreur à corriger, sans valeur retenue", () => {
+    const [row] = parseImportRows({
+      headers: ["Poste", "Prévu"],
+      rows: [["Fleuriste", "1.950"]],
+      sourceLineNumbers: [11],
+      assignments: [
+        { columnIndex: 0, fieldKey: "slotLabel", target: "field" },
+        { columnIndex: 1, fieldKey: "plannedAmount", target: "field" },
+      ],
+      fields: [
+        { key: "slotLabel", kind: "text", required: true },
+        { key: "plannedAmount", kind: "amount", required: true },
+      ],
+      synonyms: { choices: {}, booleans: { true: [], false: [] } },
+    });
+    expect(row!.errors).toEqual([{ fieldKey: "plannedAmount", code: "ambiguous_amount", value: "1.950" }]);
+    expect(row!.values.plannedAmount).toBeNull();
   });
 });

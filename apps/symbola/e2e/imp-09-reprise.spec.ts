@@ -56,7 +56,7 @@ test("IMP-09 — « Reprendre et importer » : trois boutons de même rang, la r
   // Le carnet ouvre directement le dépôt du fichier, sans choix à faire.
   await tiles.getByRole("link", { name: /Un carnet de prestataires/ }).click();
   await expect(page.getByRole("region", { name: "Un carnet de prestataires" })).toContainText("exportez-la au format Excel");
-  await expect(page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)")).toBeVisible();
+  await expect(page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola")).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 
   // « Une autre liste » : le choix détaillé, sans le carnet.

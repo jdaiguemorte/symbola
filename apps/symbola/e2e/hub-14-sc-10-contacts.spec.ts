@@ -42,7 +42,7 @@ test("SC-10 / HUB-14 — importer 600 contacts : colonnes proposées, prestatair
   // avec des contacts, le bouton « Importer des contacts » de l'en-tête.
   await page.getByRole("link", { name: /^(Importer des contacts|Reprendre vos contacts \(tableur\))$/ }).click();
   await expect(page).toHaveURL(/\/import\?type=contacts/);
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles(FILE);
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles(FILE);
   await page.getByRole("button", { name: "Lire le fichier" }).click();
 
   // Colonnes : tout est reconnu, sauf « Catégorie », gardée sur la fiche.
@@ -75,7 +75,7 @@ test("SC-10 / HUB-14 — importer 600 contacts : colonnes proposées, prestatair
   // 192 lignes écartées et le doublon ignoré ne sont pas importés.
   // Lot 63b (HUB-14, UX-07) : le bilan d'abord ; le détail du journal est replié.
   await page.getByText("Détails du journal (fichier, auteur, dates)").click({ timeout: 30_000 });
-  await expect(page.getByText(/\d+ créations, (aucune mise à jour|\d+ mises? à jour), \d+ lignes? inchangées?, 193 lignes rejetées/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/\d+ créations, (aucune mise à jour|\d+ mises? à jour), \d+ lignes? inchangées?, 193 lignes non reprises/)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("link", { name: /^Voir les \d+ contacts$/ }).click();
 
   // Le contact importé : nom et prénom séparés, la catégorie dans une note.

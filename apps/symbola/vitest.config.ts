@@ -52,6 +52,8 @@ export const BUSINESS_RULE_FILES = [
   "modules/hub/scaleway-webhook.ts",
   "lib/portal/theme.ts",
   "lib/portal/install-prompt.ts",
+  // Lot 71g (HUB-14, SEC-21) : les lignes à corriger à « Vérifier », et la validation de chaque correction.
+  "lib/import/correction-rules.ts",
 ];
 
 export default defineConfig({

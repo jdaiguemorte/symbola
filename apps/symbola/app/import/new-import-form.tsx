@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { formatFileSize, type Locale } from "@symbola/i18n";
 import type { ImportEntityType } from "@/modules/hub/service";
 import { useUploadAction } from "@/app/ui/use-upload";
 import type { StartImportFormState } from "./actions";
 import { ImportLoading } from "./import-loading";
+import { ImportNoticeBox } from "./import-notice";
+import type { ImportNotice, ImportNoticeAction } from "./notice";
 
 export function NewImportForm({
   entityTypes,
   maxSizeLabel,
+  maxBytes,
+  tooLargeNotice,
   maxSheets,
   defaultEntityType = null,
   target = null,
@@ -21,6 +26,10 @@ export function NewImportForm({
   // Lot 71b (HUB-14) : la ligne de reprise d'où vient le fichier ; l'import y est rattaché.
   takeover?: { takeoverId: string; kind: string } | null;
   maxSizeLabel: string;
+  // Lot 71g (HUB-14, P-18) : la limite réelle, contrôlée avant l'envoi ; le message, écrit par le serveur,
+  // garde « {size} » pour le poids du fichier choisi.
+  maxBytes: number;
+  tooLargeNotice: ImportNotice;
   maxSheets: number;
   // Lot 14 (IMP-09) : type choisi depuis une carte de reprise.
   defaultEntityType?: ImportEntityType | null;
@@ -41,6 +50,44 @@ export function NewImportForm({
     if (wasPending.current && !pending && state.error) setLoading(null);
     wasPending.current = pending;
   }, [pending, state.error]);
+  // Lot 71g (HUB-14, P-16) : le message d'un fichier refusé, sous la zone de dépôt ; un fichier trop
+  // lourd est arrêté avant l'envoi. Choisir un autre fichier efface le message.
+  const locale = useLocale() as Locale;
+  const formRef = useRef<HTMLFormElement>(null);
+  const [local, setLocal] = useState<ImportNotice | null>(null);
+  const [dismissed, setDismissed] = useState<StartImportFormState | null>(null);
+  const serverNotice = state.notice && dismissed !== state ? state.notice : null;
+  const notice = local ?? serverNotice;
+  const fileInput = () => formRef.current?.querySelector<HTMLInputElement>('input[type="file"]') ?? null;
+  const chosenFiles = () => Array.from(fileInput()?.files ?? []);
+  const tooLarge = (files: File[]): ImportNotice | null => {
+    const heavy = files.find((file) => file.size > maxBytes);
+    return heavy ? { ...tooLargeNotice, message: tooLargeNotice.message.replace("{size}", formatFileSize(heavy.size, locale)) } : null;
+  };
+  // Le même fichier, renvoyé à une autre porte : rien à redéposer.
+  const resubmit = (action: Extract<ImportNoticeAction, { kind: "resubmit" }>) => {
+    const form = formRef.current;
+    if (!form) return;
+    const data = new FormData(form);
+    data.set("entityType", action.entityType);
+    if (action.takeoverKind) data.set("takeoverKind", action.takeoverKind);
+    if (action.keep) data.set("keep", "1");
+    if (action.force) data.set("force", "1");
+    setLocal(null);
+    setDismissed(state);
+    const files = chosenFiles();
+    setLoading({ fileName: files.length > 1 ? t("loading.files", { count: files.length }) : (files[0]?.name ?? null) });
+    startTransition(() => formAction(data));
+  };
+  const chooseFile = () => {
+    setLocal(null);
+    setDismissed(state);
+    const input = fileInput();
+    if (!input) return;
+    input.value = "";
+    input.focus();
+    input.click();
+  };
 
   return (
     <>
@@ -51,13 +98,32 @@ export function NewImportForm({
         progress={state.reading && !pending ? { current: sheets ? "file" : "matches", rows: state.reading.rows, recognized: state.reading.recognized, columns: state.reading.columns } : { current: "file" }}
         onClose={() => setLoading(null)}
       />
+      {/* Lot 71g (P-16) : envoyé par onSubmit, sans « action » : React ne vide pas le formulaire après la
+          réponse, le fichier choisi reste là pour « Le reprendre comme… » (rien à redéposer). */}
       <form
-        action={formAction}
+        ref={formRef}
         id="import-form"
+        onChange={(event) => {
+          // Un autre fichier choisi : l'ancien message ne vaut plus.
+          if ((event.target as HTMLElement).matches('input[type="file"]')) {
+            setLocal(null);
+            setDismissed(state);
+          }
+        }}
         onSubmit={(event) => {
-          const input = event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]');
-          const files = input?.files ? Array.from(input.files) : [];
+          const files = chosenFiles();
+          const heavy = tooLarge(files);
+          if (heavy) {
+            event.preventDefault();
+            setLocal(heavy);
+            return;
+          }
+          event.preventDefault();
+          setLocal(null);
+          setDismissed(null);
           setLoading({ fileName: files.length > 1 ? t("loading.files", { count: files.length }) : (files[0]?.name ?? null) });
+          const data = new FormData(event.currentTarget);
+          startTransition(() => formAction(data));
         }}
       >
         {/* Lot 16 (IMP-11) : une reprise choisie par sa tuile n'a plus de choix à faire. */}
@@ -120,10 +186,10 @@ export function NewImportForm({
             <p className="meta">{t("pdfHint")}</p>
           </>
         )}
+        {notice ? <ImportNoticeBox notice={notice} onResubmit={resubmit} onChooseFile={chooseFile} /> : state.error && dismissed !== state ? <p role="alert">{state.error}</p> : null}
         <button type="submit" disabled={pending}>
           {pending ? t("reading") : t("startImport")}
         </button>
-        {state.error ? <p role="alert">{state.error}</p> : null}
       </form>
     </>
   );

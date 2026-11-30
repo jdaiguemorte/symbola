@@ -8,6 +8,7 @@ import type { ImportAnswers, ImportFigures } from "@symbola/contracts";
 import { formatDateTime, type Locale } from "@symbola/i18n";
 import type { UndoPreview } from "@/lib/import/apply";
 import { ImportFiguresList } from "../../import-figures";
+import { RowsAsideList } from "./rows-aside";
 
 export async function BudgetBilan({
   view,
@@ -59,6 +60,8 @@ export async function BudgetBilan({
 
       <h3>{t("notTakenTitle")}</h3>
       <p>{result.rejected > 0 ? t("notTaken", { count: result.rejected }) : t("notTakenNone", { count: lines })}</p>
+      {/* Lot 71g (maquette 12) : les lignes laissées de côté à « Vérifier », par leur numéro et leur motif. */}
+      {result.rowsAside && result.rowsAside.length > 0 ? <RowsAsideList rows={result.rowsAside} /> : null}
 
       {chosen.length > 0 ? (
         <>

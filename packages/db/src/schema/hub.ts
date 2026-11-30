@@ -626,6 +626,11 @@ export type ImportMatching = {
   // Lot 71e (HUB-14 ; spécification du lot 71, § 5.5) : les choix de la planner sur un PDF de prestataires
   // retenus ou de programme, gardés le temps du brouillon.
   pdf?: ImportPdfDecisions;
+  // Lot 71g (HUB-14, P-03 ; maquette 12, « Lignes à corriger ») : les valeurs corrigées à l'étape
+  // « Vérifier » (typées : date ISO, centimes, texte neutralisé), chacune validée par le serveur ; et les
+  // lignes laissées de côté (listées au bilan). Gardées quand les rapprochements sont recalculés.
+  corrections?: { rowIndex: number; fieldKey: string; value: string | number }[];
+  setAside?: number[];
 };
 
 // Lot 71e — « C'est bien ce mariage, continuer » (le fichier nomme un autre couple, R10) ; pour chaque
@@ -708,6 +713,9 @@ export type ImportResult = {
   choices?: { splits: string[]; removedSlots: string[]; sameVendors: { name: string; vendorName: string }[]; createdVendors: string[] };
   // Lot 71e (R10) : le fichier nommait un autre couple, et la planner a répondu « C'est bien ce mariage ».
   coupleConfirmed?: true;
+  // Lot 71g (HUB-14 ; maquette 12) : « Ce qui n'a pas été repris » : chaque ligne non reprise, par son
+  // numéro et ses motifs (champ et code, aucune valeur du fichier).
+  rowsAside?: { line: number; reasons: { fieldKey: string; code: string }[] }[];
 };
 
 // IMP-05 — un élément écrit par un import confirmé : de quoi l'annuler

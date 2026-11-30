@@ -28,7 +28,22 @@ export function ConfirmForm({ importId, prospectSources }: { importId: string; p
         </label>
       ) : null}
       {pending ? <p role="status">{t("confirming")}</p> : null}
-      {state.error ? <p role="alert">{state.error}</p> : null}
+      {/* Lot 71g (maquette 12, « Échec pendant l'écriture ») : rien n'a été écrit, les choix sont gardés. */}
+      {state.error && state.retry ? (
+        <div className="import-notice" role="alert">
+          <p className="import-notice-message">
+            <span className="field-error-icon" aria-hidden="true">
+              !
+            </span>
+            <span>{state.error}</span>
+          </p>
+          <div className="import-notice-actions">
+            <button type="submit">{state.retry}</button>
+          </div>
+        </div>
+      ) : state.error ? (
+        <p role="alert">{state.error}</p>
+      ) : null}
     </form>
   );
 }

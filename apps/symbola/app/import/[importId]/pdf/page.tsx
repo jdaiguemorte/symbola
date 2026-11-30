@@ -4,7 +4,8 @@
 // contrats et les postes (prestataires) ou les interlocuteurs (programme), puis « Vérifier : ce qui va
 // être écrit », avec les nombres du bilan. Tout se lit sans ouvrir de menu ; un menu n'apparaît que sur
 // une ligne « À vérifier » (ou derrière « Modifier »). Textes rendus côté serveur (NFR-02).
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { takeoverBackLink } from "@/lib/takeover/flow";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatCalendarDate, type Locale } from "@symbola/i18n";
 import { ScreenHelp } from "@/app/screen-help";
@@ -28,7 +29,12 @@ export default async function PdfImportPage({ params, searchParams }: { params: 
   const tCommon = await getTranslations("Common");
   const locale = (await getLocale()) as Locale;
   const view = wizard.entityType === "event_vendors" ? await getVendorsImportView(organizationId, importId) : await getProgramImportView(organizationId, importId);
-  if (!view) notFound();
+  if (!view) {
+    // Lot 71g (HUB-14, P-16) : un PDF gardé pour sa ligne attend le mariage sur la page de reprise.
+    const back = await takeoverBackLink(organizationId, importId);
+    if (back) redirect(back.href);
+    notFound();
+  }
   const query = await searchParams;
   const current: ImportStepKey = wizard.next;
   const stepLabel = (key: ImportStepKey) => t(`step.${view.kind}.${key}`);

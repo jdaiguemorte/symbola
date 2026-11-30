@@ -24,7 +24,7 @@ describe("IMP-04 — CSV des lignes rejetées", () => {
   });
 
   it("nom du fichier dérivé du nom d'origine, sans caractère dangereux", () => {
-    expect(rejectedRowsFileName("Mariages 2027.xlsx", "lignes-rejetees")).toBe("Mariages 2027-lignes-rejetees.csv");
+    expect(rejectedRowsFileName("Mariages 2027.xlsx", "lignes-non-reprises")).toBe("Mariages 2027-lignes-non-reprises.csv");
     expect(rejectedRowsFileName('a"b\r\n.csv', "rejected")).toBe("a_b__-rejected.csv");
   });
 });

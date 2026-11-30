@@ -52,8 +52,9 @@
   .columns-map select {
     @apply w-full min-w-48;
   }
+  /* Lot 71g : « Exemple (ligne 2) », une cellule du tableau. */
   .columns-map .column-samples {
-    @apply block text-label text-ink-muted;
+    @apply text-label text-ink-muted;
   }
   .columns-map .column-hint {
     @apply mt-1 block text-label text-ink-muted;
@@ -149,5 +150,76 @@
   }
   .program-hidden-field > .meta {
     @apply basis-full;
+  }
+}
+
+/* Lot 71g (HUB-14, P-03, C-58 ; maquette 12, « Lignes à corriger ») — à « Vérifier », les lignes à corriger :
+   un tableau à l'ordinateur ; à 375 px, une ligne par écran (« Ligne suivante »), ses cellules l'une sous
+   l'autre. Les deux lectures d'un montant ambigu sont deux boutons côte à côte. */
+@layer components {
+  .rows-to-fix-section {
+    @apply mt-6;
+  }
+  .rows-to-fix {
+    @apply mt-2;
+  }
+  .rows-to-fix-table td,
+  .rows-to-fix-table th {
+    @apply align-top;
+  }
+  .rows-to-fix-form + .rows-to-fix-form {
+    @apply mt-3;
+  }
+  .rows-to-fix-field {
+    @apply mt-1 flex flex-row flex-wrap items-end gap-2;
+  }
+  .rows-to-fix-field label {
+    @apply basis-full text-label;
+  }
+  .rows-to-fix-field input {
+    @apply min-w-36;
+  }
+  .rows-to-fix-choices {
+    @apply mt-1 flex flex-wrap gap-2;
+  }
+  .rows-to-fix-one {
+    @apply mt-2 md:hidden;
+  }
+  .rows-to-fix-counter,
+  .rows-to-fix-next {
+    @apply md:hidden;
+  }
+  .rows-to-fix-next {
+    @apply mt-3;
+  }
+  .rows-to-fix-actions {
+    @apply mt-3 flex flex-wrap items-center gap-4;
+  }
+  /* À 375 px, chaque ligne a son « Laisser cette ligne de côté » ; le bouton pour toutes est à l'ordinateur. */
+  .rows-to-fix-all {
+    @apply hidden md:block;
+  }
+  .rows-aside {
+    @apply m-0 mt-2 pl-4;
+  }
+  @media (max-width: 47.99rem) {
+    /* Le tableau devient une suite de blocs : une ligne de tableau en grille ne donne pas sa hauteur. */
+    .rows-to-fix-table,
+    .rows-to-fix-table tbody {
+      @apply block w-full min-w-0;
+    }
+    .rows-to-fix-table thead {
+      @apply sr-only;
+    }
+    .rows-to-fix-table tbody tr {
+      @apply hidden;
+    }
+    .rows-to-fix-table tbody tr.is-current {
+      @apply grid gap-1;
+    }
+    /* Les cellules d'un tableau de liste ont une hauteur fixe : ici, chacune prend celle de son contenu. */
+    .rows-to-fix-table tbody tr.is-current > * {
+      @apply block h-auto border-0 p-0;
+    }
   }
 }

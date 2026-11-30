@@ -142,7 +142,7 @@ test.describe("HUB-14 — La page de reprise et ses portes (lot 71b)", () => {
     await expect(page).toHaveURL(new RegExp(`/import\\?type=budget_lines&reprise=${takeoverId}`));
     await expect(page.getByRole("link", { name: "‹ Reprendre « Juliette & Romain »" })).toBeVisible();
     await expect(page.getByText("Les lignes iront dans l'évènement « Juliette & Romain »", { exact: false })).toBeVisible();
-    await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({ name: "budget.csv", mimeType: "text/csv", buffer: readFileSync(BUDGET_CSV) });
+    await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({ name: "budget.csv", mimeType: "text/csv", buffer: readFileSync(BUDGET_CSV) });
     await page.getByRole("button", { name: "Lire le fichier" }).click();
     await expect(page).toHaveURL(/\/import\/[0-9a-f-]{36}/, { timeout: 30_000 });
     await expect(page.getByRole("link", { name: "‹ Reprendre « Juliette & Romain »" })).toBeVisible();
@@ -171,9 +171,9 @@ test.describe("HUB-14 — La page de reprise et ses portes (lot 71b)", () => {
     // « Abandonner cet import… » demande confirmation et rend la ligne.
     await page.goto(`/reprise/${takeoverId}`);
     await page.getByRole("button", { name: "Abandonner cet import… : Budget" }).click();
-    const dialog = page.getByRole("dialog", { name: "Abandonner l'import « budget.csv » ?" });
+    const dialog = page.getByRole("dialog", { name: "Abandonner cet import : « budget.csv » ?" });
     await expect(dialog).toBeVisible();
-    await dialog.getByRole("button", { name: "Abandonner l'import" }).click();
+    await dialog.getByRole("button", { name: "Abandonner cet import" }).click();
     await expect(step(page, "budget")).toContainText("À faire");
     await expect(step(page, "event_vendors")).toContainText("Avec le budget");
   });

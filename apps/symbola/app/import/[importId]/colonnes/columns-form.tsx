@@ -6,8 +6,9 @@
 // « Une note sur la fiche », puis « Ne pas importer ») et son état (« Reconnue », « Choisie »,
 // « Ignorée », « À choisir »), dit par un texte. À droite, l'aperçu de la première ligne du fichier
 // en fiche, qui suit les choix.
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { FieldError } from "@/app/ui/field-error";
 import { saveColumnsAction, type ColumnsFormState } from "./actions";
 
 export type ColumnRow = {
@@ -20,7 +21,13 @@ export type ColumnRow = {
   proposal: string | null;
   byProfile: boolean;
   needsChoice: boolean;
+  // Lot 71g (HUB-14, P-06 ; maquette 12) : colonne que l'import a remise à l'endroit (inversée dans
+  // l'export) : la colonne échangée avec elle, et ce que Symbola avait proposé.
+  swapped?: { with: string; proposal: string };
 };
+
+// Lot 71g : textes écrits par le serveur (espace « ImportErrors », jamais envoyé avec chaque page).
+export type ColumnsTexts = { example: string; swapped: string; swappedChanged: string; backToProposal: string };
 
 type ColumnState = "recognized" | "chosen" | "ignored" | "todo";
 
@@ -38,15 +45,35 @@ export function ColumnsForm({
   rows,
   fields,
   firstRow,
+  texts,
 }: {
   importId: string;
   rows: ColumnRow[];
   fields: { key: string; required: boolean }[];
   // Première ligne du fichier, pour l'aperçu (valeurs dans l'ordre des colonnes).
   firstRow: string[];
+  texts: ColumnsTexts;
 }) {
   const t = useTranslations("Import");
   const [state, formAction] = useActionState<ColumnsFormState, FormData>(saveColumnsAction, {});
+  const formRef = useRef<HTMLFormElement>(null);
+  // Lot 71g (C-60, P-16) : une erreur va sous sa ligne et reçoit le focus ; les autres choix restent tels
+  // quels (le formulaire n'est pas remis à zéro après l'envoi).
+  const errorsByColumn = new Map<number, string>();
+  for (const error of state.errors ?? []) {
+    if (error.columnIndex === null) continue;
+    const previous = errorsByColumn.get(error.columnIndex);
+    errorsByColumn.set(error.columnIndex, previous ? `${previous} ${error.message}` : error.message);
+  }
+  const looseErrors = (state.errors ?? []).filter((error) => error.columnIndex === null);
+  useEffect(() => {
+    const first = state.errors?.find((error) => error.columnIndex !== null);
+    if (first && first.columnIndex !== null) {
+      formRef.current?.querySelector<HTMLSelectElement>(`#target-${first.columnIndex}`)?.focus();
+    } else if (state.errors?.length) {
+      formRef.current?.querySelector<HTMLElement>(".error-summary, .import-notice")?.focus();
+    }
+  }, [state]);
   const [values, setValues] = useState<Record<number, string>>(() => Object.fromEntries(rows.map((row) => [row.columnIndex, row.value])));
   const ordered = [...rows.filter((row) => row.needsChoice), ...rows.filter((row) => !row.needsChoice)];
   const recognized = rows.filter((row) => !row.needsChoice).length;
@@ -67,19 +94,44 @@ export function ColumnsForm({
   const [headline, ...details] = mapped;
 
   return (
-    <form action={formAction} id="columns-form">
+    <form
+      ref={formRef}
+      id="columns-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        startTransition(() => formAction(data));
+      }}
+    >
       <input type="hidden" name="importId" value={importId} />
       <input type="hidden" name="columnCount" value={rows.length} />
       {rows.map((row) => (
         <input key={row.columnIndex} type="hidden" name="header" value={row.name} />
       ))}
-      {state.errors?.length ? (
-        <div role="alert">
-          <p>{t("mappingErrorsTitle")}</p>
+      {/* Lot 71g : à partir de deux erreurs, un résumé en tête renvoie à chacune ; une erreur sans colonne
+          (un champ obligatoire jamais proposé) s'y dit aussi. */}
+      {state.summary || looseErrors.length > 0 ? (
+        <div className="error-summary" role="alert" tabIndex={-1}>
+          {state.summary ? <p>{state.summary}</p> : null}
           <ul>
-            {state.errors.map((error) => (
-              <li key={error}>{error}</li>
+            {looseErrors.map((error) => (
+              <li key={error.message}>{error.message}</li>
             ))}
+            {state.summary
+              ? [...errorsByColumn.keys()].map((columnIndex) => (
+                  <li key={columnIndex}>
+                    <a
+                      href={`#target-${columnIndex}`}
+                      onClick={(click) => {
+                        click.preventDefault();
+                        formRef.current?.querySelector<HTMLSelectElement>(`#target-${columnIndex}`)?.focus();
+                      }}
+                    >
+                      {rows.find((row) => row.columnIndex === columnIndex)?.name ?? ""}
+                    </a>
+                  </li>
+                ))
+              : null}
           </ul>
         </div>
       ) : null}
@@ -92,6 +144,7 @@ export function ColumnsForm({
             <thead>
               <tr>
                 <th scope="col">{t("columnHeaderFile")}</th>
+                <th scope="col">{texts.example}</th>
                 <th scope="col">{t("columnHeaderBecomes")}</th>
                 <th scope="col">{t("columnHeaderState")}</th>
               </tr>
@@ -102,10 +155,9 @@ export function ColumnsForm({
                 const columnState = stateOf(row, value);
                 return (
                   <tr key={row.columnIndex}>
-                    <th scope="row">
-                      {row.name}
-                      <span className="column-samples">{row.samples.length > 0 ? row.samples.slice(0, 2).join(" · ") : t("columnEmpty")}</span>
-                    </th>
+                    <th scope="row">{row.name}</th>
+                    {/* Lot 71g : la valeur de la ligne 2 aide à voir une inversion, sans jargon. */}
+                    <td className="column-samples">{(firstRow[row.columnIndex] ?? "").trim() || row.samples[0] || t("columnEmpty")}</td>
                     <td>
                       {row.needsChoice ? <input type="hidden" name={`confirm-${row.columnIndex}`} value="on" /> : null}
                       <label className="sr-only" htmlFor={`target-${row.columnIndex}`}>
@@ -116,7 +168,8 @@ export function ColumnsForm({
                         name={`target-${row.columnIndex}`}
                         value={value}
                         required
-                        aria-describedby={value === FREE ? `target-hint-${row.columnIndex}` : undefined}
+                        aria-invalid={errorsByColumn.has(row.columnIndex) || undefined}
+                        aria-describedby={[errorsByColumn.has(row.columnIndex) ? `target-error-${row.columnIndex}` : null, value === FREE ? `target-hint-${row.columnIndex}` : null, row.swapped ? `target-swapped-${row.columnIndex}` : null].filter(Boolean).join(" ") || undefined}
                         onChange={(change) => setValues((current) => ({ ...current, [row.columnIndex]: change.target.value }))}
                       >
                         <option value="" disabled>
@@ -135,6 +188,28 @@ export function ColumnsForm({
                       {value === FREE ? (
                         <span id={`target-hint-${row.columnIndex}`} className="column-hint">
                           {t("columnTargetFreeHint")}
+                        </span>
+                      ) : null}
+                      <FieldError id={`target-error-${row.columnIndex}`} message={errorsByColumn.get(row.columnIndex)} />
+                      {/* Lot 71g (C-60, P-06) : ce que l'import avait corrigé sans le dire est écrit. */}
+                      {row.swapped ? (
+                        <span id={`target-swapped-${row.columnIndex}`} className="column-hint">
+                          {value === row.swapped.proposal ? (
+                            texts.swapped.replace("{other}", row.swapped.with)
+                          ) : (
+                            <>
+                              {texts.swappedChanged}{" "}
+                              <button
+                                type="button"
+                                className="link-button"
+                                onClick={() =>
+                                  setValues((current) => ({ ...current, ...Object.fromEntries(rows.filter((other) => other.swapped).map((other) => [other.columnIndex, other.swapped!.proposal])) }))
+                                }
+                              >
+                                {texts.backToProposal}
+                              </button>
+                            </>
+                          )}
                         </span>
                       ) : null}
                     </td>

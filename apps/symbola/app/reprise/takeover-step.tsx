@@ -27,6 +27,7 @@ export async function TakeoverStep({ row, page }: { row: TakeoverRowModel; page:
 
   const stateLabel = (() => {
     if (row.waiting) return t("state.waiting");
+    if (row.kept) return t("state.kept");
     if (row.state === "done") {
       const at = row.at ? when(row.at, locale) : null;
       const created = row.kind === "event" && !row.importId;
@@ -39,6 +40,7 @@ export async function TakeoverStep({ row, page }: { row: TakeoverRowModel; page:
 
   const stateDetail = (() => {
     if (row.waiting) return null;
+    if (row.kept) return t("detail.keptUntilEvent");
     if (row.state === "done") {
       if (row.kind === "event" && !row.importId) return t("detail.signed");
       return row.figure ? t(`figure.${row.figure.key}`, { count: row.figure.count }) : row.importId ? null : t("detail.doneByHand");

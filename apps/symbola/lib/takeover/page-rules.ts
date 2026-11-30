@@ -40,6 +40,9 @@ export type TakeoverRow = TakeoverRowStep & {
   next: boolean;
   // Lignes 3 à 6 tant que le mariage n'existe pas : elles disent pourquoi elles attendent.
   waiting: boolean;
+  // Lot 71g (HUB-14, P-16) : un fichier gardé pour sa ligne avant que le mariage existe (un programme
+  // déposé à la ligne « Le mariage ») : il attend le mariage ; on peut seulement l'abandonner.
+  kept: boolean;
   actions: TakeoverRowAction[];
   primary: TakeoverRowAction | null;
 };
@@ -72,9 +75,10 @@ export function takeoverRows(steps: readonly TakeoverRowStep[], context: { event
   const next = nextTakeoverStep(ordered);
   return ordered.map((step, index) => {
     const waiting = !context.eventExists && NEEDS_EVENT.includes(step.kind) && step.state === "todo";
-    const actions = actionsOf(step, waiting);
-    const isNext = next !== null && next.kind === step.kind && actions.length > 0;
-    return { ...step, number: index + 1, shape: SHAPES[step.state], next: isNext, waiting, actions, primary: isNext ? actions[0]! : null };
+    const kept = !context.eventExists && NEEDS_EVENT.includes(step.kind) && step.state === "in_progress" && step.importId !== null;
+    const actions: TakeoverRowAction[] = kept ? ["abandon"] : actionsOf(step, waiting);
+    const isNext = !kept && next !== null && next.kind === step.kind && actions.length > 0;
+    return { ...step, number: index + 1, shape: SHAPES[step.state], next: isNext, waiting, kept, actions, primary: isNext ? actions[0]! : null };
   });
 }
 

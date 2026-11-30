@@ -7029,6 +7029,26 @@
   .error-summary a {
     @apply text-critical underline;
   }
+  /* Lot 71g (HUB-14, P-16, P-18 ; maquette 12) — le message d'un fichier refusé, sous la zone de dépôt :
+     même forme que l'erreur de saisie (« ! », bord de 2 px), la suite proposée et ses boutons. */
+  .import-notice {
+    @apply my-2 rounded-md border-2 border-critical bg-critical-soft p-3 text-body text-ink;
+  }
+  .import-notice p {
+    @apply m-0;
+  }
+  .import-notice-message {
+    @apply flex items-start gap-2;
+  }
+  .import-notice-question {
+    @apply mt-2 font-semibold;
+  }
+  .import-notice .meta {
+    @apply mt-1;
+  }
+  .import-notice-actions {
+    @apply mt-2 flex flex-wrap items-center gap-2;
+  }
 }
 
 /* Lot 70d (CHR-02, CHR-03, CHR-10, UX-07, UX-08, UX-12, UX-15 ; C-31, C-33, C-37, C-40, D1, M2, M8 ; page 2

@@ -3,6 +3,7 @@
 // couvrir par le budget, saisir le mariage, retrouver un import laissé en plan, la fin et la deuxième
 // reprise. Tests d'abus : la reprise d'une autre organisation répond comme une reprise inexistante, et
 // ne reçoit aucun fichier ; une Planner restreinte ne voit pas celle d'un mariage hors de son équipe.
+import { setImportRowsAside } from "@/lib/import/corrections";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
@@ -170,6 +171,8 @@ describe("HUB-14 — La page de reprise et ses portes (lot 71b)", () => {
     const first = await enterTakeoverEvent(planner, { takeoverId: null, name: "Léa & Hugo", eventDate: "2027-06-12", clients: [] });
     const vendorImport = await dropFile(planner, first.takeoverId, "vendor_book", "prestataires.csv");
     await saveProposedColumns(planner, vendorImport);
+    // Lot 71g : une ligne du carnet sans nom se corrige ou se laisse de côté avant l'écriture.
+    await setImportRowsAside(planner.organizationId, vendorImport, { rowIndexes: "all", aside: true });
     expect((await confirmWithAnswers({ organizationId: planner.organizationId, userId: planner.userId, importId: vendorImport, defaultProspectSourceId: null, locale: "fr" })).status).toBe("applied");
     for (const kind of ["budget", "event_vendors", "tasks", "program"] as const) {
       await settleTakeoverStep(db, { organizationId: planner.organizationId, userId: planner.userId, takeoverId: first.takeoverId, kind, state: "no_file" });

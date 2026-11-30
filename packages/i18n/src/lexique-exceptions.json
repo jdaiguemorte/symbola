@@ -51,9 +51,8 @@
     "ProgramTab.undo": "sens : défaire la dernière action, dans le message de retour (M6)"
   },
   "valider": {
-    "Help.importMatches.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.acceptAllMatches": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.acceptSelectedMatches": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
+    "Help.importMatches.body": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran",
+    "Import.acceptAllMatches": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran",
     "Privacy.erasureSubmit": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Privacy.purgeSubmit": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Setup.intro": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
@@ -69,11 +68,11 @@
   },
   "programme-du-jour-j": {
     "Events.programTitle": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Import.entityType.program": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.pdfHint": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
+    "Import.entityType.program": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran",
+    "Import.pdfHint": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran",
     "Setup.modelProgram": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "SettingsMenu.rubrics.program.label": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Takeover.step.program.title": "71g : mot de la reprise et de l'import (page 12 des maquettes)"
+    "Takeover.step.program.title": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran"
   },
   "sequence": {
     "Help.eventsDetail.body": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
@@ -87,16 +86,8 @@
     "Help.dayOf.faq.7.a": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Help.dayOf.faq.12.a": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Help.trash.body": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Help.programImport.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
     "Events.keyMomentInvalid.has_items": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Events.keyMomentHasItems": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Events.programImportHint": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportPreviewTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportHiddenNotice": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportProblems_.label": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportApply": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportApplied": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportRejected.no_label_column": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
     "DayOf.programEmpty": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "DayOf.shiftItems": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "DayOf.shiftNoVendor": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
@@ -108,13 +99,6 @@
     "DayReport.titles.sequences": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "DayReport.empties.sequences": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "EventTemplates.counts": "à reprendre : reste d'un volet fusionné, à retirer avec son écran"
-  },
-  "chrono": {
-    "Help.programImport.title": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Help.programImport.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Events.programImportTooLarge": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "ActivityLog.actions.events_program_imported": "71g : mot de la reprise et de l'import (page 12 des maquettes)"
   },
   "statut-etape": {
     "Events.statusConfirmed": "à reprendre : reste d'un volet fusionné, à retirer avec son écran (statut gardé en base, E1)",
@@ -130,60 +114,22 @@
     "Import.importButton.vendor_slots": "à reprendre : Paramètres › « Lignes du budget par défaut » (réglages des évènements, hors du volet 4) garde « ligne » ; à renommer avec la page (« Paramètres des postes par défaut », lot 73 § 9)"
   },
   "type-de-prestataire": {
-    "Import.field.type": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.itemKind.vendor_type": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.vendorTypesTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)"
+    "Import.field.type": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran",
+    "Import.itemKind.vendor_type": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran"
   },
   "source-du-prospect": {
     "Events.source": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Import.field.prospectSource": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
+    "Import.field.prospectSource": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran",
     "Appointments.optionSource": "à reprendre : reste d'un volet fusionné, à retirer avec son écran"
   },
   "type-a-preciser": {
     "Events.eventTypeNone": "à reprendre : reste d'un volet fusionné, à retirer avec son écran"
   },
   "champs-importes": {
-    "Import.importedFieldsTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
     "Privacy.exportWarning": "à reprendre : reste d'un volet fusionné, à retirer avec son écran"
   },
   "rapprochement": {
-    "Help.importMatches.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.step.matches": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.matchesStepTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.editMatches": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.matchesSummary": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.matchesTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.matchesIntro": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.acceptAllMatches": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.matchesUndecidedTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.blockerLink.matches_undecided": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.rowEvent": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.rowMatch": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.selectMatch": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.blocker.matches_undecided": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.summary.matchesUndecided": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.acceptSafeMatches": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
     "AccountingExports.checkTitle": "sens : le rapprochement comptable"
-  },
-  "rapport-des-ecarts": {
-    "Help.importGaps.title": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Help.importConfirm.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Help.importRows.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.columnTargetNone": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.matchesRejectedNotice": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.continueToGaps": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.gapsPending": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.gapsTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.gapsRejectedTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.gapsNoRejected": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.gapsDownloadCsv": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.previewSummary": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.previewRejectedLink": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.blocker.columns_undecided": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.journalResultValue": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.effectsRejected": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.finishIgnoredDetail": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.rowsIntro": "71g : mot de la reprise et de l'import (page 12 des maquettes)"
   },
   "radar": {
     "Help.riskRadar.body": "maquettes récentes : les pages 29 et 30 gardent « Radar des risques » et « le radar » dans les Paramètres",
@@ -215,18 +161,13 @@
   "json": {
     "Help.organizationExport.body": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Help.organizationExport.faq.1.a": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Import.fileLabel": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.rejectedUnsupported": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.format.json": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.choice.autre.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
     "Privacy.exportIntro": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "Privacy.pdfIntro": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Tutorials.import.steps.0.body": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
     "Contracts.evidenceSelf": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
     "OrganizationExport.format": "à reprendre : reste d'un volet fusionné, à retirer avec son écran"
   },
   "vos-modules": {
-    "Import.matchesIntro": "71g : mot de la reprise et de l'import (page 12 des maquettes)"
+    "Import.matchesIntro": "à reprendre : mot de l'import hors de la liste du paquet 71g (spécification du lot 71, § 5.7), à retirer avec son écran"
   },
   "proprietaire": {
     "Admin.moduleRequestsIntro": "à reprendre : reste d'un volet fusionné, à retirer avec son écran (« titulaire », G1)",
@@ -271,14 +212,7 @@
     "AdminOnboarding.roleMember": "sens : écrans de l'Exploitation (« collaborateur » attend S7)"
   },
   "abandonner-l-import": {
-    "Import.cancelImport": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.undoTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.abandonLink": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.abandonDialogTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Import.abandonConfirm": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Guests.tab.importUndo": "à reprendre : reste d'un volet fusionné, à retirer avec son écran",
-    "Takeover.abandonTitle": "71g : mot de la reprise et de l'import (page 12 des maquettes)",
-    "Takeover.abandonConfirm": "71g : mot de la reprise et de l'import (page 12 des maquettes)"
+    "Guests.tab.importUndo": "à reprendre : reste d'un volet fusionné, à retirer avec son écran"
   },
   "engage": {
     "Help.budgetDetail.body": "sens : le montant engagé reste calculé, dans le détail du budget et les exports (P14, lot 73)",
@@ -301,5 +235,8 @@
     "Closing.budget.committed": "sens : le bilan de clôture reprend les montants du détail du budget (P14, lot 73)",
     "BudgetVendors.amount.committed": "sens : la rubrique « Montants » de la fenêtre du poste, qui ne change pas (lot 73, § 1), garde la saisie de l'engagé",
     "BudgetVendors.committedHint": "sens : la rubrique « Montants » de la fenêtre du poste, qui ne change pas (lot 73, § 1), garde la saisie de l'engagé"
+  },
+  "separateur": {
+    "Help.organizationExport.faq.1.a": "sens : le format des fichiers de l'export de toutes vos données, lus par un tableur ou un informaticien"
   }
 }

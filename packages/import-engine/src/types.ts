@@ -36,7 +36,8 @@ export type ReadFailureReason =
 
 // Précise un refus `unsupported_format` pour un message utile
 // (« enregistrez le fichier en .xlsx ou .csv »).
-export type UnsupportedHint = "xls" | "ods" | "xlsm" | "encrypted" | "binary";
+// Lot 71g : « iwork », un fichier de Numbers ou de Pages.
+export type UnsupportedHint = "xls" | "ods" | "xlsm" | "encrypted" | "binary" | "iwork";
 
 export type ReadResult =
   | { ok: true; table: ImportTable }

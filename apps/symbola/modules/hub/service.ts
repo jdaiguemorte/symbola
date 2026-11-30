@@ -330,7 +330,10 @@ export {
   listImportSummaries,
   countBudgetVendorNames,
   coverTakeoverFromBudgetProposal,
+  saveImportCorrections,
 } from "./imports";
+// Lot 71g (HUB-14, P-16) : ce qu'est un fichier déposé à la mauvaise porte.
+export type { ImportMisplacement } from "./import-detect";
 export {
   allStepsSettled,
   attachImportToTakeoverStep,

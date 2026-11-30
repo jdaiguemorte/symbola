@@ -876,7 +876,7 @@
     },
     "importFile": {
       "title": "Reprendre et importer",
-      "body": "Ce qui n'appartient à aucun mariage : vos contacts, votre carnet de prestataires, les listes de votre espace (sources des clients, catalogue, motifs de perte). Un mariage en cours se reprend par sa page de reprise, qui dit quels fichiers déposer et dans quel ordre. Un import laissé en plan est rappelé en tête de l'écran, avec « Continuer ». Dès le clic, une fenêtre montre où en est la lecture. Rien n'est enregistré avant la confirmation, et un import se retire depuis son bilan.",
+      "body": "Ce qui n'appartient à aucun mariage : vos contacts, votre carnet de prestataires, les listes de votre espace (sources des clients, catalogue, motifs de perte). Un mariage en cours se reprend par sa page de reprise, qui dit quels fichiers déposer et dans quel ordre. Un import laissé en plan est rappelé en tête de l'écran, avec « Continuer ». Dès le clic, une fenêtre montre où en est la lecture. Rien n'est enregistré avant la confirmation, et un import se retire depuis son bilan. Un fichier déposé au mauvais endroit est reconnu à son contenu (un budget, un programme, une fiche) : le message le dit sous la zone de dépôt et propose de l'envoyer à la bonne place, sans le redéposer.",
       "faq": [
         {
           "q": "Que devient mon fichier ?",
@@ -893,19 +893,19 @@
     },
     "importColumns": {
       "title": "Reconnaître les colonnes",
-      "body": "Un tableau montre chaque colonne de votre fichier avec deux exemples, ce qu'elle devient sur la fiche (un champ par son nom, « Une note sur la fiche » ou « Ne pas importer ») et son état : reconnue, choisie, ignorée ou à choisir. Les colonnes à choisir viennent d'abord. À droite, l'aperçu montre la première ligne du fichier en fiche et suit vos choix. Une proposition peu sûre n'est jamais choisie d'office."
+      "body": "Un tableau montre chaque colonne de votre fichier avec deux exemples, ce qu'elle devient sur la fiche (un champ par son nom, « Une note sur la fiche » ou « Ne pas importer ») et son état : reconnue, choisie, ignorée ou à choisir. Les colonnes à choisir viennent d'abord. À droite, l'aperçu montre la première ligne du fichier en fiche et suit vos choix. Une proposition peu sûre n'est jamais choisie d'office. Une erreur s'affiche sous la colonne en cause, qui reçoit le focus ; vos autres choix restent tels quels, et à partir de deux erreurs un résumé en tête renvoie à chacune. La colonne « Exemple » montre la valeur de la première ligne. Quand votre export avait inversé deux colonnes, Symbola le dit et les remet à l'endroit ; « Revenir à la proposition » défait votre changement."
     },
     "importMatches": {
       "title": "Rapprocher des éléments existants",
-      "body": "Quand une ligne ressemble à un prestataire déjà au carnet, la ligne du fichier et la fiche existante s'affichent côte à côte (nom, métier, ville, e-mail, téléphone, nombre d'évènements), les différences écrites en toutes lettres. Choisissez « C'est le même », « Ce sont deux prestataires » ou « Décider plus tard ». Si seul le prénom est commun, la proposition est « À vérifier » et ce sont deux prestataires tant que vous ne dites pas le contraire. Filtrez « À vérifier », « Nouveaux », « Mises à jour » ; « Tout accepter » valide les propositions sûres. Tant qu'un rapprochement proposé attend votre décision, « Continuer » reste sur cet écran : décidez ligne par ligne, ou en une fois par « Valider les rapprochements proposés » ou « Créer les lignes comme nouvelles ». Dans un budget, une ligne sans poste reprend celui de la ligne du dessus, et l'écran le signale. Pour un budget, l'écran a deux parties. Les postes : chaque poste du fichier est rangé sous un poste du mariage (même nom, nom proche, ou nouveau poste), et vous pouvez le changer ; un poste du fichier réparti entre deux postes d'après le détail de chaque ligne est « À vérifier », jusqu'à « C'est juste ». Chaque ligne reste une ligne. Un poste « à trouver » qui ne reçoit rien se garde ou se retire de ce mariage. Les prestataires : ceux du carnet sont retrouvés tels quels ; un doublon possible est comparé colonne par colonne, et vous dites « C'est la même fiche » ou « créer une fiche ». « Continuer » nomme les choix qui restent et mène au premier."
+      "body": "Quand une ligne ressemble à un prestataire déjà au carnet, la ligne du fichier et la fiche existante s'affichent côte à côte (nom, métier, ville, e-mail, téléphone, nombre d'évènements), les différences écrites en toutes lettres. Choisissez « C'est le même », « Ce sont deux prestataires » ou « Décider plus tard ». Si seul le prénom est commun, la proposition est « À vérifier » et ce sont deux prestataires tant que vous ne dites pas le contraire. Filtrez « À vérifier », « Nouveaux », « Mises à jour » ; « Tout accepter » accepte les doublons certains. Tant qu'un doublon possible attend votre décision, « Continuer » reste sur cet écran : décidez ligne par ligne, ou en une fois par « Valider les doublons possibles » ou « Créer les lignes comme nouvelles ». Dans un budget, une ligne sans poste reprend celui de la ligne du dessus, et l'écran le signale. Pour un budget, l'écran a deux parties. Les postes : chaque poste du fichier est rangé sous un poste du mariage (même nom, nom proche, ou nouveau poste), et vous pouvez le changer ; un poste du fichier réparti entre deux postes d'après le détail de chaque ligne est « À vérifier », jusqu'à « C'est juste ». Chaque ligne reste une ligne. Un poste « à trouver » qui ne reçoit rien se garde ou se retire de ce mariage. Les prestataires : ceux du carnet sont retrouvés tels quels ; un doublon possible est comparé colonne par colonne, et vous dites « C'est la même fiche » ou « créer une fiche ». « Continuer » nomme les choix qui restent et mène au premier."
     },
     "importGaps": {
-      "title": "Rapport des écarts",
-      "body": "Les colonnes sans équivalent se décident à l'étape « Colonnes ». Les lignes qui ne seront pas importées s'affichent à l'étape « Vérifier et confirmer », avec leur motif, et se téléchargent en CSV pour être corrigées."
+      "title": "Lignes à corriger",
+      "body": "Une ligne qui ne peut pas être reprise telle quelle (une date qui n'existe pas, un montant qui se lit de deux façons, un poste manquant) s'affiche à l'étape « Vérifier » avec la valeur lue et ce qu'il faut : corrigez-la ici, ou laissez-la de côté. Une ligne laissée de côté est listée au bilan, sous « Ce qui n'a pas été repris », et se télécharge en CSV. Chaque correction est vérifiée par Symbola ; une valeur qui commence par =, +, - ou @ reste du texte."
     },
     "importConfirm": {
       "title": "Confirmer un import",
-      "body": "Avant d'importer, l'assistant fait le bilan : fiches créées et mises à jour, types et étiquettes créés, colonnes gardées en note sur la fiche, lignes rejetées, avec un aperçu des valeurs corrigées. Le bouton dit ce qui sera importé. Pour un budget, « Vérifier » donne les nombres que le bilan redira (lignes et postes, prévu, réel selon votre fichier, réglé, à payer, prestataires retenus), ce que l'import ne fera pas (ni retard, ni relance, ni tâche), et le budget tel qu'il sera, poste par poste. Un réel vide est « non renseigné », jamais 0 €."
+      "body": "Avant d'importer, l'assistant fait le bilan : fiches créées et mises à jour, types et étiquettes créés, colonnes gardées en note sur la fiche, lignes non reprises, avec un aperçu des valeurs corrigées. Une ligne à corriger se corrige ici même, ou se laisse de côté ; « Importer » mène à la première tant qu'il en reste. Le bouton dit ce qui sera importé. Pour un budget, « Vérifier » donne les nombres que le bilan redira (lignes et postes, prévu, réel selon votre fichier, réglé, à payer, prestataires retenus), ce que l'import ne fera pas (ni retard, ni relance, ni tâche), et le budget tel qu'il sera, poste par poste. Un réel vide est « non renseigné », jamais 0 €."
     },
     "importUndo": {
       "title": "Bilan et retrait d'un import",
@@ -1369,7 +1369,7 @@
     },
     "importRows": {
       "title": "Écarter des lignes",
-      "body": "Un fichier de contacts mêle souvent clients, prospects et prestataires. Choisissez une colonne (une catégorie, un type) et cochez les valeurs à écarter : ces lignes ne sont pas importées, et restent au rapport des écarts, téléchargeable. Rien n'est encore enregistré : vous pouvez revenir sur ce choix."
+      "body": "Un fichier de contacts mêle souvent clients, prospects et prestataires. Choisissez une colonne (une catégorie, un type) et cochez les valeurs à écarter : ces lignes ne sont pas importées ; elles sont listées dans « Ce qui n'a pas été repris » et se téléchargent. Rien n'est encore enregistré : vous pouvez revenir sur ce choix."
     },
     "storage": {
       "title": "Stockage",
@@ -1592,8 +1592,8 @@
       ]
     },
     "programImport": {
-      "title": "Importer un chrono",
-      "body": "Un chrono tenu dans un tableur (CSV ou XLSX) s'importe ici : colonnes jour ou temps fort, début, fin, séquence, lieu, responsable, note ; rien n'est écrit avant « Importer ». Le PDF de programme d'un logiciel de planning se reprend par « Reprendre un programme (PDF) » : aucune heure de fin n'est déduite. Tant qu'une fin manque, « À compléter » le dit en tête de l'onglet : saisissez l'heure de fin, ou dites que le moment est ponctuel. Diffuser un programme incomplet passe d'abord par une fenêtre qui le dit ; les destinataires lisent « heure de fin à venir ». Une cellule qui commence par =, +, - ou @ reste du texte."
+      "title": "Importer un programme",
+      "body": "Un programme tenu dans un tableur (Excel ou CSV) s'importe ici : colonnes jour ou temps fort, début, fin, moment, lieu, qui s'en charge, note ; rien n'est écrit avant « Importer ». Le PDF de programme d'un logiciel de planning se reprend par « Reprendre un programme (PDF) » : aucune heure de fin n'est déduite. Tant qu'une fin manque, « À compléter » le dit en tête de l'onglet : saisissez l'heure de fin, ou dites que le moment est ponctuel. Diffuser un programme incomplet passe d'abord par une fenêtre qui le dit ; les destinataires lisent « heure de fin à venir ». Une cellule qui commence par =, +, - ou @ reste du texte."
     },
     "settlement": {
       "title": "Régler l'acompte",
@@ -2517,15 +2517,15 @@
     "programKeyMomentDefault": "Jour de l'évènement",
     "programMomentInvalid": "Ce temps fort n'est pas un temps fort de l'évènement.",
     "keyMomentHasItems": "{count, plural, one {Ce temps fort porte # séquence du programme : déplacez-la ou supprimez-la pour le retirer.} other {Ce temps fort porte # séquences du programme : déplacez-les ou supprimez-les pour le retirer.}}",
-    "programImportTitle": "Importer un chrono (tableur)",
-    "programImportHint": "Un tableur (colonnes reconnues : jour ou temps fort, date, début, fin, séquence, lieu, responsable, note). Rien n'est écrit avant votre accord ; les temps forts manquants sont créés. Le PDF « programme » d'un logiciel de planning se reprend par « Reprendre un programme (PDF) ».",
+    "programImportTitle": "Importer un programme (tableur)",
+    "programImportHint": "Un tableur (colonnes reconnues : jour ou temps fort, date, début, fin, moment, lieu, qui s'en charge, note). Rien n'est écrit avant votre accord ; les temps forts manquants sont créés. Le PDF « programme » d'un logiciel de planning se reprend par « Reprendre un programme (PDF) ».",
     "programImportFileLabel": "Fichier CSV ou XLSX",
     "programImportFile": "Choisissez un fichier CSV, XLSX ou PDF.",
-    "programImportTooLarge": "Ce fichier dépasse 1 Mo : un chrono en tableur pèse quelques Ko, un programme en PDF quelques centaines.",
+    "programImportTooLarge": "Erreur : ce fichier pèse plus de 1 Mo ; un programme en tableur pèse quelques Ko, en PDF quelques centaines. Vérifiez que c'est le bon fichier.",
     "programImportPreview": "Voir avant d'importer",
     "programImportReading": "Lecture du fichier… Rien n'est encore enregistré.",
-    "programImportPreviewTitle": "{count, plural, =0 {Aucune séquence lue} one {# séquence lue} other {# séquences lues}}",
-    "programImportHiddenNotice": "{count, plural, one {# séquence est « Cachée des mariés » dans le fichier : elle s'importe cachée d'eux (absente de leur espace et du programme qui leur est diffusé), visible de l'équipe et des prestataires concernés.} other {# séquences sont « Cachées des mariés » dans le fichier : elles s'importent cachées d'eux (absentes de leur espace et du programme qui leur est diffusé), visibles de l'équipe et des prestataires concernés.}}",
+    "programImportPreviewTitle": "{count, plural, =0 {Aucun moment lu} one {# moment lu} other {# moments lus}}",
+    "programImportHiddenNotice": "{count, plural, one {# moment est « Caché des mariés » dans le fichier : il s'importe caché d'eux (absent de leur espace et du programme qui leur est diffusé), visible de l'équipe et des prestataires concernés.} other {# moments sont « Cachés des mariés » dans le fichier : ils s'importent cachés d'eux (absents de leur espace et du programme qui leur est diffusé), visibles de l'équipe et des prestataires concernés.}}",
     "programImportNeutralized": "{count, plural, one {# cellule commençant par =, +, - ou @ a été gardée en texte.} other {# cellules commençant par =, +, - ou @ ont été gardées en texte.}}",
     "programImportUnknownColumns": "Colonnes ignorées : {columns}.",
     "programImportNewMoments": "Temps forts créés : {moments}.",
@@ -2534,7 +2534,7 @@
     "programImportProblems_": {
       "start": "heure de début illisible",
       "end": "heure de fin illisible",
-      "label": "séquence vide",
+      "label": "moment sans intitulé",
       "moment_date": "temps fort sans date (l'évènement n'est pas daté)",
       "too_long": "texte trop long",
       "untimed": "sans heure dans le fichier (« 00:00 ») : ajoutez-la comme tâche si besoin"
@@ -2545,14 +2545,14 @@
     "programImportNextDay": "Finit le lendemain",
     "programImportSkip": "Écarter",
     "programImportSkipLine": "Écarter la ligne {line}",
-    "programImportApply": "{count, plural, one {Importer # séquence} other {Importer # séquences}}",
-    "programImportApplied": "{items, plural, one {# séquence importée} other {# séquences importées}}, {moments, plural, =0 {aucun temps fort créé} one {# temps fort créé} other {# temps forts créés}}.",
+    "programImportApply": "{count, plural, one {Importer # moment} other {Importer # moments}}",
+    "programImportApplied": "{items, plural, one {# moment importé} other {# moments importés}}, {moments, plural, =0 {aucun temps fort créé} one {# temps fort créé} other {# temps forts créés}}.",
     "programImportRejected": {
       "empty": "Le fichier est vide.",
       "too_large": "Le fichier est trop lourd.",
       "infected": "Le fichier a été refusé par l'antivirus.",
       "no_start_column": "Aucune colonne d'heure de début reconnue (début, heure…).",
-      "no_label_column": "Aucune colonne de séquence reconnue (séquence, intitulé…).",
+      "no_label_column": "Erreur : aucune colonne ne ressemble à l'intitulé d'un moment (« Moment », « Intitulé »…). Vérifiez que la première ligne porte les titres.",
       "unsupported_format": "Format non lu : enregistrez le fichier en .xlsx ou .csv.",
       "malformed": "Le fichier n'a pas pu être lu.",
       "not_program_pdf": "Ce PDF n'est pas un programme de votre ancien logiciel (tableau Titre, Description, Interlocuteur introuvable).",
@@ -3641,31 +3641,19 @@
       "event_vendors": "Prestataires retenus (PDF)",
       "program": "Programme du jour J (PDF)"
     },
-    "fileLabel": "Fichier (CSV, Excel .xlsx ou JSON)",
-    "fileHint": "Taille maximale : {maxSize}. L'encodage, le séparateur et la ligne d'en-tête sont reconnus automatiquement.",
+    "fileLabel": "Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola",
+    "fileHint": "{maxSize} au plus. Symbola trouve seul la ligne des titres et la façon dont le fichier est écrit.",
     "pdfHint": "Un PDF ne se lit pas ici. Trois PDF sont repris ailleurs : les fiches d'évènement, par leur tuile ci-dessus ; le programme, depuis l'onglet « Programme du jour J » de l'évènement ; et les prestataires retenus, depuis l'onglet « Budget et prestataires » de l'évènement, par « Reprendre les prestataires retenus (PDF) ».",
     "startImport": "Lire le fichier",
     "reading": "Lecture en cours…",
     "missingEntityType": "Choisissez ce que contient le fichier.",
     "missingFile": "Choisissez un fichier.",
-    "rejectedEmpty": "Le fichier est vide : aucune ligne de données n'a été trouvée.",
-    "rejectedTooLarge": "Le fichier est trop gros.",
-    "rejectedTooManyRows": "Le fichier contient trop de lignes : découpez-le en plusieurs fichiers.",
-    "rejectedTooManyColumns": "Le fichier contient trop de colonnes.",
-    "rejectedUnsupported": "Ce format de fichier n'est pas accepté : utilisez un fichier CSV, Excel (.xlsx) ou JSON.",
-    "rejectedMalformed": "Le fichier est endommagé ou illisible.",
-    "rejectedInfected": "Le fichier a été bloqué par l'antivirus. Il n'a pas été conservé.",
-    "rejectedHintXls": "Il s'agit d'un ancien fichier Excel (.xls) ou d'un classeur protégé par mot de passe : enregistrez-le au format .xlsx ou .csv, sans mot de passe.",
-    "rejectedHintOds": "Il s'agit d'un tableur OpenDocument (.ods) : enregistrez-le au format .xlsx ou .csv.",
-    "rejectedHintXlsm": "Il s'agit d'un classeur avec macros (.xlsm) : enregistrez-le au format .xlsx ou .csv.",
-    "rejectedHintEncrypted": "Le fichier est chiffré : enregistrez-le sans mot de passe.",
-    "rejectedHintBinary": "Le fichier n'est pas un tableau (image, PDF…).",
     "stepsLabel": "Étapes de l'import",
     "stepNumber": "Étape {number} sur {total} :",
     "step": {
       "file": "fichier",
       "columns": "colonnes",
-      "matches": "rapprochements",
+      "matches": "doublons",
       "gaps": "écarts",
       "confirmation": "confirmation"
     },
@@ -3677,20 +3665,9 @@
     "format": {
       "csv": "Texte délimité (CSV)",
       "xlsx": "Classeur Excel (.xlsx)",
-      "json": "JSON",
+      "json": "Sauvegarde Symbola",
       "pdf": "PDF"
     },
-    "detectedEncoding": "Encodage",
-    "encoding": {
-      "utf-8": "UTF-8",
-      "windows-1252": "Windows-1252 (Excel sous Windows)",
-      "utf-16le": "UTF-16 (texte Unicode d'Excel)",
-      "utf-16be": "UTF-16"
-    },
-    "detectedDelimiter": "Séparateur",
-    "delimiterComma": "virgule",
-    "delimiterSemicolon": "point-virgule",
-    "delimiterTab": "tabulation",
     "detectedHeader": "Ligne d'en-tête",
     "detectedHeaderLine": "ligne {line}",
     "detectedNoHeader": "aucune : les colonnes n'ont pas d'intitulé",
@@ -3701,7 +3678,6 @@
     "previewTitle": "{count, plural, one {Aperçu de la première ligne} other {Aperçu des # premières lignes}}",
     "previewScrollLabel": "Tableau d'aperçu (défilement horizontal)",
     "unnamedColumn": "Colonne {number}",
-    "cancelImport": "Abandonner l'import",
     "backToImports": "Retour aux imports",
     "journalTitle": "Vos imports",
     "journalEmpty": "Aucun import pour l'instant.",
@@ -3802,7 +3778,6 @@
     "columnNoProposal": "Aucune proposition : choisissez un champ, ou laissez la colonne sans équivalent.",
     "columnTargetLabel": "Champ pour la colonne « {column} »",
     "columnTargetFields": "Champs",
-    "columnTargetNone": "Sans équivalent (à décider au rapport des écarts)",
     "columnTargetIgnore": "Ne pas importer",
     "columnConfirm": "Je confirme : cette colonne correspond à « {field} »",
     "saveColumns": "Enregistrer les colonnes",
@@ -3812,49 +3787,39 @@
     "mappingDuplicateField": "colonne « {column} » : le champ « {field} » est déjà choisi pour une autre colonne.",
     "mappingLowConfidence": "colonne « {column} » : confirmez la correspondance avec « {field} » (confiance faible), ou choisissez un autre champ.",
     "mappingMissingRequired": "le champ obligatoire « {field} » n'est associé à aucune colonne.",
-    "matchesStepTitle": "Rapprochements",
     "continueToMatches": "Continuer : rapprocher des éléments existants",
-    "editMatches": "Revoir les rapprochements",
-    "matchesSummary": "{accepted, plural, =0 {aucun rapprochement validé} one {# rapprochement validé} other {# rapprochements validés}}, {proposed, plural, =0 {aucun à décider} one {# à décider} other {# à décider}}, {refused, plural, =0 {aucun refusé} one {# refusé} other {# refusés}}.",
-    "matchesTitle": "Rapprochements de « {fileName} »",
-    "matchesIntro": "Une ligne qui ressemble à un élément existant peut le mettre à jour au lieu de créer un doublon. Validez les rapprochements proposés un par un ou en lot, refusez-les, ou rapprochez une ligne à la main. Rien n'est encore enregistré dans vos modules.",
-    "matchesRejectedNotice": "{count, plural, one {# ligne contient} other {# lignes contiennent}} une valeur invalide ou un champ obligatoire vide : elles seront listées au rapport des écarts.",
-    "acceptAllMatches": "{count, plural, one {Valider le rapprochement proposé} other {Valider les # rapprochements proposés}}",
-    "matchesUndecidedTitle": "{count, plural, one {# rapprochement attend votre décision} other {# rapprochements attendent votre décision}}",
+    "matchesIntro": "Une ligne qui ressemble à un élément existant peut le mettre à jour au lieu de créer un doublon. Acceptez les doublons possibles un par un ou en lot, refusez-les, ou choisissez vous-même la fiche. Rien n'est encore enregistré dans vos modules.",
+    "matchesRejectedNotice": "{count, plural, one {# ligne contient} other {# lignes contiennent}} une valeur à corriger ou un champ obligatoire vide : vous les corrigerez à l'étape « Vérifier ».",
+    "acceptAllMatches": "{count, plural, one {Valider le doublon possible} other {Valider les # doublons possibles}}",
+    "matchesUndecidedTitle": "{count, plural, one {# doublon possible attend votre décision} other {# doublons possibles attendent votre décision}}",
     "matchesUndecidedBody": "L'import ne peut pas être confirmé tant qu'il en reste. Décidez-les ligne par ligne ci-dessous, ou en une fois : rapprocher met à jour l'élément existant, créer ajoute une nouvelle ligne.",
     "matchesUndecidedBodyContacts": "L'import ne peut pas être confirmé tant qu'il en reste. Décidez-les ligne par ligne ci-dessous, ou validez-les en une fois.",
     "refuseAllMatches": "{count, plural, one {Créer la ligne comme nouvelle} other {Créer les # lignes comme nouvelles}}",
     "blockerLink": {
-      "matches_undecided": "Décider les rapprochements",
+      "matches_undecided": "Décider les doublons",
       "columns_undecided": "Décider des colonnes",
       "questions_pending": "Répondre aux questions"
     },
-    "acceptSelectedMatches": "Valider la sélection",
     "refuseSelectedMatches": "Refuser la sélection",
     "rowHeading": "Ligne {line} : {title}",
     "rowWithoutLabel": "sans intitulé",
     "eventWithoutClients": "clients non renseignés",
     "eventTitle": "{clients}, le {date}",
-    "rowEvent": "Évènement : {event} (ressemblance {score} %)",
+    "rowEvent": "Évènement : {event}",
     "rowEventNotFound": "Évènement introuvable ou ambigu parmi vos évènements : cette ligne sera rejetée.",
-    "rowMatch": "Ressemble à : {element} (ressemblance {score} %)",
     "matchStatus": {
       "proposed": "proposé",
       "accepted": "validé",
       "refused": "refusé"
     },
     "matchManual": "ajouté à la main",
-    "selectMatch": "Sélectionner le rapprochement de « {title} »",
     "rowWillUpdate": "À la confirmation, cette ligne mettra à jour l'élément existant.",
     "rowWillCreate": "À la confirmation, cette ligne créera un nouvel élément.",
     "rowWillBeRejected": "Cette ligne ne sera pas importée.",
     "manualMatchLabel": "Rapprocher « {title} » de",
     "manualMatchSubmit": "Rapprocher",
     "gapsStepTitle": "Écarts",
-    "continueToGaps": "Continuer : rapport des écarts",
-    "gapsPending": "{count, plural, =0 {Rapport des écarts à consulter.} one {# colonne sans équivalent attend votre décision.} other {# colonnes sans équivalent attendent votre décision.}}",
     "gapsSummary": "{kept, plural, =0 {aucune colonne gardée en note} one {# colonne gardée en note sur la fiche} other {# colonnes gardées en note sur la fiche}}, {ignored, plural, =0 {aucune ignorée} one {# ignorée} other {# ignorées}}.",
-    "gapsTitle": "Rapport des écarts de « {fileName} »",
     "gapsColumnsTitle": "Colonnes sans équivalent",
     "gapsColumnsIntro": "Ces colonnes ne correspondent à aucun champ. Gardez-les comme une note sur la fiche de chaque élément importé (visible dans la rubrique Notes, sans filtre ni calcul), ou ignorez-les.",
     "gapsNoColumns": "Toutes les colonnes ont un équivalent ou sont ignorées.",
@@ -3862,18 +3827,15 @@
     "gapsIgnore": "Ignorer",
     "gapsUndecided": "À décider.",
     "gapsSaveColumns": "Enregistrer les choix",
-    "gapsRejectedTitle": "{count, plural, =0 {Lignes rejetées} one {Ligne rejetée (#)} other {Lignes rejetées (#)}}",
-    "gapsNoRejected": "Aucune ligne rejetée : toutes les lignes pourront être importées.",
-    "gapsRejectedIntro": "{count, plural, one {# ligne sur {total} ne sera pas importée} other {# lignes sur {total} ne seront pas importées}}. Téléchargez le rapport pour les corriger dans votre tableur, puis réimportez-les.",
     "gapsRejectedRow": "Ligne {line} : {reasons}",
-    "gapsDownloadCsv": "Télécharger les lignes rejetées (CSV)",
     "rejectedReasonHeader": "Motif du rejet",
-    "rejectedFileSuffix": "lignes-rejetees",
+    "rejectedFileSuffix": "lignes-non-reprises",
     "rowError": {
       "required_missing": "{field} : champ obligatoire manquant",
       "required_missing_column": "la colonne « {column} » est vide (champ obligatoire « {field} »)",
       "invalid_date": "{field} : date invalide ({value})",
       "invalid_amount": "{field} : montant invalide ({value})",
+      "ambiguous_amount": "{field} : montant ambigu ({value})",
       "invalid_percentage": "{field} : pourcentage invalide ({value})",
       "invalid_boolean": "{field} : valeur non reconnue, attendu oui ou non ({value})",
       "invalid_choice": "{field} : valeur non reconnue ({value})",
@@ -3885,10 +3847,8 @@
     "confirmStepTitle": "Confirmation",
     "continueToConfirmation": "Continuer : aperçu et confirmation",
     "confirmTitle": "Aperçu de l'import « {fileName} »",
-    "previewSummary": "{created, plural, =0 {Aucune création} one {# création} other {# créations}}, {updated, plural, =0 {aucune mise à jour} one {# mise à jour} other {# mises à jour}}, {rejected, plural, =0 {aucune ligne rejetée} one {# ligne rejetée} other {# lignes rejetées}}.",
     "previewCreationsTitle": "{count, plural, one {Création (échantillon)} other {Créations (échantillon des # lignes)}}",
     "previewUpdatesTitle": "{count, plural, one {Mise à jour (échantillon)} other {Mises à jour (échantillon des # lignes)}}",
-    "previewRejectedLink": "{count, plural, one {Voir la ligne rejetée} other {Voir les # lignes rejetées}}",
     "confirmIntro": "La confirmation enregistre tout l'import d'un coup, ou rien en cas d'erreur. Vous pourrez l'annuler ensuite depuis le journal des imports.",
     "defaultSourceLabel": "Source pour les évènements sans source",
     "defaultSourcePlaceholder": "Choisissez une source",
@@ -3898,8 +3858,8 @@
     "confirmFailed": "L'import n'a pas pu être enregistré : rien n'a été écrit. Réessayez, ou vérifiez qu'aucun élément rapproché n'a été supprimé entre-temps.",
     "confirmBlocked": "L'import ne peut pas encore être confirmé :",
     "blocker": {
-      "columns_undecided": "des colonnes sans équivalent attendent votre décision (rapport des écarts).",
-      "matches_undecided": "des rapprochements proposés attendent votre décision.",
+      "columns_undecided": "des colonnes attendent votre choix (étape « Colonnes »).",
+      "matches_undecided": "des doublons possibles attendent votre décision (étape « Doublons »).",
       "nothing_to_import": "aucune ligne à importer.",
       "vat_rate_unknown": "des articles n'ont pas de taux de TVA et votre taux par défaut n'est pas renseigné (Paramètres).",
       "no_prospect_source": "des évènements n'ont pas de source et votre liste de sources est vide (paramètres des évènements).",
@@ -3911,8 +3871,7 @@
     "journalAppliedAt": "Confirmé le",
     "journalUndoneAt": "Annulé le",
     "journalResult": "Résultat",
-    "journalResultValue": "{created, plural, =0 {aucune création} one {# création} other {# créations}}, {updated, plural, =0 {aucune mise à jour} one {# mise à jour} other {# mises à jour}}, {unchanged, plural, =0 {aucune ligne inchangée} one {# ligne inchangée} other {# lignes inchangées}}, {rejected, plural, =0 {aucune ligne rejetée} one {# ligne rejetée} other {# lignes rejetées}}",
-    "undoTitle": "Annuler cet import",
+    "journalResultValue": "{created, plural, =0 {aucune création} one {# création} other {# créations}}, {updated, plural, =0 {aucune mise à jour} one {# mise à jour} other {# mises à jour}}, {unchanged, plural, =0 {aucune ligne inchangée} one {# ligne inchangée} other {# lignes inchangées}}, {rejected, plural, =0 {aucune ligne non reprise} one {# ligne non reprise} other {# lignes non reprises}}",
     "undoIntro": "Les éléments créés seront supprimés et les éléments mis à jour retrouveront leurs valeurs précédentes. Annulation possible jusqu'au {date}.",
     "undoWhat": "L'annulation {created, plural, =0 {{updated, plural, =0 {ne supprime rien.} one {remet l'élément mis à jour comme avant.} other {remet les # éléments mis à jour comme avant.}}} one {supprime l'élément créé{updated, plural, =0 {.} one { et remet l'élément mis à jour comme avant.} other { et remet les # éléments mis à jour comme avant.}}} other {supprime les # éléments créés{updated, plural, =0 {.} one { et remet l'élément mis à jour comme avant.} other { et remet les # éléments mis à jour comme avant.}}}}",
     "undoModifiedNamed": "{count, plural, one {Une fiche a été modifiée à la main depuis l'import :} other {# fiches ont été modifiées à la main depuis l'import :}}",
@@ -3943,9 +3902,8 @@
       "contact": "Contact : {title}",
       "contact_note": "Note de contact : {title}"
     },
-    "importedFieldsTitle": "Champs importés",
+    "importedFieldsTitle": "Repris du fichier",
     "columnByContent": "Proposé d'après le contenu de la colonne, pas son intitulé (colonnes inversées dans le fichier) : vérifiez.",
-    "vendorTypesTitle": "Types de prestataires du fichier",
     "vendorTypesIntro": "Chaque type du fichier est rapproché d'un type de votre carnet quand il existe déjà ; sinon il est créé à la confirmation. Pour éviter les doublons, regroupez un type sur un type existant.",
     "vendorTypeRows": "{label} ({count, plural, one {# prestataire} other {# prestataires}})",
     "vendorTypeTargetLabel": "Type de carnet pour « {label} »",
@@ -3955,7 +3913,6 @@
     "vendorTypesSave": "Enregistrer les types",
     "sheetsLabel": "Fiches évènement (PDF, une ou plusieurs)",
     "sheetsHint": "Jusqu'à {count} fiches à la fois, {maxSize} au plus chacune. Chaque fiche devient un évènement.",
-    "rejectedTooManySheets": "Trop de fiches à la fois : déposez-les en plusieurs fois.",
     "gapsRejectedSheet": "Fiche « {file} » : {reasons}",
     "rowSameAs": "Cette fiche décrit le même évènement que la ligne {line} : rapprochez-la de l'évènement existant ou ne gardez que l'une des deux.",
     "rowCarriedSlot": "(poste repris de la ligne {line})",
@@ -4000,14 +3957,13 @@
       "columns": "{recognized, plural, one {# colonne reconnue} other {# colonnes reconnues}}{kept, plural, =0 {} other {, # en note sur la fiche}}{ignored, plural, =0 {} one {, # ignorée} other {, # ignorées}}",
       "types": "{labels, plural, one {# libellé} other {# libellés}}, {created, plural, =0 {aucun type créé} one {# type créé} other {# types créés}}{unclassified, plural, =0 {} other {, # à classer}}",
       "matches": "{creations, plural, one {# nouveau} other {# nouveaux}}, {updates, plural, =0 {aucune mise à jour} one {# mise à jour} other {# mises à jour}}",
-      "matchesUndecided": "{count, plural, one {# rapprochement à décider} other {# rapprochements à décider}}",
+      "matchesUndecided": "{count, plural, one {# doublon possible à décider} other {# doublons possibles à décider}}",
       "rows": "{excluded, plural, =0 {toutes les lignes gardées} one {# ligne écartée} other {# lignes écartées}}",
       "questions": "{missing, plural, =0 {{asked, plural, one {# réponse donnée} other {# réponses données}}} one {# à régler} other {# à régler}}",
       "doublons": "{pending, plural, =0 {tout est rangé} one {# choix à faire} other {# choix à faire}}"
     },
     "stepCurrent": "en cours",
     "wizardTitle": "Import de « {fileName} »",
-    "abandonLink": "Abandonner l'import",
     "abandonTitle": "Abandonner cet import ?",
     "abandonBody": "Le fichier et vos choix sont effacés ; rien n'a encore été importé.",
     "abandonYes": "Oui, abandonner",
@@ -4063,7 +4019,7 @@
       "nouveaux": "Nouveaux · {count}",
       "mises-a-jour": "Mises à jour · {count}"
     },
-    "acceptSafeMatches": "Tout accepter ({count, plural, one {# proposition sûre} other {# propositions sûres}})",
+    "acceptSafeMatches": "Tout accepter ({count, plural, one {# doublon certain} other {# doublons certains}})",
     "matchesEmptyFilter": "Aucune ligne ici.",
     "matchesTable": "Lignes du fichier",
     "matchCompareList": "Prestataires rapprochés, à vérifier côte à côte",
@@ -4111,7 +4067,7 @@
     "effectsTypes": "Types créés",
     "effectsTags": "Étiquettes créées",
     "effectsFreeColumns": "Colonnes gardées en note sur la fiche",
-    "effectsRejected": "Lignes rejetées",
+    "effectsRejected": "Lignes non reprises",
     "screenGroup": {
       "evenements": "Importer des évènements"
     },
@@ -4159,12 +4115,12 @@
       "contacts": "Revenir à mes contacts"
     },
     "finishCheckHint": "« Vérifier » ouvre la liste filtrée sur cet import (pastille « Import du {date} », que vous pouvez retirer).",
-    "finishIgnoredDetail": "{rejected, plural, =0 {Aucune ligne rejetée} one {# ligne rejetée (vide ou en erreur)} other {# lignes rejetées (vides ou en erreur)}} ; {unchanged, plural, =0 {aucune ligne sans changement} one {# ligne sans changement (déjà à jour)} other {# lignes sans changement (déjà à jour)}}.",
+    "finishIgnoredDetail": "{rejected, plural, =0 {Aucune ligne non reprise} one {# ligne non reprise (vide ou en erreur)} other {# lignes non reprises (vides ou en erreur)}} ; {unchanged, plural, =0 {aucune ligne sans changement} one {# ligne sans changement (déjà à jour)} other {# lignes sans changement (déjà à jour)}}.",
     "finishKeptDetail": "Gardées comme note sur chaque fiche : {columns}.",
     "finishJournalDetails": "Détails du journal (fichier, auteur, dates)",
     "confidenceProposal": "{field} ? ({value} %, à confirmer)",
     "journalTable": "Tableau du journal des imports",
-    "rowsIntro": "Votre fichier mêle peut-être plusieurs sortes de contacts. Cochez les valeurs dont vous ne voulez pas ici (vos prestataires, par exemple) : leurs lignes ne seront pas importées. Elles restent au rapport des écarts, d'où vous pouvez les télécharger pour les importer ailleurs.",
+    "rowsIntro": "Votre fichier mêle peut-être plusieurs sortes de contacts. Cochez les valeurs dont vous ne voulez pas ici (vos prestataires, par exemple) : leurs lignes ne seront pas importées. Elles sont listées dans « Ce qui n'a pas été repris », d'où vous pouvez les télécharger pour les importer ailleurs.",
     "rowsNoColumn": "Aucune colonne ne permet de trier les lignes : toutes seront importées.",
     "rowsColumnLegend": "Écarter des lignes selon « {column} »",
     "rowsColumnHint": "Les valeurs sont regroupées sans tenir compte des majuscules ni des espaces.",
@@ -4221,7 +4177,7 @@
       },
       "autre": {
         "title": "Une autre liste",
-        "body": "Sources des clients, catalogue, motifs de perte, évènements… Tableur ou JSON."
+        "body": "Sources des clients, catalogue, motifs de perte, évènements… Tableur ou sauvegarde Symbola."
       }
     },
     "journalFor": "Pour",
@@ -4258,8 +4214,8 @@
     "rowEventPendingNew": "Pour le mariage créé à l'import.",
     "stepOf": "Étape {current} sur {total} · {label}",
     "abandonButton": "Abandonner cet import…",
-    "abandonDialogTitle": "Abandonner l'import « {fileName} » ?",
-    "abandonConfirm": "Abandonner l'import",
+    "abandonDialogTitle": "Abandonner cet import : « {fileName} » ?",
+    "abandonConfirm": "Abandonner cet import",
     "abandonKeep": "Continuer l'import",
     "abandonedFeedback": "Import abandonné : rien n'a été importé.",
     "questions": {
@@ -4345,7 +4301,7 @@
         "taskDue": "Échéance, du {from} au {to}"
       },
       "tasksFooter": "Les tâches arrivent dans l'onglet « Tâches » du mariage. Aucun modèle n'est ajouté ; aucune relance n'est créée.",
-      "amountsNote": "Les montants sont lus en euros, la virgule comme séparateur des centimes. Aucune relance n'est créée.",
+      "amountsNote": "Les montants sont lus en euros, avec la virgule avant les centimes (1 950,00 €). Aucune relance n'est créée.",
       "writtenTitle": "Ce qui sera écrit",
       "writtenClients": "Mariés",
       "writtenAsInFile": "Écrits ainsi dans le fichier : {values}.",
@@ -5253,7 +5209,7 @@
       "steps": [
         {
           "title": "Comprendre",
-          "body": "L'import reprend vos données existantes : les fiches évènement en PDF de votre outil actuel, ou un tableau (Excel, CSV ou JSON). Vous vérifiez un aperçu, puis confirmez. Un import confirmé se défait pendant le délai d'annulation."
+          "body": "L'import reprend vos données existantes : les fiches évènement en PDF de votre outil actuel, ou un tableur (Excel ou CSV), ou une sauvegarde Symbola. Vous vérifiez un aperçu, puis confirmez. Un import confirmé se défait pendant le délai d'annulation."
         },
         {
           "title": "Préparer",
@@ -7198,7 +7154,7 @@
       "events_vendor_roadmap_confirmed": "Feuille de route confirmée par un prestataire",
       "events_decision_engaged": "Choix du client engagé (prestataire retenu, tâches de suivi)",
       "events_vendor_retention_changed": "Prestataire retenu modifié par l'équipe",
-      "events_program_imported": "Chrono importé d'un tableur",
+      "events_program_imported": "Programme importé d'un tableur",
       "events_vendors_imported": "Prestataires retenus repris d'un PDF",
       "events_day_shift_applied": "Décalage du jour J validé et diffusé",
       "events_day_report_downloaded": "Bilan du jour J téléchargé",
@@ -14406,7 +14362,8 @@
       "importedAt": "Repris à {time}",
       "importedOn": "Repris le {date}",
       "createdAt": "Créé à {time}",
-      "createdOn": "Créé le {date}"
+      "createdOn": "Créé le {date}",
+      "kept": "Fichier gardé"
     },
     "shape": {
       "done": "Fait",
@@ -14425,7 +14382,8 @@
       "stoppedAt": "Arrêté à « {step} »",
       "covered": "{count, plural, =0 {Votre budget nomme ses prestataires : ils seront retenus avec lui.} one {Votre budget nomme # prestataire : il sera retenu avec lui.} other {Votre budget nomme # prestataires : ils seront retenus avec lui.}}",
       "coveredNoFile": "Aucun fichier à déposer",
-      "doneByHand": "Repris depuis la fiche du mariage"
+      "doneByHand": "Repris depuis la fiche du mariage",
+      "keptUntilEvent": "Il sera repris une fois le mariage créé."
     },
     "figure": {
       "vendors": "{count, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}",
@@ -14449,9 +14407,9 @@
       "dropAnyway": "Déposer un fichier quand même"
     },
     "actionFor": "{action} : {step}",
-    "abandonTitle": "Abandonner l'import « {file} » ?",
+    "abandonTitle": "Abandonner cet import : « {file} » ?",
     "abandonBody": "Le fichier et vos choix sont effacés ; rien n'a encore été importé. La ligne redevient à faire.",
-    "abandonConfirm": "Abandonner l'import",
+    "abandonConfirm": "Abandonner cet import",
     "abandonKeep": "Garder l'import",
     "several": "Un fichier qui contient plusieurs choses (un budget qui nomme les prestataires, par exemple) coche toutes les lignes qu'il remplit.",
     "howToExport": "Comment exporter depuis mon logiciel ?",
@@ -14491,7 +14449,8 @@
     "feedbackEventDetail": "Signé, en préparation ; ses tâches viendront de votre liste.",
     "notFound": "Cette reprise est introuvable.",
     "oneSheet": "Une seule fiche pour ce mariage : déposez son PDF seul.",
-    "backToTakeover": "Retour à la reprise"
+    "backToTakeover": "Retour à la reprise",
+    "feedbackKept": "Gardé pour la ligne {line} : {step}"
   },
   "TakeoverSheet": {
     "origin": "Repris le {date} {files, plural, =0 {} one {de # fichier} other {de # fichiers}}",
@@ -15047,6 +15006,182 @@
       "tooLarge": "Le fichier est trop gros.",
       "infected": "Le fichier a été bloqué par l'antivirus. Il n'a pas été conservé."
     }
+  },
+  "ImportErrors": {
+    "misplacedPdf": "Erreur : ce fichier n'est pas {expected}. C'est {found} : {facts}.",
+    "misplacedTable": "Erreur : ce fichier ressemble à {found}, pas à {expected}. Ses colonnes : {columns}.",
+    "facts": {
+      "program": "{days, plural, one {une journée} other {# journées}}, des heures et des moments",
+      "event_sheets": "une page, les mariés, la date et les lieux",
+      "event_vendors": "{count, plural, one {# prestataire} other {# prestataires}}, leurs postes et leurs contacts",
+      "pages": "{pages, plural, one {# page} other {# pages}}"
+    },
+    "question": "Le reprendre comme {as} ?",
+    "goesToLine": "Il ira à la ligne {line} de la reprise : vous n'avez pas à le redéposer.",
+    "goesToLineLater": "Il ira à la ligne {line} de la reprise, une fois le mariage créé. En attendant, déposez la fiche ici, ou saisissez les noms et la date.",
+    "keepForLine": "Le garder pour la ligne {line}",
+    "importAs": "Le reprendre comme {as}",
+    "enterNamesInstead": "Saisir les noms et la date à la place",
+    "askWedding": "Symbola vous demandera pour quel mariage.",
+    "fromTakeoverPage": "Il se reprend depuis la page de reprise de son mariage.",
+    "takeoverLink": "Reprendre un mariage en cours",
+    "chooseOther": "Choisir un autre fichier",
+    "howToExport": "Comment exporter ?",
+    "chooseColumns": "Choisir les colonnes",
+    "reason": {
+      "iwork": "Erreur : Symbola ne lit pas les fichiers de Numbers ni de Pages. Depuis Numbers ou Pages, exportez en PDF ou en Excel, puis déposez ce fichier.",
+      "scanned": "Erreur : ce PDF est une image, Symbola ne peut pas en lire le texte. Exportez-le de nouveau depuis votre logiciel, au lieu de le scanner.",
+      "too_many_pages_sheet": "Erreur : ce PDF a {pages} pages ; une fiche d'évènement en a une. Déposez l'export « Fiche » de votre logiciel.",
+      "no_columns": "Erreur : aucune colonne de ce fichier ne ressemble à {expected}. Vérifiez que la première ligne porte les titres ({examples}…), ou choisissez les colonnes à la main.",
+      "too_large_size": "Erreur : ce fichier pèse {size} ; Symbola en lit {max} au plus. Retirez les images, ou coupez-le en deux fichiers.",
+      "too_large": "Erreur : ce fichier pèse plus de {max}, la limite de Symbola. Retirez les images, ou coupez-le en deux fichiers.",
+      "empty": "Erreur : ce fichier est vide, Symbola n'y trouve aucune ligne. Vérifiez que vous avez exporté le bon fichier.",
+      "too_many_rows": "Erreur : ce fichier a plus de {rows} lignes, la limite de Symbola. Coupez-le en plusieurs fichiers.",
+      "too_many_columns": "Erreur : ce fichier a trop de colonnes. Gardez seulement celles à reprendre, puis déposez-le de nouveau.",
+      "unsupported_format": "Erreur : Symbola ne lit pas ce format. Déposez un fichier Excel (.xlsx) ou CSV, ou une sauvegarde Symbola.",
+      "malformed": "Erreur : ce fichier est abîmé, Symbola ne peut pas le lire. Ouvrez-le dans votre tableur, enregistrez-le de nouveau, puis déposez-le.",
+      "infected": "Erreur : l'antivirus a bloqué ce fichier ; il n'a pas été gardé. Demandez une nouvelle copie à qui vous l'a envoyé.",
+      "too_many_pages": "Erreur : ce PDF a trop de pages pour un export de votre logiciel. Déposez l'export d'un seul mariage.",
+      "not_pdf": "Erreur : ce fichier n'est pas un PDF. Déposez l'export en PDF de votre logiciel.",
+      "not_event_vendors_pdf": "Erreur : ce PDF n'est pas la liste des prestataires retenus d'un mariage. Déposez l'export « Prestataires » de votre logiciel.",
+      "not_program_pdf": "Erreur : ce PDF n'est pas le programme du jour J d'un mariage. Déposez l'export « Programme » de votre logiciel.",
+      "too_many_files": "Erreur : trop de fiches à la fois. Déposez-les en plusieurs fois."
+    },
+    "hint": {
+      "xls": "Erreur : c'est un ancien fichier Excel (.xls), ou un classeur protégé par un mot de passe. Enregistrez-le au format Excel (.xlsx), sans mot de passe, puis déposez-le.",
+      "ods": "Erreur : c'est un fichier LibreOffice (.ods). Enregistrez-le au format Excel (.xlsx), puis déposez-le.",
+      "xlsm": "Erreur : c'est un classeur avec macros (.xlsm). Enregistrez-le au format Excel (.xlsx), puis déposez-le.",
+      "encrypted": "Erreur : ce fichier est protégé par un mot de passe. Enregistrez-le sans mot de passe, puis déposez-le.",
+      "binary": "Erreur : ce fichier est une image ou un PDF, pas un tableur. Déposez le fichier Excel ou CSV de votre logiciel ; un PDF se reprend depuis la page de reprise du mariage."
+    },
+    "kind": {
+      "events": {
+        "a": "une liste d'évènements",
+        "as": "liste d'évènements",
+        "columns": "Mariés, Date"
+      },
+      "tasks": {
+        "a": "une liste « à faire »",
+        "as": "liste « à faire »",
+        "columns": "Quoi, Pour quand"
+      },
+      "budget_lines": {
+        "a": "un budget",
+        "as": "budget",
+        "columns": "Poste, Prévu"
+      },
+      "catalog_items": {
+        "a": "un catalogue de prestations",
+        "as": "catalogue",
+        "columns": "Intitulé, Prix"
+      },
+      "vendor_slots": {
+        "a": "une liste de postes",
+        "as": "liste de postes",
+        "columns": "Poste"
+      },
+      "prospect_sources": {
+        "a": "une liste « Venu par »",
+        "as": "liste « Venu par »",
+        "columns": "Venu par"
+      },
+      "loss_reasons": {
+        "a": "une liste de motifs de perte",
+        "as": "liste de motifs",
+        "columns": "Motif"
+      },
+      "payment_methods": {
+        "a": "une liste de moyens de paiement",
+        "as": "liste de moyens de paiement",
+        "columns": "Moyen de paiement"
+      },
+      "vendors": {
+        "a": "un carnet de prestataires",
+        "as": "carnet de prestataires",
+        "columns": "Nom, Métier"
+      },
+      "event_sheets": {
+        "a": "une fiche d'évènement",
+        "as": "fiche d'évènement",
+        "columns": "Mariés, Date"
+      },
+      "contacts": {
+        "a": "des contacts",
+        "as": "contacts",
+        "columns": "Nom, E-mail"
+      },
+      "event_vendors": {
+        "a": "une liste de prestataires retenus",
+        "as": "prestataires retenus",
+        "columns": "Prestataire, Poste"
+      },
+      "program": {
+        "a": "un programme du jour J",
+        "as": "programme du jour J",
+        "columns": "Heure, Moment"
+      }
+    },
+    "columns": {
+      "example": "Exemple (ligne {line})",
+      "summary": "{count, plural, one {Erreur : # colonne à revoir avant de continuer.} other {Erreur : # colonnes à revoir avant de continuer.}}",
+      "unknown_field": "Ce choix n'existe pas pour la colonne « {column} ». Choisissez-en un dans la liste.",
+      "duplicate_field": "« {field} » est déjà choisi pour la colonne « {other} ». Gardez-le pour une seule colonne.",
+      "low_confidence_not_confirmed": "Confirmez « {field} » pour la colonne « {column} », ou choisissez autre chose.",
+      "missing_required": "Choisissez « {field} » pour l'une des colonnes : sans lui, aucune ligne ne peut être reprise.",
+      "swapped": "Dans votre export, cette colonne et « {other} » sont inversées : Symbola les a remises à l'endroit.",
+      "swappedChanged": "Dans votre export, ces deux colonnes sont inversées : Symbola les avait remises à l'endroit.",
+      "backToProposal": "Revenir à la proposition"
+    },
+    "rows": {
+      "title": "Lignes à corriger",
+      "summary": "{count, plural, one {Erreur : # ligne sur {total} ne peut pas être reprise telle quelle. Corrigez-la ici, ou laissez-la de côté : {rest, plural, =0 {aucune autre ne sera reprise.} one {l'autre sera reprise.} other {les # autres seront reprises.}}} other {Erreur : # lignes sur {total} ne peuvent pas être reprises telles quelles. Corrigez-les ici, ou laissez-les de côté : {rest, plural, =0 {aucune autre ne sera reprise.} one {l'autre sera reprise.} other {les # autres seront reprises.}}}}",
+      "counter": "Vérifier · {n} sur {count} à corriger",
+      "headers": {
+        "line": "Ligne",
+        "what": {
+          "budget": "Poste · détail",
+          "other": "Ce qu'elle contient"
+        },
+        "read": "Valeur lue",
+        "need": "Ce qu'il faut"
+      },
+      "read": "{field} : « {value} »",
+      "readEmpty": "{field} : non renseigné",
+      "slot": "Poste",
+      "noSlot": "poste non renseigné",
+      "chooseSlot": "Choisir un poste",
+      "slotList": "Les postes de votre fichier",
+      "datePlaceholder": "jj/mm/aaaa",
+      "fix": "Corriger",
+      "message": {
+        "invalid_date": "Cette date n'existe pas. Choisissez la bonne date.",
+        "required_missing_date": "« {field} » est vide. Écrivez la date.",
+        "ambiguous_amount": "Montant ambigu : {a} ou {b} ?",
+        "invalid_amount": "Ce montant ne se lit pas. Écrivez-le en euros, par exemple 1 950,00.",
+        "required_missing": "« {field} » est vide. Écrivez-le.",
+        "required_missing_slot": "Pas de poste, ni sur cette ligne ni au-dessus. Choisissez-en un."
+      },
+      "refused": "Cette valeur ne convient pas : rien n'a été changé. Corrigez-la, puis réessayez.",
+      "setAsideAll": "{count, plural, one {Laisser cette ligne de côté} other {Laisser ces # lignes de côté}}",
+      "setAsideOne": "Laisser cette ligne de côté",
+      "download": "{count, plural, one {Télécharger cette ligne (CSV)} other {Télécharger ces # lignes (CSV)}}",
+      "next": "Ligne suivante",
+      "notTakenTitle": "{count, plural, one {Ce qui ne sera pas repris (# ligne)} other {Ce qui ne sera pas repris (# lignes)}}",
+      "putBack": "La reprendre"
+    },
+    "aside": {
+      "line": "Ligne {line} : {reasons}",
+      "invalid_date": "{field}, date impossible",
+      "invalid_amount": "{field}, montant illisible",
+      "ambiguous_amount": "{field}, montant ambigu",
+      "required_missing": "{field} non renseigné",
+      "excluded_by_filter": "écartée par votre choix",
+      "other": "{field}, valeur non reconnue",
+      "event_not_found": "mariage introuvable",
+      "duplicate_row": "ligne en double, ignorée"
+    },
+    "writeFailed": "Erreur : l'import n'a pas été fait. Rien n'a été écrit. Vos choix sont gardés.",
+    "retry": "Réessayer"
   },
   "ProgramGaps": {
     "endPending": "heure de fin à venir",

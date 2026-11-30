@@ -22,7 +22,7 @@ async function expectNoAxeViolation(page: Page) {
   expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
 }
 
-test("IMP-04 — colonne gardée en champ libre, lignes rejetées et leur CSV", async ({ page }) => {
+test("IMP-04 — colonne gardée en champ libre, lignes à corriger à l'écran ou laissées de côté, et leur CSV", async ({ page }) => {
   const email = `planner-imp04-${randomUUID()}@symbola.test`;
   const password = "mot-de-passe-imp04-e2e";
   const { sql, db } = createAppConnection();
@@ -38,7 +38,7 @@ test("IMP-04 — colonne gardée en champ libre, lignes rejetées et leur CSV", 
   // Lot 16 (IMP-11) : « Un autre fichier », puis le contenu. Lot 71b (I6) : « Une autre liste ».
   await page.getByRole("navigation", { name: "Que voulez-vous importer ?" }).getByRole("link", { name: /Une autre liste/ }).click();
   await page.getByLabel("Articles du catalogue").check();
-  await page.getByLabel("Fichier (CSV, Excel .xlsx ou JSON)").setInputFiles({
+  await page.getByLabel("Fichier Excel (.xlsx) ou CSV, ou sauvegarde Symbola").setInputFiles({
     name: "tarifs.csv",
     mimeType: "text/csv",
     buffer: Buffer.from("Intitulé;Unité;Prix HT;Remarque\nFleurs;bouquet;85;de saison\nDJ;;950;\nPhoto;jour;abc;\n", "utf-8"),
@@ -55,23 +55,33 @@ test("IMP-04 — colonne gardée en champ libre, lignes rejetées et leur CSV", 
   await toDecide.getByLabel("Champ pour la colonne « Remarque »").selectOption({ label: "Une note sur la fiche" });
   await page.getByRole("group", { name: "Actions de l'étape" }).getByRole("button", { name: "Continuer" }).click();
 
-  // Aucun doublon à vérifier : l'assistant arrive à « Vérifier et confirmer », avec les lignes rejetées.
+  // Aucun doublon à vérifier : l'assistant arrive à « Vérifier ». Lot 71g (P-03, C-58 ; maquette 12) : les
+  // lignes en défaut se corrigent ici, pas dans le tableur, ou se laissent de côté.
   await expect(page).toHaveURL(/\/confirmation$/);
   await expect(page.getByRole("navigation", { name: "Étapes de l'import" }).getByRole("listitem").filter({ hasText: "Colonnes" })).toContainText("3 colonnes reconnues, 1 en note sur la fiche");
   await expect(page.getByRole("region", { name: "Ce que va faire l'import" })).toContainText("Remarque");
-  await expect(page.getByText("Ligne 3 : la colonne « Unité » est vide (champ obligatoire « Unité »)")).toBeVisible();
-  await expect(page.getByText("Ligne 4 : Prix unitaire HT : montant invalide (abc)")).toBeVisible();
-  await expect(page.getByText("2 lignes sur 3 ne seront pas importées.", { exact: false })).toBeVisible();
+  const fix = page.getByRole("region", { name: "Lignes à corriger" });
+  await expect(fix.getByRole("alert").first()).toContainText("Erreur : 2 lignes sur 3 ne peuvent pas être reprises telles quelles. Corrigez-les ici, ou laissez-les de côté : l'autre sera reprise.");
+  await expect(fix).toContainText("« Unité » est vide. Écrivez-le.");
+  await expectNoAxeViolation(page);
+
+  // La ligne 3 se corrige à l'écran ; la valeur repasse par le serveur.
+  await fix.getByLabel("Unité").first().fill("forfait");
+  await fix.getByRole("button", { name: "Corriger" }).first().click();
+  await expect(fix).toContainText("Ce montant ne se lit pas.");
+  await expect(fix).not.toContainText("« Unité » est vide");
+  // La ligne 4 est laissée de côté : listée avec son motif, et téléchargeable.
+  await page.getByRole("button", { name: "Laisser cette ligne de côté" }).click();
+  await expect(page.getByRole("region", { name: "Lignes à corriger" })).toHaveCount(0);
+  const notTaken = page.getByRole("region", { name: "Ce qui ne sera pas repris (1 ligne)" });
+  await expect(notTaken).toContainText("Ligne 4 : Prix unitaire HT : montant invalide (abc)");
+  await expect(notTaken.getByRole("button", { name: "La reprendre" })).toBeVisible();
   await expectNoAxeViolation(page);
 
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Télécharger les lignes rejetées (CSV)" }).click();
+  await notTaken.getByRole("link", { name: "Télécharger cette ligne (CSV)" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("tarifs-lignes-rejetees.csv");
+  expect(download.suggestedFilename()).toBe("tarifs-lignes-non-reprises.csv");
   const csv = readFileSync((await download.path())!, "utf-8");
-  expect(csv).toBe(
-    "\ufeffMotif du rejet;Intitulé;Unité;Prix HT;Remarque\r\n" +
-      "la colonne « Unité » est vide (champ obligatoire « Unité »);DJ;;950;\r\n" +
-      "Prix unitaire HT : montant invalide (abc);Photo;jour;abc;\r\n",
-  );
+  expect(csv).toBe("\ufeffMotif du rejet;Intitulé;Unité;Prix HT;Remarque\r\n" + "Prix unitaire HT : montant invalide (abc);Photo;jour;abc;\r\n");
 });
