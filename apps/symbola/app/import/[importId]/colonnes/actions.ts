@@ -57,7 +57,9 @@ export async function saveColumnsAction(_prevState: ColumnsFormState, formData: 
       }
     };
     const errors = result.errors.map(error);
-    return { errors, ...(errors.length > 1 ? { summary: tErrors("columns.summary", { count: errors.length }) } : {}) };
+    // Une colonne compte une fois, même avec deux erreurs ; une erreur sans colonne compte à part.
+    const count = new Set(errors.map((entry, index) => (entry.columnIndex === null ? `n${index}` : `c${entry.columnIndex}`))).size;
+    return { errors, ...(count > 1 ? { summary: tErrors("columns.summary", { count }) } : {}) };
   }
   const wizard = await getImportWizard(organizationId, importId);
   redirect(wizard ? importStepHref(importId, wizard.next) : "/import");

@@ -203,6 +203,11 @@
     @apply m-0 mt-2 pl-4;
   }
   @media (max-width: 47.99rem) {
+    /* Le tableau devient une suite de blocs : une ligne de tableau en grille ne donne pas sa hauteur. */
+    .rows-to-fix-table,
+    .rows-to-fix-table tbody {
+      @apply block w-full min-w-0;
+    }
     .rows-to-fix-table thead {
       @apply sr-only;
     }
@@ -212,8 +217,9 @@
     .rows-to-fix-table tbody tr.is-current {
       @apply grid gap-1;
     }
+    /* Les cellules d'un tableau de liste ont une hauteur fixe : ici, chacune prend celle de son contenu. */
     .rows-to-fix-table tbody tr.is-current > * {
-      @apply block border-0 p-0;
+      @apply block h-auto border-0 p-0;
     }
   }
 }

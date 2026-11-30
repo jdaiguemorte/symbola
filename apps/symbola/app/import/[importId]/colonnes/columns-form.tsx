@@ -59,7 +59,12 @@ export function ColumnsForm({
   const formRef = useRef<HTMLFormElement>(null);
   // Lot 71g (C-60, P-16) : une erreur va sous sa ligne et reçoit le focus ; les autres choix restent tels
   // quels (le formulaire n'est pas remis à zéro après l'envoi).
-  const errorsByColumn = new Map((state.errors ?? []).flatMap((error) => (error.columnIndex === null ? [] : [[error.columnIndex, error.message] as const])));
+  const errorsByColumn = new Map<number, string>();
+  for (const error of state.errors ?? []) {
+    if (error.columnIndex === null) continue;
+    const previous = errorsByColumn.get(error.columnIndex);
+    errorsByColumn.set(error.columnIndex, previous ? `${previous} ${error.message}` : error.message);
+  }
   const looseErrors = (state.errors ?? []).filter((error) => error.columnIndex === null);
   useEffect(() => {
     const first = state.errors?.find((error) => error.columnIndex !== null);
@@ -109,23 +114,24 @@ export function ColumnsForm({
         <div className="error-summary" role="alert" tabIndex={-1}>
           {state.summary ? <p>{state.summary}</p> : null}
           <ul>
-            {(state.errors ?? []).map((error) =>
-              error.columnIndex === null ? (
-                <li key={error.message}>{error.message}</li>
-              ) : state.summary ? (
-                <li key={`${error.columnIndex}-${error.message}`}>
-                  <a
-                    href={`#target-${error.columnIndex}`}
-                    onClick={(click) => {
-                      click.preventDefault();
-                      formRef.current?.querySelector<HTMLSelectElement>(`#target-${error.columnIndex}`)?.focus();
-                    }}
-                  >
-                    {rows.find((row) => row.columnIndex === error.columnIndex)?.name ?? ""}
-                  </a>
-                </li>
-              ) : null,
-            )}
+            {looseErrors.map((error) => (
+              <li key={error.message}>{error.message}</li>
+            ))}
+            {state.summary
+              ? [...errorsByColumn.keys()].map((columnIndex) => (
+                  <li key={columnIndex}>
+                    <a
+                      href={`#target-${columnIndex}`}
+                      onClick={(click) => {
+                        click.preventDefault();
+                        formRef.current?.querySelector<HTMLSelectElement>(`#target-${columnIndex}`)?.focus();
+                      }}
+                    >
+                      {rows.find((row) => row.columnIndex === columnIndex)?.name ?? ""}
+                    </a>
+                  </li>
+                ))
+              : null}
           </ul>
         </div>
       ) : null}

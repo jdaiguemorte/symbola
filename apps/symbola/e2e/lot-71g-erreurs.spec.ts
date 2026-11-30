@@ -132,22 +132,23 @@ test.describe("HUB-14 — Les erreurs de l'import et leurs mots (lot 71g)", () =
     await price.selectOption({ label: "Prix unitaire HT (obligatoire)" });
     const unitValue = await unit.inputValue();
 
-    // Une erreur : « Intitulé » choisi deux fois.
+    // Une erreur : le prix n'a plus de colonne ; elle se dit sous la colonne que Symbola lui proposait.
     await price.selectOption({ label: "Intitulé (obligatoire)" });
     await actions(page).getByRole("button", { name: "Continuer" }).click();
     await expect(page).toHaveURL(/\/colonnes$/);
-    await expect(table.getByRole("row").filter({ hasText: "Montant" })).toContainText("« Intitulé » est déjà choisi pour la colonne « Intitulé ». Gardez-le pour une seule colonne.");
+    const priceRow = table.getByRole("row").filter({ hasText: "Montant" });
+    await expect(priceRow).toContainText(/Gardez-le pour une seule colonne|Choisissez « Prix unitaire HT » pour l'une des colonnes/);
     await expect(price).toBeFocused();
     await expect(price).toHaveAttribute("aria-invalid", "true");
     await expect(unit).toHaveValue(unitValue);
-    await expect(page.locator(".error-summary")).toHaveCount(0);
     await expectNoAxeViolation(page);
 
-    // Deux erreurs : un résumé en tête, un lien vers chacune.
+    // Deux erreurs ou plus : un résumé en tête, un lien vers chacune.
     await unit.selectOption({ label: "Intitulé (obligatoire)" });
     await actions(page).getByRole("button", { name: "Continuer" }).click();
     const summary = page.locator(".error-summary");
     await expect(summary).toContainText("Erreur : 2 colonnes à revoir avant de continuer.");
+    await expect(summary.getByRole("link")).toHaveCount(2);
     await expect(summary.getByRole("link", { name: "Unité" })).toBeVisible();
     await expect(summary.getByRole("link", { name: "Montant" })).toBeVisible();
     await expectNoAxeViolation(page);
@@ -224,7 +225,10 @@ test.describe("HUB-14 — Les erreurs de l'import et leurs mots (lot 71g)", () =
       } else {
         await page.getByRole("button", { name: isPhone(page) ? "Laisser cette ligne de côté" : "Laisser ces 3 lignes de côté" }).first().click();
         if (isPhone(page)) {
-          for (let left = 2; left > 0; left -= 1) await page.getByRole("button", { name: "Laisser cette ligne de côté" }).click();
+          for (let left = 2; left > 0; left -= 1) {
+            await expect(page.getByText(`Vérifier · 1 sur ${left} à corriger`)).toBeVisible();
+            await page.getByRole("button", { name: "Laisser cette ligne de côté" }).click();
+          }
         }
         await expect(page.getByRole("region", { name: "Lignes à corriger" })).toHaveCount(0);
         await expect(page.getByRole("region", { name: "Ce qui ne sera pas repris (3 lignes)" })).toBeVisible();

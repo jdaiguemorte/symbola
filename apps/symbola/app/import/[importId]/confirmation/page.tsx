@@ -228,7 +228,9 @@ export default async function ImportConfirmationPage({
           <div className="error-summary" role="alert" id="rows-to-fix-summary" tabIndex={-1}>
             <p>{tErrors("rows.summary", { count: fixRows.length, total: gaps.rowCount, rest: gaps.rowCount - fixRows.length })}</p>
           </div>
+          {/* Une ligne corrigée ou laissée de côté : la liste repart de la première qui reste. */}
           <RowsToFix
+            key={`${fixRows.map((row) => row.rowIndex).join("-")}:${refusedRow ?? ""}`}
             importId={importId}
             rows={fixRows}
             focusRow={refusedRow}
@@ -241,11 +243,13 @@ export default async function ImportConfirmationPage({
             }}
           />
           <div className="rows-to-fix-actions">
-            <form action={setImportRowsAsideAction} className="rows-to-fix-all">
-              <input type="hidden" name="importId" value={importId} />
-              <input type="hidden" name="rows" value="all" />
-              <button type="submit">{tErrors("rows.setAsideAll", { count: fixRows.length })}</button>
-            </form>
+            <div className="rows-to-fix-all">
+              <form action={setImportRowsAsideAction}>
+                <input type="hidden" name="importId" value={importId} />
+                <input type="hidden" name="rows" value="all" />
+                <button type="submit">{tErrors("rows.setAsideAll", { count: fixRows.length })}</button>
+              </form>
+            </div>
             <a href={`/import/${importId}/ecarts/csv`} download>
               {tErrors("rows.download", { count: gaps.rejected.length })}
             </a>

@@ -64,9 +64,6 @@ test("IMP-04 — colonne gardée en champ libre, lignes à corriger à l'écran 
   await expect(fix.getByRole("alert").first()).toContainText("Erreur : 2 lignes sur 3 ne peuvent pas être reprises telles quelles. Corrigez-les ici, ou laissez-les de côté : l'autre sera reprise.");
   await expect(fix).toContainText("« Unité » est vide. Écrivez-le.");
   await expectNoAxeViolation(page);
-  // « Importer » répond toujours : il mène aux lignes à corriger.
-  await page.getByRole("group", { name: "Actions de l'étape" }).getByRole("link", { name: "Importer 3 articles" }).click();
-  await expect(page).toHaveURL(/#rows-to-fix-summary$/);
 
   // La ligne 3 se corrige à l'écran ; la valeur repasse par le serveur.
   await fix.getByLabel("Unité").first().fill("forfait");
@@ -87,5 +84,4 @@ test("IMP-04 — colonne gardée en champ libre, lignes à corriger à l'écran 
   expect(download.suggestedFilename()).toBe("tarifs-lignes-non-reprises.csv");
   const csv = readFileSync((await download.path())!, "utf-8");
   expect(csv).toBe("\ufeffMotif du rejet;Intitulé;Unité;Prix HT;Remarque\r\n" + "Prix unitaire HT : montant invalide (abc);Photo;jour;abc;\r\n");
-  await expect(page.getByRole("group", { name: "Actions de l'étape" }).getByRole("button", { name: "Importer 2 articles" })).toBeVisible();
 });

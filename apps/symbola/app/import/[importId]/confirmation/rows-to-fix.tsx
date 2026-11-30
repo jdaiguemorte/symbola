@@ -126,13 +126,16 @@ export function RowsToFix({ importId, rows, texts, focusRow }: { importId: strin
                   </p>
                 ) : null}
                 {/* À 375 px : laisser cette seule ligne de côté, puis passer à la suivante. */}
-                <form action={setImportRowsAsideAction} className="rows-to-fix-one">
-                  <input type="hidden" name="importId" value={importId} />
-                  <input type="hidden" name="rows" value={String(row.rowIndex)} />
-                  <button type="submit" className="link-button">
-                    {texts.setAsideOne}
-                  </button>
-                </form>
+                {/* La règle de base des formulaires (display) l'emporte sur une classe : on cache l'enveloppe. */}
+                <div className="rows-to-fix-one">
+                  <form action={setImportRowsAsideAction}>
+                    <input type="hidden" name="importId" value={importId} />
+                    <input type="hidden" name="rows" value={String(row.rowIndex)} />
+                    <button type="submit" className="link-button">
+                      {texts.setAsideOne}
+                    </button>
+                  </form>
+                </div>
               </td>
             </tr>
           ))}

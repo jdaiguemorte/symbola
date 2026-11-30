@@ -187,3 +187,23 @@ Mesures :
 - **NFR-02** : `/events` à 200 évènements, en alternance contre `main` (deux serveurs compilés, aucun
   des deux ne tenant le travail de fond) : 897 300 octets contre 901 026 ; médianes 231 et 201 ms contre
   234 et 186 ms (deux séries de 40).
+
+## Lot 71g — les erreurs de l'import et leurs mots
+
+- Date : 30/11/2026, en local, par Claude Code. Base du socle de dev (aucune migration), ClamAV du socle,
+  app compilée sur le port 3071, session ouverte en base (le fournisseur d'identité local ne connaît que le
+  port 3000), verrou des tâches périodiques tenu à part (la lecture de fond des fiches PDF ne tourne donc
+  pas : les parcours qui l'attendent, `imp-08`, `imp-09` et les critères 5 et 6 de `lot-71c`, sont laissés
+  à la CI). Rejoué **à l'écran**, à 1 440 et à 375 px, par `apps/symbola/e2e/lot-71g-erreurs.spec.ts`
+  (10 parcours verts, axe-core sur chaque message et sur le tableau des lignes à corriger) et par les
+  parcours de l'import accordés (`imp-01` à `imp-05`, `hub-14-lot-63b`, `lot-71b` à `lot-71f` : 65 verts).
+  Fichiers fictifs : `tableur-planner/budget.csv`, `budget-clara-yanis.xlsx`, `logiciel-tiers/programme-jour-j.pdf`.
+
+| Étape du parcours | Ce qui est vérifié | Résultat |
+| --- | --- | --- |
+| Mauvais fichier, ligne « Le mariage » | « Erreur : ce fichier n'est pas une fiche d'évènement. C'est un programme du jour J : 3 journées, des heures et des moments. » sous la zone de dépôt ; « Le garder pour la ligne 6 » ; la ligne 6 dit « Fichier gardé » sans « Continuer » ; le mariage saisi, « Continuer » ouvre le programme sans le redéposer | Tenu |
+| Mauvais fichier, « Des contacts » | « Erreur : ce fichier ressemble à un budget, pas à des contacts. Ses colonnes : Poste… » ; « Le reprendre comme budget » (au clavier) mène à « Pour quel mariage est ce budget ? » | Tenu |
+| Colonnes | L'erreur sous sa ligne, le focus, les autres choix intacts ; à deux colonnes en erreur, « Erreur : 2 colonnes à revoir avant de continuer. » et un lien vers chacune ; « Exemple (ligne 2) » | Tenu |
+| Vérifier | « Erreur : 3 lignes sur 22… » ; « Cette date n'existe pas », « Montant ambigu : 1 950,00 € ou 1,95 € ? », « Pas de poste, ni sur cette ligne ni au-dessus » ; une date toujours impossible refusée par le serveur, focus rendu ; corrigées, 22 lignes écrites ; à 375 px, une ligne par écran et « Ligne suivante » | Tenu |
+| Laissées de côté | « Importer 19 lignes de budget » ; le bilan liste les lignes 2, 6 et 11 avec leur motif | Tenu |
+
