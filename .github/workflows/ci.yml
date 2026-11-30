@@ -433,36 +433,33 @@ jobs:
       # Avant le lot 76, ces tests tombaient où la découpe de la suite les plaçait : 229 ms pour
       # NFR-02 sur main le 28/11/2026 (6c8f2b5c), 412 à 450 ms en tête d'une part. Chaque mesure dit
       # sa valeur ; le résumé du job reçoit le tableau des valeurs, seuils et marges.
-      # Lot 77 : avec la référence, les tâches de fond (worker des événements internes, tâches
-      # périodiques) tournent dans un troisième serveur de l'app de la PR (port 3200), démarré avant les
-      # deux serveurs mesurés : il prend le verrou des tâches périodiques (lib/scheduler-lock.ts), et
-      # les deux serveurs mesurés sont à égalité. À l'essai « main contre main », le serveur de la PR,
-      # qui tenait le verrou, sortait jusqu'à 63 ms plus lent que main à app égale.
-      - name: "Mesures — référence, les tâches de fond dans un troisième serveur (port 3200)"
-        if: matrix.mode == 'mesures' && steps.reference.outcome == 'success'
-        continue-on-error: true
-        working-directory: apps/symbola
-        run: |
-          nohup sh -c "NODE_ENV=test pnpm exec next start -p 3200 2>&1 | tee -a e2e-taches.log" > /dev/null 2>&1 &
-          timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3200/login; do sleep 1; done'
-          timeout 30 bash -c 'until [ "$(PGPASSWORD="$POSTGRES_ADMIN_PASSWORD" psql -h localhost -U "$POSTGRES_ADMIN_USER" -d "$POSTGRES_DB" -tAc "select count(*) from pg_locks where locktype = '"'"'advisory'"'"' and granted")" -ge 1 ]; do sleep 1; done'
       - name: Mesures — démarrer le serveur (gardé jusqu'à la fin du job)
         if: matrix.mode == 'mesures'
         working-directory: apps/symbola
         run: |
           nohup sh -c "$E2E_SERVER_COMMAND" > /dev/null 2>&1 &
           timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3000/login; do sleep 1; done'
-      # Lot 77 : l'app de main sur le port 3100, réchauffée par les tests de mesure eux-mêmes (trois
-      # passages des deux côtés avant les séries). Son adresse publique reste celle de la PR : la
-      # connexion passe par l'app de la PR, et la session (même base, même nom de machine) sert aux deux.
-      - name: "Mesures — référence, démarrer l'app de main (port 3100)"
+      # Lot 77 (ADR 0126) : avec la référence, deux serveurs neufs sont mesurés, côte à côte : l'app de
+      # main (port 3100) et une seconde app de la PR (port 3300). Le serveur des parcours (port 3000)
+      # garde le socle, les connexions et les tâches de fond (il tient le verrou des tâches
+      # périodiques, lib/scheduler-lock.ts, pris avant que les deux autres démarrent) ; les deux
+      # serveurs mesurés ne reçoivent que les requêtes mesurées, les mêmes, en alternance, après le
+      # même réchauffement. Aux essais « main contre main », mesurer le serveur des parcours contre un
+      # serveur neuf faussait l'écart des deux côtés : -68 ms (le serveur des parcours, plus chaud),
+      # puis +63 ms (il traitait les tâches de fond pendant sa mesure) et +57 ms (tas mémoire chargé
+      # par le socle, sur les machines les plus lentes). Les adresses publiques restent celles du
+      # serveur des parcours : la connexion passe par lui, et la session (même base, même nom de
+      # machine) sert aux trois.
+      - name: "Mesures — référence, démarrer l'app de main (port 3100) et une app de la PR à mesurer (port 3300)"
         if: matrix.mode == 'mesures' && steps.reference.outcome == 'success'
         continue-on-error: true
-        working-directory: ${{ steps.reference.outputs.dir }}/apps/symbola
         run: |
-          nohup sh -c "NODE_ENV=test pnpm exec next start -p 3100 2>&1 | tee -a $GITHUB_WORKSPACE/apps/symbola/e2e-reference.log" > /dev/null 2>&1 &
-          timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3100/login; do sleep 1; done'
+          timeout 30 bash -c 'until [ "$(PGPASSWORD="$POSTGRES_ADMIN_PASSWORD" psql -h localhost -U "$POSTGRES_ADMIN_USER" -d "$POSTGRES_DB" -tAc "select count(*) from pg_locks where locktype = '"'"'advisory'"'"' and granted")" -ge 1 ]; do sleep 1; done'
+          (cd "${{ steps.reference.outputs.dir }}/apps/symbola" && nohup sh -c "NODE_ENV=test pnpm exec next start -p 3100 2>&1 | tee -a $GITHUB_WORKSPACE/apps/symbola/e2e-reference.log" > /dev/null 2>&1 &)
+          (cd apps/symbola && nohup sh -c "NODE_ENV=test pnpm exec next start -p 3300 2>&1 | tee -a e2e-mesure.log" > /dev/null 2>&1 &)
+          timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3100/login && curl -sf -o /dev/null http://localhost:3300/login; do sleep 1; done'
           echo "E2E_REFERENCE_URL=http://localhost:3100" >> "$GITHUB_ENV"
+          echo "E2E_MESURE_URL=http://localhost:3300" >> "$GITHUB_ENV"
           echo "REFERENCE_ETAT=active" >> "$GITHUB_ENV"
       - name: Mesures — réchauffer le serveur par le socle (375 px)
         if: matrix.mode == 'mesures'
@@ -513,8 +510,8 @@ jobs:
       - name: Journaux du serveur sans adresse e-mail ni téléphone (SEC-20)
         run: |
           pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-server.log"
-          # Lot 77 : et ceux de l'app de main et du serveur des tâches de fond, quand ils ont tourné.
-          for log in e2e-reference.log e2e-taches.log; do
+          # Lot 77 : et ceux des deux serveurs mesurés côte à côte, quand ils ont tourné.
+          for log in e2e-reference.log e2e-mesure.log; do
             if [ -f "$GITHUB_WORKSPACE/apps/symbola/$log" ]; then
               pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/$log"
             fi

@@ -154,6 +154,10 @@ describe("NFR-18, NFR-19 — Scénarios sous trois navigateurs, de 360 à 1 920 
     expect(ciWorkflow).toMatch(/pnpm --filter @symbola\/app build --no-lint/);
     expect(ciWorkflow).toMatch(/NODE_ENV=test pnpm exec next start -p 3100/);
     expect(ciWorkflow).toMatch(/E2E_REFERENCE_URL=http:\/\/localhost:3100/);
+    // Deux serveurs neufs mesurés côte à côte : main (3100) et une seconde app de la PR (3300) ; le
+    // serveur des parcours (3000) garde le socle, les connexions et les tâches de fond.
+    expect(ciWorkflow).toMatch(/NODE_ENV=test pnpm exec next start -p 3300/);
+    expect(ciWorkflow).toMatch(/E2E_MESURE_URL=http:\/\/localhost:3300/);
     // Une référence qui ne se construit pas ou ne démarre pas ne fait pas échouer le job : les mesures
     // sont alors jugées sur leur valeur seule (REFERENCE_ETAT=indisponible).
     expect(ciWorkflow.match(/continue-on-error: true/g)?.length).toBeGreaterThanOrEqual(3);

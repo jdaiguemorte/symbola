@@ -5,11 +5,12 @@
 // Les tests de mesure se reconnaissent à « NFR-01 » ou « NFR-02 » dans leur titre (ou celui de leur
 // description) : la CI les joue à part, serveur chaud (playwright.config.ts, E2E_MESURES).
 //
-// Lot 77 (NFR-02 ; décisions D1 à D4 de Q52 ; ADR 0126) — sur une PR, la CI démarre aussi l'app de main
-// sur la même machine (la référence, E2E_REFERENCE_URL, même base et même session) : measureServer
-// envoie chaque requête aux deux serveurs, en alternance (PR puis main, main puis PR…), si bien qu'un
-// ralentissement passager de la machine frappe les deux pareil, et relève le poids de chaque page
-// (octets du HTML reçu). Le juge de l'écart est tools/ci-pipeline/jugement-mesures.mjs, appelé par le
+// Lot 77 (NFR-02 ; décisions D1 à D4 de Q52 ; ADR 0126) — sur une PR, la CI démarre sur la même machine
+// deux serveurs neufs, l'app de main (la référence, E2E_REFERENCE_URL) et une seconde app de la PR
+// (E2E_MESURE_URL), même base et même session que le serveur des parcours : measureServer envoie
+// chaque requête aux deux, en alternance (PR puis main, main puis PR…), si bien qu'un ralentissement
+// passager de la machine frappe les deux pareil, et relève le poids de chaque page (octets du HTML
+// reçu). Le juge de l'écart est tools/ci-pipeline/jugement-mesures.mjs, appelé par le
 // tableau du job ; sans référence (main, la nuit, en local), le test juge la valeur seule au seuil,
 // comme avant.
 import { appendFileSync } from "node:fs";
@@ -35,13 +36,11 @@ export type Measure = {
 };
 
 export const REFERENCE_URL = process.env.E2E_REFERENCE_URL || undefined;
-// Avec une référence, chaque serveur reçoit au moins trois passages de réchauffement, pareils des deux
-// côtés, avant les séries mesurées ; l'app de main en reçoit d'abord dix de plus, à elle seule : celle
-// de la PR a déjà servi tout le socle (ordinateur et 375 px). Sans eux, au premier passage de la CI
-// (PR #242, la même app des deux côtés), main sortait plus lente de 20 à 68 ms sur les mesures des
-// paquets, et ses premières séries étaient les plus lentes.
-const REFERENCE_WARMUP = 3;
-const REFERENCE_EXTRA_WARMUP = 10;
+// L'app de la PR mesurée, neuve comme celle de main ; sans référence, le serveur des parcours.
+const OWN_URL = (REFERENCE_URL && process.env.E2E_MESURE_URL) || undefined;
+// Avec une référence, les deux serveurs mesurés, neufs, reçoivent les mêmes passages de réchauffement
+// (cinq par défaut), en alternance, avant les séries mesurées.
+const REFERENCE_WARMUP = 5;
 
 export function reportMeasure(testInfo: TestInfo, measure: Measure): void {
   const unit = measure.unite ?? "ms";
@@ -69,12 +68,11 @@ export function median(values: number[]): number {
 export type Target = { client: APIRequestContext; path: string; page?: string };
 // Un groupe de requêtes jugé ensemble (les pages P0, la recherche…) : chaque série en fait `rounds`
 // tours, après `warmup` passages de réchauffement qui ne comptent pas (sinon, celui des options).
-// Avec une référence : `referenceWarmup` passages des deux côtés au moins (trois par défaut), et
-// `extraWarmup` passages de plus pour main seule (dix par défaut). `perMinute` : au plus tant de
+// Avec une référence : `referenceWarmup` passages des deux côtés au moins (cinq par défaut). `perMinute` : au plus tant de
 // requêtes du groupe (des deux côtés) par minute glissante, les attentes hors chronomètre ; pour une
 // route limitée par compte (la recherche : 120 par minute, L16-SEC-02), dont la limite est tenue en
 // base, donc commune aux deux serveurs.
-export type Group = { targets: Target[]; rounds: number; warmup?: number; referenceWarmup?: number; extraWarmup?: number; perMinute?: number };
+export type Group = { targets: Target[]; rounds: number; warmup?: number; referenceWarmup?: number; perMinute?: number };
 export type GroupResult = { series: number[]; reference: number[] | null; sansReference?: string; requests: number; poids: PageWeight[]; ecart?: { valeur: number; page: string } };
 
 type Timed = { ms: number; status: number; bytes: number };
@@ -94,6 +92,7 @@ export async function measureServer(groups: Group[], options: { series?: number;
   const seriesCount = options.series ?? 3;
   const state = groups.map(() => ({ referenceOk: REFERENCE_URL !== undefined, sansReference: undefined as string | undefined }));
   const onReference = (path: string) => new URL(path, REFERENCE_URL).toString();
+  const onOwn = (path: string) => (OWN_URL ? new URL(path, OWN_URL).toString() : path);
   const checkReference = (index: number, response: Timed): boolean => {
     if (response.status === 200) return true;
     state[index]!.referenceOk = false;
@@ -104,7 +103,6 @@ export async function measureServer(groups: Group[], options: { series?: number;
     const passes = group.warmup ?? options.warmup ?? 1;
     return REFERENCE_URL ? Math.max(passes, group.referenceWarmup ?? REFERENCE_WARMUP) : passes;
   };
-  const extraWarmup = (group: Group) => (REFERENCE_URL ? (group.extraWarmup ?? REFERENCE_EXTRA_WARMUP) : 0);
   // La cadence de `perMinute` : l'heure des requêtes de la dernière minute, par groupe.
   const sent = groups.map((): number[] => []);
   const timed = async (index: number, client: APIRequestContext, url: string): Promise<Timed> => {
@@ -120,17 +118,11 @@ export async function measureServer(groups: Group[], options: { series?: number;
     }
     return timedRequest(client, url);
   };
-  for (let pass = 0; pass < Math.max(...groups.map(extraWarmup)); pass += 1) {
-    for (const [index, group] of groups.entries()) {
-      if (pass >= extraWarmup(group) || !state[index]!.referenceOk) continue;
-      for (const target of group.targets) checkReference(index, await timed(index, target.client, onReference(target.path)));
-    }
-  }
   for (let pass = 0; pass < Math.max(...groups.map(warmup)); pass += 1) {
     for (const [index, group] of groups.entries()) {
       if (pass >= warmup(group)) continue;
       for (const target of group.targets) {
-        await timed(index, target.client, target.path);
+        await timed(index, target.client, onOwn(target.path));
         if (state[index]!.referenceOk) checkReference(index, await timed(index, target.client, onReference(target.path)));
       }
     }
@@ -149,7 +141,7 @@ export async function measureServer(groups: Group[], options: { series?: number;
           let referenceResponse: Timed | undefined;
           for (const side of referenceFirst ? ["reference", "own"] : ["own", "reference"]) {
             if (side === "own") {
-              ownResponse = await timed(index, target.client, target.path);
+              ownResponse = await timed(index, target.client, onOwn(target.path));
               expect(ownResponse.status, target.path).toBe(200);
               own.push(ownResponse.ms);
             } else if (state[index]!.referenceOk) {

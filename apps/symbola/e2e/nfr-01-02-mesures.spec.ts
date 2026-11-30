@@ -193,7 +193,7 @@ test("NFR-02, HUB-12 — 95 % des requêtes des parcours P0 en moins de 300 ms ;
     ];
     const pages: Target[] = [...planner.map(([page, path]): Target => ({ client: request, path, page })), { client: coupleContext.request, path: "/portail", page: "Portail des mariés" }];
     const searches: Target[] = ["Inès", "Sacha", "traiteur", "Salon", "lieu", "plan de table", "Inès Sacha", "photographe", "faire-part", "dégustation"].map((query) => ({ client: request, path: `/recherche/instantanee?q=${encodeURIComponent(query)}` }));
-    // Un premier passage réveille le serveur (connexions, caches) ; il ne compte pas (lot 77 : trois,
+    // Un premier passage réveille le serveur (connexions, caches) ; il ne compte pas (lot 77 : cinq,
     // pareils des deux côtés, avec une référence).
     // Lot 65 (décision de Julien du 22/11/2026, ADR 0078) : trois séries ; le seuil vaut pour la
     // médiane de leurs 95e centiles. Une série seule, sur une machine de CI partagée, variait de 212 à
@@ -203,10 +203,10 @@ test("NFR-02, HUB-12 — 95 % des requêtes des parcours P0 en moins de 300 ms ;
       [
         { targets: pages, rounds: 8 },
         // Lot 77 : la recherche est limitée à 120 requêtes par minute et par compte, compte commun aux
-        // deux serveurs ; au premier essai, le réchauffement de main et les requêtes doublées la
-        // dépassaient (réponse 429). Un passage de réchauffement, aucun de plus pour main, 100 par
-        // minute au plus. Sans référence, rien ne change (60 recherches en tout).
-        { targets: searches, rounds: 2, warmup: 0, referenceWarmup: 1, extraWarmup: 0, perMinute: 100 },
+        // serveurs ; au premier essai, le réchauffement et les requêtes doublées la dépassaient
+        // (réponse 429). Un passage de réchauffement des deux côtés, 100 par minute au plus. Sans
+        // référence, rien ne change (60 recherches en tout).
+        { targets: searches, rounds: 2, warmup: 0, referenceWarmup: 1, perMinute: 100 },
       ],
       { series: SERIES, warmup: 1 },
     );

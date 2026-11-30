@@ -233,7 +233,7 @@ test.describe("EVT-02 — La fiche d'un mariage repris (lot 71f)", () => {
       await page.waitForTimeout(500);
     }
     // Lot 77 (ADR 0126) : sur une PR, chaque requête part aussi à l'app de main, sur la même machine, en
-    // alternance (après trois passages de réchauffement des deux côtés), et le tableau du job juge l'écart.
+    // alternance (après cinq passages de réchauffement des deux côtés), et le tableau du job juge l'écart.
     const [result] = await measureServer([{ targets: urls.map((path, index) => ({ client: page.request, path, ...(index === 0 ? { page: "Évènements, 200 évènements" } : {}) })), rounds: 8 }], { warmup: 0 });
     reportServerMeasure(testInfo, result!, { mesure: "Lot 71f — NFR-02, liste de 200 évènements, marque et filtre « Origine » (médiane des 95e centiles de 3 séries)", seuil: 300 });
   });
