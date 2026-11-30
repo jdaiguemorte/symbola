@@ -261,6 +261,8 @@ serveur change ; le navigateur, les tests et les données sont les mêmes des de
 
 ## 8. Réalisation (30/11/2026)
 
+Détail et chiffres : [ADR 0126](../adr/0126-mesure-comparee-a-main.md).
+
 - **Juge** : `tools/ci-pipeline/jugement-mesures.mjs` (testé par `jugement-mesures.test.mjs`), appelé
   par `tableau-mesures.mjs`, qui rend le verdict du job des mesures (sortie en erreur si une mesure est
   refusée).
@@ -268,8 +270,21 @@ serveur change ; le navigateur, les tests et les données sont les mêmes des de
   employée par `nfr-01-02-mesures.spec.ts` et les mesures des paquets 70d, 71f et 73b. Sans
   `E2E_REFERENCE_URL` (main, la nuit, en local), rien ne change : la valeur seule est jugée au seuil
   par le test.
-- **CI** : sur une PR, le job des mesures construit l'app de `main` (premier parent du commit de
-  fusion) dans `$RUNNER_TEMP/reference`, sans cache ni ESLint, la démarre sur le port 3100, et passe
-  son adresse aux tests ; à la demande, `essai` (N jobs des mesures seuls) et `reference` (commit
-  mesuré à côté).
-- **Essai « `main` contre `main` »** : voir ci-dessous.
+- **CI** : sur une PR, le job des mesures prépare l'app de `main` (premier parent du commit de
+  fusion) dans `$RUNNER_TEMP/reference`, reprise du cache écrit par `main` pour ce commit exact, ou
+  compilée à défaut ; il démarre deux serveurs neufs mesurés côte à côte (`main` sur 3100, la PR sur
+  3300), le serveur des parcours (3000) gardant le socle, les connexions et les tâches de fond. À la
+  demande : `essai` (N jobs des mesures seuls) et `reference` (commit mesuré à côté).
+- **Ce que les essais ont changé à la spécification** (trois essais « `main` contre `main` » de dix
+  jobs) :
+  - l'écart jugé n'est pas celui des médianes des 95e centiles, qui allait de −57 à +59 ms à app
+    égale, mais, page par page, la médiane des écarts requête par requête, et la page la plus
+    ralentie (0 à +18 ms à app égale) ;
+  - les deux côtés mesurés sont deux serveurs neufs : le serveur des parcours, mesuré contre un
+    serveur neuf, faussait l'écart de −68 à +63 ms ;
+  - la recherche est cadencée sous sa limite de 120 requêtes par minute et par compte ;
+  - D6 : sans cache, le job a pris 13 min 53 à 23 min 17 (vingt jobs) ; l'app de `main` est donc
+    gardée en cache ; avec lui, 12 min 15 à 16 min 17 (dix jobs, 13,9 min en moyenne).
+- **D2** : la tolérance de 20 ms ou 8 % est gardée ; elle vaut au moins trois fois l'écart type dû au
+  hasard pour chaque mesure (au plus 6,1 ms) ; aucun des 50 écarts du dernier essai ne la dépasse
+  (critère 1 : 10 jobs sur 10).
