@@ -90,7 +90,7 @@ export async function TaskCalendar({
                           {categoryById.get(task.categoryId)!.label}
                         </span>
                       ) : null}
-                      {task.priority === "high" ? <span className="badge badge-ambre">{t("taskPriorityHigh")}</span> : null}
+                      {task.priority === "high" ? <span className="badge">{t("taskPriorityHigh")}</span> : null}
                     </li>
                   ))}
                 </ul>

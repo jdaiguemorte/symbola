@@ -62,7 +62,7 @@ async function measure(page: Page): Promise<Metrics> {
       longestRun = Math.max(longestRun, run);
       previous = rect;
     }
-    const primary = all('button, a, input[type="submit"]').filter((element) => getComputedStyle(element).backgroundColor === "rgb(15, 110, 92)");
+    const primary = all('button, a, input[type="submit"]').filter((element) => getComputedStyle(element).backgroundColor === "rgb(1, 65, 207)");
     const submitLabels: Record<string, number> = {};
     for (const button of all('button[type="submit"], button:not([type])')) {
       const label = (button.textContent ?? "").trim().slice(0, 40);

@@ -20,7 +20,7 @@
     @apply flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line px-3 py-2;
   }
   .add-to-event-mode:has(input:checked) {
-    @apply border-primary bg-ground;
+    @apply border-ink bg-ground;
   }
   .add-to-event-mode input {
     @apply mt-1 shrink-0;

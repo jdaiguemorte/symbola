@@ -112,7 +112,7 @@
     @apply text-critical;
   }
   .quote-screen .quote-row-actions .quote-row-button[aria-expanded="true"] {
-    @apply bg-primary-soft;
+    @apply bg-ground;
   }
 
   /* La ligne ouverte s'édite en place, sous elle-même (une seule à la fois) ; même allure pour un

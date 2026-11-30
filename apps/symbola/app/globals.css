@@ -51,11 +51,11 @@
   --radius-*: initial;
   --shadow-*: initial;
 
-  --color-primary: #0F6E5C;
+  --color-primary: #0141CF;
   --color-on-primary: #FFFFFF;
-  --color-primary-soft: #E3F1EE;
-  --color-primary-strong: #0B5A4B;
-  --color-ground: #F6F7F9;
+  --color-primary-soft: #E8EEFB;
+  --color-primary-strong: #0134A8;
+  --color-ground: #F7F3EC;
   --color-surface: #FFFFFF;
   --color-ink: #14181F;
   --color-ink-muted: #5A6372;
@@ -72,6 +72,7 @@
   --color-night-ink-muted: #A9B3C1;
   --color-night-accent: #5FD3B8;
   --color-on-night-accent: #0E1217;
+  --color-brand-accent: #FD6600;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
@@ -324,7 +325,7 @@
   }
 
   [role="status"] {
-    @apply my-3 rounded-md bg-primary-soft px-4 py-3 text-body text-primary;
+    @apply my-3 rounded-md border border-line bg-ground px-4 py-3 text-body text-ink;
   }
 
   [role="alert"]:empty,
@@ -357,7 +358,7 @@
   [role="dialog"] {
     /* Dans le flux de la page, pas épinglée : la visite guidée n'est pas
        modale et ne doit jamais masquer un bouton de l'écran. */
-    @apply flex max-w-xl flex-col items-start gap-3 rounded-lg border border-primary bg-primary-soft p-6 shadow-float;
+    @apply flex max-w-xl flex-col items-start gap-3 rounded-lg border border-line-strong bg-surface p-6 shadow-float;
   }
 
   /* Zones défilantes (tableaux larges) : la région reste dans la page. */
@@ -498,7 +499,7 @@
   }
 
   .badge-sauge {
-    @apply bg-primary-soft text-primary;
+    @apply bg-ground text-ink;
   }
 
   /* Lot 31c : un badge long (« Payée le … (mode) ») passe à la ligne plutôt que de déborder à 375 px. */
@@ -523,7 +524,7 @@
   }
 
   .text-paid {
-    @apply font-medium text-primary;
+    @apply font-medium text-ink;
   }
 
   .inline-form {
@@ -617,14 +618,14 @@
   }
 
   progress {
-    @apply my-2 h-2 w-full max-w-md overflow-hidden rounded-full bg-ground accent-primary;
+    @apply my-2 h-2 w-full max-w-md overflow-hidden rounded-full bg-line accent-ink;
   }
 }
 
 /* Lot 8 — refonte ergonomique (maquettes validées le 03/11/2026). */
 @layer components {
   .tab-count {
-    @apply ml-2 rounded-full bg-primary-soft px-2 py-1 text-label font-medium text-primary;
+    @apply ml-2 rounded-full bg-ground px-2 py-1 text-label font-medium text-ink-muted;
   }
   .tab-count-alert {
     @apply bg-critical-soft text-critical;
@@ -665,7 +666,7 @@
     @apply inline-flex min-h-10 items-center rounded-full border border-line-strong bg-surface px-4 text-label font-medium text-ink no-underline;
   }
   .pills a[aria-current="true"] {
-    @apply border-primary bg-primary-soft text-primary;
+    @apply border-ink bg-ink font-semibold text-on-primary;
   }
 
   .data-table {
@@ -713,7 +714,7 @@
     @apply inline-flex min-h-10 items-center rounded-md px-4 text-label font-medium text-ink no-underline;
   }
   .segmented a[aria-current="true"] {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink font-semibold text-on-primary;
   }
   /* Recette du lot 18 (L20-HUB-25) : depuis L18-HUB-24, une barre d'outils aligne ses
      éléments en haut. Dans l'en-tête de l'agenda, la navigation (barre
@@ -777,11 +778,11 @@
   }
   .agenda-day.tone-confirmed,
   .agenda-swatch.tone-confirmed {
-    @apply bg-primary font-semibold text-on-primary;
+    @apply bg-ink font-semibold text-on-primary;
   }
   .agenda-day.tone-tentative,
   .agenda-swatch.tone-tentative {
-    @apply border border-dashed border-primary bg-primary-soft text-primary;
+    @apply border border-dashed border-ink bg-surface text-ink;
   }
   .agenda-names {
     @apply block w-full truncate px-1 text-label font-medium;
@@ -917,7 +918,7 @@
   }
   .search-box-option[aria-selected="true"],
   .search-box-option:hover {
-    @apply bg-primary-soft;
+    @apply bg-ground;
   }
   .search-box-option span {
     @apply text-label text-ink-muted;
@@ -1005,7 +1006,7 @@
   }
   .essentials-steps li[data-state="current"] .essentials-mark,
   .essentials-steps li[data-state="done"] .essentials-mark {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink text-on-primary;
   }
   .essentials-question {
     @apply flex max-w-2xl flex-col gap-3;
@@ -1058,10 +1059,10 @@
     @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ground text-label font-semibold text-ink-muted;
   }
   .tutorial-steps li[data-state="current"] .tutorial-step-mark {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink text-on-primary;
   }
   .tutorial-steps li[data-state="done"] .tutorial-step-mark {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink text-on-primary;
   }
   .tutorial-note,
   .tutorial-progress {
@@ -1077,7 +1078,7 @@
     @apply border-line-strong bg-surface font-medium text-ink hover:bg-ground;
   }
   .tutorial-suggestion {
-    @apply rounded-md bg-primary-soft p-3 text-primary;
+    @apply rounded-md border border-line bg-ground p-3 text-ink;
   }
 }
 
@@ -1202,7 +1203,7 @@
     @apply mt-3 lg:hidden;
   }
   .vendor-results > li[aria-current="true"] {
-    @apply rounded-md bg-primary-soft px-2;
+    @apply rounded-md bg-ground px-2;
   }
   .vendor-summary {
     @apply m-0 grid gap-3;
@@ -1318,7 +1319,7 @@
 @layer components {
   /* Lot 12 (L12-EVT-14/17) — icône d'une ligne du budget. */
   .line-icon {
-    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-label font-semibold text-primary;
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ground text-label font-semibold text-ink;
   }
   .line-icons {
     @apply inline-flex flex-wrap items-center gap-1;
@@ -1337,10 +1338,10 @@
     @apply text-ink no-underline;
   }
   .setup-steps li.done {
-    @apply border-primary-soft bg-primary-soft;
+    @apply border-line bg-ground;
   }
   .setup-steps li.current {
-    @apply border-primary bg-primary font-semibold;
+    @apply border-ink bg-ink font-semibold;
   }
   .setup-steps li.current a,
   .setup-steps li.current span {
@@ -1356,7 +1357,7 @@
     @apply flex cursor-pointer items-start gap-3 rounded-md border border-line-strong bg-surface p-4;
   }
   .choice-card:has(input:checked) {
-    @apply border-primary bg-primary-soft;
+    @apply border-ink bg-ground;
   }
   .choice-card > span {
     @apply flex flex-col gap-1;
@@ -1383,7 +1384,7 @@
     @apply md:col-span-2;
   }
   .saved {
-    @apply font-medium text-primary;
+    @apply font-medium text-ink-muted;
   }
   /* Lot 33b (HUB-09, HUB-10, PAR-01) — questionnaire, « Votre espace est prêt », prise en main. */
   .choice-list {
@@ -1393,7 +1394,7 @@
     @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-line-strong bg-surface px-4 py-2;
   }
   .choice-item:has(input:checked) {
-    @apply border-primary bg-primary-soft;
+    @apply border-ink bg-ground;
   }
   .question-actions {
     @apply flex flex-wrap items-center gap-3;
@@ -1418,13 +1419,13 @@
     @apply my-0 grid grid-cols-2 gap-2 sm:grid-cols-5;
   }
   .status-steps .status-step {
-    @apply min-h-11 rounded-md border border-line-strong bg-surface px-3 text-label font-semibold text-ink hover:border-primary hover:bg-primary-soft;
+    @apply min-h-11 rounded-md border border-line-strong bg-surface px-3 text-label font-semibold text-ink hover:border-ink hover:bg-ground;
   }
   .status-steps .status-step.passed {
-    @apply border-primary-soft bg-primary-soft text-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .status-steps .status-step.current {
-    @apply border-primary bg-primary text-on-primary opacity-100;
+    @apply border-ink bg-ink text-on-primary opacity-100;
   }
   .status-steps .status-step.lost {
     @apply text-critical;
@@ -1442,7 +1443,7 @@
 
 @layer components {
   .notice {
-    @apply rounded-md bg-primary-soft px-4 py-3 text-primary;
+    @apply rounded-md border border-line bg-ground px-4 py-3 text-ink;
   }
 }
 
@@ -1530,7 +1531,7 @@
     @apply m-0 !h-[38px] !min-h-0 w-full rounded-md border border-line-strong bg-surface px-3 !py-0 text-body font-normal text-ink;
   }
   .segmented a[aria-current="page"] {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink font-semibold text-on-primary;
   }
   /* Lot 40c (NFR-19) : « relative » fait du cadre la référence des textes réservés aux lecteurs
      d'écran (position absolue) ; sans lui, ils sortaient du cadre qui défile et élargissaient la
@@ -1584,7 +1585,7 @@
     @apply text-body text-ink;
   }
   .nav-count {
-    @apply ml-auto rounded-full bg-primary-soft px-2 py-1 text-label font-semibold text-primary;
+    @apply ml-auto rounded-full bg-ground px-2 py-1 text-label font-semibold text-ink;
   }
 }
 
@@ -1675,7 +1676,7 @@
     @apply m-0 whitespace-pre-line;
   }
   .next-step {
-    @apply my-4 flex flex-wrap items-start justify-between gap-3 rounded-lg !border-0 !bg-primary-soft p-4;
+    @apply my-4 flex flex-wrap items-start justify-between gap-3 rounded-lg !border !border-line !bg-ground p-4;
   }
   .next-step-body {
     @apply flex min-w-0 flex-1 flex-col gap-2;
@@ -1748,7 +1749,7 @@
   }
   .tutorial-panel-steps li[data-state="current"] .tutorial-step-mark,
   .tutorial-panel-steps li[data-state="done"] .tutorial-step-mark {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink text-on-primary;
   }
   .tutorial-panel-current {
     @apply flex flex-col gap-2 rounded-md bg-ground p-3;
@@ -2194,7 +2195,7 @@
     @apply m-0 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-label font-semibold;
   }
   .status-pill-ok {
-    @apply border-primary bg-primary-soft text-primary;
+    @apply border-line-strong bg-ground text-ink;
   }
   .status-pill-alert {
     @apply border-critical bg-critical-soft text-critical;
@@ -2338,7 +2339,7 @@
     @apply inline-flex items-center gap-2;
   }
   .list-table tbody tr[aria-current="true"] {
-    @apply bg-primary-soft;
+    @apply bg-ground;
   }
   .row-actions {
     @apply flex flex-wrap items-center gap-2;
@@ -2408,7 +2409,7 @@
     @apply flex flex-1 items-start gap-2 rounded-md border border-line bg-surface px-3 py-2 text-label md:min-w-[8rem];
   }
   .stepper li[data-state="current"] {
-    @apply border-primary bg-primary-soft;
+    @apply border-ink bg-surface;
   }
   .stepper li[data-state="todo"] {
     @apply text-ink-muted;
@@ -2418,7 +2419,7 @@
   }
   .stepper li[data-state="done"] .stepper-marker,
   .stepper li[data-state="current"] .stepper-marker {
-    @apply border-primary bg-primary text-on-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .stepper-text {
     @apply flex flex-col gap-1;
@@ -2550,7 +2551,7 @@
     @apply min-h-10 border-0 bg-transparent px-4 text-label font-medium text-ink transition-none;
   }
   .segmented button[aria-pressed="true"] {
-    @apply bg-primary text-on-primary;
+    @apply bg-ink font-semibold text-on-primary;
   }
 
   /* Le document lui-même : toujours clair, comme le PDF (A4, 595 px). */
@@ -2712,7 +2713,7 @@
     @apply text-label font-normal text-ink-muted;
   }
   .case-step-done small {
-    @apply font-semibold text-primary;
+    @apply font-semibold text-ink;
   }
   .case-step-waiting small {
     @apply font-semibold text-attention;
@@ -2858,7 +2859,7 @@
     @apply inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line-strong bg-ground px-4 text-ink transition-none hover:border-ink;
   }
   .tag-chip > input:checked + span {
-    @apply border-primary bg-primary text-on-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .tag-chip > input:focus-visible + span {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -2910,7 +2911,7 @@
     @apply h-4 w-4;
   }
   .tag-lines > li[aria-current="true"] {
-    @apply rounded-md bg-primary-soft px-2;
+    @apply rounded-md bg-ground px-2;
   }
   @media (min-width: 768px) {
     .tag-lines > li {
@@ -2919,7 +2920,7 @@
   }
   /* Lot 21 (L21-PRE-18, L21-PRE-19) : bandeau de rangement en tête de l'écran. */
   .tag-setup {
-    @apply grid max-w-3xl gap-3 border-primary bg-primary-soft;
+    @apply grid max-w-3xl gap-3 border-line bg-ground;
   }
   .tag-setup h2,
   .tag-setup p {
@@ -2948,7 +2949,7 @@
     @apply bg-ground;
   }
   .pay-icon {
-    @apply grid h-10 w-10 place-items-center rounded-md bg-primary-soft text-primary;
+    @apply grid h-10 w-10 place-items-center rounded-md bg-ground text-ink;
   }
   .pay-icon svg {
     @apply h-[22px] w-[22px];
@@ -3060,7 +3061,7 @@
     @apply h-[17px] w-[17px];
   }
   .template-lines tr[aria-current="true"] td {
-    @apply bg-primary-soft;
+    @apply bg-ground;
   }
   @media (width < 640px) {
     .template-lines,
@@ -3217,7 +3218,7 @@
     @apply flex flex-wrap items-start gap-3;
   }
   .link-delivered {
-    @apply mt-3 flex flex-col gap-2 rounded-lg border border-line bg-primary-soft p-4;
+    @apply mt-3 flex flex-col gap-2 rounded-lg border border-line bg-ground p-4;
   }
   .link-delivered input {
     @apply w-full;
@@ -3638,7 +3639,7 @@
     @apply m-0 text-body text-ink-muted;
   }
   .app-main > main > .today-first {
-    @apply mt-4 border-primary p-4 sm:p-6;
+    @apply mt-4 border-ink p-4 sm:p-6;
   }
   .today-first > h2 {
     @apply mt-0 mb-2;
@@ -3763,7 +3764,7 @@
   /* Lot 32a (EVT-02, D5) — cockpit : compte à rebours dans l'en-tête, trois indicateurs de santé,
      formulaires de l'ancien aperçu repliés sous « Modifier les informations ». */
   .countdown {
-    @apply font-semibold text-primary;
+    @apply font-semibold text-ink;
   }
   .health-tiles {
     @apply m-0 grid grid-cols-1 gap-3 md:grid-cols-3;
@@ -3961,7 +3962,7 @@
     @apply mb-2 p-0 text-label font-medium;
   }
   .quick-create-done {
-    @apply m-0 rounded-md bg-primary-soft px-3 py-2 text-primary;
+    @apply m-0 rounded-md border border-line bg-ground px-3 py-2 text-ink;
   }
   /* Lot 32b (CRM-04, D10) — les évènements du même jour, sous un champ de date. */
   .same-day-notice {
@@ -4004,7 +4005,7 @@
     @apply bg-ground;
   }
   .task-calendar-day.is-today {
-    @apply border-primary;
+    @apply border-ink;
   }
   .task-calendar-date {
     @apply m-0 mb-1 text-label font-semibold;
@@ -4096,7 +4097,7 @@
   /* Lot 39b (UX-09, NFR-16) — brouillon retrouvé dans un formulaire, coupure réseau annoncée, conflit
      d'édition montré champ par champ. */
   .draft-offer {
-    @apply flex flex-wrap items-center gap-3 rounded-md bg-primary-soft px-4 py-3 text-primary;
+    @apply flex flex-wrap items-center gap-3 rounded-md border border-line bg-ground px-4 py-3 text-ink;
   }
   .network-status {
     @apply fixed top-4 right-4 left-4 z-40 mx-auto max-w-md rounded-lg bg-ink px-4 py-2 text-label text-on-primary shadow-float;
@@ -4253,7 +4254,7 @@
     @apply relative inline-flex min-h-11 min-w-20 cursor-pointer items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-2;
   }
   .slot-chip:has(input:checked) {
-    @apply border-primary bg-primary-soft text-primary;
+    @apply border-ink bg-ink text-on-primary;
   }
   .slot-chip:has(input:focus-visible) {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -4376,7 +4377,7 @@
     @apply flex flex-wrap gap-2;
   }
   .seating-switch button[aria-pressed="true"] {
-    @apply border-primary bg-primary-soft;
+    @apply border-ink bg-ink text-on-primary;
   }
   .seating-layout {
     @apply grid grid-cols-1 gap-4;
@@ -4504,7 +4505,7 @@
     @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-3 text-body text-ink-muted;
   }
   .pipeline-tabs button[aria-pressed="true"] {
-    @apply border-primary bg-primary-soft font-semibold text-primary-strong;
+    @apply border-ink bg-ink font-semibold text-on-primary;
   }
   .contact-form .required-mark {
     @apply text-critical;
@@ -4742,7 +4743,7 @@
     @apply text-heading;
   }
   .settlement-notice {
-    @apply rounded-md bg-primary-soft px-4 py-3 text-body text-primary;
+    @apply rounded-md border border-line bg-ground px-4 py-3 text-body text-ink;
   }
   .settlement-transfer {
     @apply flex flex-col gap-3;
@@ -4848,7 +4849,7 @@
    sessions », équipe de l'évènement et accueil du Comptable. */
 @layer components {
   .mfa-prompt {
-    @apply my-3 flex w-full max-w-3xl flex-col gap-3 rounded-lg border border-line bg-primary-soft p-4 sm:flex-row sm:items-center sm:justify-between;
+    @apply my-3 flex w-full max-w-3xl flex-col gap-3 rounded-lg border border-line bg-ground p-4 sm:flex-row sm:items-center sm:justify-between;
   }
   .mfa-prompt p {
     @apply m-0 text-body text-ink;
@@ -5129,7 +5130,7 @@
     @apply my-3 flex flex-col gap-2 rounded-lg border p-4;
   }
   .composer-shared {
-    @apply border-primary bg-primary-soft;
+    @apply border-line-strong bg-surface;
   }
   .composer-internal {
     @apply border-attention bg-attention-soft;
@@ -5431,7 +5432,7 @@
   /* Lot 54 (HUB-27, DOC-06) — bandeau de l'abonnement (essai, lecture seule, résiliation, quota) et
      jauge du stockage de « Mon abonnement ». */
   .subscription-banner {
-    @apply my-3 flex w-full max-w-3xl flex-col gap-3 rounded-lg border border-line bg-primary-soft p-4 sm:flex-row sm:items-center sm:justify-between;
+    @apply my-3 flex w-full max-w-3xl flex-col gap-3 rounded-lg border border-line bg-ground p-4 sm:flex-row sm:items-center sm:justify-between;
   }
   .subscription-banner[data-tone="attention"] {
     @apply bg-attention-soft;
@@ -5512,7 +5513,7 @@
     @apply m-0;
   }
   .edit-bar {
-    @apply flex flex-wrap items-center justify-between gap-3 rounded-md bg-primary-soft px-4 py-3 font-medium text-primary-strong;
+    @apply flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-ground px-4 py-3 font-medium text-ink;
   }
   /* Actions d'une ligne : libellés courts ou icônes, cibles de 44 px ; le nom de l'objet va dans le
      nom accessible (aria-label), pas dans le libellé visible. */
@@ -5746,7 +5747,7 @@
     @apply sr-only;
   }
   .segmented-radio > label:has(input:checked) {
-    @apply bg-primary-soft font-semibold text-primary;
+    @apply bg-ink font-semibold text-on-primary;
   }
   .segmented-radio > label:has(input:focus-visible) {
     @apply outline-2 outline-offset-[-2px] outline-primary;
@@ -5822,7 +5823,7 @@
     @apply min-h-11 rounded-none border-0 border-r border-line-strong bg-surface px-4 font-normal last:border-r-0;
   }
   .segmented-choice > button[type="button"][aria-checked="true"] {
-    @apply bg-primary-soft font-semibold text-primary;
+    @apply bg-ink font-semibold text-on-primary;
   }
   .questions-choices {
     @apply grid gap-2;
@@ -6089,7 +6090,7 @@
     @apply inline-flex items-center gap-2;
   }
   .template-proposal {
-    @apply flex max-w-2xl flex-col gap-2 rounded-md border border-line bg-primary-soft p-4;
+    @apply flex max-w-2xl flex-col gap-2 rounded-md border border-line bg-ground p-4;
   }
   .template-proposal-check {
     @apply flex items-start gap-3;
@@ -6341,7 +6342,7 @@
     }
   }
   .task-line[data-selected="true"] {
-    @apply bg-primary-soft;
+    @apply bg-ground;
   }
   .task-line-title {
     @apply flex min-w-0 flex-wrap items-baseline gap-x-2;
@@ -6861,7 +6862,7 @@
     @apply border-transparent bg-transparent text-ink-muted;
   }
   .calendar-day.is-today {
-    @apply border-2 border-primary;
+    @apply border-2 border-ink;
   }
   .calendar-day ul,
   .calendar-day-items,
@@ -6890,7 +6891,7 @@
     @apply line-clamp-2 break-words hyphens-auto;
   }
   .calendar-item.calendar-item-event {
-    @apply border-primary bg-primary font-medium text-on-primary;
+    @apply border-ink bg-ink font-medium text-on-primary;
   }
   .calendar-item.is-overdue .calendar-item-label {
     @apply font-medium text-critical;

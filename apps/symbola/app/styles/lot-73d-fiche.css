@@ -52,7 +52,7 @@
     @apply flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line px-3 py-2;
   }
   .vendor-create-how .standing-option:has(input:checked) {
-    @apply border-primary bg-ground;
+    @apply border-ink bg-ground;
   }
   .vendor-create-how .standing-option > span {
     @apply flex min-w-0 flex-col gap-1;

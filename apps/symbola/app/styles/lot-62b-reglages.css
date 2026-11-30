@@ -202,7 +202,7 @@
   }
   .edit-bar.edit-bar-auto[data-status="saved"] > p,
   .edit-bar.edit-bar-auto[data-status="undone"] > p {
-    @apply font-medium text-primary-strong;
+    @apply font-medium text-ink;
   }
   .edit-bar > p {
     @apply m-0;

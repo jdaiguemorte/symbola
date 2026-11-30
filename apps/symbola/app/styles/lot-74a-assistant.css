@@ -18,10 +18,10 @@
     @apply rounded-full bg-line;
   }
   .onboarding-bar::-webkit-progress-value {
-    @apply rounded-full bg-primary;
+    @apply rounded-full bg-ink;
   }
   .onboarding-bar::-moz-progress-bar {
-    @apply rounded-full bg-primary;
+    @apply rounded-full bg-ink;
   }
   .onboarding-question {
     @apply flex flex-col gap-3;

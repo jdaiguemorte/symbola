@@ -22,7 +22,7 @@ export function brandIcon(size: number, scale: number, background: string | null
         <svg width={mark} height={mark} viewBox="0 0 56 56">
           <circle cx="28" cy="28" r="26" fill="none" stroke={BRAND_COLORS.primary} strokeWidth="3" />
           <circle cx="22" cy="28" r="11" fill="none" stroke={BRAND_COLORS.ink} strokeWidth="3" />
-          <circle cx="34" cy="28" r="11" fill="none" stroke={BRAND_COLORS.primary} strokeWidth="3" />
+          <circle cx="34" cy="28" r="11" fill="none" stroke={BRAND_COLORS["brand-accent"]} strokeWidth="3" />
         </svg>
       </div>
     ),

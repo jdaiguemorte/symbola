@@ -27,7 +27,7 @@ function ItemLine({ item, compact }: { item: CalendarItem; compact: boolean }) {
       {/* Le nom de la catégorie, toujours lu ; écrit en entier hors de la grille. */}
       <span className={compact ? "sr-only" : "calendar-item-kind"}>{` · ${kind}`}</span>
       {!compact && item.detail ? <span className="calendar-item-detail">{` · ${item.detail}`}</span> : null}
-      {item.highPriority ? <span className={compact ? "sr-only" : "badge badge-ambre"}>{` ${t("calendar.high")}`}</span> : null}
+      {item.highPriority ? <span className={compact ? "sr-only" : "badge"}>{` ${t("calendar.high")}`}</span> : null}
       {item.overdue ? <span className={compact ? "sr-only" : "badge badge-terracotta"}>{` ${t("calendar.overdue")}`}</span> : null}
     </Link>
   );
