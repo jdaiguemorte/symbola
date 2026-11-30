@@ -429,7 +429,7 @@ test.describe("NFR-02 — Un carnet de 500 fiches (lot 73b)", () => {
 
     // Le serveur : la médiane des 95e centiles de trois séries, comme NFR-02 (ADR 0078), seuil inchangé.
     if (testInfo.config.workers !== 1) return;
-    // Lot 77 (ADR 0125) : sur une PR, chaque requête part aussi à l'app de main, sur la même machine, en
+    // Lot 77 (ADR 0126) : sur une PR, chaque requête part aussi à l'app de main, sur la même machine, en
     // alternance (après trois passages de réchauffement des deux côtés), et le tableau du job juge l'écart.
     const [result] = await measureServer([{ targets: [{ client: page.request, path: "/prestataires", page: "Carnet, 510 fiches" }], rounds: 10 }], { warmup: 0 });
     reportServerMeasure(testInfo, result!, { mesure: "Lot 73b — NFR-02, carnet de 510 fiches (médiane des 95e centiles de 3 séries)", seuil: 300 });

@@ -53,7 +53,7 @@ describe("ARC-20, SEC-36 — CI en deux vitesses : quels parcours jouer (lot 76,
   });
 });
 
-describe("NFR-02 — L'essai des mesures seules, à la demande (lot 77, D2, ADR 0125)", () => {
+describe("NFR-02 — L'essai des mesures seules, à la demande (lot 77, D2, ADR 0126)", () => {
   it("joue N jobs des mesures, chacun avec sa clé, et rien d'autre ; dix au plus", () => {
     const plan = planParcours({ event: "workflow_dispatch", trial: 3 });
     expect(plan.complete).toBe(false);

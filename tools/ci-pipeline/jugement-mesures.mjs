@@ -1,4 +1,4 @@
-// Lot 77 (NFR-02, HUB-12, ARC-20 ; décisions D1 à D4 de Q52 ; ADR 0125) — le juge des mesures du
+// Lot 77 (NFR-02, HUB-12, ARC-20 ; décisions D1 à D4 de Q52 ; ADR 0126) — le juge des mesures du
 // temps de réponse. Une mesure est jugée de deux façons :
 // - avec une référence (l'app de main, mesurée sur la même machine, dans le même job, en alternance
 //   avec celle de la PR) : sur l'écart entre la PR et main (D1), avec une tolérance (D2) ; au-dessus du
@@ -9,7 +9,7 @@
 // Lu par tableau-mesures.mjs (résumé et verdict du job des mesures) ; testé par jugement-mesures.test.mjs.
 
 // D2 : l'écart permis entre la PR et main, le plus grand des deux (valeur d'attente de la décision ;
-// l'essai « main contre main » la confirme ou la remplace, ADR 0125).
+// l'essai « main contre main » la confirme ou la remplace, ADR 0126).
 export const TIME_TOLERANCE = { ms: 20, part: 0.08 };
 
 // D4 : la hausse de poids permise sur une page des parcours P0, au-delà de l'une ou de l'autre.

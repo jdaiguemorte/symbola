@@ -6,7 +6,7 @@
 // - Sur main après une fusion, la nuit, à la demande (workflow_dispatch), ou sur une PR étiquetée
 //   « suite-complete » : la suite complète sous Chromium en quatre parts, les scénarios sous Firefox
 //   et WebKit, et les mesures du temps de réponse (NFR-01, NFR-02) dans leur propre job.
-// - Lot 77 (NFR-02 ; ADR 0125) : à la demande, un essai des mesures seules (`essai` : N jobs des
+// - Lot 77 (NFR-02 ; ADR 0126) : à la demande, un essai des mesures seules (`essai` : N jobs des
 //   mesures, chacun sur sa machine), pour l'essai « main contre main » qui fixe la tolérance (D2).
 // Appelé par le job « plan-e2e » de .github/workflows/ci.yml ; testé par plan-parcours.test.mjs.
 import { execFileSync } from "node:child_process";
@@ -113,7 +113,7 @@ function main() {
   ];
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join("\n")}\n`);
   const summary = plan.matrix.every((entry) => entry.mode === "mesures")
-    ? ["### Parcours : essai des mesures seules", "", `${plan.matrix.length} jobs des mesures, chacun sur sa machine (lot 77, ADR 0125).`]
+    ? ["### Parcours : essai des mesures seules", "", `${plan.matrix.length} jobs des mesures, chacun sur sa machine (lot 77, ADR 0126).`]
     : plan.complete
     ? ["### Parcours : suite complète", "", `Chromium en ${PARTS} parts, scénarios sous Firefox et WebKit, mesures du temps de réponse dans leur propre job.`]
     : [

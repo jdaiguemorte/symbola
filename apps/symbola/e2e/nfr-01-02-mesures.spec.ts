@@ -197,7 +197,7 @@ test("NFR-02, HUB-12 — 95 % des requêtes des parcours P0 en moins de 300 ms ;
     // pareils des deux côtés, avec une référence).
     // Lot 65 (décision de Julien du 22/11/2026, ADR 0078) : trois séries ; le seuil vaut pour la
     // médiane de leurs 95e centiles. Une série seule, sur une machine de CI partagée, variait de 212 à
-    // 343 ms d'une version à l'autre, sur main comme ailleurs. Lot 77 (ADR 0125) : sur une PR, chaque
+    // 343 ms d'une version à l'autre, sur main comme ailleurs. Lot 77 (ADR 0126) : sur une PR, chaque
     // requête part aussi à l'app de main, sur la même machine, en alternance.
     const [pageResult, searchResult] = await measureServer(
       [

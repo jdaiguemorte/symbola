@@ -9,7 +9,7 @@ on:
     branches: [main]
   # Lot 76 : la suite complète à la demande (sur n'importe quelle branche), et chaque nuit sur main
   # (dates du jour, parcours instables), même sans fusion.
-  # Lot 77 (NFR-02 ; ADR 0125) : à la demande, « essai » joue N jobs des mesures seuls (chacun sur sa
+  # Lot 77 (NFR-02 ; ADR 0126) : à la demande, « essai » joue N jobs des mesures seuls (chacun sur sa
   # machine) et « reference » mesure à côté, sur la même machine, l'app d'un autre commit ; ensemble,
   # ils font l'essai « main contre main » qui fixe la tolérance de l'écart (D2) :
   # gh workflow run CI --ref <branche> -f essai=10 -f reference=<commit de main>
@@ -298,7 +298,7 @@ jobs:
             next-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Construire l'app (next build)
         run: pnpm --filter @symbola/app build
-      # Lot 77 (NFR-02 ; décisions D1 à D6 de Q52 ; ADR 0125) : sur une PR, le job des mesures construit
+      # Lot 77 (NFR-02 ; décisions D1 à D6 de Q52 ; ADR 0126) : sur une PR, le job des mesures construit
       # aussi l'app de main (le premier parent du commit de fusion de la PR ; à la demande, le commit
       # « reference »), dans un dossier à part, avec ses propres dépendances. Elle tourne à côté de
       # celle de la PR, sur la même machine, la même base et la même session : chaque requête mesurée

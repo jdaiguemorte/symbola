@@ -2,7 +2,7 @@
 // pour le résumé du job de CI. Lit le fichier écrit par apps/symbola/e2e/mesure.ts (une ligne JSON par
 // mesure) ; une mesure jouée plusieurs fois (reprises de Playwright) garde sa dernière valeur, et le
 // nombre de passages est dit.
-// Lot 77 (NFR-02 ; ADR 0125) : le tableau donne aussi, quand l'app de main a été mesurée sur la même
+// Lot 77 (NFR-02 ; ADR 0126) : le tableau donne aussi, quand l'app de main a été mesurée sur la même
 // machine (référence), sa valeur, l'écart et la tolérance, le poids des pages, le processeur de la
 // machine ; et il rend le verdict du job (jugement-mesures.mjs) : le script sort en erreur si une
 // mesure est refusée.
@@ -29,7 +29,7 @@ function context({ processeur, referenceEtat, referenceCommit } = {}) {
   const lines = [];
   if (processeur) lines.push(`Machine : ${processeur}.`);
   if (referenceEtat === "active") {
-    lines.push(`Référence : l'app de main${referenceCommit ? ` (${referenceCommit.slice(0, 8)})` : ""}, mesurée sur la même machine, en alternance avec celle de la PR. Une mesure est jugée sur son écart avec main (tolérance : ${TIME_TOLERANCE.ms} ms ou ${Math.round(TIME_TOLERANCE.part * 100)} %, le plus grand des deux) ; au-dessus du seuil sans être plus lente que main, elle est signalée (⚠️), pas refusée ; une page des parcours P0 plus lourde de 5 Ko ou de 2 % est refusée (ADR 0125).`);
+    lines.push(`Référence : l'app de main${referenceCommit ? ` (${referenceCommit.slice(0, 8)})` : ""}, mesurée sur la même machine, en alternance avec celle de la PR. Une mesure est jugée sur son écart avec main (tolérance : ${TIME_TOLERANCE.ms} ms ou ${Math.round(TIME_TOLERANCE.part * 100)} %, le plus grand des deux) ; au-dessus du seuil sans être plus lente que main, elle est signalée (⚠️), pas refusée ; une page des parcours P0 plus lourde de 5 Ko ou de 2 % est refusée (ADR 0126).`);
   } else if (referenceEtat === "indisponible") {
     lines.push("Référence : l'app de main n'a pas pu être construite ou démarrée (schéma changé par la PR ?) ; chaque mesure est jugée sur sa valeur seule, sous son seuil, comme avant le lot 77.");
   } else {

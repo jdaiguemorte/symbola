@@ -497,7 +497,7 @@ test.describe("Lot 70d — l'écran « Tâches »", () => {
     await expect(page.locator(".task-lines .task-line")).toHaveCount(499);
     const request = page.context().request;
     const urls = ["/taches", `/taches?periode=retard&grouper=qui`, `/taches?qui=${setup.bastienId}&periode=15j`, `/taches?evenement=${setup.lea}&grouper=evenement`, "/taches?etat=faites"];
-    // Un premier passage ne compte pas ; lot 77 (ADR 0125) : sur une PR, chaque requête part aussi à
+    // Un premier passage ne compte pas ; lot 77 (ADR 0126) : sur une PR, chaque requête part aussi à
     // l'app de main, sur la même machine, en alternance, et le tableau du job juge l'écart.
     const [result] = await measureServer([{ targets: urls.map((path, index) => ({ client: request, path, ...(index === 0 ? { page: "Tâches, 500 tâches" } : {}) })), rounds: 4 }], { warmup: 1 });
     reportServerMeasure(testInfo, result!, { mesure: "Lot 70d — NFR-02, « Tâches » avec 500 tâches (médiane des 95e centiles de 3 séries)", seuil: 300 });

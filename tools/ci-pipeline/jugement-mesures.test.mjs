@@ -4,7 +4,7 @@ import { measuresRefused, measuresTable } from "./tableau-mesures.mjs";
 
 const P0 = "NFR-02 — serveur : pages des parcours P0";
 
-describe("NFR-02 — Une PR jugée sur son écart avec main, sur la même machine (lot 77, D1, D2, ADR 0125)", () => {
+describe("NFR-02 — Une PR jugée sur son écart avec main, sur la même machine (lot 77, D1, D2, ADR 0126)", () => {
   it("la tolérance vaut 20 ms ou 8 % de main, le plus grand des deux", () => {
     expect(timeTolerance(150)).toBe(20);
     expect(timeTolerance(250)).toBe(20);

@@ -1,4 +1,4 @@
-# ADR 0125 — Une PR jugée sur son écart avec `main`, mesuré sur la même machine
+# ADR 0126 — Une PR jugée sur son écart avec `main`, mesuré sur la même machine
 
 - Statut : accepté (lot 77 ; décisions D1 à D6 de Julien du 30/11/2026, Q52)
 - Date : 2026-11-30

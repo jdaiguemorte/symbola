@@ -12,7 +12,7 @@
   0115 (trois séries, médiane, seuil 300 ms), 0124 (mesures dans leur propre job, sur chaque PR).
 - **Statut : spécification validée par Julien le 30/11/2026** (Q52 tranchée : les six propositions
   du § 7 retenues telles quelles). **Réalisé le 30/11/2026** (branche `lot-77-mesure-comparee`,
-  [ADR 0125](../adr/0125-mesure-comparee-a-main.md)) ; résultats de l'essai au § 8. Le seuil de
+  [ADR 0126](../adr/0126-mesure-comparee-a-main.md)) ; résultats de l'essai au § 8. Le seuil de
   300 ms ne change pas.
 
 ## 1. Le problème, en une phrase
@@ -216,7 +216,7 @@ Fichiers touchés, indicatifs :
 | `apps/symbola/e2e/nfr-01-02-mesures.spec.ts`, `lot-70d-…`, `lot-71f-…`, `lot-73b-…` | si une adresse de référence est donnée : requêtes en alternance, médiane de la PR et de la référence, écart ; poids de chaque page |
 | `apps/symbola/e2e/mesure.ts` | une mesure porte aussi la valeur de référence, l'écart et le poids |
 | `tools/ci-pipeline/tableau-mesures.mjs` (+ son test) | colonnes PR, `main`, écart, poids ; verdict selon la règle du § 4 |
-| `docs/adr/0125-…` (numéro à confirmer) | la règle de jugement |
+| `docs/adr/0126-mesure-comparee-a-main.md` | la règle de jugement |
 | `docs/lots/lot-77-mesure-stable.md` | résultats de l'essai `main` contre `main` et des premières PR |
 
 Le serveur de `main` et celui de la PR partagent la base du job, les données de l'atelier des

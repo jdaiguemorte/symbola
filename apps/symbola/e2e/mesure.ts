@@ -5,7 +5,7 @@
 // Les tests de mesure se reconnaissent à « NFR-01 » ou « NFR-02 » dans leur titre (ou celui de leur
 // description) : la CI les joue à part, serveur chaud (playwright.config.ts, E2E_MESURES).
 //
-// Lot 77 (NFR-02 ; décisions D1 à D4 de Q52 ; ADR 0125) — sur une PR, la CI démarre aussi l'app de main
+// Lot 77 (NFR-02 ; décisions D1 à D4 de Q52 ; ADR 0126) — sur une PR, la CI démarre aussi l'app de main
 // sur la même machine (la référence, E2E_REFERENCE_URL, même base et même session) : measureServer
 // envoie chaque requête aux deux serveurs, en alternance (PR puis main, main puis PR…), si bien qu'un
 // ralentissement passager de la machine frappe les deux pareil, et relève le poids de chaque page

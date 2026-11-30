@@ -141,7 +141,7 @@ describe("NFR-18, NFR-19 — Scénarios sous trois navigateurs, de 360 à 1 920 
     expect(ciWorkflow).toMatch(/\n      APP_PUBLIC_URL: http:\/\/localhost:3000\n/);
   });
 
-  it("NFR-02 (lot 77, ADR 0125) : le job des mesures d'une PR mesure aussi l'app de main, sur la même machine, et le tableau rend le verdict", () => {
+  it("NFR-02 (lot 77, ADR 0126) : le job des mesures d'une PR mesure aussi l'app de main, sur la même machine, et le tableau rend le verdict", () => {
     // La référence : le premier parent du commit de fusion de la PR (ou le commit demandé), construit
     // dans un dossier à part, démarré sur le port 3100, son adresse passée aux tests de mesure.
     expect(ciWorkflow).toMatch(/if: matrix\.mode == 'mesures' && \(github\.event_name == 'pull_request' \|\| inputs\.reference != ''\)/);
