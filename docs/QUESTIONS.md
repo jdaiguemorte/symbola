@@ -1077,6 +1077,26 @@ Q50 aux lots 72 et 73 écrits en même temps ; à renuméroter à la fusion si b
    que la réponse manque, le brouillon reste possible. Réalisé au lot 74a : l'envoi ouvre la question (« Non » ou
    « Oui ») et reprend une fois la réponse donnée ; « L'essentiel » la redemande.
 
+### Q52 — Lot 77 : une mesure NFR-02 qui juge le code, pas la machine (30 novembre 2026, ouverte)
+
+Relevé en écrivant la spécification `docs/lots/lot-77-mesure-stable.md`. Sur `main`, la mesure des
+pages P0 va de 179 à 290 ms pour un code presque identique ; la PR #238 a échoué à 314 ms puis
+réussi à 262 ms. Toutes les mesures bougent ensemble : c'est la machine de CI qui varie. Le seuil de
+300 ms ne change pas. (Numéro choisi après Q51 ; à renuméroter à la fusion si besoin.)
+
+1. **D1 — Le juge d'une PR** : l'écart avec `main`, mesuré sur la même machine dans le même job,
+   le seuil de 300 ms restant le juge de `main` ? Proposition : oui.
+2. **D2 — La tolérance de l'écart** : fixée après un essai « `main` contre `main` » (dix passages),
+   à au moins trois fois l'écart dû au hasard ; en attendant, 20 ms ou 8 %, le plus grand des deux.
+3. **D3 — La machine lente pour tous** : une PR au-dessus de 300 ms mais pas plus lente que `main`
+   sur la même machine est-elle refusée ou seulement signalée ? Proposition : signalée.
+4. **D4 — Le poids des pages** : garde-fou bloquant ou simple avertissement, et à partir de quelle
+   hausse ? Proposition : bloquant au-delà de 5 Ko ou de 2 % sur une page P0.
+5. **D5 — Compter les lectures en base** (petit ajout dans `packages/db`, en mode test) : maintenant
+   ou plus tard ? Proposition : plus tard, dans un lot à part.
+6. **D6 — La durée** : un job des mesures d'environ 18 min sur les PR, ou l'app de `main` gardée en
+   cache pour rester vers 15 min ? Proposition : sans cache d'abord, cache si l'essai dépasse 15 min.
+
 ## Remarques sur le nouveau document lui-même
 
 - Les tableaux PRE, INV, POR, DOC, MSG, JRJ, RPT et TPS sont placés en annexe (§ 20), alors que
