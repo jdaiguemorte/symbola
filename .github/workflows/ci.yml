@@ -433,6 +433,19 @@ jobs:
       # Avant le lot 76, ces tests tombaient où la découpe de la suite les plaçait : 229 ms pour
       # NFR-02 sur main le 28/11/2026 (6c8f2b5c), 412 à 450 ms en tête d'une part. Chaque mesure dit
       # sa valeur ; le résumé du job reçoit le tableau des valeurs, seuils et marges.
+      # Lot 77 : avec la référence, les tâches de fond (worker des événements internes, tâches
+      # périodiques) tournent dans un troisième serveur de l'app de la PR (port 3200), démarré avant les
+      # deux serveurs mesurés : il prend le verrou des tâches périodiques (lib/scheduler-lock.ts), et
+      # les deux serveurs mesurés sont à égalité. À l'essai « main contre main », le serveur de la PR,
+      # qui tenait le verrou, sortait jusqu'à 63 ms plus lent que main à app égale.
+      - name: "Mesures — référence, les tâches de fond dans un troisième serveur (port 3200)"
+        if: matrix.mode == 'mesures' && steps.reference.outcome == 'success'
+        continue-on-error: true
+        working-directory: apps/symbola
+        run: |
+          nohup sh -c "NODE_ENV=test pnpm exec next start -p 3200 2>&1 | tee -a e2e-taches.log" > /dev/null 2>&1 &
+          timeout 90 bash -c 'until curl -sf -o /dev/null http://localhost:3200/login; do sleep 1; done'
+          timeout 30 bash -c 'until [ "$(PGPASSWORD="$POSTGRES_ADMIN_PASSWORD" psql -h localhost -U "$POSTGRES_ADMIN_USER" -d "$POSTGRES_DB" -tAc "select count(*) from pg_locks where locktype = '"'"'advisory'"'"' and granted")" -ge 1 ]; do sleep 1; done'
       - name: Mesures — démarrer le serveur (gardé jusqu'à la fin du job)
         if: matrix.mode == 'mesures'
         working-directory: apps/symbola
@@ -500,10 +513,12 @@ jobs:
       - name: Journaux du serveur sans adresse e-mail ni téléphone (SEC-20)
         run: |
           pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-server.log"
-          # Lot 77 : et ceux de l'app de main, quand elle a tourné à côté.
-          if [ -f "$GITHUB_WORKSPACE/apps/symbola/e2e-reference.log" ]; then
-            pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/e2e-reference.log"
-          fi
+          # Lot 77 : et ceux de l'app de main et du serveur des tâches de fond, quand ils ont tourné.
+          for log in e2e-reference.log e2e-taches.log; do
+            if [ -f "$GITHUB_WORKSPACE/apps/symbola/$log" ]; then
+              pnpm --filter @symbola/privacy check:logs "$GITHUB_WORKSPACE/apps/symbola/$log"
+            fi
+          done
       # Lot 76 : publiées après tout échec, y compris un parcours arrêté par sa limite de durée.
       - name: Traces des parcours en échec
         if: always()

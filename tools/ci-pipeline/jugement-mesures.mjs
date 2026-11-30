@@ -28,7 +28,10 @@ function formatBytes(bytes) {
 }
 
 // measure : une ligne du fichier des mesures (apps/symbola/e2e/mesure.ts) :
-//   { mesure, valeur, seuil, unite, reference?, sansReference?, p0?, poids?: [{ page, valeur, reference? }] }
+//   { mesure, valeur, seuil, unite, reference?, ecart?, ecartPage?, sansReference?, p0?, poids?: [{ page, valeur, reference? }] }
+// L'écart jugé est `ecart` quand il est donné : pour chaque page, la médiane des écarts requête par
+// requête (PR moins main, envoyées l'une après l'autre), et la page la plus ralentie (ADR 0126) ; sinon,
+// la différence des deux valeurs.
 // Rend { verdict: "ok" | "signale" | "refuse", raisons: string[], ecart?, tolerance? }.
 export function judgeMeasure(measure) {
   const unit = measure.unite ?? "ms";
@@ -37,12 +40,14 @@ export function judgeMeasure(measure) {
   let flagged = false;
   const result = {};
   if (typeof measure.reference === "number") {
-    const gap = measure.valeur - measure.reference;
+    const gap = typeof measure.ecart === "number" ? measure.ecart : measure.valeur - measure.reference;
     const tolerance = timeTolerance(measure.reference);
     Object.assign(result, { ecart: gap, tolerance });
     if (gap > tolerance) {
       refused = true;
-      reasons.push(`plus lente que main de ${gap} ${unit} sur la même machine (tolérance ${tolerance} ${unit})`);
+      const where = measure.ecartPage ? `page « ${measure.ecartPage} » ` : "";
+      const how = typeof measure.ecart === "number" ? ", médiane des écarts requête par requête" : "";
+      reasons.push(`${where}plus lente que main de ${gap} ${unit} sur la même machine${how} (tolérance ${tolerance} ${unit})`);
     } else if (measure.valeur >= measure.seuil) {
       flagged = true;
       reasons.push(`au-dessus du seuil de ${measure.seuil} ${unit}, mais pas plus lente que main sur la même machine (${measure.reference} ${unit}) : machine lente, signalée sans refus ; main reste jugé au seuil après la fusion`);

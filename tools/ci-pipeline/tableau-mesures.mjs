@@ -29,7 +29,7 @@ function context({ processeur, referenceEtat, referenceCommit } = {}) {
   const lines = [];
   if (processeur) lines.push(`Machine : ${processeur}.`);
   if (referenceEtat === "active") {
-    lines.push(`Référence : l'app de main${referenceCommit ? ` (${referenceCommit.slice(0, 8)})` : ""}, mesurée sur la même machine, en alternance avec celle de la PR. Une mesure est jugée sur son écart avec main (tolérance : ${TIME_TOLERANCE.ms} ms ou ${Math.round(TIME_TOLERANCE.part * 100)} %, le plus grand des deux) ; au-dessus du seuil sans être plus lente que main, elle est signalée (⚠️), pas refusée ; une page des parcours P0 plus lourde de 5 Ko ou de 2 % est refusée (ADR 0126).`);
+    lines.push(`Référence : l'app de main${referenceCommit ? ` (${referenceCommit.slice(0, 8)})` : ""}, mesurée sur la même machine, en alternance avec celle de la PR. Une mesure est jugée sur son écart avec main : pour chaque page, la médiane des écarts requête par requête, et la page la plus ralentie (tolérance : ${TIME_TOLERANCE.ms} ms ou ${Math.round(TIME_TOLERANCE.part * 100)} % de main, le plus grand des deux) ; au-dessus du seuil sans être plus lente que main, elle est signalée (⚠️), pas refusée ; une page des parcours P0 plus lourde de 5 Ko ou de 2 % est refusée (ADR 0126).`);
   } else if (referenceEtat === "indisponible") {
     lines.push("Référence : l'app de main n'a pas pu être construite ou démarrée (schéma changé par la PR ?) ; chaque mesure est jugée sur sa valeur seule, sous son seuil, comme avant le lot 77.");
   } else {
@@ -52,7 +52,7 @@ export function measuresTable(text, options = {}) {
     const passes = measure.passages > 1 ? ` (${measure.passages} passages, le dernier)` : "";
     const detail = measure.detail ? ` — ${measure.detail}` : "";
     const main = typeof measure.reference === "number" ? `${measure.reference} ${unit}` : measure.sansReference ? `— (${measure.sansReference})` : "—";
-    const gap = typeof judged.ecart === "number" ? `${judged.ecart > 0 ? "+" : ""}${judged.ecart} ${unit} (${judged.tolerance} ${unit})` : "—";
+    const gap = typeof judged.ecart === "number" ? `${judged.ecart > 0 ? "+" : ""}${judged.ecart} ${unit}${measure.ecartPage ? ` (${measure.ecartPage})` : ""} ; tolérance ${judged.tolerance} ${unit}` : "—";
     rows.push(`| ${VERDICT[judged.verdict]} ${measure.mesure}${detail}${passes} | ${measure.valeur} ${unit} | ${main} | ${gap} | ${measure.seuil} ${unit} | ${margin} ${unit} (${share} %) |`);
     for (const weight of measure.poids ?? []) {
       const diff = typeof weight.reference === "number" ? weight.valeur - weight.reference : null;
@@ -65,7 +65,7 @@ export function measuresTable(text, options = {}) {
     "",
     ...context(options),
     "",
-    "| Mesure | PR | main (même machine) | Écart (tolérance) | Seuil | Marge |",
+    "| Mesure | PR (95e centile) | main (même machine) | Écart jugé | Seuil | Marge |",
     "| --- | ---: | ---: | ---: | ---: | ---: |",
     ...rows,
     ...(weights.length > 0 ? ["", "#### Poids des pages (octets du HTML reçu)", "", "| Page | PR | main | Écart |", "| --- | ---: | ---: | ---: |", ...weights] : []),

@@ -29,6 +29,20 @@ describe("NFR-02 — Une PR jugée sur son écart avec main, sur la même machin
   });
 });
 
+describe("NFR-02 — L'écart jugé : la médiane des écarts requête par requête, page par page (lot 77, ADR 0126)", () => {
+  it("quand l'écart par paires est donné, il juge seul, même si les 95e centiles s'écartent par hasard", () => {
+    // Essai « main contre main », carnet de 510 fiches : 95e centiles 217 et 150 ms à app égale.
+    expect(judgeMeasure({ mesure: "Lot 73b", valeur: 217, seuil: 300, reference: 150, ecart: 4, ecartPage: "Carnet, 510 fiches" })).toMatchObject({ verdict: "ok", ecart: 4 });
+  });
+
+  it("une page P0 ralentie de 30 ms est refusée et nommée, même quand les autres ne bougent pas", () => {
+    const judged = judgeMeasure({ mesure: P0, valeur: 232, seuil: 300, reference: 225, ecart: 30, ecartPage: "Budget" });
+    expect(judged.verdict).toBe("refuse");
+    expect(judged.raisons[0]).toBe("page « Budget » plus lente que main de 30 ms sur la même machine, médiane des écarts requête par requête (tolérance 20 ms)");
+    expect(measuresTable(JSON.stringify({ mesure: P0, valeur: 232, seuil: 300, unite: "ms", reference: 225, ecart: 30, ecartPage: "Budget" }), { referenceEtat: "active" })).toContain(`| ❌ ${P0} | 232 ms | 225 ms | +30 ms (Budget) ; tolérance 20 ms | 300 ms |`);
+  });
+});
+
 describe("NFR-02 — La machine lente pour tous : signalée, pas refusée (lot 77, D3)", () => {
   it("au-dessus du seuil mais pas plus lente que main : signalée", () => {
     const judged = judgeMeasure({ mesure: P0, valeur: 305, seuil: 300, reference: 303 });
@@ -92,9 +106,9 @@ describe("NFR-01, NFR-02 — Le tableau des mesures et leur verdict (lots 76 et 
     const table = measuresTable(text, { processeur: "AMD EPYC 7763 64-Core Processor", referenceEtat: "active", referenceCommit: "255c0bd0aa" });
     expect(table).toContain("Machine : AMD EPYC 7763 64-Core Processor.");
     expect(table).toContain("Référence : l'app de main (255c0bd0), mesurée sur la même machine");
-    expect(table).toContain("| Mesure | PR | main (même machine) | Écart (tolérance) | Seuil | Marge |");
-    expect(table).toContain(`| ✅ ${P0} — séries : 270, 262, 255 ms | 262 ms | 250 ms | +12 ms (20 ms) | 300 ms | 38 ms (13 %) |`);
-    expect(table).toContain("| ✅ HUB-12 — recherche | 152 ms | 149 ms | +3 ms (20 ms) | 500 ms | 348 ms (70 %) |");
+    expect(table).toContain("| Mesure | PR (95e centile) | main (même machine) | Écart jugé | Seuil | Marge |");
+    expect(table).toContain(`| ✅ ${P0} — séries : 270, 262, 255 ms | 262 ms | 250 ms | +12 ms ; tolérance 20 ms | 300 ms | 38 ms (13 %) |`);
+    expect(table).toContain("| ✅ HUB-12 — recherche | 152 ms | 149 ms | +3 ms ; tolérance 20 ms | 500 ms | 348 ms (70 %) |");
     expect(table).toContain("| Aujourd'hui (P0) | 561318 | 560865 | +453 |");
     expect(measuresRefused(text)).toBe(false);
   });
@@ -112,7 +126,7 @@ describe("NFR-01, NFR-02 — Le tableau des mesures et leur verdict (lots 76 et 
 
   it("signale la machine lente sans faire échouer le job ; refuse la PR plus lente que main", () => {
     const slow = lines({ mesure: P0, valeur: 305, seuil: 300, unite: "ms", reference: 303 });
-    expect(measuresTable(slow, { referenceEtat: "active" })).toContain(`| ⚠️ ${P0} | 305 ms | 303 ms | +2 ms (24 ms) | 300 ms | -5 ms (-2 %) |`);
+    expect(measuresTable(slow, { referenceEtat: "active" })).toContain(`| ⚠️ ${P0} | 305 ms | 303 ms | +2 ms ; tolérance 24 ms | 300 ms | -5 ms (-2 %) |`);
     expect(measuresRefused(slow)).toBe(false);
     expect(measuresRefused(lines({ mesure: P0, valeur: 245, seuil: 300, reference: 215 }))).toBe(true);
   });

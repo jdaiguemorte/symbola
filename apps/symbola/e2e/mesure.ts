@@ -25,6 +25,10 @@ export type Measure = {
   // Lot 77 : la valeur de main sur la même machine ; sinon, pourquoi elle manque.
   reference?: number;
   sansReference?: string;
+  // Lot 77 (ADR 0126) : l'écart jugé, médiane, page par page, des écarts requête par requête (PR moins
+  // main, chaque paire envoyée l'une après l'autre), et la page où il est le plus grand.
+  ecart?: number;
+  ecartPage?: string;
   // Lot 77 (D4) : une page des parcours P0 plus lourde que sur main au-delà de 5 Ko ou de 2 % est refusée.
   p0?: boolean;
   poids?: PageWeight[];
@@ -71,7 +75,7 @@ export type Target = { client: APIRequestContext; path: string; page?: string };
 // route limitée par compte (la recherche : 120 par minute, L16-SEC-02), dont la limite est tenue en
 // base, donc commune aux deux serveurs.
 export type Group = { targets: Target[]; rounds: number; warmup?: number; referenceWarmup?: number; extraWarmup?: number; perMinute?: number };
-export type GroupResult = { series: number[]; reference: number[] | null; sansReference?: string; requests: number; poids: PageWeight[] };
+export type GroupResult = { series: number[]; reference: number[] | null; sansReference?: string; requests: number; poids: PageWeight[]; ecart?: { valeur: number; page: string } };
 
 type Timed = { ms: number; status: number; bytes: number };
 
@@ -132,6 +136,8 @@ export async function measureServer(groups: Group[], options: { series?: number;
     }
   }
   const results: GroupResult[] = groups.map(() => ({ series: [], reference: [], requests: 0, poids: [] }));
+  // Les écarts requête par requête (PR moins main), par groupe et par adresse.
+  const pairs = groups.map((group) => group.targets.map((): number[] => []));
   for (let series = 0; series < seriesCount; series += 1) {
     for (const [index, group] of groups.entries()) {
       const own: number[] = [];
@@ -151,6 +157,7 @@ export async function measureServer(groups: Group[], options: { series?: number;
               if (checkReference(index, referenceResponse)) reference.push(referenceResponse.ms);
             }
           }
+          if (ownResponse && referenceResponse?.status === 200) pairs[index]![position]!.push(ownResponse.ms - referenceResponse.ms);
           if (series === 0 && round === 0 && target.page) {
             results[index]!.poids.push({ page: target.page, valeur: ownResponse!.bytes, ...(referenceResponse?.status === 200 ? { reference: referenceResponse.bytes } : {}) });
           }
@@ -162,7 +169,14 @@ export async function measureServer(groups: Group[], options: { series?: number;
     }
   }
   return results.map((result, index) => {
-    if (state[index]!.referenceOk) return result;
+    if (state[index]!.referenceOk) {
+      // L'écart d'une adresse : la médiane de ses écarts par paire ; celui du groupe : l'adresse la plus
+      // ralentie. Le 95e centile d'une vingtaine de requêtes est presque leur maximum : à l'essai « main
+      // contre main », son écart allait de -41 à +87 ms sur le carnet, à app égale.
+      const gaps = pairs[index]!.map((values, position) => ({ valeur: Math.round(median(values)), page: groups[index]!.targets[position]!.page ?? groups[index]!.targets[position]!.path }));
+      const worst = gaps.reduce((max, gap) => (gap.valeur > max.valeur ? gap : max));
+      return { ...result, ecart: worst };
+    }
     const { sansReference } = state[index]!;
     return { ...result, reference: null, poids: result.poids.map(({ page, valeur }) => ({ page, valeur })), ...(REFERENCE_URL && sansReference ? { sansReference } : {}) };
   });
@@ -180,6 +194,7 @@ export function reportServerMeasure(testInfo: TestInfo, result: GroupResult, mea
     valeur: value,
     detail,
     ...(reference !== undefined ? { reference } : {}),
+    ...(result.ecart ? { ecart: result.ecart.valeur, ecartPage: result.ecart.page } : {}),
     ...(result.sansReference ? { sansReference: result.sansReference } : {}),
     ...(result.poids.length > 0 ? { poids: result.poids } : {}),
   });
