@@ -92,14 +92,14 @@ test("IMP-08 — reprendre ses évènements depuis les fiches PDF de l'outil act
   await page.getByRole("button", { name: "Importer 2 évènements" }).click();
   // Lot 63b (HUB-14, UX-07) : le bilan d'abord ; le détail du journal est replié.
   await page.getByText("Détails du journal (fichier, auteur, dates)").click();
-  await expect(page.getByText("2 créations, aucune mise à jour, aucune ligne inchangée, 1 ligne rejetée")).toBeVisible();
+  await expect(page.getByText("2 créations, aucune mise à jour, aucune ligne inchangée, 1 ligne non reprise")).toBeVisible();
 
   // La fiche de Léa et Hugo : budget souhaité, lieux, coordonnées des mariés.
   await page.goto("/events");
   await page.getByRole("link", { name: /Léa & Hugo/ }).first().click();
   await expect(page.getByText("25 000,00 €").first()).toBeVisible();
   // Lot 71a : plus de « Champs importés » pour une fiche reprise.
-  await expect(page.getByRole("region", { name: "Champs importés" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Repris du fichier" })).toHaveCount(0);
   await openEventTab(page, "Mariés");
   const lea = page.getByRole("form", { name: "Coordonnées de Léa Martin" });
   await expect(lea.getByLabel("E-mail")).toHaveValue("lea.martin@example.org");
