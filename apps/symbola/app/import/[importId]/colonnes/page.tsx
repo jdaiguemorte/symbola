@@ -12,8 +12,6 @@ import { ImportHeader } from "../../import-header";
 import { importStepContext, wantsAbandon } from "../../step-context";
 import { ColumnsForm, type ColumnRow } from "./columns-form";
 
-const DELIMITER_KEYS = { ",": "delimiterComma", ";": "delimiterSemicolon", "\t": "delimiterTab" } as const;
-
 // IMP-02 — étape « colonnes ». Lot 16 (IMP-11, ADR 0041) puis lot 63b (HUB-14, maquette M5) : un
 // tableau (Colonne du fichier avec deux exemples · Devient, sur la fiche · État), les colonnes à
 // décider d'abord, et l'aperçu de la première ligne en fiche. Une colonne devient un champ, une
@@ -32,6 +30,7 @@ export default async function ImportColumnsPage({
   if (!view) notFound();
 
   const t = await getTranslations("Import");
+  const tErrors = await getTranslations("ImportErrors");
   const tHelp = await getTranslations("Help");
   const locale = (await getLocale()) as Locale;
   const draft = wizard.draft;
@@ -53,6 +52,16 @@ export default async function ImportColumnsPage({
     byProfile: column.profileDecision !== null && !column.proposedFieldKey,
     needsChoice: columnNeedsChoice(column, view.lowConfidenceThreshold),
   }));
+  // Lot 71g (C-60, P-06) : les deux colonnes qu'un export avait inversées, et que Symbola a remises à
+  // l'endroit d'après leur contenu, se nomment l'une l'autre.
+  const swapped = view.columns.filter((column) => column.byContent && column.proposedFieldKey);
+  if (swapped.length === 2) {
+    for (const [index, column] of swapped.entries()) {
+      const other = swapped[1 - index]!;
+      const row = rows.find((candidate) => candidate.columnIndex === column.columnIndex);
+      if (row) row.swapped = { with: other.header || t("unnamedColumn", { number: other.columnIndex + 1 }), proposal: column.proposedFieldKey! };
+    }
+  }
 
   return (
     <main className="import-assistant">
@@ -62,18 +71,7 @@ export default async function ImportColumnsPage({
       <details className="file-read">
         <summary>{t("fileRead", { format: t(`format.${draft.fileFormat}`), size: formatFileSize(draft.fileSizeBytes, locale), rows: draft.rowCount })}</summary>
         <dl className="vendor-summary">
-          {draft.encoding ? (
-            <div>
-              <dt>{t("detectedEncoding")}</dt>
-              <dd>{t(`encoding.${draft.encoding}`)}</dd>
-            </div>
-          ) : null}
-          {draft.delimiter && draft.delimiter in DELIMITER_KEYS ? (
-            <div>
-              <dt>{t("detectedDelimiter")}</dt>
-              <dd>{t(DELIMITER_KEYS[draft.delimiter as keyof typeof DELIMITER_KEYS])}</dd>
-            </div>
-          ) : null}
+          {/* Lot 71g (P-18, maquette 12) : ni encodage ni séparateur à l'écran : Symbola les trouve seul. */}
           <div>
             <dt>{t("detectedHeader")}</dt>
             <dd>{draft.headerRowIndex === -1 ? t("detectedNoHeader") : t("detectedHeaderLine", { line: draft.headerRowIndex + 1 })}</dd>
@@ -112,6 +110,12 @@ export default async function ImportColumnsPage({
         rows={rows}
         fields={view.fields.map((field) => ({ key: field.key, required: field.required === true }))}
         firstRow={(draft.previewRows[0] ?? []).map(show)}
+        texts={{
+          example: tErrors("columns.example", { line: draft.headerRowIndex + 2 }),
+          swapped: tErrors("columns.swapped", { other: "{other}" }),
+          swappedChanged: tErrors("columns.swappedChanged"),
+          backToProposal: tErrors("columns.backToProposal"),
+        }}
       />
       <ActionBar label={t("actionBarLabel")} backHref="/import" backLabel={t("back")}>
         <button type="submit" form="columns-form">

@@ -23,6 +23,7 @@ import {
   type RowError,
 } from "@symbola/import-engine";
 import { starterImportSynonyms, starterVendorTypeSynonymGroups } from "@symbola/starter-templates";
+import { correctableKind } from "./correction-rules";
 import {
   decideImportMatches,
   decideImportVendorTypes,
@@ -69,15 +70,51 @@ async function withHubDb<T>(fn: (db: AppDatabase) => Promise<T>): Promise<T> {
   return await fn(db);
 }
 
+// Lot 71g (HUB-14, P-03 ; maquette 12) — les corrections faites à « Vérifier », déjà validées et
+// neutralisées par le serveur (correction-rules.ts) : un texte ou une date prend la place de la cellule
+// du fichier (une date en AAAA-MM-JJ, lue telle quelle), pour que la suite de la lecture (report de la
+// ligne du dessus) en tienne compte ; un montant, ou un champ sans colonne, remplace la valeur lue.
+function correctedCells(set: ImportWorkingSet): { rows: string[][]; overrides: Map<number, Map<string, string | number>> } {
+  const corrections = set.matching?.corrections ?? [];
+  const overrides = new Map<number, Map<string, string | number>>();
+  if (corrections.length === 0) return { rows: set.rows, overrides };
+  const rows = set.rows.map((row) => row);
+  const columnOf = new Map(set.mapping.flatMap((choice) => (choice.target === "field" && choice.fieldKey ? [[choice.fieldKey, choice.columnIndex] as const] : [])));
+  for (const correction of corrections) {
+    const row = rows[correction.rowIndex];
+    if (!row) continue;
+    const kind = correctableKind(set.entityType, correction.fieldKey);
+    const column = columnOf.get(correction.fieldKey);
+    if ((kind === "text" || kind === "date") && column !== undefined && typeof correction.value === "string") {
+      const copy = [...row];
+      copy[column] = correction.value;
+      rows[correction.rowIndex] = copy;
+    } else {
+      const byField = overrides.get(correction.rowIndex) ?? new Map<string, string | number>();
+      byField.set(correction.fieldKey, correction.value);
+      overrides.set(correction.rowIndex, byField);
+    }
+  }
+  return { rows, overrides };
+}
+
 export function parseWorkingSetRows(set: ImportWorkingSet): ParsedImportRow[] {
-  const rows = parseImportRows({
+  const corrected = correctedCells(set);
+  const parsed = parseImportRows({
     headers: set.headers,
-    rows: set.rows,
+    rows: corrected.rows,
     sourceLineNumbers: set.sourceLineNumbers,
     assignments: set.mapping,
     fields: IMPORT_FIELDS[set.entityType],
     synonyms: starterImportSynonyms(),
   });
+  const rows = corrected.overrides.size === 0
+    ? parsed
+    : parsed.map((row) => {
+        const byField = corrected.overrides.get(row.rowIndex);
+        if (!byField) return row;
+        return { ...row, values: { ...row.values, ...Object.fromEntries(byField) }, errors: row.errors.filter((error) => !byField.has(error.fieldKey)) };
+      });
   if (set.entityType === "event_sheets") {
     // Lot 14c : une fiche refusée à la lecture porte son seul motif.
     const rejectionColumn = EVENT_SHEET_COLUMNS.indexOf("rejection");

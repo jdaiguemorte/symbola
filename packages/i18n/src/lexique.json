@@ -32,6 +32,8 @@
     { "id": "radar", "motif": "\\b[Ll]e radar\\b|[Aa]lertes? du radar", "onEcrit": "Alertes du matin", "fondement": "C-90" },
     { "id": "plage-occupee", "motif": "[Pp]lages? occupées?", "onEcrit": "Temps bloqué autour de l'évènement", "fondement": "C-90" },
     { "id": "json", "motif": "\\bJSON\\b", "onEcrit": "fichier de sauvegarde Symbola", "fondement": "C-90" },
+    { "id": "encodage", "motif": "[Ee]ncodage", "onEcrit": "(rien : Symbola le trouve seul)", "fondement": "C-60, P-18 (maquette 12, lot 71g)" },
+    { "id": "separateur", "motif": "[Ss]éparateur", "onEcrit": "(rien : Symbola le trouve seul) ; « la virgule avant les centimes »", "fondement": "C-60, P-18 (maquette 12, lot 71g)" },
     { "id": "vos-modules", "motif": "[Vv]os modules", "onEcrit": "Tous les modules ; ce que comprend votre abonnement", "fondement": "C-10, C-90" },
     { "id": "push", "motif": "\\bPUSH\\b", "onEcrit": "Ce téléphone", "fondement": "G16, C-76" },
     { "id": "essai-guide", "motif": "[Ee]ssai guidé|exemple de 24 h|rubrique d'aide", "onEcrit": "article ; visite ; tutoriel ; mariage d'exemple ; aide", "fondement": "B13, B16, C-10" },

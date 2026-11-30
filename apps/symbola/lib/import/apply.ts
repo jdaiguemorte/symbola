@@ -84,6 +84,7 @@ import type { ImportVendorTypeTarget, TakeoverViewer } from "@/modules/hub/servi
 import { starterBudgetImportPaymentLabels, starterVendorTypeSynonymGroups, type StarterLocale } from "@symbola/starter-templates";
 import { matchImportVendorType } from "@/lib/vendors/event-vendors-import-rules";
 import { pendingBudgetDoublons } from "./budget-doublons";
+import { rowsToFix } from "./corrections";
 import { budgetWritePlan, type BudgetPlan } from "./budget-plan";
 import { vendorLinkKey, type BudgetVendorLink } from "@/modules/events/service";
 import { organizationTagCatalog } from "@/lib/vendors/tag-catalog";
@@ -115,7 +116,8 @@ async function withHubDb<T>(fn: (db: AppDatabase) => Promise<T>): Promise<T> {
 // —— Aperçu ————————————————————————————————————————————————————————————
 
 // Lot 71c : « questions_pending », une réponse de l'étape « Questions » manque.
-export type PreviewBlocker = "columns_undecided" | "questions_pending" | "matches_undecided" | "nothing_to_import" | "vat_rate_unknown" | "no_prospect_source";
+// Lot 71g : `rows_to_fix`, des lignes à corriger ni corrigées ni laissées de côté (maquette 12).
+export type PreviewBlocker = "columns_undecided" | "questions_pending" | "matches_undecided" | "rows_to_fix" | "nothing_to_import" | "vat_rate_unknown" | "no_prospect_source";
 
 export type PreviewRow = Pick<MatchesRowView, "rowIndex" | "lineNumber" | "values" | "match" | "event">;
 
@@ -128,12 +130,16 @@ export type ImportPreview = {
   creations: PreviewRow[];
   updates: PreviewRow[];
   rejectedCount: number;
+  // Lot 71g : les lignes à corriger encore à décider (comptées dans le bouton « Importer les … lignes »).
+  pendingFixes: number;
   blockers: PreviewBlocker[];
   // Import d'événements : sources proposées comme source par défaut.
   prospectSources: { id: string; label: string }[];
 };
 
 const SAMPLE_SIZE = 5;
+// Lot 71g : les lignes non reprises gardées au bilan, au plus.
+const ROWS_ASIDE_LIMIT = 200;
 
 async function defaultVatRate(organizationId: string): Promise<number | null> {
   const profile = await withHubDb((db) => getOrganizationProfile(db, organizationId));
@@ -180,7 +186,12 @@ export async function getImportPreview(organizationId: string, importId: string)
   if (importable.some((row) => row.match?.status === "proposed")) blockers.push("matches_undecided");
   // Lot 71d (R17, C-57) : un poste sans ligne, ou un doublon possible du carnet, attend sa décision.
   else if (matches.entityType === "budget_lines" && (await pendingBudgetDoublons(organizationId, importId)).length > 0) blockers.push("matches_undecided");
-  if (updates.length + creations.length === 0) blockers.push("nothing_to_import");
+  // Lot 71g (HUB-14, C-58 ; maquette 12) : une ligne à corriger se corrige ou se laisse de côté, avant
+  // l'écriture ; « Importer » mène à la première.
+  const workingSet = await withHubDb((db) => getImportWorkingSet(db, organizationId, importId));
+  const pendingFixes = workingSet ? rowsToFix(workingSet, matches.rows).pending.length : 0;
+  if (pendingFixes > 0) blockers.push("rows_to_fix");
+  if (updates.length + creations.length === 0 && pendingFixes === 0) blockers.push("nothing_to_import");
 
   if (matches.entityType === "catalog_items" && creations.some((row) => row.values.vatRate === null || row.values.vatRate === undefined)) {
     if ((await defaultVatRate(organizationId)) === null) blockers.push("vat_rate_unknown");
@@ -199,6 +210,7 @@ export async function getImportPreview(organizationId: string, importId: string)
     creations: matches.entityType === "event_sheets" ? creations : creations.slice(0, SAMPLE_SIZE),
     updates: matches.entityType === "event_sheets" ? updates : updates.slice(0, SAMPLE_SIZE),
     rejectedCount: gaps.rejected.length,
+    pendingFixes,
     blockers,
     prospectSources: prospectSources.map(({ id, label }) => ({ id, label })),
   };
@@ -506,6 +518,11 @@ export async function confirmImport(input: {
     updated: updatedRows.size,
     unchanged: applied.unchanged,
     rejected: matches.rows.length - rows.length,
+    // Lot 71g : chaque ligne non reprise, par son numéro et ses motifs, pour le bilan (sans valeur).
+    rowsAside: matches.rows
+      .filter((row) => row.errors.length > 0)
+      .slice(0, ROWS_ASIDE_LIMIT)
+      .map((row) => ({ line: row.lineNumber, reasons: row.errors.map((error) => ({ fieldKey: error.fieldKey, code: error.code })) })),
     figures,
     ...(budgetPlan ? { choices: budgetChoices(matches.rows, set.matching, budgetWrite?.links ?? []) } : {}),
   };

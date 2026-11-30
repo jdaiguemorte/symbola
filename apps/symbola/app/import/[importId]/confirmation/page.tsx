@@ -19,6 +19,10 @@ import { ImportHeader } from "../../import-header";
 import { importStepContext, wantsAbandon } from "../../step-context";
 import { reasonText } from "../ecarts/reasons";
 import { SheetStatusSelect } from "./sheet-status-select";
+import { RowsToFix, type FixField, type FixRow } from "./rows-to-fix";
+import { setImportRowsAsideAction } from "./actions";
+import { ambiguousReadings, correctableKind } from "@/lib/import/correction-rules";
+import { rowsToFix } from "@/lib/import/corrections";
 import { ConfirmForm } from "./confirm-form";
 
 // Décision J : libellés des statuts (fiche événement, module events) ; statuts du lot 34a (EVT-05).
@@ -45,6 +49,7 @@ export default async function ImportConfirmationPage({
   const t = await getTranslations("Import");
   const tEvents = await getTranslations("Events");
   const tHelp = await getTranslations("Help");
+  const tErrors = await getTranslations("ImportErrors");
   const locale = (await getLocale()) as Locale;
   const translate = (key: string, values?: Record<string, string>) => t(key, values);
   const isVendors = preview.entityType === "vendors";
@@ -101,9 +106,49 @@ export default async function ImportConfirmationPage({
   // Lot 71d (HUB-14, C-58) : un budget montre ce qui va être écrit, avec les nombres du bilan.
   const budgetPlan = preview.entityType === "budget_lines" ? await getBudgetImportPlan(organizationId, importId, { locale: locale === "en" ? "en" : "fr" }) : null;
 
+  // Lot 71g : les lignes à corriger (chaque erreur avec son champ), les lignes laissées de côté, et celles
+  // qui ne se corrigent pas ici (listées avec leur motif, comme avant).
+  const query = await searchParams;
+  const refusedRow = typeof query.ligne === "string" && query.refus === "1" && /^\d+$/.test(query.ligne) ? Number(query.ligne) : null;
+  const working = wizard.matches?.rows ?? [];
+  const set = { entityType: preview.entityType, matching: wizard.draft.matching ?? null };
+  const fixes = rowsToFix(set, working);
+  const asideIndexes = new Set(fixes.aside.map((row) => row.rowIndex));
+  const pendingIndexes = new Set(fixes.pending.map((row) => row.rowIndex));
+  const notTaken = gaps.rejected.filter((row) => !pendingIndexes.has(row.rowIndex));
+  const slotSuggestions = [...new Set(working.map((row) => row.values.slotLabel).filter((value): value is string => typeof value === "string" && value.trim() !== ""))].slice(0, 50);
+  const fieldName = (fieldKey: string) => (fieldKey === "slotLabel" ? tErrors("rows.slot") : t(`field.${fieldKey}`));
+  const fixRows: FixRow[] = fixes.pending.map((row) => {
+    const budget = preview.entityType === "budget_lines";
+    const slot = typeof row.values.slotLabel === "string" ? row.values.slotLabel : null;
+    const detail = typeof row.values.lineLabel === "string" ? row.values.lineLabel : null;
+    const title = budget ? [slot ?? tErrors("rows.noSlot"), detail].filter(Boolean).join(" · ") : describe(row.values);
+    const read = row.errors.map((error) => (error.value ? tErrors("rows.read", { field: fieldName(error.fieldKey), value: error.value }) : tErrors("rows.readEmpty", { field: fieldName(error.fieldKey) }))).join(" ; ");
+    const fixesOfRow: FixField[] = row.errors.map((error) => {
+      const kind = correctableKind(preview.entityType, error.fieldKey);
+      if (error.code === "ambiguous_amount") {
+        const readings = ambiguousReadings(error.value) ?? [0, 0];
+        return {
+          fieldKey: error.fieldKey,
+          message: tErrors("rows.message.ambiguous_amount", { a: formatAmount(readings[0], locale), b: formatAmount(readings[1], locale) }),
+          input: { kind: "choices", options: readings.map((cents) => ({ value: String(cents), label: formatAmount(cents, locale) })) },
+        };
+      }
+      if (kind === "date") return { fieldKey: error.fieldKey, message: tErrors(error.code === "invalid_date" ? "rows.message.invalid_date" : "rows.message.required_missing_date", { field: fieldName(error.fieldKey) }), input: { kind: "date", label: fieldName(error.fieldKey), placeholder: tErrors("rows.datePlaceholder") } };
+      if (kind === "amount") return { fieldKey: error.fieldKey, message: tErrors(error.code === "invalid_amount" ? "rows.message.invalid_amount" : "rows.message.required_missing", { field: fieldName(error.fieldKey) }), input: { kind: "amount", label: fieldName(error.fieldKey) } };
+      if (error.fieldKey === "slotLabel") return { fieldKey: error.fieldKey, message: tErrors("rows.message.required_missing_slot"), input: { kind: "text", label: tErrors("rows.chooseSlot"), suggestions: slotSuggestions, listLabel: tErrors("rows.slotList") } };
+      return { fieldKey: error.fieldKey, message: tErrors("rows.message.required_missing", { field: fieldName(error.fieldKey) }), input: { kind: "text", label: fieldName(error.fieldKey), suggestions: [], listLabel: "" } };
+    });
+    return { rowIndex: row.rowIndex, line: row.lineNumber, title, read, fixes: fixesOfRow, refused: refusedRow === row.rowIndex ? tErrors("rows.refused") : null };
+  });
+
+  const onlyFixesBlock = preview.blockers.length > 0 && preview.blockers.every((blocker) => blocker === "rows_to_fix");
+  // Les lignes à corriger ont leur propre résumé, en tête de leur tableau.
+  const shownBlockers = preview.blockers.filter((blocker) => blocker !== "rows_to_fix");
+
   return (
     <main className="import-assistant">
-      <ImportHeader wizard={wizard} current="confirm" abandon={wantsAbandon(await searchParams)} />
+      <ImportHeader wizard={wizard} current="confirm" abandon={wantsAbandon(query)} />
       <ScreenHelp helpKey="importConfirm" title={tHelp("importConfirm.title")} body={tHelp("importConfirm.body")} />
 
       {budgetPlan ? <BudgetVerify plan={budgetPlan} rejectedCount={preview.rejectedCount} /> : null}
@@ -175,32 +220,76 @@ export default async function ImportConfirmationPage({
         </section>
       ) : null}
 
-      {gaps.rejected.length > 0 ? (
+      {/* Lot 71g (HUB-14, P-03, C-58, C-60 ; maquette 12) : les lignes à corriger, ici et pas dans le tableur ;
+          ou à laisser de côté, listées au bilan. Le fichier des lignes non reprises reste téléchargeable, en second. */}
+      {fixRows.length > 0 ? (
+        <section id="lignes-a-corriger" aria-labelledby="rows-to-fix-title" className="rows-to-fix-section">
+          <h2 id="rows-to-fix-title">{tErrors("rows.title")}</h2>
+          <div className="error-summary" role="alert" id="rows-to-fix-summary" tabIndex={-1}>
+            <p>{tErrors("rows.summary", { count: fixRows.length, total: gaps.rowCount, rest: gaps.rowCount - fixRows.length })}</p>
+          </div>
+          <RowsToFix
+            importId={importId}
+            rows={fixRows}
+            focusRow={refusedRow}
+            texts={{
+              headers: [tErrors("rows.headers.line"), tErrors(`rows.headers.what.${preview.entityType === "budget_lines" ? "budget" : "other"}`), tErrors("rows.headers.read"), tErrors("rows.headers.need")],
+              counter: tErrors("rows.counter", { n: "{n}", count: fixRows.length }),
+              fix: tErrors("rows.fix"),
+              setAsideOne: tErrors("rows.setAsideOne"),
+              next: tErrors("rows.next"),
+            }}
+          />
+          <div className="rows-to-fix-actions">
+            <form action={setImportRowsAsideAction}>
+              <input type="hidden" name="importId" value={importId} />
+              <input type="hidden" name="rows" value="all" />
+              <button type="submit">{tErrors("rows.setAsideAll", { count: fixRows.length })}</button>
+            </form>
+            <a href={`/import/${importId}/ecarts/csv`} download>
+              {tErrors("rows.download", { count: gaps.rejected.length })}
+            </a>
+          </div>
+        </section>
+      ) : null}
+
+      {notTaken.length > 0 ? (
         <section aria-labelledby="gaps-rejected">
-          <h2 id="gaps-rejected">{t("gapsRejectedTitle", { count: gaps.rejected.length })}</h2>
-          <p>{t("gapsRejectedIntro", { count: gaps.rejected.length, total: gaps.rowCount })}</p>
+          <h2 id="gaps-rejected">{tErrors("rows.notTakenTitle", { count: notTaken.length })}</h2>
           <ul>
-            {gaps.rejected.map((row) => (
+            {notTaken.map((row) => (
               <li key={row.rowIndex}>
                 {row.source
                   ? t("gapsRejectedSheet", { file: row.source, reasons: row.reasons.map((reason) => reasonText(translate, reason)).join(" ; ") })
                   : t("gapsRejectedRow", { line: row.lineNumber, reasons: row.reasons.map((reason) => reasonText(translate, reason)).join(" ; ") })}
+                {asideIndexes.has(row.rowIndex) ? (
+                  <form action={setImportRowsAsideAction} className="inline-form">
+                    <input type="hidden" name="importId" value={importId} />
+                    <input type="hidden" name="rows" value={String(row.rowIndex)} />
+                    <input type="hidden" name="aside" value="0" />
+                    <button type="submit" className="link-button">
+                      {tErrors("rows.putBack")}
+                    </button>
+                  </form>
+                ) : null}
               </li>
             ))}
           </ul>
-          <p>
-            <a href={`/import/${importId}/ecarts/csv`} download>
-              {t("gapsDownloadCsv")}
-            </a>
-          </p>
+          {fixRows.length === 0 ? (
+            <p>
+              <a href={`/import/${importId}/ecarts/csv`} download>
+                {tErrors("rows.download", { count: gaps.rejected.length })}
+              </a>
+            </p>
+          ) : null}
         </section>
       ) : null}
 
-      {preview.blockers.length > 0 ? (
+      {shownBlockers.length > 0 ? (
         <div role="alert">
           <p>{t("confirmBlocked")}</p>
           <ul>
-            {preview.blockers.map((blocker) => (
+            {shownBlockers.map((blocker) => (
               <li key={blocker}>
                 {t(`blocker.${blocker}`)}
                 {/* Lot 67a (HUB-14 ; R04) : chaque blocage mène à l'écran qui le lève. */}
@@ -234,6 +323,11 @@ export default async function ImportConfirmationPage({
           <button type="submit" form="confirm-form">
             {budgetPlan ? t("importButton.budget_lines", { count: budgetPlan.figures.lines }) : t(`importButton.${preview.entityType}`, { count: total })}
           </button>
+        ) : onlyFixesBlock ? (
+          // Lot 71g (P-16, C-58) : le bouton compte les lignes à corriger et mène à la première.
+          <a href="#rows-to-fix-summary" className="button-link button-link-primary">
+            {budgetPlan ? t("importButton.budget_lines", { count: budgetPlan.figures.lines + fixRows.length }) : t(`importButton.${preview.entityType}`, { count: total + fixRows.length })}
+          </a>
         ) : null}
       </ActionBar>
     </main>

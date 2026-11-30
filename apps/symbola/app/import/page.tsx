@@ -34,6 +34,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
   const organizationId = auth.user.organizationId;
 
   const t = await getTranslations("Import");
+  const tErrors = await getTranslations("ImportErrors");
   const tTakeover = await getTranslations("Takeover");
   const tHelp = await getTranslations("Help");
   const locale = (await getLocale()) as Locale;
@@ -165,6 +166,8 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             entityTypes={formTypes}
             defaultEntityType={formTypes.length === 1 || group.length > 0 ? formTypes[0]! : null}
             maxSizeLabel={formatFileSize(limits.maxBytes, locale)}
+            maxBytes={limits.maxBytes}
+            tooLargeNotice={{ message: tErrors("reason.too_large_size", { size: "{size}", max: formatFileSize(limits.maxBytes, locale) }), actions: [{ kind: "chooseFile", label: tErrors("chooseOther") }] }}
             maxSheets={takeover ? 1 : limits.maxSheets}
           />
         </section>

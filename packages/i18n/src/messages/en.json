@@ -897,11 +897,11 @@
     },
     "importMatches": {
       "title": "Matching existing records",
-      "body": "When a row looks like a vendor already in your book, the file row and the existing record are shown side by side (name, trade, city, email, phone, number of events), with the differences spelled out. Choose “It's the same”, “These are two vendors” or “Decide later”. If only the first name is shared, the suggestion is “To check” and they stay two vendors unless you say otherwise. Filter “To check”, “New”, “Updates”; “Accept all” confirms the safe suggestions. While a suggested match is waiting for your decision, “Continue” stays on this screen: decide row by row, or all at once with “Accept the suggested matches” or “Create the rows as new”. In a budget, a row without a budget line takes the one from the row above, and the screen says so. For a budget, the screen has two parts. Items: each item of the file is filed under an item of the wedding (same name, close name, or new item), and you can change it; a file item split between two items by the detail of each line is “To check” until “That's right”. Each line stays a line. An item “to find” that receives nothing is kept or removed from this wedding. Vendors: those in your vendor book are found as is; a possible duplicate is compared column by column, and you say “It's the same record” or “create a record”. “Continue” names the choices left and leads to the first one."
+      "body": "When a row looks like a vendor already in your book, the file row and the existing record are shown side by side (name, trade, city, email, phone, number of events), with the differences spelled out. Choose “It's the same”, “These are two vendors” or “Decide later”. If only the first name is shared, the suggestion is “To check” and they stay two vendors unless you say otherwise. Filter “To check”, “New”, “Updates”; “Accept all” confirms the safe suggestions. While a possible duplicate is waiting for your decision, “Continue” stays on this screen: decide row by row, or all at once with “Accept the possible duplicates” or “Create the rows as new”. In a budget, a row without a budget line takes the one from the row above, and the screen says so. For a budget, the screen has two parts. Items: each item of the file is filed under an item of the wedding (same name, close name, or new item), and you can change it; a file item split between two items by the detail of each line is “To check” until “That's right”. Each line stays a line. An item “to find” that receives nothing is kept or removed from this wedding. Vendors: those in your vendor book are found as is; a possible duplicate is compared column by column, and you say “It's the same record” or “create a record”. “Continue” names the choices left and leads to the first one."
     },
     "importGaps": {
-      "title": "Gaps report",
-      "body": "Columns with no match are decided at the “Columns” step. Rows that will not be imported are shown at the “Review and confirm” step, with their reason, and can be downloaded as CSV to be corrected."
+      "title": "Lines to fix",
+      "body": "A line that can't be imported as it is (a date that doesn't exist, an amount that reads two ways, a missing item) is shown at the “Review” step with the value read and what's needed: fix it here, or leave it aside. A line left aside is listed in the summary, under “What wasn't imported”, and can be downloaded as CSV. Symbola checks every correction; a value starting with =, +, - or @ stays text."
     },
     "importConfirm": {
       "title": "Confirming an import",
@@ -2510,14 +2510,14 @@
     "programMomentInvalid": "This key moment does not belong to the event.",
     "keyMomentHasItems": "{count, plural, one {This key moment holds # schedule sequence: move or delete it to remove the key moment.} other {This key moment holds # schedule sequences: move or delete them to remove the key moment.}}",
     "programImportTitle": "Import a schedule (spreadsheet)",
-    "programImportHint": "A spreadsheet (recognised columns: day or key moment, date, start, end, sequence, place, person in charge, note). Nothing is saved before you agree; missing key moments are created. A planning software's “programme” PDF is imported with “Import a schedule (PDF)”.",
+    "programImportHint": "A spreadsheet (recognised columns: day or key moment, date, start, end, moment, place, who takes care of it, note). Nothing is saved before you agree; missing key moments are created. A planning software's “schedule” PDF is imported with “Import a schedule (PDF)”.",
     "programImportFileLabel": "CSV or XLSX file",
     "programImportFile": "Choose a CSV, XLSX or PDF file.",
-    "programImportTooLarge": "This file is over 1 MB: a spreadsheet schedule weighs a few KB, a PDF programme a few hundred.",
+    "programImportTooLarge": "Error: this file weighs more than 1 MB; a spreadsheet schedule weighs a few KB, a PDF one a few hundred. Check that it's the right file.",
     "programImportPreview": "Preview before importing",
     "programImportReading": "Reading the file… Nothing is saved yet.",
-    "programImportPreviewTitle": "{count, plural, =0 {No sequence read} one {# sequence read} other {# sequences read}}",
-    "programImportHiddenNotice": "{count, plural, one {# sequence is “Hidden from the couple” in the file: it is imported hidden from them (left out of their space and of the programme shared with them), visible to the team and to the vendors concerned.} other {# sequences are “Hidden from the couple” in the file: they are imported hidden from them (left out of their space and of the programme shared with them), visible to the team and to the vendors concerned.}}",
+    "programImportPreviewTitle": "{count, plural, =0 {No moment read} one {# moment read} other {# moments read}}",
+    "programImportHiddenNotice": "{count, plural, one {# moment is “Hidden from the couple” in the file: it is imported hidden from them (left out of their space and of the schedule shared with them), visible to the team and to the vendors concerned.} other {# moments are “Hidden from the couple” in the file: they are imported hidden from them (left out of their space and of the schedule shared with them), visible to the team and to the vendors concerned.}}",
     "programImportNeutralized": "{count, plural, one {# cell starting with =, +, - or @ was kept as text.} other {# cells starting with =, +, - or @ were kept as text.}}",
     "programImportUnknownColumns": "Ignored columns: {columns}.",
     "programImportNewMoments": "Key moments created: {moments}.",
@@ -2526,7 +2526,7 @@
     "programImportProblems_": {
       "start": "unreadable start time",
       "end": "unreadable end time",
-      "label": "empty sequence",
+      "label": "moment without a title",
       "moment_date": "key moment without a date (the event has no date)",
       "too_long": "text too long",
       "untimed": "no time in the file (“00:00”): add it as a task if needed"
@@ -2537,14 +2537,14 @@
     "programImportNextDay": "Ends the next day",
     "programImportSkip": "Set aside",
     "programImportSkipLine": "Set aside row {line}",
-    "programImportApply": "{count, plural, one {Import # sequence} other {Import # sequences}}",
-    "programImportApplied": "{items, plural, one {# sequence imported} other {# sequences imported}}, {moments, plural, =0 {no key moment created} one {# key moment created} other {# key moments created}}.",
+    "programImportApply": "{count, plural, one {Import # moment} other {Import # moments}}",
+    "programImportApplied": "{items, plural, one {# moment imported} other {# moments imported}}, {moments, plural, =0 {no key moment created} one {# key moment created} other {# key moments created}}.",
     "programImportRejected": {
       "empty": "The file is empty.",
       "too_large": "The file is too large.",
       "infected": "The file was refused by the antivirus.",
       "no_start_column": "No start time column recognised (start, time…).",
-      "no_label_column": "No sequence column recognised (sequence, item…).",
+      "no_label_column": "Error: no column looks like a moment's title (\"Moment\", \"Title\"…). Check that the first line holds the titles.",
       "unsupported_format": "Unread format: save the file as .xlsx or .csv.",
       "malformed": "The file could not be read.",
       "not_program_pdf": "This PDF is not a programme from your previous software (no Title, Description, Contact table found).",
@@ -3634,31 +3634,19 @@
       "event_vendors": "Booked vendors (PDF)",
       "program": "Day-of schedule (PDF)"
     },
-    "fileLabel": "File (CSV, Excel .xlsx or JSON)",
-    "fileHint": "Maximum size: {maxSize}. Encoding, separator and header row are detected automatically.",
+    "fileLabel": "Excel (.xlsx) or CSV file, or Symbola backup",
+    "fileHint": "{maxSize} at most. Symbola finds the title line and how the file is written by itself.",
     "pdfHint": "A PDF cannot be read here. Three kinds of PDF are taken over elsewhere: event sheets, from their tile above; the schedule, from the event’s “Wedding day schedule” tab; and retained vendors, from the event’s “Budget and vendors” tab, with “Take over the selected vendors (PDF)”.",
     "startImport": "Read the file",
     "reading": "Reading…",
     "missingEntityType": "Choose what the file contains.",
     "missingFile": "Choose a file.",
-    "rejectedEmpty": "The file is empty: no data rows were found.",
-    "rejectedTooLarge": "The file is too large.",
-    "rejectedTooManyRows": "The file has too many rows: split it into several files.",
-    "rejectedTooManyColumns": "The file has too many columns.",
-    "rejectedUnsupported": "This file format is not accepted: use a CSV, Excel (.xlsx) or JSON file.",
-    "rejectedMalformed": "The file is damaged or unreadable.",
-    "rejectedInfected": "The file was blocked by the antivirus. It was not kept.",
-    "rejectedHintXls": "This is an old Excel file (.xls) or a password-protected workbook: save it as .xlsx or .csv, without a password.",
-    "rejectedHintOds": "This is an OpenDocument spreadsheet (.ods): save it as .xlsx or .csv.",
-    "rejectedHintXlsm": "This is a macro-enabled workbook (.xlsm): save it as .xlsx or .csv.",
-    "rejectedHintEncrypted": "The file is encrypted: save it without a password.",
-    "rejectedHintBinary": "The file is not a table (image, PDF…).",
     "stepsLabel": "Import steps",
     "stepNumber": "Step {number} of {total}:",
     "step": {
       "file": "file",
       "columns": "columns",
-      "matches": "matches",
+      "matches": "duplicates",
       "gaps": "gaps",
       "confirmation": "confirmation"
     },
@@ -3670,20 +3658,9 @@
     "format": {
       "csv": "Delimited text (CSV)",
       "xlsx": "Excel workbook (.xlsx)",
-      "json": "JSON",
+      "json": "Symbola backup",
       "pdf": "PDF"
     },
-    "detectedEncoding": "Encoding",
-    "encoding": {
-      "utf-8": "UTF-8",
-      "windows-1252": "Windows-1252 (Excel on Windows)",
-      "utf-16le": "UTF-16 (Excel Unicode text)",
-      "utf-16be": "UTF-16"
-    },
-    "detectedDelimiter": "Separator",
-    "delimiterComma": "comma",
-    "delimiterSemicolon": "semicolon",
-    "delimiterTab": "tab",
     "detectedHeader": "Header row",
     "detectedHeaderLine": "row {line}",
     "detectedNoHeader": "none: columns have no title",
@@ -3694,7 +3671,6 @@
     "previewTitle": "{count, plural, one {Preview of the first row} other {Preview of the first # rows}}",
     "previewScrollLabel": "Preview table (scrolls horizontally)",
     "unnamedColumn": "Column {number}",
-    "cancelImport": "Discard the import",
     "backToImports": "Back to imports",
     "journalTitle": "Your imports",
     "journalEmpty": "No imports yet.",
@@ -3795,7 +3771,6 @@
     "columnNoProposal": "No suggestion: choose a field, or leave the column without equivalent.",
     "columnTargetLabel": "Field for column “{column}”",
     "columnTargetFields": "Fields",
-    "columnTargetNone": "No equivalent (decide in the gaps report)",
     "columnTargetIgnore": "Do not import",
     "columnConfirm": "I confirm: this column is “{field}”",
     "saveColumns": "Save columns",
@@ -3805,49 +3780,39 @@
     "mappingDuplicateField": "column “{column}”: field “{field}” is already chosen for another column.",
     "mappingLowConfidence": "column “{column}”: confirm the match with “{field}” (low confidence), or choose another field.",
     "mappingMissingRequired": "required field “{field}” is not matched to any column.",
-    "matchesStepTitle": "Matches",
     "continueToMatches": "Continue: match existing records",
-    "editMatches": "Review the matches",
-    "matchesSummary": "{accepted, plural, =0 {no match accepted} one {# match accepted} other {# matches accepted}}, {proposed, plural, =0 {none to decide} one {# to decide} other {# to decide}}, {refused, plural, =0 {none refused} one {# refused} other {# refused}}.",
-    "matchesTitle": "Matches for “{fileName}”",
-    "matchesIntro": "A row that looks like an existing record can update it instead of creating a duplicate. Accept the suggested matches one by one or in bulk, refuse them, or match a row by hand. Nothing is saved in your modules yet.",
-    "matchesRejectedNotice": "{count, plural, one {# row has} other {# rows have}} an invalid value or an empty required field: they will be listed in the gaps report.",
-    "acceptAllMatches": "{count, plural, one {Accept the suggested match} other {Accept the # suggested matches}}",
-    "matchesUndecidedTitle": "{count, plural, one {# match is waiting for your decision} other {# matches are waiting for your decision}}",
+    "matchesIntro": "A row that looks like an existing record can update it instead of creating a duplicate. Accept the possible duplicates one by one or in bulk, refuse them, or pick the record yourself. Nothing is saved in your modules yet.",
+    "matchesRejectedNotice": "{count, plural, one {# row has} other {# rows have}} a value to fix or an empty required field: you will fix them at the \"Review\" step.",
+    "acceptAllMatches": "{count, plural, one {Accept the possible duplicate} other {Accept the # possible duplicates}}",
+    "matchesUndecidedTitle": "{count, plural, one {# possible duplicate is waiting for your decision} other {# possible duplicates are waiting for your decision}}",
     "matchesUndecidedBody": "The import cannot be confirmed while any remain. Decide them row by row below, or all at once: accepting updates the existing item, creating adds a new row.",
     "matchesUndecidedBodyContacts": "The import cannot be confirmed while any remain. Decide them row by row below, or accept them all at once.",
     "refuseAllMatches": "{count, plural, one {Create the row as new} other {Create the # rows as new}}",
     "blockerLink": {
-      "matches_undecided": "Decide the matches",
+      "matches_undecided": "Decide the duplicates",
       "columns_undecided": "Decide the columns",
       "questions_pending": "Answer the questions"
     },
-    "acceptSelectedMatches": "Accept selected",
     "refuseSelectedMatches": "Refuse selected",
     "rowHeading": "Row {line}: {title}",
     "rowWithoutLabel": "no label",
     "eventWithoutClients": "clients not given",
     "eventTitle": "{clients}, on {date}",
-    "rowEvent": "Event: {event} ({score}% similar)",
+    "rowEvent": "Event: {event}",
     "rowEventNotFound": "Event not found or ambiguous among your events: this row will be rejected.",
-    "rowMatch": "Looks like: {element} ({score}% similar)",
     "matchStatus": {
       "proposed": "suggested",
       "accepted": "accepted",
       "refused": "refused"
     },
     "matchManual": "added by hand",
-    "selectMatch": "Select the match for “{title}”",
     "rowWillUpdate": "On confirmation, this row will update the existing record.",
     "rowWillCreate": "On confirmation, this row will create a new record.",
     "rowWillBeRejected": "This row will not be imported.",
     "manualMatchLabel": "Match “{title}” with",
     "manualMatchSubmit": "Match",
     "gapsStepTitle": "Gaps",
-    "continueToGaps": "Continue: gaps report",
-    "gapsPending": "{count, plural, =0 {Gaps report to review.} one {# column without equivalent awaits your decision.} other {# columns without equivalent await your decision.}}",
     "gapsSummary": "{kept, plural, =0 {no column kept as a note} one {# column kept as a note on the record} other {# columns kept as notes on the record}}, {ignored, plural, =0 {none ignored} one {# ignored} other {# ignored}}.",
-    "gapsTitle": "Gaps report for “{fileName}”",
     "gapsColumnsTitle": "Columns without equivalent",
     "gapsColumnsIntro": "These columns match no field. Keep them as a note on the record of each imported item (shown under Notes, with no filter or calculation), or ignore them.",
     "gapsNoColumns": "Every column has an equivalent or is ignored.",
@@ -3855,11 +3820,7 @@
     "gapsIgnore": "Ignore",
     "gapsUndecided": "To decide.",
     "gapsSaveColumns": "Save choices",
-    "gapsRejectedTitle": "{count, plural, =0 {Rejected rows} one {Rejected row (#)} other {Rejected rows (#)}}",
-    "gapsNoRejected": "No rejected rows: every row can be imported.",
-    "gapsRejectedIntro": "{count, plural, one {# row out of {total} will not be imported} other {# rows out of {total} will not be imported}}. Download the report to fix them in your spreadsheet, then import them again.",
     "gapsRejectedRow": "Row {line}: {reasons}",
-    "gapsDownloadCsv": "Download rejected rows (CSV)",
     "rejectedReasonHeader": "Rejection reason",
     "rejectedFileSuffix": "rejected-rows",
     "rowError": {
@@ -3878,10 +3839,8 @@
     "confirmStepTitle": "Confirmation",
     "continueToConfirmation": "Continue: preview and confirmation",
     "confirmTitle": "Preview of import “{fileName}”",
-    "previewSummary": "{created, plural, =0 {No creation} one {# creation} other {# creations}}, {updated, plural, =0 {no update} one {# update} other {# updates}}, {rejected, plural, =0 {no rejected row} one {# rejected row} other {# rejected rows}}.",
     "previewCreationsTitle": "{count, plural, one {Creation (sample)} other {Creations (sample of # rows)}}",
     "previewUpdatesTitle": "{count, plural, one {Update (sample)} other {Updates (sample of # rows)}}",
-    "previewRejectedLink": "{count, plural, one {See the rejected row} other {See the # rejected rows}}",
     "confirmIntro": "Confirming saves the whole import at once, or nothing if an error occurs. You can undo it afterwards from the import log.",
     "defaultSourceLabel": "Source for events without a source",
     "defaultSourcePlaceholder": "Choose a source",
@@ -3891,8 +3850,8 @@
     "confirmFailed": "The import could not be saved: nothing was written. Try again, or check that no matched record was deleted meanwhile.",
     "confirmBlocked": "The import cannot be confirmed yet:",
     "blocker": {
-      "columns_undecided": "some columns without equivalent await your decision (gaps report).",
-      "matches_undecided": "some suggested matches await your decision.",
+      "columns_undecided": "some columns await your choice (\"Columns\" step).",
+      "matches_undecided": "some possible duplicates await your decision (\"Duplicates\" step).",
       "nothing_to_import": "no row to import.",
       "vat_rate_unknown": "some items have no VAT rate and your default rate is not set (Settings).",
       "no_prospect_source": "some events have no source and your source list is empty (event settings).",
@@ -3904,8 +3863,7 @@
     "journalAppliedAt": "Confirmed on",
     "journalUndoneAt": "Undone on",
     "journalResult": "Result",
-    "journalResultValue": "{created, plural, =0 {no creation} one {# creation} other {# creations}}, {updated, plural, =0 {no update} one {# update} other {# updates}}, {unchanged, plural, =0 {no unchanged row} one {# unchanged row} other {# unchanged rows}}, {rejected, plural, =0 {no rejected row} one {# rejected row} other {# rejected rows}}",
-    "undoTitle": "Undo this import",
+    "journalResultValue": "{created, plural, =0 {no creation} one {# creation} other {# creations}}, {updated, plural, =0 {no update} one {# update} other {# updates}}, {unchanged, plural, =0 {no unchanged row} one {# unchanged row} other {# unchanged rows}}, {rejected, plural, =0 {no line left out} one {# line not imported} other {# lines not imported}}",
     "undoIntro": "Created records will be deleted and updated records will get their previous values back. Undo is possible until {date}.",
     "undoWhat": "Undoing {created, plural, =0 {{updated, plural, =0 {deletes nothing.} one {restores the updated item as it was.} other {restores the # updated items as they were.}}} one {deletes the created item{updated, plural, =0 {.} one { and restores the updated item as it was.} other { and restores the # updated items as they were.}}} other {deletes the # created items{updated, plural, =0 {.} one { and restores the updated item as it was.} other { and restores the # updated items as they were.}}}}",
     "undoModifiedNamed": "{count, plural, one {One record was edited by hand since the import:} other {# records were edited by hand since the import:}}",
@@ -3936,9 +3894,8 @@
       "contact": "Contact: {title}",
       "contact_note": "Contact note: {title}"
     },
-    "importedFieldsTitle": "Imported fields",
+    "importedFieldsTitle": "Taken from the file",
     "columnByContent": "Suggested from the column's content, not its heading (columns swapped in the file): please check.",
-    "vendorTypesTitle": "Vendor types in the file",
     "vendorTypesIntro": "Each type in the file is matched with a type of your vendor book when it already exists; otherwise it is created on confirmation. To avoid duplicates, group a type under an existing one.",
     "vendorTypeRows": "{label} ({count, plural, one {# vendor} other {# vendors}})",
     "vendorTypeTargetLabel": "Vendor book type for “{label}”",
@@ -3948,7 +3905,6 @@
     "vendorTypesSave": "Save the types",
     "sheetsLabel": "Event sheets (PDF, one or more)",
     "sheetsHint": "Up to {count} sheets at once, {maxSize} at most each. Each sheet becomes an event.",
-    "rejectedTooManySheets": "Too many sheets at once: upload them in several goes.",
     "gapsRejectedSheet": "Sheet “{file}”: {reasons}",
     "rowSameAs": "This sheet describes the same event as row {line}: match it with the existing event or keep only one of them.",
     "rowCarriedSlot": "(budget line taken from row {line})",
@@ -3993,14 +3949,13 @@
       "columns": "{recognized, plural, one {# column recognised} other {# columns recognised}}{kept, plural, =0 {} other {, # kept as notes}}{ignored, plural, =0 {} other {, # ignored}}",
       "types": "{labels, plural, one {# label} other {# labels}}, {created, plural, =0 {no type created} one {# type created} other {# types created}}{unclassified, plural, =0 {} other {, # to sort}}",
       "matches": "{creations, plural, other {# new}}, {updates, plural, =0 {no update} one {# update} other {# updates}}",
-      "matchesUndecided": "{count, plural, one {# match to decide} other {# matches to decide}}",
+      "matchesUndecided": "{count, plural, one {# possible duplicate to decide} other {# possible duplicates to decide}}",
       "rows": "{excluded, plural, =0 {all rows kept} one {# row set aside} other {# rows set aside}}",
       "questions": "{missing, plural, =0 {{asked, plural, one {# answer given} other {# answers given}}} other {# to settle}}",
       "doublons": "{pending, plural, =0 {all filed} one {# choice to make} other {# choices to make}}"
     },
     "stepCurrent": "in progress",
     "wizardTitle": "Importing “{fileName}”",
-    "abandonLink": "Abandon the import",
     "abandonTitle": "Abandon this import?",
     "abandonBody": "The file and your choices are deleted; nothing has been imported yet.",
     "abandonYes": "Yes, abandon",
@@ -4056,7 +4011,7 @@
       "nouveaux": "New · {count}",
       "mises-a-jour": "Updates · {count}"
     },
-    "acceptSafeMatches": "Accept all ({count, plural, one {# safe proposal} other {# safe proposals}})",
+    "acceptSafeMatches": "Accept all ({count, plural, one {# certain duplicate} other {# certain duplicates}})",
     "matchesEmptyFilter": "No row here.",
     "matchesTable": "File rows",
     "matchCompareList": "Matched vendors, to check side by side",
@@ -4104,7 +4059,7 @@
     "effectsTypes": "Types created",
     "effectsTags": "Tags created",
     "effectsFreeColumns": "Columns kept as notes on the record",
-    "effectsRejected": "Rows rejected",
+    "effectsRejected": "Lines not imported",
     "screenGroup": {
       "evenements": "Import events"
     },
@@ -4152,12 +4107,12 @@
       "contacts": "Back to my contacts"
     },
     "finishCheckHint": "“Check” opens the list filtered on this import (“Import of {date}” tag, which you can remove).",
-    "finishIgnoredDetail": "{rejected, plural, =0 {No row rejected} one {# row rejected (empty or in error)} other {# rows rejected (empty or in error)}}; {unchanged, plural, =0 {no unchanged row} one {# unchanged row (already up to date)} other {# unchanged rows (already up to date)}}.",
+    "finishIgnoredDetail": "{rejected, plural, =0 {No line left out} one {# line not imported (empty or in error)} other {# lines not imported (empty or in error)}}; {unchanged, plural, =0 {no unchanged row} one {# unchanged row (already up to date)} other {# unchanged rows (already up to date)}}.",
     "finishKeptDetail": "Kept as a note on each record: {columns}.",
     "finishJournalDetails": "Journal details (file, author, dates)",
     "confidenceProposal": "{field}? ({value}%, to confirm)",
     "journalTable": "Import log table",
-    "rowsIntro": "Your file may mix several kinds of contacts. Tick the values you do not want here (your vendors, for instance): their rows will not be imported. They stay in the gaps report, which you can download to import them elsewhere.",
+    "rowsIntro": "Your file may mix several kinds of contacts. Tick the values you do not want here (your vendors, for instance): their rows will not be imported. They are listed under “What wasn't imported”, from where you can download them to import them elsewhere.",
     "rowsNoColumn": "No column can sort the rows: all of them will be imported.",
     "rowsColumnLegend": "Set rows aside by “{column}”",
     "rowsColumnHint": "Values are grouped regardless of capitals and spaces.",
@@ -4214,7 +4169,7 @@
       },
       "autre": {
         "title": "Another list",
-        "body": "Client sources, catalogue, loss reasons, events… Spreadsheet or JSON."
+        "body": "Client sources, catalogue, loss reasons, events… Spreadsheet or Symbola backup."
       }
     },
     "journalFor": "For",
@@ -4251,8 +4206,8 @@
     "rowEventPendingNew": "For the wedding created by the import.",
     "stepOf": "Step {current} of {total} · {label}",
     "abandonButton": "Abandon this import…",
-    "abandonDialogTitle": "Abandon the import \"{fileName}\"?",
-    "abandonConfirm": "Abandon the import",
+    "abandonDialogTitle": "Abandon this import: \"{fileName}\"?",
+    "abandonConfirm": "Abandon this import",
     "abandonKeep": "Continue the import",
     "abandonedFeedback": "Import abandoned: nothing was imported.",
     "questions": {
@@ -4338,7 +4293,7 @@
         "taskDue": "Due date, from {from} to {to}"
       },
       "tasksFooter": "The tasks go to the wedding's \"Tasks\" tab. No template is added; no reminder is created.",
-      "amountsNote": "Amounts are read in euros, with the comma as the decimal separator. No reminder is created.",
+      "amountsNote": "Amounts are read in euros, with the comma before the cents (1 950,00 €). No reminder is created.",
       "writtenTitle": "What will be written",
       "writtenClients": "Couple",
       "writtenAsInFile": "Written this way in the file: {values}.",
@@ -14399,7 +14354,8 @@
       "importedAt": "Imported at {time}",
       "importedOn": "Imported on {date}",
       "createdAt": "Created at {time}",
-      "createdOn": "Created on {date}"
+      "createdOn": "Created on {date}",
+      "kept": "File kept"
     },
     "shape": {
       "done": "Done",
@@ -14418,7 +14374,8 @@
       "stoppedAt": "Stopped at \"{step}\"",
       "covered": "{count, plural, =0 {Your budget names its vendors: they will be booked with it.} one {Your budget names # vendor: they will be booked with it.} other {Your budget names # vendors: they will be booked with it.}}",
       "coveredNoFile": "No file to drop",
-      "doneByHand": "Imported from the wedding's page"
+      "doneByHand": "Imported from the wedding's page",
+      "keptUntilEvent": "It will be imported once the wedding exists."
     },
     "figure": {
       "vendors": "{count, plural, =0 {no record} one {# record} other {# records}}",
@@ -14442,9 +14399,9 @@
       "dropAnyway": "Drop a file anyway"
     },
     "actionFor": "{action}: {step}",
-    "abandonTitle": "Abandon the import \"{file}\"?",
+    "abandonTitle": "Abandon this import: \"{file}\"?",
     "abandonBody": "The file and your choices are erased; nothing has been imported yet. The line goes back to to do.",
-    "abandonConfirm": "Abandon the import",
+    "abandonConfirm": "Abandon this import",
     "abandonKeep": "Keep the import",
     "several": "A file that holds several things (a budget that names the vendors, for example) ticks every line it fills.",
     "howToExport": "How do I export from my software?",
@@ -14484,7 +14441,8 @@
     "feedbackEventDetail": "Signed, in preparation; its tasks will come from your list.",
     "notFound": "This takeover cannot be found.",
     "oneSheet": "One sheet only for this wedding: drop its PDF on its own.",
-    "backToTakeover": "Back to the takeover"
+    "backToTakeover": "Back to the takeover",
+    "feedbackKept": "Kept for line {line}: {step}"
   },
   "TakeoverSheet": {
     "origin": "Taken over on {date} {files, plural, =0 {} one {from # file} other {from # files}}",
@@ -15040,6 +14998,180 @@
       "tooLarge": "The file is too large.",
       "infected": "The file was blocked by the antivirus. It was not kept."
     }
+  },
+  "ImportErrors": {
+    "misplacedPdf": "Error: this file isn't {expected}. It's {found}: {facts}.",
+    "misplacedTable": "Error: this file looks like {found}, not {expected}. Its columns: {columns}.",
+    "facts": {
+      "program": "{days, plural, one {one day} other {# days}}, times and moments",
+      "event_sheets": "one page, the couple, the date and the venues",
+      "event_vendors": "{count, plural, one {# vendor} other {# vendors}}, their items and their contacts",
+      "pages": "{pages, plural, one {# page} other {# pages}}"
+    },
+    "question": "Import it as {as}?",
+    "goesToLine": "It will go to line {line} of the takeover: you don't need to drop it again.",
+    "goesToLineLater": "It will go to line {line} of the takeover, once the wedding exists. Meanwhile, drop the event sheet here, or enter the names and the date.",
+    "keepForLine": "Keep it for line {line}",
+    "importAs": "Import it as {as}",
+    "enterNamesInstead": "Enter the names and date instead",
+    "askWedding": "Symbola will ask which wedding it's for.",
+    "fromTakeoverPage": "It's imported from its wedding's takeover page.",
+    "takeoverLink": "Take over an ongoing wedding",
+    "chooseOther": "Choose another file",
+    "howToExport": "How to export?",
+    "chooseColumns": "Choose the columns",
+    "reason": {
+      "iwork": "Error: Symbola doesn't read Numbers or Pages files. From Numbers or Pages, export as PDF or Excel, then drop that file.",
+      "scanned": "Error: this PDF is an image; Symbola can't read its text. Export it again from your software instead of scanning it.",
+      "too_many_pages_sheet": "Error: this PDF has {pages} pages; an event sheet has one. Drop the \"Sheet\" export from your software.",
+      "no_columns": "Error: no column of this file looks like {expected}. Check that the first line holds the titles ({examples}…), or choose the columns by hand.",
+      "too_large_size": "Error: this file weighs {size}; Symbola reads {max} at most. Remove the images, or split it into two files.",
+      "too_large": "Error: this file weighs more than {max}, Symbola's limit. Remove the images, or split it into two files.",
+      "empty": "Error: this file is empty; Symbola finds no line in it. Check that you exported the right file.",
+      "too_many_rows": "Error: this file has more than {rows} lines, Symbola's limit. Split it into several files.",
+      "too_many_columns": "Error: this file has too many columns. Keep only the ones to import, then drop it again.",
+      "unsupported_format": "Error: Symbola doesn't read this format. Drop an Excel (.xlsx) or CSV file, or a Symbola backup.",
+      "malformed": "Error: this file is damaged; Symbola can't read it. Open it in your spreadsheet, save it again, then drop it.",
+      "infected": "Error: the antivirus blocked this file; it wasn't kept. Ask whoever sent it for a new copy.",
+      "too_many_pages": "Error: this PDF has too many pages for an export from your software. Drop the export of a single wedding.",
+      "not_pdf": "Error: this file isn't a PDF. Drop the PDF export from your software.",
+      "not_event_vendors_pdf": "Error: this PDF isn't a wedding's list of booked vendors. Drop the \"Vendors\" export from your software.",
+      "not_program_pdf": "Error: this PDF isn't a wedding's day-of schedule. Drop the \"Schedule\" export from your software.",
+      "too_many_files": "Error: too many event sheets at once. Drop them in several goes."
+    },
+    "hint": {
+      "xls": "Error: this is an old Excel file (.xls), or a workbook protected by a password. Save it as Excel (.xlsx), without a password, then drop it.",
+      "ods": "Error: this is a LibreOffice file (.ods). Save it as Excel (.xlsx), then drop it.",
+      "xlsm": "Error: this is a workbook with macros (.xlsm). Save it as Excel (.xlsx), then drop it.",
+      "encrypted": "Error: this file is protected by a password. Save it without a password, then drop it.",
+      "binary": "Error: this file is an image or a PDF, not a spreadsheet. Drop the Excel or CSV file from your software; a PDF is imported from the wedding's takeover page."
+    },
+    "kind": {
+      "events": {
+        "a": "a list of events",
+        "as": "a list of events",
+        "columns": "Couple, Date"
+      },
+      "tasks": {
+        "a": "a to-do list",
+        "as": "a to-do list",
+        "columns": "What, When"
+      },
+      "budget_lines": {
+        "a": "a budget",
+        "as": "a budget",
+        "columns": "Item, Planned"
+      },
+      "catalog_items": {
+        "a": "a catalogue of services",
+        "as": "a catalogue",
+        "columns": "Title, Price"
+      },
+      "vendor_slots": {
+        "a": "a list of items",
+        "as": "a list of items",
+        "columns": "Item"
+      },
+      "prospect_sources": {
+        "a": "a \"Came through\" list",
+        "as": "a \"Came through\" list",
+        "columns": "Came through"
+      },
+      "loss_reasons": {
+        "a": "a list of loss reasons",
+        "as": "a list of reasons",
+        "columns": "Reason"
+      },
+      "payment_methods": {
+        "a": "a list of payment methods",
+        "as": "a list of payment methods",
+        "columns": "Payment method"
+      },
+      "vendors": {
+        "a": "a vendor book",
+        "as": "a vendor book",
+        "columns": "Name, Trade"
+      },
+      "event_sheets": {
+        "a": "an event sheet",
+        "as": "an event sheet",
+        "columns": "Couple, Date"
+      },
+      "contacts": {
+        "a": "contacts",
+        "as": "contacts",
+        "columns": "Name, Email"
+      },
+      "event_vendors": {
+        "a": "a list of booked vendors",
+        "as": "booked vendors",
+        "columns": "Vendor, Item"
+      },
+      "program": {
+        "a": "a day-of schedule",
+        "as": "a day-of schedule",
+        "columns": "Time, Moment"
+      }
+    },
+    "columns": {
+      "example": "Example (line {line})",
+      "summary": "{count, plural, one {Error: # column to review before continuing.} other {Error: # columns to review before continuing.}}",
+      "unknown_field": "This choice doesn't exist for the \"{column}\" column. Pick one from the list.",
+      "duplicate_field": "\"{field}\" is already chosen for the \"{other}\" column. Keep it for a single column.",
+      "low_confidence_not_confirmed": "Confirm \"{field}\" for the \"{column}\" column, or choose something else.",
+      "missing_required": "Choose \"{field}\" for one of the columns: without it, no line can be imported.",
+      "swapped": "In your export, this column and \"{other}\" are swapped: Symbola put them back the right way.",
+      "swappedChanged": "In your export, these two columns are swapped: Symbola had put them back the right way.",
+      "backToProposal": "Back to the suggestion"
+    },
+    "rows": {
+      "title": "Lines to fix",
+      "summary": "{count, plural, one {Error: # of {total} lines can't be imported as it is. Fix it here, or leave it aside: the other {rest} will be imported.} other {Error: # of {total} lines can't be imported as they are. Fix them here, or leave them aside: the other {rest} will be imported.}}",
+      "counter": "Review · {n} of {count} to fix",
+      "headers": {
+        "line": "Line",
+        "what": {
+          "budget": "Item · detail",
+          "other": "What it holds"
+        },
+        "read": "Value read",
+        "need": "What's needed"
+      },
+      "read": "{field}: \"{value}\"",
+      "readEmpty": "{field}: not provided",
+      "slot": "Item",
+      "noSlot": "item not provided",
+      "chooseSlot": "Choose an item",
+      "slotList": "The items in your file",
+      "datePlaceholder": "dd/mm/yyyy",
+      "fix": "Fix",
+      "message": {
+        "invalid_date": "This date doesn't exist. Choose the right date.",
+        "required_missing_date": "\"{field}\" is empty. Write the date.",
+        "ambiguous_amount": "Ambiguous amount: {a} or {b}?",
+        "invalid_amount": "This amount can't be read. Write it in euros, for example 1,950.00.",
+        "required_missing": "\"{field}\" is empty. Write it.",
+        "required_missing_slot": "No item, neither on this line nor above. Choose one."
+      },
+      "refused": "This value doesn't fit: nothing was changed. Fix it, then try again.",
+      "setAsideAll": "{count, plural, one {Leave this line aside} other {Leave these # lines aside}}",
+      "setAsideOne": "Leave this line aside",
+      "download": "{count, plural, one {Download this line (CSV)} other {Download these # lines (CSV)}}",
+      "next": "Next line",
+      "notTakenTitle": "{count, plural, one {What won't be imported (# line)} other {What won't be imported (# lines)}}",
+      "putBack": "Take it back"
+    },
+    "aside": {
+      "line": "Line {line}: {reasons}",
+      "invalid_date": "{field}, impossible date",
+      "invalid_amount": "{field}, unreadable amount",
+      "ambiguous_amount": "{field}, ambiguous amount",
+      "required_missing": "{field} not provided",
+      "excluded_by_filter": "set aside by your choice",
+      "other": "{field}, value not recognised"
+    },
+    "writeFailed": "Error: the import wasn't done. Nothing was written. Your choices are kept.",
+    "retry": "Try again"
   },
   "ProgramGaps": {
     "endPending": "end time to come",

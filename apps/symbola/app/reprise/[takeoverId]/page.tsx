@@ -9,7 +9,7 @@ import { loadTakeoverPage } from "@/lib/takeover/flow";
 import { requireTakeoverActor, validId } from "../access";
 import { TakeoverView } from "../takeover-view";
 
-export default async function TakeoverPage({ params, searchParams }: { params: Promise<{ takeoverId: string }>; searchParams: Promise<{ importe?: string; saisi?: string; abandonne?: string }> }) {
+export default async function TakeoverPage({ params, searchParams }: { params: Promise<{ takeoverId: string }>; searchParams: Promise<{ importe?: string; saisi?: string; abandonne?: string; garde?: string }> }) {
   const { actor, eventsEnabled } = await requireTakeoverActor();
   const { takeoverId } = await params;
   const id = validId(takeoverId);
@@ -21,12 +21,16 @@ export default async function TakeoverPage({ params, searchParams }: { params: P
   const query = await searchParams;
   const importedId = validId(query.importe);
   const imported = importedId ? model.rows.find((row) => row.importId === importedId && row.state === "done") : undefined;
+  // Lot 71g (HUB-14, P-16) : un fichier gardé pour sa ligne (« Le garder pour la ligne 6 »).
+  const kept = query.garde ? model.rows.find((row) => row.kind === query.garde && row.kept) : undefined;
   const feedback = imported
     ? {
         title: t("feedbackImported", { step: t(`step.${imported.kind}.title`), figure: imported.figure ? t(`figure.${imported.figure.key}`, { count: imported.figure.count }) : "" }),
         action: { kind: "link" as const, label: t("feedbackSeeSummary"), href: `/import/${importedId}/journal` },
       }
-    : query.saisi === "1" && model.eventName
+    : kept
+      ? { title: t("feedbackKept", { line: kept.number, step: t(`step.${kept.kind}.title`) }), detail: t("detail.keptUntilEvent") }
+      : query.saisi === "1" && model.eventName
       ? { title: t("feedbackEvent", { event: model.eventName }), detail: t("feedbackEventDetail") }
       : // Lot 71c (C-59) : « Abandonner cet import… » ramène ici, et le dit.
         query.abandonne === "1"

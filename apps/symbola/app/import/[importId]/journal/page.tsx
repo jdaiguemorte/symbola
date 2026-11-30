@@ -16,6 +16,7 @@ import { takeoverRemoval } from "@/lib/import/apply";
 import { getImportAnswers } from "@/modules/hub/service";
 import { ImportWithdraw } from "./withdraw";
 import { BudgetBilan } from "./budget-bilan";
+import { RowsAsideList } from "./rows-aside";
 import { PdfBilan } from "./pdf-bilan";
 import { getImportDirectory } from "@/lib/import/pdf-imports";
 import { getUnallocatedTotals } from "@/modules/budget/service";
@@ -288,6 +289,7 @@ export default async function ImportJournalPage({
         <details id="lignes-ignorees">
           <summary>{t("finishCount", { count: view.result.rejected + view.result.unchanged, label: t("finishFigure.ignored", { count: view.result.rejected + view.result.unchanged }) })}</summary>
           <p>{t("finishIgnoredDetail", { rejected: view.result.rejected, unchanged: view.result.unchanged })}</p>
+          {view.result.rowsAside && view.result.rowsAside.length > 0 ? <RowsAsideList rows={view.result.rowsAside} /> : null}
         </details>
       ) : null}
       {view.keptColumns.length > 0 ? (

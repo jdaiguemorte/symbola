@@ -7,10 +7,12 @@ import { appDatabase } from "@symbola/db/client";
 import { cancelImport, retryImportJob } from "@/modules/hub/service";
 import { getPlannerAuthContext } from "@/lib/auth-context";
 import { isValidId } from "./access";
+import type { ImportNotice } from "./notice";
 
 // Lot 63b (HUB-14, UX-15) : ce que la lecture a trouvé, montré par la fenêtre de chargement pendant
 // que l'étape suivante se prépare (doublons, aperçu).
-export type StartImportFormState = { error?: string; redirect?: string; reading?: { rows: number; columns: number; recognized: number } };
+// Lot 71g (HUB-14, P-16) : `notice`, le message d'un fichier refusé et ses boutons (app/import/notice.ts).
+export type StartImportFormState = { error?: string; redirect?: string; reading?: { rows: number; columns: number; recognized: number }; notice?: ImportNotice };
 
 export async function cancelImportAction(formData: FormData): Promise<void> {
   const auth = await getPlannerAuthContext();

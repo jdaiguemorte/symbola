@@ -198,6 +198,12 @@ export async function attachTakeoverEvent(
     const [taken] = await tx.select({ id: takeovers.id }).from(takeovers).where(eq(takeovers.eventId, input.eventId));
     if (taken && taken.id !== input.takeoverId) throw new TakeoverEventTakenError(taken.id);
     const [row] = await tx.update(takeovers).set({ eventId: input.eventId, updatedAt: now }).where(eq(takeovers.id, input.takeoverId)).returning();
+    // Lot 71g (HUB-14, P-16) : un PDF gardé pour sa ligne avant que le mariage existe (un programme
+    // déposé à la ligne « Le mariage ») reçoit le mariage en même temps que la reprise.
+    await tx
+      .update(imports)
+      .set({ targetEventId: input.eventId, updatedAt: now })
+      .where(and(eq(imports.takeoverId, input.takeoverId), eq(imports.status, "draft"), isNull(imports.targetEventId), inArray(imports.entityType, ["program", "event_vendors"])));
     const step = await requireStep(tx, input.takeoverId, "event");
     if (step.state === "todo") await tx.update(takeoverSteps).set({ state: "done", decidedAt: now, decidedBy: input.userId, updatedAt: now }).where(eq(takeoverSteps.id, step.id));
     return readView(tx, row!);

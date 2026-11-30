@@ -242,14 +242,19 @@ export async function takeoverForUpload(
   actor: TakeoverActor,
   takeoverId: string,
   kind: TakeoverStepKind,
-): Promise<{ entityType: ImportEntityType; targetEventId: string | null; attach: (importId: string) => Promise<void> } | null> {
+  // Lot 71g (HUB-14, P-16) : « Le garder pour la ligne 6 » : un PDF de programme (ou de prestataires
+  // retenus) gardé pour sa ligne avant que le mariage existe ; il le reçoit avec la reprise.
+  options: { keep?: boolean } = {},
+): Promise<{ entityType: ImportEntityType; targetEventId: string | null; eventId: string | null; attach: (importId: string) => Promise<void> } | null> {
   const view = await getTakeover(db(), actor.organizationId, takeoverId, actor.viewer);
   const entityType = takeoverImportEntityType(kind) as ImportEntityType | null;
   if (!view || !entityType) return null;
   const forEvent = entityType === "budget_lines" || entityType === "tasks" || entityType === "event_vendors" || entityType === "program";
-  if (forEvent && !view.eventId) return null;
+  const keptForLater = options.keep === true && (entityType === "event_vendors" || entityType === "program");
+  if (forEvent && !view.eventId && !keptForLater) return null;
   return {
     entityType,
+    eventId: view.eventId,
     targetEventId: forEvent ? view.eventId : null,
     attach: async (importId) => {
       await attachImportToTakeoverStep(db(), { organizationId: actor.organizationId, userId: actor.userId, takeoverId: view.id, kind, importId, viewer: actor.viewer });

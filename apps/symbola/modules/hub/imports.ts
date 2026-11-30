@@ -55,6 +55,7 @@ import {
   findElementProvenance,
   type ElementProvenance,
 } from "./import-repository";
+import { detectImportFile, misplacementOf, recognizedByKind, recognizesNothing, tableMisplacement, type ImportMisplacement } from "./import-detect";
 import { cancelImportJobs, createImportJob, isReadingSheets, listImportJobs, type ImportJobView } from "./import-jobs";
 import { findPlatformSettings, insertDefaultPlatformSettings } from "./repository";
 import { BUDGET_VENDOR_FIELD, clearExpiredImportLeftovers, countImportVendorNames, coverTakeoverFromBudgetImport } from "./takeovers";
@@ -110,13 +111,17 @@ export type StartImportInput = {
   // Lot 65g (HUB-14, BUD-04) : import lancé depuis un évènement (tâches, lignes de budget), vérifié
   // par l'appelant : toutes les lignes vont dans cet évènement.
   targetEventId?: string | null;
+  // Lot 71g (HUB-14) : « Choisir les colonnes » malgré « aucune colonne reconnue ».
+  force?: boolean;
   now?: Date;
 };
 
-export type ImportRejectionReason = ReadFailureReason | "infected";
+// Lot 71g (HUB-14, P-16, P-18) : `wrong_kind`, le fichier est d'une autre sorte (`misplaced` dit
+// laquelle) ; `scanned`, un PDF qui n'est qu'une image ; `no_columns`, aucune colonne reconnue.
+export type ImportRejectionReason = ReadFailureReason | "infected" | "wrong_kind" | "scanned" | "no_columns";
 
 export type StartImportResult =
-  | { status: "rejected"; reason: ImportRejectionReason; hint?: UnsupportedHint }
+  | { status: "rejected"; reason: ImportRejectionReason; hint?: UnsupportedHint; misplaced?: ImportMisplacement }
   | { status: "started"; importId: string };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -134,6 +139,15 @@ export async function startImport(db: AppDatabase, input: StartImportInput): Pro
   const scan = await scanBuffer(Buffer.from(input.bytes), { host: env.CLAMAV_HOST, port: env.CLAMAV_PORT });
   if (scan.infected) return { status: "rejected", reason: "infected" };
 
+  // Lot 71g (HUB-14, P-16) : un PDF ici est lu pour dire ce qu'il est (programme, fiche…), après
+  // l'antivirus ; il n'est jamais gardé.
+  if (looksLikePdf(input.bytes)) {
+    const detection = await detectImportFile(input.bytes, limits);
+    if (detection.format === "pdf" && detection.scanned) return { status: "rejected", reason: "scanned" };
+    const misplaced = misplacementOf(input.entityType, detection);
+    if (misplaced) return { status: "rejected", reason: "wrong_kind", misplaced };
+  }
+
   const result = readImportFile(input.bytes, { maxBytes: limits.maxBytes, maxRows: limits.maxRows });
   if (!result.ok) {
     return result.hint
@@ -142,6 +156,14 @@ export async function startImport(db: AppDatabase, input: StartImportInput): Pro
   }
 
   const { table } = result;
+  // Lot 71g (HUB-14, P-16 ; maquette 12) : un tableur d'une autre sorte (un budget déposé comme
+  // contacts) est dit tel quel ; aucune colonne reconnue, la planner le sait avant l'étape « Colonnes ».
+  if (!input.force) {
+    const recognized = recognizedByKind(table);
+    const misplaced = tableMisplacement(input.entityType, recognized, table.rows.length);
+    if (misplaced) return { status: "rejected", reason: "wrong_kind", misplaced };
+    if (recognizesNothing(input.entityType, recognized)) return { status: "rejected", reason: "no_columns" };
+  }
   const row = await insertImport(db, {
     organizationId: input.organizationId,
     createdByUserId: input.userId,
@@ -178,8 +200,10 @@ export type StartEventSheetsImportInput = {
   now?: Date;
 };
 
+// Lot 71g (HUB-14, P-16) : une seule fiche déposée est reconnue avant d'être gardée : un programme ou des
+// prestataires retenus (`wrong_kind`, `misplaced`), une image (`scanned`), un tableur d'une autre sorte.
 export type StartEventSheetsImportResult =
-  | { status: "rejected"; reason: "empty" | "too_many_files" }
+  | { status: "rejected"; reason: "empty" | "too_many_files" | "infected" | "scanned" | "wrong_kind" | "too_many_pages"; misplaced?: ImportMisplacement; pages?: number }
   | { status: "started"; importId: string };
 
 // Date du jour à Paris (AAAA-MM-JJ), pour le statut proposé (décision J).
@@ -193,6 +217,10 @@ export async function startEventSheetsImport(db: AppDatabase, input: StartEventS
   const files = input.files.filter((file) => file.bytes.length > 0);
   if (files.length === 0) return { status: "rejected", reason: "empty" };
   if (files.length > limits.maxSheets) return { status: "rejected", reason: "too_many_files" };
+  if (files.length === 1 && files[0]!.bytes.length <= limits.maxBytes) {
+    const precheck = await precheckSingleSheet(files[0]!.bytes, limits);
+    if (precheck) return precheck;
+  }
 
   // Lot 15 (IMP-10) : les fiches sont gardées chiffrées le temps de leur
   // lecture, faite ensuite en tâche de fond (antivirus, lecture, ligne de
@@ -255,6 +283,21 @@ export async function startEventSheetsImport(db: AppDatabase, input: StartEventS
     now,
   });
   return { status: "started", importId };
+}
+
+// Lot 71g : une fiche seule, passée à l'antivirus puis lue pour sa sorte. Une fiche illisible pour une
+// autre raison suit le chemin d'aujourd'hui (la lecture de fond dit son motif).
+async function precheckSingleSheet(bytes: Uint8Array, limits: ImportLimits): Promise<StartEventSheetsImportResult | null> {
+  const env = parseEnv(process.env);
+  const scan = await scanBuffer(Buffer.from(bytes), { host: env.CLAMAV_HOST, port: env.CLAMAV_PORT });
+  if (scan.infected) return { status: "rejected", reason: "infected" };
+  const detection = await detectImportFile(bytes, limits);
+  if (detection.format === "pdf" && detection.scanned) return { status: "rejected", reason: "scanned" };
+  const misplaced = misplacementOf("event_sheets", detection);
+  if (misplaced) return { status: "rejected", reason: "wrong_kind", misplaced };
+  // Plusieurs pages, rien de reconnu : une fiche en a une (maquette 12, « Trop de pages pour une fiche »).
+  if (detection.format === "pdf" && detection.pages && detection.pages > 1) return { status: "rejected", reason: "too_many_pages", pages: detection.pages };
+  return null;
 }
 
 // Nom affiché au journal : sans chemin ni caractère de contrôle, borné.
@@ -598,9 +641,41 @@ export async function saveImportMatching(
   db: AppDatabase,
   input: { organizationId: string; importId: string; matching: ImportMatching; now?: Date },
 ): Promise<boolean> {
-  // Lot 71a : les réponses de l'étape « Questions » restent quand les rapprochements sont recalculés.
-  const answers = input.matching.answers ?? (await findImport(db, input.organizationId, input.importId))?.matching?.answers;
-  return updateDraftMatching(db, input.organizationId, input.importId, answers ? { ...input.matching, answers } : input.matching, input.now ?? new Date());
+  // Lot 71a : les réponses de l'étape « Questions » restent quand les rapprochements sont recalculés ;
+  // lot 71g : les corrections de « Vérifier » et les lignes laissées de côté aussi.
+  const current = (await findImport(db, input.organizationId, input.importId))?.matching;
+  const answers = input.matching.answers ?? current?.answers;
+  const corrections = input.matching.corrections ?? current?.corrections;
+  const setAside = input.matching.setAside ?? current?.setAside;
+  return updateDraftMatching(
+    db,
+    input.organizationId,
+    input.importId,
+    { ...input.matching, ...(answers ? { answers } : {}), ...(corrections ? { corrections } : {}), ...(setAside ? { setAside } : {}) },
+    input.now ?? new Date(),
+  );
+}
+
+// Lot 71g (HUB-14, P-03 ; maquette 12) — les corrections de « Vérifier » et les lignes laissées de côté,
+// déjà validées par l'appelant (lib/import/corrections.ts). false : import inconnu, d'une autre
+// organisation, ou déjà terminé (SEC-13).
+export async function saveImportCorrections(
+  db: AppDatabase,
+  input: { organizationId: string; importId: string; corrections: { rowIndex: number; fieldKey: string; value: string | number }[]; setAside: number[]; now?: Date },
+): Promise<boolean> {
+  const row = await findImport(db, input.organizationId, input.importId);
+  if (!row || row.status !== "draft") return false;
+  const base: ImportMatching = row.matching ?? { matches: [], rowEvents: [] };
+  const rest: ImportMatching = { ...base };
+  delete rest.corrections;
+  delete rest.setAside;
+  return updateDraftMatching(
+    db,
+    input.organizationId,
+    input.importId,
+    { ...rest, ...(input.corrections.length > 0 ? { corrections: input.corrections } : {}), ...(input.setAside.length > 0 ? { setAside: [...new Set(input.setAside)].sort((a, b) => a - b) } : {}) },
+    input.now ?? new Date(),
+  );
 }
 
 // —— Lot 71a (HUB-14 ; ADR 0119) : réponses de l'étape « Questions » ————————————————————————

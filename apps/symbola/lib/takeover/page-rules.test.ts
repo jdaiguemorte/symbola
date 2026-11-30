@@ -138,3 +138,17 @@ describe("HUB-14 — La page de reprise redit les nombres du bilan (lot 71d)", (
     expect(importFigureCount({ created: 5, updated: 2 })).toBe(7);
   });
 });
+
+// Lot 71g (HUB-14, P-16 ; spécification du lot 71, § 5.7, critère 1) : un programme déposé à la ligne
+// « Le mariage » et gardé pour la ligne 6 attend le mariage ; il ne se continue pas avant, il s'abandonne.
+describe("HUB-14 — Un fichier gardé pour sa ligne avant le mariage (lot 71g)", () => {
+  it("la ligne 6 dit « Fichier gardé », sans « Continuer », tant que le mariage n'existe pas", () => {
+    const state = (kind: TakeoverStepKind): TakeoverStepState => (kind === "program" ? "in_progress" : kind === "vendor_book" ? "no_file" : "todo");
+    const steps = TAKEOVER_STEP_KINDS.map((kind) => ({ kind, state: state(kind), importId: kind === "program" ? "import-1" : null, decidedAt: null }));
+    const rows = takeoverRows(steps, { eventExists: false });
+    expect(rows.find((row) => row.kind === "program")).toMatchObject({ kept: true, actions: ["abandon"], next: false, primary: null });
+    expect(rows.find((row) => row.kind === "event")).toMatchObject({ next: true, primary: "dropSheet" });
+    const later = takeoverRows(steps.map((step) => (step.kind === "event" ? { ...step, state: "done" as TakeoverStepState } : step)), { eventExists: true });
+    expect(later.find((row) => row.kind === "program")).toMatchObject({ kept: false, actions: ["continue", "abandon"] });
+  });
+});
