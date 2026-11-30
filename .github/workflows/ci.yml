@@ -287,6 +287,259 @@ jobs:
             echo "::warning::Dépendances système de Playwright indisponibles (miroirs Ubuntu) : navigateurs installés sans elles."
             pnpm --filter @symbola/app exec playwright install ${{ matrix.navigateurs }}
           }
+      # Lot 77 (NFR-02 ; décisions D1 à D6 de Q52 ; ADR 0126) : sur une PR, le job des mesures fait
+      # tourner l'app de main (le premier parent du commit de fusion de la PR ; à la demande, le commit
+      # « reference ») à côté de celle de la PR, sur la même machine, la même base et la même session :
+      # chaque requête mesurée part aux deux, en alternance, et la PR est jugée sur son écart avec main.
+      # L'app de main compilée est reprise du cache, écrit par le job des mesures de main pour chacun de
+      # ses commits (D6 : le job, compilation comprise, dépassait 15 min à l'essai) ; mise de côté
+      # avant la compilation de la PR, qui occupe le même dossier. Sans elle (cache pas encore écrit,
+      # commit demandé à la main), l'app de main est compilée plus bas. Si elle ne démarre pas (schéma
+      # changé par la PR…), les mesures sont jugées sur leur valeur seule, comme avant le lot 77.
+      - name: "Mesures — référence, le commit de main"
+        id: reference-commit
+        if: matrix.mode == 'mesures' && (github.event_name == 'pull_request' || inputs.reference != '')
+        continue-on-error: true
+        env:
+          REFERENCE_DEMANDEE: ${{ inputs.reference }}
+        run: |
+          if [ -n "$REFERENCE_DEMANDEE" ]; then
+            git fetch --no-tags --depth=1 origin "$REFERENCE_DEMANDEE"
+            sha=$(git rev-parse FETCH_HEAD)
+          else
+            sha=$(git rev-parse HEAD^1)
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "REFERENCE_COMMIT=$sha" >> "$GITHUB_ENV"
+      - name: "Mesures — référence, l'app compilée de main (cache)"
+        id: reference-cache
+        if: steps.reference-commit.outputs.sha != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            apps/symbola/.next
+            !apps/symbola/.next/cache
+            !apps/symbola/.next/standalone
+          key: next-app-${{ runner.os }}-${{ steps.reference-commit.outputs.sha }}
+      - name: "Mesures — référence, l'app de main mise de côté"
+        if: steps.reference-cache.outputs.cache-hit == 'true'
+        run: mv apps/symbola/.next "$RUNNER_TEMP/next-main"
+      # Lot 76 : le cache de compilation de Next (.next/cache) est repris de la dernière exécution
+      # sur main ; il n'est écrit que sur main, par un seul job, pour ne pas encombrer les caches.
+      - name: Cache de compilation de Next (lecture)
+        uses: actions/cache/restore@v4
+        with:
+          path: apps/symbola/.next/cache
+          key: next-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            next-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: Construire l'app (next build)
+        run: pnpm --filter @symbola/app build
+      # Lot 77 : sur main, l'app compilée (sans le cache de compilation ni la sortie autonome) est
+      # gardée pour les PR qui partiront de ce commit ; lors d'un essai à la demande aussi, pour qu'un
+      # essai suivant puisse la reprendre comme référence.
+      - name: "Mesures — l'app compilée de main gardée pour les PR (sur main)"
+        if: (github.event_name == 'push' || inputs.essai != '') && matrix.mode == 'mesures'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            apps/symbola/.next
+            !apps/symbola/.next/cache
+            !apps/symbola/.next/standalone
+          key: next-app-${{ runner.os }}-${{ github.sha }}
+      # Lot 77 : l'app de main dans un dossier à part, avec ses propres sources et dépendances. Reprise
+      # du cache, elle tourne d'un autre dossier que celui où elle a été compilée (essai du 30/11/2026 :
+      # elle démarre et sert pages et polices) ; il n'y manque que le « worker » de la carte, copié par
+      # la compilation dans public/. Sinon, elle est compilée ici, sans le cache de compilation, qui ne
+      # sert pas à un autre dossier (essai du 30/11/2026 : 72 s avec lui, 69 s sans, 46 s dans son
+      # dossier d'origine), et sans ESLint, joué sur main par son propre job.
+      - name: "Mesures — référence, préparer l'app de main (même machine)"
+        id: reference
+        if: steps.reference-commit.outputs.sha != ''
+        continue-on-error: true
+        run: |
+          dir="$RUNNER_TEMP/reference"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          git worktree add --detach "$dir" "$REFERENCE_COMMIT"
+          cd "$dir"
+          pnpm install --frozen-lockfile
+          if [ -d "$RUNNER_TEMP/next-main" ]; then
+            mv "$RUNNER_TEMP/next-main" apps/symbola/.next
+            node apps/symbola/scripts/copy-map-worker.mjs
+            echo "::notice::Mesures : l'app de main (${REFERENCE_COMMIT:0:8}) reprise du cache."
+          else
+            echo "::notice::Mesures : l'app de main (${REFERENCE_COMMIT:0:8}) n'est pas en cache ; compilée ici."
+            pnpm --filter @symbola/app build --no-lint
+          fi
+      - name: Cache de compilation de Next (écriture, sur main)
+        if: github.event_name == 'push' && matrix.mode == 'mesures'
+        uses: actions/cache/save@v4
+        with:
+          path: apps/symbola/.next/cache
+          key: next-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+      - name: Attendre que Garage et ClamAV soient prêts
+        run: |
+          timeout 120 bash -c 'until curl -sf http://localhost:3903/health; do sleep 2; done'
+          timeout 180 bash -c 'until docker exec clamav clamdcheck.sh; do sleep 5; done'
+      - run: pnpm --filter @symbola/db bootstrap
+      - run: pnpm --filter @symbola/db migrate
+      - run: pnpm --filter @symbola/db test:integration
+      - run: pnpm --filter @symbola/mail test:integration
+      - run: pnpm --filter @symbola/auth test:integration
+      - run: pnpm --filter @symbola/files test:integration
+      - run: pnpm --filter @symbola/app test:integration
+
+  # Lot 76 (ARC-20, SEC-36 ; ADR 0124) : une CI en deux vitesses. Ce job choisit les parcours de bout
+  # en bout à jouer (tools/ci-pipeline/plan-parcours.mjs) :
+  # - sur une pull request, la voie rapide : le socle (apps/symbola/e2e/socle.ts) et les fichiers de
+  #   parcours que la PR modifie ou ajoute, sous Chromium, en ordinateur et en 375 px, et les mesures
+  #   du temps de réponse dans leur propre job (une PR qui alourdit les pages s'arrête avant la
+  #   fusion) ;
+  # - sur main après chaque fusion, chaque nuit, à la demande (workflow_dispatch) ou sur une PR
+  #   étiquetée « suite-complete » : la suite complète, sous Chromium en quatre parts, les scénarios
+  #   sous Firefox et WebKit, et les mesures du temps de réponse dans leur propre job.
+  # Aucun parcours n'est supprimé : tous tournent sur main, et l'image n'est publiée (donc
+  # déployable, ADR 0075) que si toute la suite est verte.
+  plan-e2e:
+    name: Parcours à jouer (voie rapide ou suite complète)
+    runs-on: ubuntu-latest
+    outputs:
+      complete: ${{ steps.plan.outputs.complete }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      fichiers: ${{ steps.plan.outputs.fichiers }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Le commit d'une PR est sa fusion dans main : son premier parent suffit pour le différentiel.
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Choisir les parcours
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          ESSAI: ${{ inputs.essai }}
+        run: node tools/ci-pipeline/plan-parcours.mjs
+
+  e2e:
+    name: Parcours bout en bout (${{ matrix.partie }})
+    needs: plan-e2e
+    runs-on: ubuntu-latest
+    # Lot 33 : chaque connexion passe par le lien, Mailpit et Logto ; les parcours tournent en
+    # série (un seul worker par job), chaque job avec sa propre base et ses propres services.
+    # Historique des durées : 18/11/2026, la suite dépasse 45 min et passe en deux moitiés ; 23/11,
+    # une moitié atteint 45 min, la limite passe à 60 ; trois tiers sont essayés puis abandonnés,
+    # car ils déplaçaient la mesure du serveur (NFR-02) en tête d'un tiers, où elle mesurait 412 à
+    # 450 ms ; 28/11, la moitié 1 compte 435 parcours et prend 48 min (74 min de parcours en tout),
+    # et celle de la PR #218 est coupée à 60 min sans rendre ses traces. Lot 76 : quatre parts
+    # d'environ 20 min sur main, les mesures dans leur propre job (elles ne bougent plus quand la
+    # suite grandit), et une voie rapide sur les PR.
+    # Limites (plan-parcours.mjs) : l'étape des parcours a la sienne, plus courte que celle du job,
+    # et Playwright s'arrête proprement deux minutes avant : les traces partent même quand le temps
+    # manque.
+    timeout-minutes: ${{ matrix.limite_job }}
+    # Lot 40c (NFR-17 à NFR-19, NFR-01, NFR-02 ; ADR 0078) : la suite sous Chromium (ordinateur et
+    # 375 px, axe-core en WCAG 2.2 AA, clavier, zoom à 200 %), les parcours des scénarios rejoués sous
+    # Firefox et WebKit, à 360 et à 1 920 px, et SC-10 à 150 %, et les mesures du temps de réponse.
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan-e2e.outputs.matrix) }}
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: symbola
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-admin-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d symbola"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.21
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: symbola
+      POSTGRES_ADMIN_USER: postgres
+      POSTGRES_ADMIN_PASSWORD: ci-admin-password
+      POSTGRES_APP_USER: symbola_app
+      POSTGRES_APP_PASSWORD: ci-app-password
+      S3_ACCESS_KEY: ci-s3-access-key-000000
+      S3_SECRET_KEY: ci-s3-secret-key-0000000000000000000000
+      S3_BUCKET: symbola
+      CLAMAV_HOST: localhost
+      CLAMAV_PORT: 3310
+      SMTP_HOST: localhost
+      SMTP_PORT: 1025
+      SIGNATURE_PROVIDER: fake
+      # Lot 40c (NFR-18, ADR 0078) : adresse du banc d'essai, déclarée ; sur http://localhost, les
+      # cookies partent sans « Secure », que WebKit refuserait (lib/cookie-security.ts).
+      APP_PUBLIC_URL: http://localhost:3000
+      # Lot 11 (ADR 0031) : géocodage simulé, aucun appel réseau à l'IGN.
+      GEOCODER: fake
+      # Lot 33 (ADR 0067) : fournisseur d'identité Logto, sur le réseau de l'hôte.
+      LOGTO_ENDPOINT: http://localhost:3001
+      LOGTO_M2M_APP_ID: symbola-bootstrap
+      # Version compilée, NODE_ENV=test : faux fournisseur de signature permis
+      # (jamais en production, packages/env). Lot 24a (SEC-20) : la sortie du
+      # serveur est gardée, puis contrôlée après les parcours (lot 76 : ajoutée au
+      # journal, le job des mesures appelant Playwright deux fois).
+      E2E_SERVER_COMMAND: NODE_ENV=test pnpm exec next start -p 3000 2>&1 | tee -a e2e-server.log
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Lot 77 : le commit d'une PR est sa fusion dans main ; son premier parent, main, est la
+          # référence du job des mesures.
+          fetch-depth: 2
+      # Lot 16 (L16-SEC-01, ADR 0037) : clé de chiffrement de la double
+      # authentification, générée pour ce job (aucune valeur commitée).
+      - name: Clé de l'app (liens magiques scellés, lot 33) et secrets du fournisseur d'identité
+        run: |
+          echo "MFA_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+          echo "DATA_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+          node apps/symbola/scripts/generate-vapid-keys.mjs >> "$GITHUB_ENV"
+          echo "LOGTO_M2M_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "LOGTO_DB_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - name: Démarrer Garage (stockage objet)
+        run: |
+          docker run -d --name garage --network host \
+            -v "$GITHUB_WORKSPACE/infra/compose/garage.toml:/etc/garage.toml:ro" \
+            -e GARAGE_DEFAULT_ACCESS_KEY="$S3_ACCESS_KEY" \
+            -e GARAGE_DEFAULT_SECRET_KEY="$S3_SECRET_KEY" \
+            -e GARAGE_DEFAULT_BUCKET="$S3_BUCKET" \
+            -e GARAGE_RPC_SECRET="$(openssl rand -hex 32)" \
+            -e GARAGE_ADMIN_TOKEN="$(openssl rand -base64 32)" \
+            -e GARAGE_METRICS_TOKEN="$(openssl rand -base64 32)" \
+            dxflrs/garage:v2.5.0 /garage server --single-node --default-bucket
+      - name: Démarrer ClamAV
+        run: docker run -d --name clamav --network host clamav/clamav:1.4
+      - name: Installer les navigateurs de Playwright (${{ matrix.navigateurs }})
+        # --with-deps ajoute surtout des polices système par apt. Si les miroirs Ubuntu ne les
+        # servent pas (11/11/2026 : paquets amd64v3 refusés), les navigateurs s'installent seuls :
+        # l'image du runner fournit déjà les bibliothèques de Chromium. Un navigateur qui ne
+        # démarre pas fait échouer les parcours eux-mêmes, avec un message clair.
+        run: |
+          pnpm --filter @symbola/app exec playwright install --with-deps ${{ matrix.navigateurs }} || {
+            echo "::warning::Dépendances système de Playwright indisponibles (miroirs Ubuntu) : navigateurs installés sans elles."
+            pnpm --filter @symbola/app exec playwright install ${{ matrix.navigateurs }}
+          }
       # Lot 76 : le cache de compilation de Next (.next/cache) est repris de la dernière exécution
       # sur main ; il n'est écrit que sur main, par un seul job, pour ne pas encombrer les caches.
       - name: Cache de compilation de Next (lecture)

@@ -146,7 +146,12 @@ describe("NFR-18, NFR-19 — Scénarios sous trois navigateurs, de 360 à 1 920 
     // dans un dossier à part, démarré sur le port 3100, son adresse passée aux tests de mesure.
     expect(ciWorkflow).toMatch(/if: matrix\.mode == 'mesures' && \(github\.event_name == 'pull_request' \|\| inputs\.reference != ''\)/);
     expect(ciWorkflow).toMatch(/sha=\$\(git rev-parse HEAD\^1\)/);
-    expect(ciWorkflow).toMatch(/git worktree add --detach "\$dir" "\$sha"/);
+    expect(ciWorkflow).toMatch(/git worktree add --detach "\$dir" "\$REFERENCE_COMMIT"/);
+    // D6 : l'app compilée de main, gardée par main pour chacun de ses commits, reprise par la PR ; à
+    // défaut, compilée dans le job.
+    expect(ciWorkflow.match(/key: next-app-\$\{\{ runner\.os \}\}-/g)).toHaveLength(2);
+    expect(ciWorkflow).toMatch(/key: next-app-\$\{\{ runner\.os \}\}-\$\{\{ steps\.reference-commit\.outputs\.sha \}\}/);
+    expect(ciWorkflow).toMatch(/pnpm --filter @symbola\/app build --no-lint/);
     expect(ciWorkflow).toMatch(/NODE_ENV=test pnpm exec next start -p 3100/);
     expect(ciWorkflow).toMatch(/E2E_REFERENCE_URL=http:\/\/localhost:3100/);
     // Une référence qui ne se construit pas ou ne démarre pas ne fait pas échouer le job : les mesures
