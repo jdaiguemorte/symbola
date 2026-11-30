@@ -65,12 +65,17 @@ export function median(values: number[]): number {
 export type Target = { client: APIRequestContext; path: string; page?: string };
 // Un groupe de requêtes jugé ensemble (les pages P0, la recherche…) : chaque série en fait `rounds`
 // tours, après `warmup` passages de réchauffement qui ne comptent pas (sinon, celui des options).
-export type Group = { targets: Target[]; rounds: number; warmup?: number };
+// Avec une référence : `referenceWarmup` passages des deux côtés au moins (trois par défaut), et
+// `extraWarmup` passages de plus pour main seule (dix par défaut). `perMinute` : au plus tant de
+// requêtes du groupe (des deux côtés) par minute glissante, les attentes hors chronomètre ; pour une
+// route limitée par compte (la recherche : 120 par minute, L16-SEC-02), dont la limite est tenue en
+// base, donc commune aux deux serveurs.
+export type Group = { targets: Target[]; rounds: number; warmup?: number; referenceWarmup?: number; extraWarmup?: number; perMinute?: number };
 export type GroupResult = { series: number[]; reference: number[] | null; sansReference?: string; requests: number; poids: PageWeight[] };
 
 type Timed = { ms: number; status: number; bytes: number };
 
-async function timed(client: APIRequestContext, url: string): Promise<Timed> {
+async function timedRequest(client: APIRequestContext, url: string): Promise<Timed> {
   const start = performance.now();
   const response = await client.get(url);
   const body = await response.body();
@@ -93,20 +98,36 @@ export async function measureServer(groups: Group[], options: { series?: number;
   };
   const warmup = (group: Group) => {
     const passes = group.warmup ?? options.warmup ?? 1;
-    return REFERENCE_URL ? Math.max(passes, REFERENCE_WARMUP) : passes;
+    return REFERENCE_URL ? Math.max(passes, group.referenceWarmup ?? REFERENCE_WARMUP) : passes;
   };
-  for (let pass = 0; pass < (REFERENCE_URL ? REFERENCE_EXTRA_WARMUP : 0); pass += 1) {
+  const extraWarmup = (group: Group) => (REFERENCE_URL ? (group.extraWarmup ?? REFERENCE_EXTRA_WARMUP) : 0);
+  // La cadence de `perMinute` : l'heure des requêtes de la dernière minute, par groupe.
+  const sent = groups.map((): number[] => []);
+  const timed = async (index: number, client: APIRequestContext, url: string): Promise<Timed> => {
+    const limit = groups[index]!.perMinute;
+    if (limit) {
+      const window = sent[index]!;
+      while (window.length > 0 && performance.now() - window[0]! > 60_000) window.shift();
+      if (window.length >= limit) {
+        await new Promise((resolve) => setTimeout(resolve, 60_000 - (performance.now() - window[0]!) + 50));
+        while (window.length > 0 && performance.now() - window[0]! > 60_000) window.shift();
+      }
+      window.push(performance.now());
+    }
+    return timedRequest(client, url);
+  };
+  for (let pass = 0; pass < Math.max(...groups.map(extraWarmup)); pass += 1) {
     for (const [index, group] of groups.entries()) {
-      if (!state[index]!.referenceOk) continue;
-      for (const target of group.targets) checkReference(index, await timed(target.client, onReference(target.path)));
+      if (pass >= extraWarmup(group) || !state[index]!.referenceOk) continue;
+      for (const target of group.targets) checkReference(index, await timed(index, target.client, onReference(target.path)));
     }
   }
   for (let pass = 0; pass < Math.max(...groups.map(warmup)); pass += 1) {
     for (const [index, group] of groups.entries()) {
       if (pass >= warmup(group)) continue;
       for (const target of group.targets) {
-        await timed(target.client, target.path);
-        if (state[index]!.referenceOk) checkReference(index, await timed(target.client, onReference(target.path)));
+        await timed(index, target.client, target.path);
+        if (state[index]!.referenceOk) checkReference(index, await timed(index, target.client, onReference(target.path)));
       }
     }
   }
@@ -122,11 +143,11 @@ export async function measureServer(groups: Group[], options: { series?: number;
           let referenceResponse: Timed | undefined;
           for (const side of referenceFirst ? ["reference", "own"] : ["own", "reference"]) {
             if (side === "own") {
-              ownResponse = await timed(target.client, target.path);
+              ownResponse = await timed(index, target.client, target.path);
               expect(ownResponse.status, target.path).toBe(200);
               own.push(ownResponse.ms);
             } else if (state[index]!.referenceOk) {
-              referenceResponse = await timed(target.client, onReference(target.path));
+              referenceResponse = await timed(index, target.client, onReference(target.path));
               if (checkReference(index, referenceResponse)) reference.push(referenceResponse.ms);
             }
           }

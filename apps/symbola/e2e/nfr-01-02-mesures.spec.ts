@@ -202,7 +202,11 @@ test("NFR-02, HUB-12 — 95 % des requêtes des parcours P0 en moins de 300 ms ;
     const [pageResult, searchResult] = await measureServer(
       [
         { targets: pages, rounds: 8 },
-        { targets: searches, rounds: 2, warmup: 0 },
+        // Lot 77 : la recherche est limitée à 120 requêtes par minute et par compte, compte commun aux
+        // deux serveurs ; au premier essai, le réchauffement de main et les requêtes doublées la
+        // dépassaient (réponse 429). Un passage de réchauffement, aucun de plus pour main, 100 par
+        // minute au plus. Sans référence, rien ne change (60 recherches en tout).
+        { targets: searches, rounds: 2, warmup: 0, referenceWarmup: 1, extraWarmup: 0, perMinute: 100 },
       ],
       { series: SERIES, warmup: 1 },
     );
