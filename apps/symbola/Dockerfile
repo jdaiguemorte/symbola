@@ -39,7 +39,11 @@ ENV NODE_ENV=production
 # Version affichée par /health (SOC-11) : SHA du commit, passé par la CI.
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
-RUN addgroup --system --gid 1001 symbola && adduser --system --uid 1001 symbola
+# SEC-21, SEC-32 : l'app démarre par node seul ; npm, npx et corepack livrés avec l'image de base ne
+# servent pas (les migrations du déploiement passent par un conteneur Node à part, deploy-lib.sh) et
+# apportaient leurs propres failles (cross-spawn 7.0.6, CVE-2026-137199, le 01/12/2026).
+RUN addgroup --system --gid 1001 symbola && adduser --system --uid 1001 symbola \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY --from=build --chown=symbola:symbola /repo/apps/symbola/.next/standalone ./
 COPY --from=build --chown=symbola:symbola /repo/apps/symbola/.next/static ./apps/symbola/.next/static
 COPY --from=build --chown=symbola:symbola /repo/apps/symbola/public ./apps/symbola/public
