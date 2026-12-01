@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatFileSize, type Locale } from "@symbola/i18n";
@@ -19,6 +20,7 @@ export function NewImportForm({
   defaultEntityType = null,
   target = null,
   takeover = null,
+  cancelHref,
 }: {
   entityTypes: ImportEntityType[];
   // Lot 65g (HUB-14, BUD-04) : l'évènement d'où l'import est lancé ; toutes les lignes y vont.
@@ -33,6 +35,8 @@ export function NewImportForm({
   maxSheets: number;
   // Lot 14 (IMP-09) : type choisi depuis une carte de reprise.
   defaultEntityType?: ImportEntityType | null;
+  // Lot 78a (recette du 01/12, R03) : « Annuler » ramène d'où l'on vient (reprise, évènement, choix du fichier).
+  cancelHref: string;
 }) {
   const t = useTranslations("Import");
   // Lot 16 (L16-SEC-02) : le fichier part par sa route dédiée, pas par une action serveur.
@@ -187,9 +191,14 @@ export function NewImportForm({
           </>
         )}
         {notice ? <ImportNoticeBox notice={notice} onResubmit={resubmit} onChooseFile={chooseFile} /> : state.error && dismissed !== state ? <p role="alert">{state.error}</p> : null}
-        <button type="submit" disabled={pending}>
-          {pending ? t("reading") : t("startImport")}
-        </button>
+        <div className="import-form-actions">
+          <Link href={cancelHref} className="button-link button-secondary">
+            {t("cancel")}
+          </Link>
+          <button type="submit" disabled={pending}>
+            {pending ? t("reading") : t("startImport")}
+          </button>
+        </div>
       </form>
     </>
   );

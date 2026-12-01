@@ -38,9 +38,11 @@
   .doublons-compare td strong {
     @apply font-semibold;
   }
+  /* Lot 78a (recette du 01/12, R01) : le choix fait se voit, comme l'option active d'une bascule
+     (DESIGN.md, « Bascule » : pleine, en encre, texte blanc). */
   .doublons-vendor button[aria-pressed="true"],
   .doublons-unused button[aria-pressed="true"] {
-    @apply border-ink font-medium;
+    @apply border-ink bg-ink font-semibold text-on-primary;
   }
   .doublons-remaining {
     @apply mb-4 rounded-md border border-attention bg-attention-soft p-3;

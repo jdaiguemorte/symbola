@@ -1,0 +1,12 @@
+/* Lot 78 (recette du 01/12) — retours de Marion : « Annuler » à côté de « Lire le fichier » (R03), la
+   ligne de reprise de « Nouvel évènement » qui respire (R05), l'en-tête d'un mariage repris sans point
+   orphelin (R04). Jetons de DESIGN.md seulement (ADR 0057), aucun style en ligne (CSP). */
+@layer components {
+  /* R03 : « Annuler » à gauche, l'action principale à droite, comme la barre des étapes de l'import. */
+  .import-form-actions {
+    @apply flex flex-wrap items-center gap-3;
+  }
+  .import-form-actions > * {
+    @apply min-h-11;
+  }
+}

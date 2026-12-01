@@ -38,9 +38,11 @@
   .object-header-facts {
     @apply m-0 mt-1 flex flex-wrap gap-x-2 text-body text-ink-muted;
   }
-  .object-header-facts > span + span::before {
+  /* Lot 78a (recette du 01/12, R04) : le point suit un fait au lieu de précéder le suivant ; à la ligne, il
+     reste au bout de la première, jamais au début de la seconde. */
+  .object-header-facts > span:not(:last-child)::after {
     content: "·";
-    @apply mr-2;
+    @apply ml-2;
   }
   .object-header-facts .countdown {
     @apply m-0 p-0 font-normal text-ink-muted;
@@ -49,8 +51,6 @@
   .object-header-date-short {
     @apply hidden;
   }
-  /* Lot 71f : « Repris le … · Voir la reprise » au bout de la ligne de faits ; le lien garde 44 px de cible
-     sans hausser la ligne. */
   .object-header-venue {
     @apply inline-flex flex-wrap items-center gap-x-2;
   }
@@ -58,10 +58,12 @@
     content: "·";
     @apply mr-2;
   }
-  .object-header-facts .takeover-origin {
-    @apply m-0 inline-flex items-center gap-1 text-body;
+  /* Lot 71f, lot 78a (R04) : « Repris le … · Voir la reprise » sur sa propre ligne, sous les faits ; le lien
+     garde 44 px de cible sans hausser la ligne. */
+  .object-header-origin {
+    @apply m-0 mt-1 flex flex-wrap items-center gap-1 text-body text-ink-muted;
   }
-  .object-header-facts .takeover-origin a {
+  .object-header-origin a {
     @apply -my-3;
   }
   .object-header-actions {
@@ -261,7 +263,7 @@
     .object-header-venue {
       @apply basis-full;
     }
-    .object-header-facts .object-header-venue::before {
+    .object-header-facts > span:has(+ .object-header-venue)::after {
       @apply hidden;
     }
   }
@@ -277,14 +279,11 @@
     .object-header-date-short {
       @apply inline;
     }
-    .object-header-facts .object-header-date-short::before {
-      @apply hidden;
-    }
     /* Lot 71f sur téléphone : la mention de la reprise en petit, sans son icône (onglets à 224 px au plus). */
-    .object-header-facts .takeover-origin {
+    .object-header-origin {
       @apply text-label leading-4;
     }
-    .object-header-facts .takeover-origin svg {
+    .object-header-origin svg {
       @apply hidden;
     }
     .event-sheet .object-header-facts {
