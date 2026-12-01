@@ -801,6 +801,10 @@ export const takeovers = hubSchema.table(
     completedAt: timestamp("completed_at", { withTimezone: true }),
     // La planner a fermé la liste « À compléter » (R9, sept jours après completed_at au plus tard).
     checklistClosedAt: timestamp("checklist_closed_at", { withTimezone: true }),
+    // Lot 78c (EVT-02, UX-01 ; recette du 01/12, R04) : les points de « À compléter » auxquels la planner a
+    // répondu « Non » (« pas besoin ») : la clé du point (« tasks », « amounts »…), ou « contracts: » suivi du
+    // prestataire retenu pour un contrat. Des clés et des identifiants, aucune donnée personnelle.
+    dismissedPoints: text("dismissed_points").array().notNull().default(sql`'{}'::text[]`),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     // Lot 23 (DAT-06) : auteur et dates de la ligne (core.stamp_row) ; created_by est la personne qui a
     // commencé la reprise.
@@ -812,6 +816,10 @@ export const takeovers = hubSchema.table(
     index("takeovers_organization_event_idx").on(table.organizationId, table.eventId),
     // R1 : une seule page de reprise par mariage.
     uniqueIndex("takeovers_event_idx").on(table.organizationId, table.eventId).where(sql`event_id is not null`),
+    check(
+      "takeovers_dismissed_points_check",
+      sql`cardinality(${table.dismissedPoints}) <= 64 and array_to_string(${table.dismissedPoints}, ' ') ~ '^((amounts|tasks|endTimes|clientLink|guests|contracts:[0-9a-f-]{36})( |$))*$'`,
+    ),
   ],
 );
 

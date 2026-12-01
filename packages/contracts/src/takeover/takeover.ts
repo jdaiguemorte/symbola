@@ -23,6 +23,8 @@ export type TakeoverView = {
   createdAt: Date;
   completedAt: Date | null;
   checklistClosedAt: Date | null;
+  // Lot 78c (R04) : les points de « À compléter » écartés par un « Non » (« tasks », « contracts:<id> »…).
+  dismissedPoints: string[];
   steps: TakeoverStepView[];
   progress: { settled: number; total: number };
 };
@@ -56,3 +58,17 @@ export const TAKEOVER_STEP_IMPORT_KINDS: Record<TakeoverStepKind, readonly strin
   tasks: ["tasks"],
   program: ["program"],
 };
+
+// Lot 78c (EVT-02, UX-01 ; recette du 01/12, R04) — la clé d'un point écartable par « Non » : un point de
+// « À compléter », ou le contrat d'un prestataire retenu (« contracts:<identifiant> »). La même règle que la
+// contrainte de la base (migration 0248).
+export const DISMISSABLE_POINT_KEYS = ["amounts", "tasks", "endTimes", "clientLink", "guests"] as const;
+const DISMISSED_POINT = /^(amounts|tasks|endTimes|clientLink|guests|contracts:[0-9a-f-]{36})$/;
+
+export function isDismissablePoint(value: string): boolean {
+  return DISMISSED_POINT.test(value);
+}
+
+export function contractPointKey(candidateId: string): string {
+  return `contracts:${candidateId}`;
+}

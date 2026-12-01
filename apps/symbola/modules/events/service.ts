@@ -57,6 +57,7 @@ import {
   insertProgramItem,
   insertProgramTemplate,
   insertProgramTemplateItem,
+  updateProgramItemEndTimeRow,
   updateProgramItemRow,
   saveProgramItemRows,
   shiftProgramItemRows,
@@ -2264,6 +2265,13 @@ export async function updateProgramItem(organizationId: string, itemId: string, 
       cleanLabels(item.freeParticipants),
     ),
   );
+}
+
+// Lot 78c (EVT-02 ; recette du 01/12, R04) — « Il finit à quelle heure ? » : l'heure de fin d'un moment, seule.
+export async function setProgramItemEndTime(organizationId: string, eventId: string, itemId: string, endTime: string): Promise<void> {
+  // Lot 58 (PAR-09, étape 5) : un évènement archivé est en lecture seule.
+  await assertEventWritableRow(organizationId, eventId);
+  if (!(await updateProgramItemEndTimeRow(organizationId, eventId, itemId, normalizeTime(endTime)))) throw new EventNotFoundError();
 }
 
 // Lot 62c (UX-13, décision D1) — le programme s'enregistre d'un coup : les séquences modifiées et

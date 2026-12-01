@@ -3884,7 +3884,7 @@
   }
   /* Lot 78a (recette du 01/12, R05) : la petite ligne de reprise respire, à l'écart des champs. */
   .new-event-import {
-    @apply mx-0 mb-5 mt-3 text-label text-ink-muted;
+    @apply mx-0 mb-6 mt-3 text-label text-ink-muted;
   }
   /* Lot 70e (M9) : « Tous les résultats pour … », dernière ligne de la recherche. */
   .search-box-all {

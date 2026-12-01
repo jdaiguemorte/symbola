@@ -386,6 +386,9 @@ export {
   type RowsImportFigures,
 } from "./import/counts";
 export {
+  contractPointKey,
+  DISMISSABLE_POINT_KEYS,
+  isDismissablePoint,
   isStepSettled,
   nextTakeoverStep,
   TAKEOVER_STEP_IMPORT_KINDS,

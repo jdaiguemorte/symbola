@@ -675,6 +675,9 @@ export default async function EventDetailPage({
     closingDue: closingDue(event),
     today,
   });
+  // Lot 78c (recette du 01/12, R04 ; point tranché 4) : tant que la Synthèse pose les questions de la reprise,
+  // le bandeau « Découvrir cet écran » ne s'ajoute pas ; la visite reste dans le menu « ? ».
+  const tourShown = tab === "apercu" && checklist?.block.kind === "open" ? { ...tour, offer: null, line: null } : tour;
   const takeoverView = checklist
     ? {
         block: checklist.block,
@@ -841,7 +844,7 @@ export default async function EventDetailPage({
         <UndoTaskNotice key={undoneTask.id} eventId={event.id} taskId={undoneTask.id} message={tToday("undo.taskDone", { label: undoneTask.label })} undoLabel={tToday("undo.action")} returnTo="event" />
       ) : null}
       {/* Lot 72g : l'onglet « Programme » a son aide (clé eventsProgram). */}
-      <PageTour {...tour} helpKey={tab === "programme" ? "eventsProgram" : "eventsDetail"} helpTitle={tHelp(tab === "programme" ? "eventsProgram.title" : "eventsDetail.title")} helpBody={tHelp(tab === "programme" ? "eventsProgram.body" : "eventsDetail.body")} />
+      <PageTour {...tourShown} helpKey={tab === "programme" ? "eventsProgram" : "eventsDetail"} helpTitle={tHelp(tab === "programme" ? "eventsProgram.title" : "eventsDetail.title")} helpBody={tHelp(tab === "programme" ? "eventsProgram.body" : "eventsDetail.body")} />
 
       {/* Lot 33b (HUB-10, D10) : la suppression de l'exemple est proposée au premier évènement réel. */}
       {!event.isDemo && query.exemple === "proposer" && activeDemo ? (

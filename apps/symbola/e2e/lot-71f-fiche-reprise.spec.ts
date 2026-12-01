@@ -86,6 +86,9 @@ test.describe("EVT-02 — La fiche d'un mariage repris (lot 71f)", () => {
     await expect(main.locator(".takeover-origin").getByRole("link", { name: "Voir la reprise" })).toHaveAttribute("href", `/reprise/${setup.lea.takeoverId}`);
     await expect(checklist(page)).toBeVisible();
     await expect(checklist(page)).toContainText("6 points · 0 fait");
+    // Lot 78c (R04) : la Synthèse pose une question à la fois ; la liste des six points est derrière « Voir toute la liste ».
+    await expect(checklist(page).getByRole("heading", { name: /Il vous manque le rétroplanning/ })).toBeVisible();
+    await checklist(page).getByRole("button", { name: "Voir toute la liste" }).click();
     await expect(point(page, "amounts")).toContainText("Montants de 3 prestataires");
     await expect(point(page, "amounts")).toContainText(/21\s650,50\s€ à répartir sur les postes/);
     await expect(point(page, "contracts")).toContainText("2 contrats non signés");
@@ -121,6 +124,7 @@ test.describe("EVT-02 — La fiche d'un mariage repris (lot 71f)", () => {
   test("critère 2 — un point fait passe en bas, coché, sans recharger la page", async ({ page }) => {
     const setup = await agency(page);
     await page.goto(`/events/${setup.lea.eventId}`);
+    await checklist(page).getByRole("button", { name: "Voir toute la liste" }).click();
     await point(page, "guests").getByRole("link", { name: /Saisir/ }).click();
     // Lot 72e : « Saisir » ouvre « Modifier les informations » à la rubrique des invités.
     const panel = eventInfoWindow(page);

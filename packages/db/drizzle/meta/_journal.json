@@ -1632,6 +1632,13 @@
       "when": 1795935155330,
       "tag": "0247_lot73f_hub_message_template_starter_key",
       "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1796159188111,
+      "tag": "0248_lot78c_hub_takeover_dismissed_points",
+      "breakpoints": true
     }
   ]
 }

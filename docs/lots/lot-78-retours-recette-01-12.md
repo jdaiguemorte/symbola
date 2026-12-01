@@ -47,14 +47,15 @@ Ordre : 78a et 78b, indépendants et sans migration ; puis 78c (migration 0248).
 - Les autres boutons `aria-pressed` de l'app sont passés en revue (15 usages) : ceux qui n'ont qu'une
   bordure prennent la même règle.
 
-**HUB-14 — Annuler l'envoi d'un fichier (R03)**
+**HUB-14 — Revenir de l'envoi d'un fichier (R03)**
 (`apps/symbola/app/import/page.tsx`, `apps/symbola/app/import/new-import-form.tsx`)
 
-- **Étant donné** « Reprendre et importer », **alors** « Annuler » (lien secondaire) se tient à gauche de
-  « Lire le fichier », comme « Retour » dans la barre des étapes suivantes. Il ramène à la reprise
+- **Étant donné** « Reprendre et importer », **alors** « Retour » (lien secondaire) se tient à gauche de
+  « Lire le fichier », comme dans la barre des étapes suivantes (« Annuler » seul est réservé, par le
+  lexique P-15, à défaire la dernière action). Il ramène à la reprise
   (`/reprise/<id>`) quand l'écran vient d'une reprise, à l'évènement quand il vient d'un évènement, sinon à
   l'écran d'où l'on vient dans l'app (repli : « Reprendre et importer » sans type choisi).
-- Rien n'est créé tant que « Lire le fichier » n'a pas été cliqué : « Annuler » ne demande pas de confirmation.
+- Rien n'est créé tant que « Lire le fichier » n'a pas été cliqué : « Retour » ne demande pas de confirmation.
 - Le lien « ‹ Reprendre « … » » reste en haut.
 
 **EVT-01, PAR-01 — La ligne de reprise respire (R05)**
@@ -70,7 +71,7 @@ Ordre : 78a et 78b, indépendants et sans migration ; puis 78c (migration 0248).
   reprise » prend sa propre ligne. Aucune ligne ne commence par « · », à toutes les largeurs (test
   Playwright en taille ordinateur et en 375 px).
 
-Tests : parcours Playwright de l'étape « Doublons » (bouton choisi), de « Reprendre et importer » (Annuler,
+Tests : parcours Playwright de l'étape « Doublons » (bouton choisi), de « Reprendre et importer » (Retour,
 selon la provenance) ; axe-core sur les trois écrans.
 
 ---
@@ -107,15 +108,18 @@ ADR 0127 (« La reprise se complète par questions »).
 
 **Données** (`packages/db`, schéma `hub` seulement ; migration 0248 réversible, ADR 0036)
 
-- `hub.takeovers.dismissed_points text[] NOT NULL DEFAULT '{}'`, contrainte : chaque valeur parmi les clés
-  des points (`amounts`, `contracts`, `tasks`, `endTimes`, `clientLink`, `guests`). RLS inchangée (la table
-  l'a déjà). Retour arrière : la colonne est supprimée.
-- `hub/service.ts` : `dismissTakeoverPoint` (et son inverse, pour « Revenir sur ce point »), contrôle de la
-  reprise visible par la personne (SEC-13). Événement `hub.takeover.point_dismissed` (schéma versionné dans
-  `packages/contracts`), écrit dans la même transaction.
+- `hub.takeovers.dismissed_points text[] NOT NULL DEFAULT '{}'`, contrainte : chaque valeur est la clé d'un
+  point (`amounts`, `tasks`, `endTimes`, `clientLink`, `guests`) ou `contracts:` suivi de l'identifiant du
+  prestataire retenu (64 au plus). RLS inchangée (la table l'a déjà). Retour arrière : la colonne est
+  supprimée.
+- `hub/service.ts` : `setTakeoverPointDismissed` (écarter, ou rouvrir ; « contracts » seul rouvre tous les
+  contrats écartés), contrôle de la reprise visible par la personne (SEC-13). Aucun événement interne
+  (précision du 01/12, au codage : les autres écritures de la reprise n'en publient pas, et aucun module
+  n'en a l'usage).
 - `checklist-rules.ts` : un point écarté compte comme réglé, avec l'état « pas besoin » ; le même calcul
   sert toujours la fiche, la page de reprise, la liste des évènements et « Aujourd'hui ». « Reprise complétée
   le … » vient quand chaque point est fait **ou** écarté.
+- Module des évènements : `setProgramItemEndTime` enregistre l'heure de fin d'un seul moment.
 
 **Écran** (`apps/symbola/app/events/[id]/takeover-checklist.tsx`, nouveau composant client de questions)
 
@@ -129,22 +133,26 @@ ADR 0127 (« La reprise se complète par questions »).
 
 | Point | Question | Réponses |
 |---|---|---|
-| `tasks` | « Il vous manque le rétroplanning de ce mariage. Voulez-vous l'importer maintenant ? » | **Oui, j'ai un fichier** → l'import de la liste de tâches de la reprise, qui revient sur la question suivante · **Non, je n'en ai pas** → « Voulez-vous partir du rétroplanning type de Symbola ? » (**Oui, partir du modèle** : `applyTaskTemplateAction`, sur place · **Non, pas de rétroplanning pour ce mariage** : écarté · **Plus tard**) · **Plus tard** |
-| `amounts` | « Votre fichier donnait un total, pas le détail : 4 200 € à répartir sur les postes. Les répartir maintenant ? » (ou « 3 postes retenus n'ont pas de montant. Les saisir maintenant ? ») | **Oui** → l'onglet « Budget et prestataires » · **Non, laisser ainsi** : écarté · **Plus tard** |
-| `contracts` | « Le contrat de Fleurs & Co n'est pas signé (comme vous l'avez dit à la reprise). L'est-il depuis ? » — une question par prestataire | **Oui, il est signé** → `markContractSignedAction`, sur place · **Non, pas encore** : écarté pour ce prestataire (aucune relance n'est créée, comme aujourd'hui) · **Plus tard** |
-| `endTimes` | « Le vin d'honneur commence à 18:00. Il finit à quelle heure ? » — une question par moment | champ d'heure + **Enregistrer** (programme enregistré sur place) · **Je ne sais pas encore** (= plus tard) |
-| `clientLink` | « Créer maintenant le lien personnel de Nadège et Valentin ? Ils y verront leur programme et les pièces que vous partagez. Rien n'est envoyé. » | **Oui, créer le lien** → `createLinkAction`, sur place · **Non, pas pour ce mariage** : écarté · **Plus tard** |
-| `guests` | « Combien d'invités attendez-vous ? Une estimation suffit. » | champ nombre + **Enregistrer** (`guestsEstimated`) · **Je ne sais pas encore** (= plus tard) |
+| `tasks` | « Il vous manque le rétroplanning de ce mariage. Voulez-vous l'importer maintenant ? » | **Oui, j'ai un fichier** → l'import de la liste de tâches de la reprise · **Non, je n'en ai pas** → « Voulez-vous partir d'un rétroplanning type ? » (**Oui, choisir un modèle** → l'onglet Tâches et son choix de modèle · **Non, pas de rétroplanning pour ce mariage** : écarté · **Plus tard**) · **Plus tard** |
+| `amounts` | « Votre fichier donnait un total, pas le détail : 4 200 € à répartir sur les postes. Les répartir maintenant ? » (ou « 3 postes retenus n'ont pas de montant. Les saisir maintenant ? ») | **Oui, ouvrir le budget** → l'onglet « Budget et prestataires » · **Non, laisser ainsi** : écarté · **Plus tard** |
+| `contracts` | « Le contrat de Fleurs & Co n'était pas signé à la reprise. L'est-il depuis ? » — une question par prestataire | **Oui, il est signé** → le prestataire passe à « Contrat signé » (`updateVendorCandidate`), sur place · **Non, pas encore** : écarté pour ce prestataire (aucune relance n'est créée, comme aujourd'hui) · **Plus tard** |
+| `endTimes` | « « Vin d'honneur » commence à 18:00. À quelle heure finit ce moment ? » — une question par moment | champ d'heure + **Enregistrer** (`setProgramItemEndTime`, sur place) · **Je ne sais pas encore** (= plus tard) |
+| `guests` | « Combien d'invités attendez-vous ? Une estimation suffit. » | champ nombre + **Enregistrer** (`guestsEstimated`, sur place) · **Je ne sais pas encore** (= plus tard) |
+| `clientLink` | « Créer maintenant le lien personnel de Nadège & Valentin ? Ils y verront leur programme et les pièces que vous partagez. » | **Oui, créer le lien** → l'onglet « Mariés » · **Non, pas pour ce mariage** : écarté · **Plus tard** |
+
+Précision du 01/12, au codage : le modèle de tâches et le lien des mariés ouvrent leur écran plutôt que de
+s'enregistrer sur place (le modèle demande parfois que faire des échéances passées ; le lien demande les
+personnes et leurs adresses, et part par e-mail) ; voir l'ADR 0127.
 
 - **Plus tard** passe à la question suivante ; le point reste ouvert et revient à la visite suivante (les
-  points passés de la visite en cours sont portés par l'adresse, `?passe=tasks,clientLink`, rien en base).
+  points passés sont gardés par l'écran le temps de la visite, rien en base).
 - Après la dernière question : un récapitulatif (« C'est noté. 1 point reste à compléter. » ou « La reprise
   est complète. »), la liste fait / pas besoin / plus tard, et « Revenir sur ce point » sur chacun ; puis la
   carte se replie comme aujourd'hui (« Reprise complétée le … », sept jours).
 - **« Voir toute la liste »**, toujours présent, montre les six points et leur état, avec « Reprendre les
   questions ».
-- Une réponse qui ouvre un autre écran (import, onglet Budget) y mène, et le retour ramène à la Synthèse sur
-  la question suivante.
+- Une réponse qui ouvre un autre écran (import, onglet Budget, Tâches, Mariés) y mène ; au retour, la
+  Synthèse repose les questions encore ouvertes.
 - Une erreur d'enregistrement reste sur la question, avec « Erreur : » et quoi faire (DESIGN.md).
 - Le bandeau « Découvrir cet écran en 1 minute » ne s'affiche pas tant que les questions sont là ; la visite
   reste dans le menu « ? ».

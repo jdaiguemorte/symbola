@@ -129,7 +129,7 @@ async function buildModel(actor: TakeoverActor, view: Omit<TakeoverView, "id"> &
     withdrawUntil: withdrawDeadline(applied, limits.undoRetentionDays),
     undoRetentionDays: limits.undoRetentionDays,
     // Lot 71f : le même calcul que la fiche, contrats non signés compris.
-    toComplete: state === "done" && view.eventId ? await remainingTakeoverPoints(actor.organizationId, view.eventId) : [],
+    toComplete: state === "done" && view.eventId ? await remainingTakeoverPoints(actor.organizationId, view.eventId, view.dismissedPoints) : [],
     openTakeovers: [],
   };
 }

@@ -35,7 +35,7 @@ export function NewImportForm({
   maxSheets: number;
   // Lot 14 (IMP-09) : type choisi depuis une carte de reprise.
   defaultEntityType?: ImportEntityType | null;
-  // Lot 78a (recette du 01/12, R03) : « Annuler » ramène d'où l'on vient (reprise, évènement, choix du fichier).
+  // Lot 78a (recette du 01/12, R03) : « Retour » ramène d'où l'on vient (reprise, évènement, choix du fichier).
   cancelHref: string;
 }) {
   const t = useTranslations("Import");
@@ -193,7 +193,7 @@ export function NewImportForm({
         {notice ? <ImportNoticeBox notice={notice} onResubmit={resubmit} onChooseFile={chooseFile} /> : state.error && dismissed !== state ? <p role="alert">{state.error}</p> : null}
         <div className="import-form-actions">
           <Link href={cancelHref} className="button-link button-secondary">
-            {t("cancel")}
+            {t("back")}
           </Link>
           <button type="submit" disabled={pending}>
             {pending ? t("reading") : t("startImport")}

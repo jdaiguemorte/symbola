@@ -6,6 +6,7 @@ import {
   checklistPoints,
   completeSlots,
   pendingPoints,
+  questionPoints,
   runningStep,
   slotsWithoutAmount,
   takeoverFileCount,
@@ -152,5 +153,54 @@ describe("BUD-01 — I7 : « N postes complets sur M », pour tous les mariages"
     const slots = Array.from({ length: 12 }, () => ({ status: "retained", plannedCents: null }));
     expect(completeSlots(slots)).toEqual({ complete: 0, total: 12 });
     expect(slotsWithoutAmount(slots)).toBe(12);
+  });
+});
+
+describe("EVT-02 — « À compléter après la reprise » en questions (lot 78c, recette du 01/12, R04)", () => {
+  const CANDIDATE_A = "11111111-1111-4111-8111-111111111111";
+  const CANDIDATE_B = "22222222-2222-4222-8222-222222222222";
+  const WITH_IDS: ChecklistFacts = {
+    ...LEA_HUGO,
+    contractVendors: [
+      { candidateId: CANDIDATE_A, name: "Les P'tits Loups" },
+      { candidateId: CANDIDATE_B, name: "Belles Carrosseries" },
+    ],
+    endTimeItems: [{ id: "33333333-3333-4333-8333-333333333333", label: "Vin d'honneur", startTime: "18:00" }],
+  };
+
+  it("les questions suivent l'ordre tranché : rétroplanning, montants, contrats, heures de fin, invités, lien en dernier", () => {
+    expect(questionPoints(checklistPoints(WITH_IDS)).map((point) => point.key)).toEqual(["tasks", "amounts", "contracts", "endTimes", "guests", "clientLink"]);
+  });
+
+  it("« Non » règle le point pour de bon : compté comme fait, avec « pas besoin », et plus posé", () => {
+    const points = checklistPoints(WITH_IDS, ["tasks", "clientLink"]);
+    const tasks = points.find((point) => point.key === "tasks")!;
+    expect(tasks).toMatchObject({ done: true, dismissed: true, count: 0 });
+    expect(pendingPoints(points).map((point) => point.key)).not.toContain("clientLink");
+    expect(questionPoints(points).map((point) => point.key)).toEqual(["amounts", "contracts", "endTimes", "guests"]);
+  });
+
+  it("un point dont la donnée est là n'est jamais « pas besoin », même écarté auparavant", () => {
+    const tasks = checklistPoints({ ...WITH_IDS, taskCount: 3 }, ["tasks"]).find((point) => point.key === "tasks")!;
+    expect(tasks).toMatchObject({ done: true, dismissed: false });
+  });
+
+  it("un contrat s'écarte prestataire par prestataire ; le point se règle quand tous le sont", () => {
+    const one = checklistPoints(WITH_IDS, [`contracts:${CANDIDATE_A}`]).find((point) => point.key === "contracts")!;
+    expect(one).toMatchObject({ done: false, count: 1, names: ["Belles Carrosseries"] });
+    expect(one.contracts.map((vendor) => vendor.candidateId)).toEqual([CANDIDATE_B]);
+    const both = checklistPoints(WITH_IDS, [`contracts:${CANDIDATE_A}`, `contracts:${CANDIDATE_B}`]).find((point) => point.key === "contracts")!;
+    expect(both).toMatchObject({ done: true, dismissed: true, count: 0 });
+  });
+
+  it("les moments sans heure de fin sont donnés à la question, un par un", () => {
+    const endTimes = checklistPoints(WITH_IDS).find((point) => point.key === "endTimes")!;
+    expect(endTimes.items).toEqual([{ id: "33333333-3333-4333-8333-333333333333", label: "Vin d'honneur", startTime: "18:00" }]);
+  });
+
+  it("des « Non » à tout ce qui manque : la reprise se complète (R9)", () => {
+    const facts: ChecklistFacts = { ...ALL_DONE, taskCount: 0, hasClientLink: false };
+    const points = checklistPoints(facts, ["tasks", "clientLink"]);
+    expect(checklistBlock(points, null, "2026-12-01").kind).toBe("completed");
   });
 });

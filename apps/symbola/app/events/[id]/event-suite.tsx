@@ -81,7 +81,7 @@ export async function EventSuite(props: {
   // sept jours au-dessus de la suite de l'état.
   const takeoverBlock =
     props.takeover && props.takeover.block.kind !== "hidden" ? (
-      <TakeoverChecklist block={props.takeover.block} hrefs={props.takeover.hrefs} locale={locale} reviewHref={props.takeover.reviewHref} review={props.takeover.review} />
+      <TakeoverChecklist block={props.takeover.block} hrefs={props.takeover.hrefs} locale={locale} reviewHref={props.takeover.reviewHref} review={props.takeover.review} eventId={props.event.id} names={props.event.names} />
     ) : null;
   if (suite.kind === "takeover") return takeoverBlock;
   if (suite.kind === "none") return takeoverBlock;

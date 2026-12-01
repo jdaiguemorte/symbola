@@ -26,7 +26,7 @@ const MAIN_CHOICES = ["contacts", "vendors"] as const;
 const OTHER = "autre";
 // Lot 63b (HUB-14) : le bouton d'un écran ouvre l'import réglé sur son type ; l'écran des évènements
 // propose les fiches PDF et le tableur.
-// Lot 78a (R03) : l'onglet de l'évènement d'où l'import est lancé, où « Annuler » ramène.
+// Lot 78a (R03) : l'onglet de l'évènement d'où l'import est lancé, où « Retour » ramène.
 const TARGET_TAB: Record<string, string> = { budget_lines: "?onglet=budget", event_vendors: "?onglet=budget", tasks: "?onglet=taches", program: "?onglet=programme" };
 const SCREEN_GROUPS: Record<string, readonly ImportEntityType[]> = { evenements: ["event_sheets", "events"] };
 const HOW: readonly string[] = ["contacts", "vendors", "event_sheets"];

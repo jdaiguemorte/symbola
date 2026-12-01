@@ -6,6 +6,7 @@
 // Tout se lit et s'écrit sous RLS, dans l'organisation.
 import { and, asc, desc, eq, inArray, isNotNull, isNull, lt, or } from "drizzle-orm";
 import {
+  isDismissablePoint,
   isStepSettled,
   TAKEOVER_STEP_IMPORT_KINDS,
   TAKEOVER_STEP_KINDS,
@@ -62,6 +63,14 @@ export class TakeoverImportMismatchError extends Error {
   }
 }
 
+// Lot 78c : une clé de point inconnue (ni un point de « À compléter », ni le contrat d'un prestataire).
+export class TakeoverPointInvalidError extends Error {
+  constructor() {
+    super("point de reprise inconnu");
+    this.name = "TakeoverPointInvalidError";
+  }
+}
+
 // État d'une ligne remplie par un import : celui de l'import (en cours, appliqué, abandonné ou retiré).
 function stateFromImport(status: string): TakeoverStepState {
   if (status === "draft") return "in_progress";
@@ -91,6 +100,7 @@ async function readView(tx: Tx, row: TakeoverRow): Promise<TakeoverView> {
     createdAt: row.createdAt,
     completedAt: row.completedAt,
     checklistClosedAt: row.checklistClosedAt,
+    dismissedPoints: [...row.dismissedPoints],
     steps: views,
     progress: takeoverProgress(views),
   };
@@ -276,6 +286,27 @@ export async function getImportTakeoverId(db: AppDatabase, organizationId: strin
   return withOrganization(db, organizationId, async (tx) => (await tx.select({ takeoverId: imports.takeoverId }).from(imports).where(eq(imports.id, importId)))[0]?.takeoverId ?? null);
 }
 
+// Lot 78c (EVT-02, UX-01 ; recette du 01/12, R04) — « Non » à une question de « À compléter » : le point est
+// réglé pour de bon (« pas besoin ») ; « Revenir sur ce point » le rouvre. La reprise est de l'organisation
+// (RLS) et visible de la personne (lot 52, SEC-13) ; une clé inconnue est refusée avant la base.
+export async function setTakeoverPointDismissed(
+  db: AppDatabase,
+  input: { organizationId: string; takeoverId: string; point: string; dismissed: boolean; viewer?: TakeoverViewer | null; now?: Date },
+): Promise<TakeoverView> {
+  // « contracts » seul ne se rouvre que d'un coup : tous les contrats écartés un à un.
+  const allContracts = input.point === "contracts" && !input.dismissed;
+  if (!allContracts && !isDismissablePoint(input.point)) throw new TakeoverPointInvalidError();
+  const now = input.now ?? new Date();
+  await requireVisibleTakeover(db, input.organizationId, input.takeoverId, input.viewer ?? null);
+  return withOrganization(db, input.organizationId, async (tx) => {
+    const current = await requireTakeover(tx, input.takeoverId);
+    const others = current.dismissedPoints.filter((point) => (allContracts ? !point.startsWith("contracts:") : point !== input.point));
+    const dismissedPoints = input.dismissed ? [...others, input.point] : others;
+    const [row] = await tx.update(takeovers).set({ dismissedPoints, updatedAt: now }).where(eq(takeovers.id, input.takeoverId)).returning();
+    return readView(tx, row ?? current);
+  });
+}
+
 // « À compléter » s'est vidé pour la première fois (lot 71f) : la date reste.
 export async function markTakeoverCompleted(db: AppDatabase, input: { organizationId: string; takeoverId: string; now?: Date }): Promise<void> {
   const now = input.now ?? new Date();
@@ -410,7 +441,7 @@ export async function previewTakeover(
     const done = (kind === "vendor_book" && vendorBook !== null) || (kind === "event" && eventId !== null);
     return { id: kind, kind, state: done ? "done" : "todo", importId: kind === "vendor_book" ? vendorBook : null, coveredByStepId: null, decidedAt: done ? now : null };
   });
-  return { id: null, eventId, createdAt: now, completedAt: null, checklistClosedAt: null, steps, progress: takeoverProgress(steps) };
+  return { id: null, eventId, createdAt: now, completedAt: null, checklistClosedAt: null, dismissedPoints: [], steps, progress: takeoverProgress(steps) };
 }
 
 // Le champ du budget qui nomme le prestataire d'une ligne (contrat des champs d'import).

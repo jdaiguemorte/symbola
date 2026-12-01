@@ -634,7 +634,7 @@
     },
     "eventsDetail": {
       "title": "Fiche de l'évènement",
-      "body": "Tout l'évènement, en onglets. La « Synthèse » s'ouvre sur une seule suite, selon où en est le mariage : pour une demande, le devis à envoyer (ou, envoyé, sa relance) ; pour un mariage signé sans tâches, « Créer la liste des tâches » (partir du rétroplanning ou reprendre la liste de votre tableur) ; en préparation, ses points d'ici quatorze jours, les mêmes lignes et les mêmes nombres que sur « Aujourd'hui », toutes personnes confondues, une étape en attente (le programme à trois mois, le lien des mariés, la simulation du budget) y étant une ligne de plus ; pour un mariage repris, « À compléter après la reprise » ; le lendemain du jour J, « Clôturer l'évènement… ». « Tout est à jour » n'y est jamais dit quand une étape attend. Dessous, à gauche, « Où en est le mariage » (tâches, budget des prestataires retenus, postes complets et contrats non signés, décisions des mariés, et « Pourquoi ces nombres ? »), les temps forts (« Gérer » les ajoute et les modifie) et les rendez-vous ; à droite, après le jour J, le bilan du lendemain, puis « Informations » (mariés, invités, lieux, budget souhaité, style, type, « Venu par », agenda de l'équipe, équipe, notes) et le fil d'activité. Une valeur absente dit « non renseigné » et « Renseigner » ouvre sa rubrique. « Modifier les informations », en tête d'« Informations » et dans le menu « ⋯ », ouvre une seule fenêtre à cinq rubriques (Date et lieux, Mariés, Invités et budget, Style et notes, Type et origine) et un seul « Enregistrer » : tout s'enregistre d'un coup, une erreur n'enregistre rien et vous mène au champ, et « Fermer » avec des changements demande « Fermer sans enregistrer ? ». La date d'un mariage signé ne s'y change pas : c'est un report, « Reporter l'évènement… ». Le fuseau, dit « Heure de Paris », ne s'ouvre qu'à la demande ; l'agenda de l'équipe suit le type de l'évènement ou se règle pour lui. En tête, le nom, la date et le lieu, une action (« Écrire aux mariés », puis « Ouvrir le Jour J » quelques jours avant, selon le réglage de Paramètres › Listes du jour J) et le menu « ⋯ » pour le reste : Messages, Voir comme, l'écran du jour J, Changer le type…, puis, à part, Reporter et Annuler l'évènement. La frise dit où en est l'évènement, sans se cliquer : une demande en cours, signé et en préparation, jour J, clôturé. « Le contrat est signé… » fait passer une demande en signé, à la date de signature, qui peut être passée ; « Jour J » vient seul le jour de l'évènement, et « Clôturer l'évènement… » est proposé dès le lendemain. « Reporter l'évènement… » demande la nouvelle date : l'évènement est « Reporté » jusqu'à « Fixer la nouvelle date… », qui liste d'abord les tâches qui tomberaient dans le passé ; les échéances suivent alors, sauf les tâches faites et celles dont vous avez fixé la date. « Annuler l'évènement… » ouvre une fenêtre qui dit ce qui va se passer et demande un motif : les données restent, les liens se ferment, les rappels et les factures d'acompte programmées s'arrêtent, et un avoir vous est proposé pour chaque facture émise ; « Garder l'évènement » renonce. « Rétablir l'évènement… » le fait revenir comme demande en cours : les liens se rouvrent, les rappels reprennent. Les onglets restent en haut en défilant ; à l'écran étroit, ceux qui ne tiennent pas sont dans « Plus ». Les lieux se gèrent dans l'onglet « Programme » (adresse, ville, horaires, contact sur place), le premier étant le lieu de réception. Dans ce même onglet, chaque séquence du programme est une ligne : « Modifier » l'ouvre sur place, « Ajouter une séquence » en crée une ; rien ne part tant que vous n'avez pas cliqué « Enregistrer le programme », qui dit combien de lignes attendent, et « Annuler les modifications » rend le programme enregistré. Les chevauchements signalés ne concernent pas vos clients, présents à tous les moments, et se lisent jour par jour. Les PDF séparent les jours d'un programme de plusieurs jours ; la version équipe place la note interne sous chaque moment. L'onglet « Tâches » montre les tâches de l'évènement, « À faire » d'abord, avec leurs filtres (qui s'en charge, période, catégorie, état) et « Nouvelle tâche », l'évènement déjà choisi ; sous le titre, le décompte et la date d'où partent les échéances du rétroplanning. Une tâche se confie à vous, à un collègue, aux mariés ou à un prestataire retenu, qui la coche dans son espace ; ses pièces jointes, ses commentaires et sa note restent dans l'équipe. Son panneau dit sa « Place dans le rétroplanning » (à combien de jours du jour J, et si c'est une étape clé). Cochée par erreur, une tâche se rétablit par « Annuler », pendant dix secondes, puis par « Rouvrir la tâche ». Dans « Budget et prestataires », chaque ligne dit où en est le choix (« Retenu », « 2 en comparaison », « À trouver ») ; « + Ajouter des prestataires » ouvre le panneau du poste : les fiches du carnet du métier d'abord, avec l'état de leurs pièces, puis « Mettre en comparaison » (le poste reste à pourvoir) ou « Retenir » (il pourvoit le poste), jamais d'office ; sur un poste déjà pourvu, « Remplacer » (l'ancien repasse en comparaison) ou « Retenir aussi » ; « Annuler » défait l'ajout pendant dix secondes. « Chercher dans tout le carnet » ouvre le carnet filtré par le métier du poste. La fenêtre du poste compare les prestataires côte à côte (devis, disponibilité, déjà travaillé ensemble, dernière relance, note) : « Retenir », « Écarter », puis « Changer de prestataire » ou « Ne plus retenir », sans supprimer la ligne ; « Poste suivant » enchaîne. « Reprendre les prestataires retenus (PDF) » lit l'export des prestataires de votre ancien logiciel : chaque prestataire est retrouvé dans le carnet ou créé, puis retenu sur la ligne de son métier, après votre contrôle. Le menu « ⋯ » d'un onglet (Tâches, Budget, Programme, Devis) finit par sa section « Réglages » : chaque ligne dit ce qu'elle règle et pour qui, et s'ouvre dans un panneau sans quitter le mariage ; « Voir dans les Paramètres » y revient par « ‹ Retour ». Un mariage repris d'un autre outil dit « Repris le … » sous son en-tête, avec le lien vers sa reprise ; tant qu'il manque quelque chose, « À compléter après la reprise » est la suite de la Synthèse : chaque point dit ce qui manque, avec son bouton, et passe en bas une fois fait. « D'où viennent ces valeurs ? » montre le fichier de chaque valeur reprise.",
+      "body": "Tout l'évènement, en onglets. La « Synthèse » s'ouvre sur une seule suite, selon où en est le mariage : pour une demande, le devis à envoyer (ou, envoyé, sa relance) ; pour un mariage signé sans tâches, « Créer la liste des tâches » (partir du rétroplanning ou reprendre la liste de votre tableur) ; en préparation, ses points d'ici quatorze jours, les mêmes lignes et les mêmes nombres que sur « Aujourd'hui », toutes personnes confondues, une étape en attente (le programme à trois mois, le lien des mariés, la simulation du budget) y étant une ligne de plus ; pour un mariage repris, « À compléter après la reprise » ; le lendemain du jour J, « Clôturer l'évènement… ». « Tout est à jour » n'y est jamais dit quand une étape attend. Dessous, à gauche, « Où en est le mariage » (tâches, budget des prestataires retenus, postes complets et contrats non signés, décisions des mariés, et « Pourquoi ces nombres ? »), les temps forts (« Gérer » les ajoute et les modifie) et les rendez-vous ; à droite, après le jour J, le bilan du lendemain, puis « Informations » (mariés, invités, lieux, budget souhaité, style, type, « Venu par », agenda de l'équipe, équipe, notes) et le fil d'activité. Une valeur absente dit « non renseigné » et « Renseigner » ouvre sa rubrique. « Modifier les informations », en tête d'« Informations » et dans le menu « ⋯ », ouvre une seule fenêtre à cinq rubriques (Date et lieux, Mariés, Invités et budget, Style et notes, Type et origine) et un seul « Enregistrer » : tout s'enregistre d'un coup, une erreur n'enregistre rien et vous mène au champ, et « Fermer » avec des changements demande « Fermer sans enregistrer ? ». La date d'un mariage signé ne s'y change pas : c'est un report, « Reporter l'évènement… ». Le fuseau, dit « Heure de Paris », ne s'ouvre qu'à la demande ; l'agenda de l'équipe suit le type de l'évènement ou se règle pour lui. En tête, le nom, la date et le lieu, une action (« Écrire aux mariés », puis « Ouvrir le Jour J » quelques jours avant, selon le réglage de Paramètres › Listes du jour J) et le menu « ⋯ » pour le reste : Messages, Voir comme, l'écran du jour J, Changer le type…, puis, à part, Reporter et Annuler l'évènement. La frise dit où en est l'évènement, sans se cliquer : une demande en cours, signé et en préparation, jour J, clôturé. « Le contrat est signé… » fait passer une demande en signé, à la date de signature, qui peut être passée ; « Jour J » vient seul le jour de l'évènement, et « Clôturer l'évènement… » est proposé dès le lendemain. « Reporter l'évènement… » demande la nouvelle date : l'évènement est « Reporté » jusqu'à « Fixer la nouvelle date… », qui liste d'abord les tâches qui tomberaient dans le passé ; les échéances suivent alors, sauf les tâches faites et celles dont vous avez fixé la date. « Annuler l'évènement… » ouvre une fenêtre qui dit ce qui va se passer et demande un motif : les données restent, les liens se ferment, les rappels et les factures d'acompte programmées s'arrêtent, et un avoir vous est proposé pour chaque facture émise ; « Garder l'évènement » renonce. « Rétablir l'évènement… » le fait revenir comme demande en cours : les liens se rouvrent, les rappels reprennent. Les onglets restent en haut en défilant ; à l'écran étroit, ceux qui ne tiennent pas sont dans « Plus ». Les lieux se gèrent dans l'onglet « Programme » (adresse, ville, horaires, contact sur place), le premier étant le lieu de réception. Dans ce même onglet, chaque séquence du programme est une ligne : « Modifier » l'ouvre sur place, « Ajouter une séquence » en crée une ; rien ne part tant que vous n'avez pas cliqué « Enregistrer le programme », qui dit combien de lignes attendent, et « Annuler les modifications » rend le programme enregistré. Les chevauchements signalés ne concernent pas vos clients, présents à tous les moments, et se lisent jour par jour. Les PDF séparent les jours d'un programme de plusieurs jours ; la version équipe place la note interne sous chaque moment. L'onglet « Tâches » montre les tâches de l'évènement, « À faire » d'abord, avec leurs filtres (qui s'en charge, période, catégorie, état) et « Nouvelle tâche », l'évènement déjà choisi ; sous le titre, le décompte et la date d'où partent les échéances du rétroplanning. Une tâche se confie à vous, à un collègue, aux mariés ou à un prestataire retenu, qui la coche dans son espace ; ses pièces jointes, ses commentaires et sa note restent dans l'équipe. Son panneau dit sa « Place dans le rétroplanning » (à combien de jours du jour J, et si c'est une étape clé). Cochée par erreur, une tâche se rétablit par « Annuler », pendant dix secondes, puis par « Rouvrir la tâche ». Dans « Budget et prestataires », chaque ligne dit où en est le choix (« Retenu », « 2 en comparaison », « À trouver ») ; « + Ajouter des prestataires » ouvre le panneau du poste : les fiches du carnet du métier d'abord, avec l'état de leurs pièces, puis « Mettre en comparaison » (le poste reste à pourvoir) ou « Retenir » (il pourvoit le poste), jamais d'office ; sur un poste déjà pourvu, « Remplacer » (l'ancien repasse en comparaison) ou « Retenir aussi » ; « Annuler » défait l'ajout pendant dix secondes. « Chercher dans tout le carnet » ouvre le carnet filtré par le métier du poste. La fenêtre du poste compare les prestataires côte à côte (devis, disponibilité, déjà travaillé ensemble, dernière relance, note) : « Retenir », « Écarter », puis « Changer de prestataire » ou « Ne plus retenir », sans supprimer la ligne ; « Poste suivant » enchaîne. « Reprendre les prestataires retenus (PDF) » lit l'export des prestataires de votre ancien logiciel : chaque prestataire est retrouvé dans le carnet ou créé, puis retenu sur la ligne de son métier, après votre contrôle. Le menu « ⋯ » d'un onglet (Tâches, Budget, Programme, Devis) finit par sa section « Réglages » : chaque ligne dit ce qu'elle règle et pour qui, et s'ouvre dans un panneau sans quitter le mariage ; « Voir dans les Paramètres » y revient par « ‹ Retour ». Un mariage repris d'un autre outil dit « Repris le … » sous son en-tête, avec le lien vers sa reprise ; tant qu'il manque quelque chose, « À compléter après la reprise » est la suite de la Synthèse et pose une question à la fois sur ce qui manque (le rétroplanning, les montants, un contrat, une heure de fin, le nombre d'invités, le lien des mariés), avec ses réponses, aussi aux touches A, B, C : un contrat signé, une heure de fin et le nombre d'invités s'enregistrent sur place ; « Non » règle le point pour de bon (« Pas besoin ») ; « Plus tard » passe à la suivante, et la question revient à la visite suivante. « Voir toute la liste » montre les six points ; « Revenir sur ce point » rouvre un point écarté. Le bandeau « Découvrir cet écran » attend que ces questions soient finies. « D'où viennent ces valeurs ? » montre le fichier de chaque valeur reprise.",
       "onScreen": [
         "Tout le mariage, en onglets ; la « Synthèse » s'ouvre sur la prochaine chose à faire.",
         "« Où en est le mariage » : tâches, budget des prestataires retenus, postes à pourvoir et décisions des mariés.",
@@ -3970,7 +3970,6 @@
     "abandonNo": "Non, continuer",
     "actionBarLabel": "Actions de l'étape",
     "back": "Retour",
-    "cancel": "Annuler",
     "continue": "Continuer",
     "fileRead": "Fichier lu : {format}, {size}, {rows, plural, one {# ligne} other {# lignes}}.",
     "columnHeaderFile": "Colonne du fichier",
@@ -14555,7 +14554,79 @@
       "tasks": "des tâches",
       "program": "du programme"
     },
-    "vendorCompletion": "{complete, plural, =0 {Aucun poste complet} one {# poste complet} other {# postes complets}} sur {total}"
+    "vendorCompletion": "{complete, plural, =0 {Aucun poste complet} one {# poste complet} other {# postes complets}} sur {total}",
+    "pointDismissed": "Pas besoin",
+    "pointDismissedBody": "Pas besoin pour ce mariage, d'après votre réponse.",
+    "questions": {
+      "progress": "Question {n} sur {total}",
+      "seeList": "Voir toute la liste",
+      "backToQuestions": "Reprendre les questions",
+      "later": "Plus tard",
+      "dontKnow": "Je ne sais pas encore",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "keyHint": "Répondez aussi avec les touches A, B ou C.",
+      "restore": "Revenir sur ce point",
+      "recapLaterOne": "C'est noté. {count} point reste à compléter.",
+      "recapLaterOther": "C'est noté. {count} points restent à compléter.",
+      "recapLaterBody": "Les questions reviendront à votre prochaine visite de ce mariage.",
+      "recapAnswered": "Pendant cette visite :",
+      "outcome": {
+        "done": "fait",
+        "dismissed": "pas besoin",
+        "later": "plus tard"
+      },
+      "tasks": {
+        "title": "Il vous manque le rétroplanning de ce mariage. Voulez-vous l'importer maintenant ?",
+        "body": "Votre liste de tâches est restée dans votre ancien outil. Les échéances déjà passées ne seront pas mises en retard.",
+        "yes": "Oui, j'ai un fichier",
+        "no": "Non, je n'en ai pas"
+      },
+      "tasksModel": {
+        "title": "Voulez-vous partir d'un rétroplanning type ?",
+        "body": "Les échéances se calent sur la date du mariage. Vous pourrez tout modifier.",
+        "yes": "Oui, choisir un modèle",
+        "no": "Non, pas de rétroplanning pour ce mariage"
+      },
+      "amounts": {
+        "titleRemaining": "Votre fichier donnait un total, pas le détail : {amount} à répartir sur les postes. Les répartir maintenant ?",
+        "title": "{count, plural, one {# poste retenu n'a pas de montant} other {# postes retenus n'ont pas de montant}}. Les saisir maintenant ?",
+        "body": "Le budget du mariage compte ce qui est prévu poste par poste.",
+        "yes": "Oui, ouvrir le budget",
+        "no": "Non, laisser ainsi"
+      },
+      "contracts": {
+        "title": "Le contrat de {name} n'était pas signé à la reprise. L'est-il depuis ?",
+        "body": "Aucune relance n'est créée pour un contrat repris.",
+        "yes": "Oui, il est signé",
+        "no": "Non, pas encore",
+        "short": "Le contrat de {name}"
+      },
+      "endTimes": {
+        "title": "« {label} » commence à {start}. À quelle heure finit ce moment ?",
+        "body": "L'heure de fin n'était pas dans le fichier. Le programme porte « à compléter » tant qu'elle manque.",
+        "field": "Heure de fin de « {label} »"
+      },
+      "guests": {
+        "title": "Combien d'invités attendez-vous ?",
+        "body": "Le nombre n'était pas dans les fichiers repris. Une estimation suffit.",
+        "field": "Nombre d'invités attendus"
+      },
+      "clientLink": {
+        "title": "Créer maintenant le lien personnel de {names} ?",
+        "body": "Ils y verront leur programme et les pièces que vous partagez.",
+        "yes": "Oui, créer le lien",
+        "no": "Non, pas pour ce mariage"
+      },
+      "error": {
+        "session": "Votre session a expiré : reconnectez-vous, puis réessayez.",
+        "notFound": "Ce point n'est plus à compléter : rechargez la page.",
+        "archived": "Ce mariage est archivé : il ne se modifie plus.",
+        "invalid": "Cette réponse n'est pas acceptée : vérifiez-la, puis réessayez.",
+        "time": "Saisissez une heure, par exemple 23:30.",
+        "guests": "Saisissez un nombre d'invités, de 1 à 100 000."
+      }
+    }
   },
   "EventHeader": {
     "back": {
