@@ -1,7 +1,7 @@
 # Lot 78 — Retours de la recette du 01/12/2026 (staging, version 8d0159c9)
 
 **Statut** : plan présenté le 01/12 ; décisions de Julien du même jour intégrées (R04, R05) ;
-spécification **à valider** par Julien avant le code (le paquet 78c change le schéma du hub).
+spécification **validée** par Julien le 01/12, les cinq points à trancher compris, tels que proposés.
 
 Source : le compte rendu de recette de Marion du 01/12/2026 (11 minutes sur le staging, seule, 5 retours
 R01 à R05, captures à l'appui). Le compte rendu n'est pas versé au dépôt (captures de données de recette) ;
@@ -159,16 +159,14 @@ Tests : règles (`checklist-rules.test.ts` : point écarté, reprise complétée
 un point de B ; personne hors de l'évènement, lot 52) ; Playwright : parcours complet Oui / Non / Plus tard en
 taille ordinateur et en 375 px, axe-core ; rejeu du scénario de reprise concerné (§ 17).
 
-## Points à trancher avant le code
+## Points tranchés le 01/12 (validés tels que proposés)
 
-1. **Ordre des questions** : proposé — rétroplanning, montants, contrats, heures de fin, nombre d'invités,
-   lien des mariés (le lien en dernier : il sert quand le reste est prêt). Aujourd'hui l'ordre est montants,
-   contrats, tâches, heures, lien, invités.
-2. **Contrats** : « Non, pas encore » écarte-t-il le point (proposé), ou le contrat non signé doit-il rester
-   ouvert jusqu'à la signature ?
-3. **Montants** : « Non, laisser ainsi » acceptable, ou un total non réparti doit-il toujours rester ouvert ?
-4. **Bandeau de visite** masqué tant que les questions sont là : d'accord ?
-5. **ADR 0127** : écrit avec le paquet (divergence assumée avec la maquette 09 du lot 68).
+1. **Ordre des questions** : rétroplanning, montants, contrats, heures de fin, nombre d'invités, lien des
+   mariés (le lien en dernier : il sert quand le reste est prêt).
+2. **Contrats** : « Non, pas encore » écarte le point pour ce prestataire.
+3. **Montants** : « Non, laisser ainsi » écarte le point.
+4. **Bandeau de visite** : masqué tant que les questions sont là ; la visite reste dans le menu « ? ».
+5. **ADR 0127** : écrit avec le paquet 78c (divergence assumée avec la maquette 09 du lot 68).
 
 ## Hors lot
 
