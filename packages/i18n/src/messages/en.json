@@ -3970,6 +3970,7 @@
     "abandonNo": "No, carry on",
     "actionBarLabel": "Step actions",
     "back": "Back",
+    "cancel": "Cancel",
     "continue": "Continue",
     "fileRead": "File read: {format}, {size}, {rows, plural, one {# row} other {# rows}}.",
     "columnHeaderFile": "File column",
@@ -6963,7 +6964,9 @@
     "tooLarge": "The file is too large: {max} at most.",
     "refused": "Upload refused: reload the page, then try again.",
     "unauthenticated": "Your session has expired: sign in again, then try again.",
-    "failed": "The upload failed. Check your connection, then try again."
+    "notSent": "The file couldn't be sent. If it was moved or changed after you chose it, choose it again, then try again.",
+    "serverFailed": "The upload failed on our side and nothing was saved. Try again in a moment.",
+    "incomplete": "The upload arrived incomplete and nothing was saved. Try again."
   },
   "EventTypes": {
     "title": "Event types",

@@ -3970,6 +3970,7 @@
     "abandonNo": "Non, continuer",
     "actionBarLabel": "Actions de l'étape",
     "back": "Retour",
+    "cancel": "Annuler",
     "continue": "Continuer",
     "fileRead": "Fichier lu : {format}, {size}, {rows, plural, one {# ligne} other {# lignes}}.",
     "columnHeaderFile": "Colonne du fichier",
@@ -6963,7 +6964,9 @@
     "tooLarge": "Le fichier est trop lourd : {max} au plus.",
     "refused": "Envoi refusé : rechargez la page, puis réessayez.",
     "unauthenticated": "Votre session a expiré : reconnectez-vous, puis réessayez.",
-    "failed": "L'envoi a échoué. Vérifiez votre connexion, puis réessayez."
+    "notSent": "Le fichier n'a pas pu être envoyé. S'il a été déplacé ou modifié depuis que vous l'avez choisi, choisissez-le de nouveau, puis réessayez.",
+    "serverFailed": "L'envoi n'a pas abouti de notre côté, rien n'a été enregistré. Réessayez dans un instant.",
+    "incomplete": "L'envoi est arrivé incomplet, rien n'a été enregistré. Réessayez."
   },
   "EventTypes": {
     "title": "Types d'évènements",
