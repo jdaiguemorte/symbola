@@ -1,0 +1,115 @@
+/* Lot 78 (recette du 01/12) — retours de Marion : « Retour » à côté de « Lire le fichier » (R03), la
+   ligne de reprise de « Nouvel évènement » qui respire (R05), l'en-tête d'un mariage repris sans point
+   orphelin (R04). Jetons de DESIGN.md seulement (ADR 0057), aucun style en ligne (CSP). */
+@layer components {
+  /* R03 : « Retour » à gauche, l'action principale à droite, comme la barre des étapes de l'import. */
+  .import-form-actions {
+    @apply flex flex-wrap items-center gap-3;
+  }
+  .import-form-actions > * {
+    @apply min-h-11;
+  }
+  /* R04 : la date longue et la date courte forment un seul fait (un seul point après elles). */
+  .object-header-date {
+    @apply inline;
+  }
+  /* R05 : sous la ligne de reprise, les champs de « Nouvel évènement » ne se collent plus (« Date » sous le nom). */
+  .new-event-import ~ label {
+    @apply mb-4;
+  }
+}
+
+/* Lot 78c (EVT-02, UX-01, UX-06 ; R04 ; ADR 0127) — « À compléter après la reprise », une question à la
+   fois : la question en grand, ses réponses en grands boutons l'une sous l'autre avec leur touche, une barre
+   d'avancement en encre (jamais le bleu : DESIGN.md, « Bleu »). Chaque réponse garde 44 px ; sur téléphone,
+   elles prennent la pleine largeur. */
+@layer components {
+  .takeover-questions,
+  .takeover-questions-list {
+    @apply flex flex-col gap-3;
+  }
+  .takeover-questions-head {
+    @apply flex flex-wrap items-baseline justify-between gap-2;
+  }
+  .takeover-questions-head .meta {
+    @apply m-0;
+  }
+  .takeover-questions-bar {
+    @apply block h-1 w-full appearance-none overflow-hidden rounded-full border-0 bg-line;
+  }
+  .takeover-questions-bar::-webkit-progress-bar {
+    @apply rounded-full bg-line;
+  }
+  .takeover-questions-bar::-webkit-progress-value {
+    @apply rounded-full bg-ink;
+  }
+  .takeover-questions-bar::-moz-progress-bar {
+    @apply rounded-full bg-ink;
+  }
+  .takeover-question {
+    @apply flex flex-col gap-2 pt-3;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .takeover-question {
+      animation: takeover-question-in 200ms ease-out;
+    }
+  }
+  .takeover-question-title {
+    @apply m-0 text-heading text-ink outline-none;
+  }
+  .takeover-question > .meta {
+    @apply m-0;
+  }
+  .takeover-question-field {
+    @apply mt-1 flex flex-row flex-wrap items-center justify-start gap-2;
+  }
+  .takeover-question-field label {
+    @apply m-0 inline-flex w-auto flex-none;
+  }
+  .takeover-question-field input {
+    @apply m-0 min-h-11 w-40;
+  }
+  .takeover-answers {
+    @apply mt-2 flex max-w-md flex-col gap-2;
+  }
+  .takeover-answers > span {
+    @apply contents;
+  }
+  .takeover-answer {
+    @apply flex min-h-11 w-full items-center justify-start gap-3 rounded-md border border-line-strong bg-surface px-3 py-2 text-left text-body font-normal text-ink no-underline hover:border-ink hover:bg-ground;
+  }
+  .takeover-answer-key {
+    @apply inline-flex size-6 flex-none items-center justify-center rounded-sm border border-ink text-label text-ink;
+  }
+  .takeover-questions-hint {
+    @apply m-0 max-sm:hidden;
+  }
+  .takeover-questions-switch {
+    @apply m-0;
+  }
+  .takeover-link-button {
+    @apply inline-flex min-h-11 items-center border-0 bg-transparent p-0 text-body font-medium text-primary underline;
+  }
+  .takeover-recap {
+    @apply m-0 flex list-disc flex-col gap-1 pl-4;
+  }
+  .takeover-recap + .button-secondary {
+    @apply self-start;
+  }
+  @media (max-width: 639px) {
+    .takeover-answers {
+      @apply max-w-none;
+    }
+  }
+}
+
+@keyframes takeover-question-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -353,11 +353,13 @@ export {
   markTakeoverStepImported,
   previewTakeover,
   releaseTakeoverStepsOfImport,
+  setTakeoverPointDismissed,
   settleTakeoverStep,
   TakeoverDemoEventError,
   TakeoverEventTakenError,
   TakeoverImportMismatchError,
   TakeoverNotFoundError,
+  TakeoverPointInvalidError,
   type TakeoverImport,
   type TakeoverViewer,
 } from "./takeovers";

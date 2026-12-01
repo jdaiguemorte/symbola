@@ -4,11 +4,15 @@
 // chaque lecture, sur ce qui est réellement renseigné, et n'est jamais stocké (seule la date de la
 // première liste vide l'est, `hub.takeovers.completed_at`). Les dates sont des jours de Paris (AAAA-MM-JJ),
 // pour que l'horloge simulée des tests fixe la fenêtre de sept jours (R9).
-import { isStepSettled, TAKEOVER_STEP_KINDS, type TakeoverStepKind, type TakeoverStepState } from "@symbola/contracts";
+import { contractPointKey, isStepSettled, TAKEOVER_STEP_KINDS, type TakeoverStepKind, type TakeoverStepState } from "@symbola/contracts";
 
 // Les six points, dans l'ordre de la maquette 09.
 export const CHECKLIST_KEYS = ["amounts", "contracts", "tasks", "endTimes", "clientLink", "guests"] as const;
 export type ChecklistKey = (typeof CHECKLIST_KEYS)[number];
+
+// Lot 78c (recette du 01/12, R04 ; point tranché 1) : l'ordre des questions, le lien des mariés en dernier
+// (il sert quand le reste est prêt).
+export const QUESTION_ORDER: readonly ChecklistKey[] = ["tasks", "amounts", "contracts", "endTimes", "guests", "clientLink"];
 
 export type ChecklistFacts = {
   // Reste à répartir du total d'un fichier (null : le fichier ne donnait aucun total).
@@ -22,6 +26,10 @@ export type ChecklistFacts = {
   missingEndTimes: number;
   hasClientLink: boolean;
   guestsKnown: boolean;
+  // Lot 78c : les prestataires des contrats non signés, pour une question chacun (« Non » les écarte un à un).
+  contractVendors?: { candidateId: string; name: string }[];
+  // Lot 78c : les moments sans heure de fin, pour une question chacun (« Le vin d'honneur commence à 18:00… »).
+  endTimeItems?: { id: string; label: string; startTime: string }[];
 };
 
 export type ChecklistPoint = {
@@ -33,21 +41,51 @@ export type ChecklistPoint = {
   names: string[];
   // Le reste à répartir, quand le fichier donnait un total.
   remainingCents: number | null;
+  // Lot 78c : réglé par un « Non » (« pas besoin »), et non parce que la donnée est là.
+  dismissed: boolean;
+  // Lot 78c : les contrats encore à demander, un par prestataire (ceux écartés un à un n'y sont plus).
+  contracts: { candidateId: string; name: string }[];
+  // Lot 78c : les moments encore sans heure de fin.
+  items: { id: string; label: string; startTime: string }[];
 };
 
-// Un point par sorte ; ceux qui restent d'abord, dans l'ordre ; un point fait passe en bas, coché.
-export function checklistPoints(facts: ChecklistFacts): ChecklistPoint[] {
+// Un point par sorte ; ceux qui restent d'abord, dans l'ordre ; un point fait passe en bas, coché. Lot 78c :
+// `dismissed`, les « Non » gardés par la reprise (hub.takeovers.dismissed_points) ; un point écarté compte
+// comme réglé partout (fiche, page de reprise, liste des évènements, « Aujourd'hui »), avec « pas besoin ».
+export function checklistPoints(facts: ChecklistFacts, dismissed: readonly string[] = []): ChecklistPoint[] {
+  const off = new Set(dismissed);
   const remaining = facts.remainingCents !== null && facts.remainingCents > 0 ? facts.remainingCents : null;
   const amountsCount = facts.slotsWithoutAmount;
+  const vendors = facts.contractVendors ?? facts.unsignedContracts.map((name) => ({ candidateId: "", name }));
+  const openContracts = vendors.filter((vendor) => !vendor.candidateId || !off.has(contractPointKey(vendor.candidateId)));
+  const base = { names: [] as string[], remainingCents: null, dismissed: false, contracts: [] as { candidateId: string; name: string }[], items: [] as { id: string; label: string; startTime: string }[] };
+  const point = (key: ChecklistKey, dataDone: boolean, count: number, extra: Partial<ChecklistPoint> = {}): ChecklistPoint => {
+    const dismissedPoint = !dataDone && off.has(key);
+    return { ...base, ...extra, key, done: dataDone || dismissedPoint, dismissed: dismissedPoint, count: dataDone || dismissedPoint ? 0 : count };
+  };
+  const contractsDone = openContracts.length === 0;
   const points: ChecklistPoint[] = [
-    { key: "amounts", done: amountsCount === 0 && remaining === null, count: amountsCount, names: [], remainingCents: remaining },
-    { key: "contracts", done: facts.unsignedContracts.length === 0, count: facts.unsignedContracts.length, names: facts.unsignedContracts, remainingCents: null },
-    { key: "tasks", done: facts.taskCount > 0, count: facts.taskCount > 0 ? 0 : 1, names: [], remainingCents: null },
-    { key: "endTimes", done: facts.missingEndTimes === 0, count: facts.missingEndTimes, names: [], remainingCents: null },
-    { key: "clientLink", done: facts.hasClientLink, count: facts.hasClientLink ? 0 : 1, names: [], remainingCents: null },
-    { key: "guests", done: facts.guestsKnown, count: facts.guestsKnown ? 0 : 1, names: [], remainingCents: null },
+    point("amounts", amountsCount === 0 && remaining === null, amountsCount, { remainingCents: remaining }),
+    {
+      ...base,
+      key: "contracts",
+      done: contractsDone,
+      dismissed: contractsDone && vendors.length > 0,
+      count: openContracts.length,
+      names: openContracts.map((vendor) => vendor.name),
+      contracts: openContracts.filter((vendor) => vendor.candidateId !== ""),
+    },
+    point("tasks", facts.taskCount > 0, 1),
+    point("endTimes", facts.missingEndTimes === 0, facts.missingEndTimes, { items: facts.endTimeItems ?? [] }),
+    point("clientLink", facts.hasClientLink, 1),
+    point("guests", facts.guestsKnown, 1),
   ];
-  return [...points.filter((point) => !point.done), ...points.filter((point) => point.done)];
+  return [...points.filter((entry) => !entry.done), ...points.filter((entry) => entry.done)];
+}
+
+// Lot 78c : les points ouverts, dans l'ordre des questions.
+export function questionPoints(points: readonly ChecklistPoint[]): ChecklistPoint[] {
+  return QUESTION_ORDER.map((key) => points.find((entry) => entry.key === key)).filter((entry): entry is ChecklistPoint => entry !== undefined && !entry.done);
 }
 
 export function pendingPoints(points: readonly ChecklistPoint[]): ChecklistPoint[] {

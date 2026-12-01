@@ -143,6 +143,11 @@ test.describe("HUB-14 — Doublons, Vérifier, bilan et retrait d'un budget (lot
       await unused.nth(index).getByRole("button", { name: choice }).click();
       await expect(unused.nth(index).getByRole("button", { name: choice })).toHaveAttribute("aria-pressed", "true");
     }
+    // Lot 78a (recette du 01/12, R01) : le choix fait se voit, plein, en encre (DESIGN.md, « Bascule »).
+    const chosen = unused.nth(0).getByRole("button", { name: "Le retirer de ce mariage" });
+    await expect(chosen).toHaveCSS("background-color", "rgb(20, 24, 31)");
+    await expect(chosen).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(unused.nth(0).getByRole("button", { name: "Le garder « à trouver »" })).not.toHaveCSS("background-color", "rgb(20, 24, 31)");
     // Critère 3 : « C'est la même fiche ».
     await doubt.getByRole("button", { name: "C'est la même fiche" }).click();
     await expect(doubt.getByRole("status")).toHaveText("Retenu : la fiche « Élodie Perrot · Beauté » du carnet.");

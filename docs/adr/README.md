@@ -125,3 +125,4 @@ Un fichier par décision structurante, numéroté. Pour changer une décision : 
 - [0124 — Une CI en deux vitesses : voie rapide sur les PR, suite complète sur main](0124-ci-en-deux-vitesses.md)
 - [0125 — Les couleurs de la marque : bleu pour l'action, crème pour le fond, orange au logo](0125-couleurs-de-la-marque.md)
 - [0126 — Une PR jugée sur son écart avec main, mesuré sur la même machine](0126-mesure-comparee-a-main.md)
+- [0127 — La reprise d'un mariage se complète par questions, une à la fois](0127-reprise-completee-par-questions.md)

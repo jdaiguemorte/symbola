@@ -16,6 +16,21 @@ import type { LinkAccess } from "@/modules/events/service";
 // la limite qu'avaient toutes les actions serveur jusqu'au lot 16.
 export const UPLOAD_BODY_MAX_BYTES = 21 * 1024 * 1024;
 
+// Lot 78b (recette du 01/12, R02 ; SEC-20) : chaque refus laisse une ligne au journal, avec son motif, la
+// route et le compte ou le lien — jamais le nom du fichier ni son contenu. Avant, un formulaire arrivé
+// illisible était refusé sans trace.
+export type UploadRefusal = "origin" | "session" | "rate" | "declared_too_large" | "no_body" | "too_large" | "unreadable";
+
+function logRefusal(reason: UploadRefusal, request: Request, who: { account?: string | null; link?: string | null } = {}): void {
+  let route = "";
+  try {
+    route = new URL(request.url).pathname;
+  } catch {
+    route = "";
+  }
+  console.warn("envoi refusé", JSON.stringify({ reason, route, account: who.account ?? null, link: who.link ?? null, declaredBytes: Number(request.headers.get("content-length") ?? "0") || null }));
+}
+
 export type ReceivedUpload = { ok: true; user: OrganizationUser; formData: FormData } | { ok: false; response: Response };
 
 export function uploadResponse(state: UploadState, status = 200): Response {
@@ -53,17 +68,33 @@ function boundedBody(body: ReadableStream<Uint8Array>, maxBytes: number, onExcee
 export async function receiveUpload(request: Request, maxBytes: number = UPLOAD_BODY_MAX_BYTES): Promise<ReceivedUpload> {
   const t = await getTranslations("Upload");
   const refuse = (state: UploadState, status: number): ReceivedUpload => ({ ok: false, response: uploadResponse(state, status) });
-  if (!isSameOrigin(request.headers)) return refuse({ error: t("refused") }, 403);
+  if (!isSameOrigin(request.headers)) {
+    logRefusal("origin", request);
+    return refuse({ error: t("refused") }, 403);
+  }
 
   const auth = await getPlannerAuthContext();
-  if (auth.status !== "authenticated" || !auth.user.organizationId) return refuse({ error: t("unauthenticated") }, 401);
+  if (auth.status !== "authenticated" || !auth.user.organizationId) {
+    logRefusal("session", request);
+    return refuse({ error: t("unauthenticated") }, 401);
+  }
+  const who = { account: auth.user.id };
 
   const limited = await checkRateLimit("upload", { account: auth.user.id, headers: request.headers });
-  if (!limited.allowed) return { ok: false, response: await rateLimitedResponse(limited) };
+  if (!limited.allowed) {
+    logRefusal("rate", request, who);
+    return { ok: false, response: await rateLimitedResponse(limited) };
+  }
 
   const tooLarge = async () => refuse({ error: t("tooLarge", { max: formatFileSize(maxBytes, (await getLocale()) as Locale) }) }, 413);
-  if (Number(request.headers.get("content-length") ?? "0") > maxBytes) return tooLarge();
-  if (!request.body) return refuse({ error: t("failed") }, 400);
+  if (Number(request.headers.get("content-length") ?? "0") > maxBytes) {
+    logRefusal("declared_too_large", request, who);
+    return tooLarge();
+  }
+  if (!request.body) {
+    logRefusal("no_body", request, who);
+    return refuse({ error: t("incomplete") }, 400);
+  }
 
   let exceeded = false;
   try {
@@ -78,7 +109,8 @@ export async function receiveUpload(request: Request, maxBytes: number = UPLOAD_
     const formData = await bounded.formData();
     return { ok: true, user: { ...auth.user, organizationId: auth.user.organizationId }, formData };
   } catch {
-    return exceeded ? tooLarge() : refuse({ error: t("failed") }, 400);
+    logRefusal(exceeded ? "too_large" : "unreadable", request, who);
+    return exceeded ? tooLarge() : refuse({ error: t("incomplete") }, 400);
   }
 }
 
@@ -92,17 +124,33 @@ export type ReceivedLinkUpload = { ok: true; access: LinkAccess; formData: FormD
 export async function receiveLinkUpload(request: Request, audience: LinkAccess["audience"], maxBytes: number = UPLOAD_BODY_MAX_BYTES): Promise<ReceivedLinkUpload> {
   const t = await getTranslations("Upload");
   const refuse = (state: UploadState, status: number): ReceivedLinkUpload => ({ ok: false, response: uploadResponse(state, status) });
-  if (!isSameOrigin(request.headers)) return refuse({ error: t("refused") }, 403);
+  if (!isSameOrigin(request.headers)) {
+    logRefusal("origin", request);
+    return refuse({ error: t("refused") }, 403);
+  }
 
   const access = await currentLinkAccess();
-  if (!access || access.audience !== audience) return refuse({ error: t("unauthenticated") }, 401);
+  if (!access || access.audience !== audience) {
+    logRefusal("session", request);
+    return refuse({ error: t("unauthenticated") }, 401);
+  }
+  const who = { link: access.linkId };
 
   const limited = await checkRateLimit("upload", { account: access.linkId, headers: request.headers });
-  if (!limited.allowed) return { ok: false, response: await rateLimitedResponse(limited) };
+  if (!limited.allowed) {
+    logRefusal("rate", request, who);
+    return { ok: false, response: await rateLimitedResponse(limited) };
+  }
 
   const tooLarge = async () => refuse({ error: t("tooLarge", { max: formatFileSize(maxBytes, (await getLocale()) as Locale) }) }, 413);
-  if (Number(request.headers.get("content-length") ?? "0") > maxBytes) return tooLarge();
-  if (!request.body) return refuse({ error: t("failed") }, 400);
+  if (Number(request.headers.get("content-length") ?? "0") > maxBytes) {
+    logRefusal("declared_too_large", request, who);
+    return tooLarge();
+  }
+  if (!request.body) {
+    logRefusal("no_body", request, who);
+    return refuse({ error: t("incomplete") }, 400);
+  }
 
   let exceeded = false;
   try {
@@ -116,6 +164,7 @@ export async function receiveLinkUpload(request: Request, audience: LinkAccess["
     } as RequestInit & { duplex: "half" });
     return { ok: true, access, formData: await bounded.formData() };
   } catch {
-    return exceeded ? tooLarge() : refuse({ error: t("failed") }, 400);
+    logRefusal(exceeded ? "too_large" : "unreadable", request, who);
+    return exceeded ? tooLarge() : refuse({ error: t("incomplete") }, 400);
   }
 }

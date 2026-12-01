@@ -52,22 +52,28 @@ export async function eventChecklistFacts(organizationId: string, eventId: strin
     getEventProgram(organizationId, eventId),
     listEventLinks(organizationId, eventId),
   ]);
-  const unsigned = slots.flatMap((slot) => slot.retainedVendors.filter((vendor) => vendor.takeoverContract === "unsigned" || vendor.takeoverContract === "unknown").map((vendor) => vendor.vendorName));
+  const unsignedVendors = slots.flatMap((slot) => slot.retainedVendors.filter((vendor) => vendor.takeoverContract === "unsigned" || vendor.takeoverContract === "unknown"));
+  const unsigned = unsignedVendors.map((vendor) => vendor.vendorName);
+  const openEnds = program.items.filter((item) => (item.timing ?? "span") === "span" && item.endTime === null);
   return {
     budgetAvailable,
     remainingCents: totals ? totals.remainingCents : null,
     slotsWithoutAmount: budgetAvailable ? slotsWithoutAmount(slotPlannedAmounts(slots, budget?.categories ?? [])) : 0,
     unsignedContracts: [...new Set(unsigned)],
+    // Lot 78c : une question par prestataire et par moment.
+    contractVendors: unsignedVendors.map((vendor) => ({ candidateId: vendor.candidateId, name: vendor.vendorName })),
+    endTimeItems: openEnds.map((item) => ({ id: item.id, label: item.label, startTime: item.startTime })),
     taskCount: tasks.length,
-    missingEndTimes: program.items.filter((item) => (item.timing ?? "span") === "span" && item.endTime === null).length,
+    missingEndTimes: openEnds.length,
     hasClientLink: links.some((link) => link.audience === "client" && link.status === "active"),
     guestsKnown: event.guestsEstimated !== null,
   };
 }
 
 // Les points d'un évènement ; sans le module Budget, le point des montants n'existe pas (ARC-06).
-export function pointsOf(facts: EventChecklistFacts): ChecklistPoint[] {
-  return checklistPoints(facts).filter((point) => point.key !== "amounts" || facts.budgetAvailable);
+// Lot 78c : `dismissed`, les « Non » gardés par la reprise.
+export function pointsOf(facts: EventChecklistFacts, dismissed: readonly string[] = []): ChecklistPoint[] {
+  return checklistPoints(facts, dismissed).filter((point) => point.key !== "amounts" || facts.budgetAvailable);
 }
 
 export type EventChecklist = {
@@ -89,7 +95,7 @@ export async function loadEventChecklist(
   if (!takeover) return null;
   const facts = await eventChecklistFacts(organizationId, eventId);
   if (!facts) return null;
-  const points = pointsOf(facts);
+  const points = pointsOf(facts, takeover.dismissedPoints);
   const now = options.now ?? new Date();
   const today = options.today ?? parisToday(now);
   let completedAt = takeover.completedAt;
@@ -128,7 +134,7 @@ export async function listTakeoversInProgress(organizationId: string, viewer: Ta
     if (settledAll) {
       const facts = await eventChecklistFacts(organizationId, takeover.eventId!);
       if (!facts) continue;
-      pending = pendingPoints(pointsOf(facts)).length;
+      pending = pendingPoints(pointsOf(facts, takeover.dismissedPoints)).length;
       if (pending === 0) {
         // La liste s'est vidée sans que la fiche ait été ouverte : la reprise est complétée (R9).
         await markTakeoverCompleted(db(), { organizationId, takeoverId: takeover.id });
@@ -144,7 +150,7 @@ export async function listTakeoversInProgress(organizationId: string, viewer: Ta
 
 // La page de reprise terminée : ce qui reste à compléter, contrats non signés compris, avec le même
 // calcul que la fiche (les points restants seulement).
-export async function remainingTakeoverPoints(organizationId: string, eventId: string): Promise<ChecklistPoint[]> {
+export async function remainingTakeoverPoints(organizationId: string, eventId: string, dismissed: readonly string[] = []): Promise<ChecklistPoint[]> {
   const facts = await eventChecklistFacts(organizationId, eventId);
-  return facts ? pendingPoints(pointsOf(facts)) : [];
+  return facts ? pendingPoints(pointsOf(facts, dismissed)) : [];
 }

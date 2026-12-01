@@ -104,4 +104,32 @@ describe("L16-SEC-02 — Envoi de fichier par une route dédiée", () => {
       expect((result.formData.get("file") as File).size).toBe(2048);
     }
   });
+
+  // Lot 78b (recette du 01/12, R02) : un formulaire arrivé illisible ne passe plus inaperçu.
+  it("un formulaire illisible : 400, « incomplet », et une ligne au journal sans nom de fichier", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('--b\r\nContent-Disposition: form-data; name="file"; filename="secret-mariage.pdf"\r\n\r\n%PDF'));
+        controller.close();
+      },
+    });
+    const result = await receiveUpload(upload(stream, { ...ORIGIN, "content-type": "multipart/form-data; boundary=b" }));
+    expect(result.ok ? 200 : result.response.status).toBe(400);
+    if (!result.ok) expect(await result.response.json()).toEqual({ error: "incomplete" });
+    expect(warn).toHaveBeenCalledTimes(1);
+    const [label, payload] = warn.mock.calls[0]!;
+    expect(label).toBe("envoi refusé");
+    expect(JSON.parse(String(payload))).toMatchObject({ reason: "unreadable", route: "/prestataires/x/fichiers", account: "user-1" });
+    expect(String(payload)).not.toContain("secret-mariage");
+    warn.mockRestore();
+  });
+
+  it("chaque refus laisse son motif au journal", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    state.auth = { status: "unauthenticated" };
+    await receiveUpload(upload(filesForm(10)));
+    expect(JSON.parse(String(warn.mock.calls[0]![1]))).toMatchObject({ reason: "session", account: null });
+    warn.mockRestore();
+  });
 });

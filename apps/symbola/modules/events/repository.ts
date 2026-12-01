@@ -1370,6 +1370,21 @@ export async function updateProgramItemRow(
   });
 }
 
+// Lot 78c (EVT-02 ; recette du 01/12, R04) : l'heure de fin d'un seul moment, répondue depuis « À compléter
+// après la reprise » ; le reste du moment ne change pas. false : le moment n'est pas de cet évènement.
+export async function updateProgramItemEndTimeRow(organizationId: string, eventId: string, itemId: string, endTime: string): Promise<boolean> {
+  return await withOrganization(appDatabase(), organizationId, async (tx) => {
+    const [item] = await tx
+      .update(programItems)
+      .set({ endTime, updatedAt: new Date() })
+      .where(and(eq(programItems.id, itemId), eq(programItems.eventId, eventId)))
+      .returning({ id: programItems.id });
+    if (!item) return false;
+    await touchProgram(tx, eventId);
+    return true;
+  });
+}
+
 // Lot 62c (UX-13, décision D1) : le programme s'enregistre d'un coup — séquences modifiées et
 // séquences ajoutées dans une seule transaction. Tout est vérifié avant la première écriture :
 // une séquence d'un autre évènement (ou d'une autre organisation, invisible sous RLS), un poste
