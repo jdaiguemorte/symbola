@@ -1,0 +1,136 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Invités et plan de table (côté planner)",
+  "description": "Pour la wedding planner. Elle ouvre le module Invités pour Léa & Maxime, importe une liste (doublon et colonne de régime signalés), ajoute un foyer, envoie les invitations après l'écran de contrôle, compose le plan de table du dîner et sort la synthèse pour le traiteur (scénario SC-07). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif, sans invités). Fichier fourni : recette/invites-lea-maxime.csv (22 invités fictifs de 10 foyers, plus une ligne en double). Préalable : le module Invités est fermé par défaut ; le parcours « Compte d'Exploitation » l'ouvre (à faire d'abord). Le parcours « Un invité répond » (pour Julien) se joue après l'étape S8. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["INV-01", "INV-02", "INV-03", "INV-05", "INV-06", "MSG-02", "RGP-06", "ARC-07"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir l'onglet Invités du mariage",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir la fiche de Léa & Maxime, puis l'onglet « Invités ». S'il n'y a pas d'onglet « Invités », jouer d'abord le parcours « Compte d'Exploitation ».",
+      "exigences": ["INV-01", "ARC-07"],
+      "checks": [
+        {"id": "S1.1", "label": "L'onglet « Invités » est présent sur la fiche"},
+        {"id": "S1.2", "label": "Avant toute donnée, l'écran demande d'ouvrir le module", "expected": "« Ouvrir le module Invités »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Confirmer l'analyse d'impact et ouvrir le module",
+      "instructions": "Cocher la confirmation de l'analyse d'impact, puis cliquer « Ouvrir le module Invités ».",
+      "exigences": ["RGP-06"],
+      "checks": [
+        {"id": "S2.1", "label": "La confirmation est demandée avant l'ouverture", "expected": "« Je confirme avoir complété l'analyse d'impact de mon activité pour les données des invités. »"},
+        {"id": "S2.2", "label": "Le bloc des réponses apparaît", "expected": "« Réponses »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Régler la clôture des réponses",
+      "instructions": "Ouvrir « Réglages des réponses (clôture, questions, relances) ». Clôture des réponses = 15/05/2027 ; cocher la question sur les régimes et allergies ; « Enregistrer les réglages ».",
+      "exigences": ["INV-03"],
+      "checks": [
+        {"id": "S3.1", "label": "Le champ explique que les liens expirent à la clôture", "expected": "« Clôture des réponses (les liens expirent à la fin de ce jour) »"},
+        {"id": "S3.2", "label": "Les réglages sont enregistrés", "expected": "« Réglages enregistrés. »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Importer un fichier au mauvais format",
+      "instructions": "Ouvrir « Importer une liste », choisir un PDF quelconque, puis « Voir l'aperçu ».",
+      "exigences": ["INV-02", "SEC-21"],
+      "checks": [
+        {"id": "S4.1", "label": "Le fichier est refusé avec la marche à suivre", "expected": "« Format non pris en charge : enregistrez le fichier en .xlsx ou .csv. »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Voir l'aperçu de la liste d'invités",
+      "instructions": "Choisir le fichier recette/invites-lea-maxime.csv, puis « Voir l'aperçu ».",
+      "exigences": ["INV-02", "RGP-06"],
+      "checks": [
+        {"id": "S5.1", "label": "L'aperçu rappelle que rien n'est encore enregistré", "expected": "« Rien n'est encore enregistré : vérifiez, puis importez. »"},
+        {"id": "S5.2", "label": "La colonne « Régime » est ignorée et signalée (seul l'invité donne son régime)", "expected": "« Colonne ignorée : … »"},
+        {"id": "S5.3", "label": "La ligne en double (Jeanne Morel, même e-mail) est signalée"},
+        {"id": "S5.4", "label": "Les trois enfants sont reconnus, sans coordonnées"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Importer la liste sans le doublon",
+      "instructions": "Écarter la ligne en double si l'aperçu le propose, puis cliquer « Importer … lignes ».",
+      "exigences": ["INV-02"],
+      "checks": [
+        {"id": "S6.1", "label": "L'import est terminé", "expected": "« Import terminé : … »"},
+        {"id": "S6.2", "label": "La liste compte 22 invités en 10 foyers, sans Jeanne Morel en double"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Ajouter un foyer à la main",
+      "instructions": "Ouvrir « Ajouter un foyer ». Prénom = Paul, E-mail = paul@ (incomplet), « Ajouter le foyer ». Puis vider l'e-mail sans mettre de téléphone, et valider. Enfin E-mail = paul.essai@exemple.test et « Ajouter le foyer ».",
+      "exigences": ["INV-01", "UX-10"],
+      "checks": [
+        {"id": "S7.1", "label": "Une adresse incomplète est refusée", "expected": "« Une adresse e-mail n'est pas valable. »"},
+        {"id": "S7.2", "label": "Un foyer sans moyen de contact est refusé", "expected": "« Indiquez un moyen de contact pour le foyer : l'e-mail ou le téléphone d'un adulte. »"},
+        {"id": "S7.3", "label": "Le foyer est ajouté", "expected": "« Foyer ajouté. »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Envoyer les invitations après le contrôle des destinataires",
+      "instructions": "Cliquer « Préparer l'envoi de … invitations ». Lire l'écran de contrôle, puis confirmer l'envoi. Ouvrir Mailpit (http://localhost:8025/).",
+      "exigences": ["INV-03", "MSG-02"],
+      "checks": [
+        {"id": "S8.1", "label": "Un écran de contrôle dit à combien de personnes part l'envoi, avant tout envoi", "expected": "« Cet envoi part à … personnes »"},
+        {"id": "S8.2", "label": "Les relances prévues sont annoncées", "expected": "« Relances prévues, aux foyers sans réponse qui ont une adresse e-mail : … »"},
+        {"id": "S8.3", "label": "Un e-mail d'invitation par foyer avec adresse arrive dans Mailpit"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir le plan de table du dîner",
+      "instructions": "Revenir à l'onglet « Invités », cliquer « Plan de table et synthèse pour le traiteur », puis « Composer le plan de « Dîner » ».",
+      "exigences": ["INV-05"],
+      "checks": [
+        {"id": "S9.1", "label": "L'écran « Plan de table » s'ouvre sur le dîner", "expected": "« Plan de table »"},
+        {"id": "S9.2", "label": "Un compteur dit qui reste à placer ou attend sa réponse"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Ajouter des tables",
+      "instructions": "Ouvrir « Ajouter des tables ». Nombre de tables = 1, Places par table = 61, « Ajouter les tables ». Puis Nombre de tables = 3, Places par table = 8.",
+      "exigences": ["INV-05", "UX-10"],
+      "checks": [
+        {"id": "S10.1", "label": "Une table de 61 places est refusée", "expected": "« Le nombre de places d'une table va de 1 à 60. »"},
+        {"id": "S10.2", "label": "Les trois tables sont ajoutées", "expected": "« Tables ajoutées. »"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Placer un foyer entier, puis dépasser une table",
+      "instructions": "Placer tout le foyer Morel à la première table (« Déplacer … », tout le foyer). Puis placer d'autres foyers à la même table jusqu'à dépasser 8 personnes.",
+      "exigences": ["INV-05"],
+      "checks": [
+        {"id": "S11.1", "label": "Le foyer entier est placé en un geste", "expected": "« Foyer … : … placées à « … ». »"},
+        {"id": "S11.2", "label": "La table trop pleine est signalée sans bloquer", "expected": "« Au-delà de sa capacité »"},
+        {"id": "S11.3", "label": "Le geste se fait sans glisser-déposer (choix dans une liste)", "required": false}
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Sortir la synthèse pour le traiteur",
+      "instructions": "Dans « Synthèse pour le traiteur », télécharger le « Tableur nominatif » puis le « Tableur sans nom ».",
+      "exigences": ["INV-06"],
+      "checks": [
+        {"id": "S12.1", "label": "Le tableur nominatif donne table, nom, type de repas, régimes et réponse"},
+        {"id": "S12.2", "label": "Le tableur sans nom ne contient aucun nom d'invité"},
+        {"id": "S12.3", "label": "Les nombres concordent avec le plan à l'écran"}
+      ]
+    }
+  ]
+}

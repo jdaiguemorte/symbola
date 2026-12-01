@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recette-scenario/1.0",
+  "title": "Parcours de recette importable par le Co-pilote de recette",
+  "type": "object",
+  "required": ["title", "steps"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": "recette-scenario/1.0", "description": "Identifiant du format. Recommandé." },
+    "title": { "type": "string", "minLength": 1, "description": "Nom du parcours (sert de nom de recette par défaut)." },
+    "description": { "type": "string", "description": "Objectif et périmètre du parcours." },
+    "version": { "type": "string", "description": "Version de l'application ou du lot recetté." },
+    "base_url": { "type": "string", "format": "uri", "description": "URL de base : les 'url' relatives des étapes sont résolues à partir d'elle. Si absente, résolution par rapport à la page courante." },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "description": "Identifiant unique (ex. S1). Par défaut : S<n>." },
+          "title": { "type": "string", "minLength": 1, "description": "Ce que le testeur doit faire, en une phrase courte." },
+          "url": { "type": "string", "description": "Écran à ouvrir (absolu ou relatif à base_url). Affiche un bouton « Ouvrir l'écran »." },
+          "instructions": { "type": "string", "description": "Consignes détaillées : actions et jeux de données. Les retours à la ligne sont conservés." },
+          "checks": {
+            "type": "array",
+            "description": "Contrôles à valider (✓ / ✗ / N/A). Si absent ou vide, un contrôle « Étape réalisée sans difficulté » est ajouté.",
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1, "description": "Forme courte : le libellé seul." },
+                {
+                  "type": "object",
+                  "required": ["label"],
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": { "type": "string", "description": "Identifiant unique (ex. S1.2). Par défaut : <id étape>.<n>." },
+                    "label": { "type": "string", "minLength": 1, "description": "Le point à vérifier, formulé pour être tranché par oui / non." },
+                    "expected": { "type": "string", "description": "Résultat attendu précis (message, valeur, comportement)." },
+                    "required": { "type": "boolean", "default": true, "description": "false = facultatif : n'empêche pas de considérer le parcours comme complet." },
+                    "measure": { "enum": ["page_load"], "description": "page_load : affiche et enregistre le temps de chargement de la page (Navigation Timing)." },
+                    "max_ms": { "type": "integer", "minimum": 1, "description": "Seuil en millisecondes associé à 'measure'." }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

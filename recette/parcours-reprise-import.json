@@ -1,0 +1,134 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Reprise et import (tableur, mariage en cours, PDF)",
+  "description": "Pour la wedding planner. Elle importe 600 contacts d'un tableur (colonnes, lignes écartées, doublons, confirmation), retire l'import puis reprend un mariage en cours d'un autre outil, et essaie un PDF scanné (scénario SC-10). Compte : de préférence une organisation sans contacts (adresse neuve, après le parcours « Premiers pas ») ; avec « [Recette] Atelier Camille R. », les nombres diffèrent de quelques unités. Fichiers fournis par le dépôt : docs/recette/contacts-import-test-600.csv ; packages/testing/import-corpus/files/libreoffice.xls ; packages/testing/import-corpus/files/tableur-planner/budget.csv ; packages/testing/import-corpus/files/logiciel-tiers/fiche-scannee.pdf. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["HUB-14", "PAR-01", "UX-07", "UX-10", "CHR-08"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir « Reprendre et importer »",
+      "url": "import",
+      "instructions": "Ouvrir l'écran et choisir « Des contacts ».",
+      "exigences": ["HUB-14"],
+      "checks": [
+        {"id": "S1.1", "label": "Le titre est « Reprendre et importer »", "expected": "« Reprendre et importer »", "required": false},
+        {"id": "S1.2", "label": "L'écran demande ce qu'on veut importer", "expected": "« Que voulez-vous importer ? » : Des contacts, Un carnet de prestataires, Une autre liste"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Déposer un ancien fichier Excel",
+      "instructions": "Choisir le fichier libreoffice.xls, puis « Lire le fichier ».",
+      "exigences": ["HUB-14", "UX-10"],
+      "checks": [
+        {"id": "S2.1", "label": "Le fichier .xls est refusé avec la marche à suivre", "expected": "« Erreur : c'est un ancien fichier Excel (.xls), ou un classeur protégé par un mot de passe. Enregistrez-le au format Excel (.xlsx), sans mot de passe, puis déposez-le. »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Déposer un fichier de budget à la place des contacts",
+      "instructions": "Choisir budget.csv (dossier tableur-planner), puis « Lire le fichier ». Cliquer ensuite « Choisir un autre fichier ».",
+      "exigences": ["HUB-14"],
+      "checks": [
+        {"id": "S3.1", "label": "L'écran reconnaît que ce n'est pas une liste de contacts et le dit", "expected": "« Erreur : ce fichier ressemble à … pas à … Ses colonnes : … »"},
+        {"id": "S3.2", "label": "Deux sorties sont proposées : le reprendre comme budget, ou choisir un autre fichier", "expected": "« Choisir un autre fichier »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Lire le fichier de 600 contacts et associer les colonnes",
+      "instructions": "Choisir contacts-import-test-600.csv, « Lire le fichier ». Pour la colonne « Catégorie », choisir « Une note sur la fiche ». Cliquer « Continuer ».",
+      "exigences": ["HUB-14"],
+      "checks": [
+        {"id": "S4.1", "label": "Les colonnes nom, téléphone, e-mail et ville sont reconnues d'elles-mêmes"},
+        {"id": "S4.2", "label": "La colonne « Catégorie » peut devenir une note sur la fiche", "expected": "« Une note sur la fiche »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Écarter les prestataires et les lieux",
+      "instructions": "À l'étape des lignes, dans « Écarter des lignes selon « Catégorie » », cocher prestataire et lieu, puis « Continuer ».",
+      "exigences": ["HUB-14"],
+      "checks": [
+        {"id": "S5.1", "label": "Chaque valeur dit son nombre de lignes", "expected": "prestataire (125 lignes), lieu (67 lignes)"},
+        {"id": "S5.2", "label": "Les lignes écartées sont comptées"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Traiter les doublons",
+      "instructions": "À l'étape des rapprochements, lire les doublons signalés. Choisir d'ignorer une ligne, puis « Continuer ».",
+      "exigences": ["HUB-14", "DAT-12"],
+      "checks": [
+        {"id": "S6.1", "label": "Une ligne qui a la même adresse qu'une autre est expliquée", "expected": "« Même adresse e-mail que la ligne … : cette ligne complète la première. »"},
+        {"id": "S6.2", "label": "La ligne ignorée est marquée comme telle", "expected": "« Cette ligne sera ignorée. »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Fermer l'onglet en cours de route, puis revenir",
+      "url": "import",
+      "instructions": "Avant de confirmer, fermer l'onglet. Rouvrir l'écran « Reprendre et importer ».",
+      "exigences": ["HUB-14", "PAR-01"],
+      "checks": [
+        {"id": "S7.1", "label": "L'import laissé en plan est proposé en tête, prêt à continuer"},
+        {"id": "S7.2", "label": "Les choix déjà faits (colonnes, lignes écartées) sont conservés"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Confirmer l'import",
+      "instructions": "Reprendre l'import, aller jusqu'à la confirmation, puis cliquer « Importer … contacts ».",
+      "exigences": ["HUB-14"],
+      "checks": [
+        {"id": "S8.1", "label": "Le bilan s'affiche", "expected": "« Import terminé »"},
+        {"id": "S8.2", "label": "Les lignes non reprises sont comptées et expliquées"},
+        {"id": "S8.3", "label": "La fiche de Mathieu HENRY porte la note de sa catégorie", "expected": "Catégorie : client"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Retirer l'import",
+      "instructions": "Revenir à « Reprendre et importer », ouvrir le fichier dans le journal, « Retirer cet import… » puis « Retirer l'import ».",
+      "exigences": ["UX-07", "HUB-14"],
+      "checks": [
+        {"id": "S9.1", "label": "Le retrait annonce combien d'éléments sont annulés", "expected": "« … éléments annulés », puis ce qui est gardé"},
+        {"id": "S9.2", "label": "Les contacts importés ont disparu de la liste des contacts"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Reprendre un mariage en cours",
+      "url": "reprise",
+      "instructions": "Pour la ligne du carnet de prestataires, dire qu'on n'a pas ce fichier. Puis « Saisir les noms et la date » du mariage : d'abord « Continuer la reprise » sans nom ; puis Nom = Emma & Théo, Date = 04/09/2027.",
+      "exigences": ["HUB-14", "CHR-08"],
+      "checks": [
+        {"id": "S10.1", "label": "L'écran annonce les six fichiers possibles et compte ceux qui sont faits", "expected": "« 0 fichier sur 6 »"},
+        {"id": "S10.2", "label": "Un nom vide est refusé avec un exemple", "expected": "« Donnez un nom à l'évènement, par exemple « Léa & Maxime ». »"},
+        {"id": "S10.3", "label": "Le mariage est enregistré", "expected": "« Mariage enregistré : … »"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Reprendre le budget d'un tableur",
+      "instructions": "Sur la ligne Budget, déposer budget.csv et aller jusqu'au bout de l'import.",
+      "exigences": ["HUB-14", "BUD-01"],
+      "checks": [
+        {"id": "S11.1", "label": "Les lignes du budget apparaissent dans l'onglet budget d'Emma & Théo"},
+        {"id": "S11.2", "label": "La reprise compte ce fichier comme fait"}
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Déposer un PDF scanné",
+      "instructions": "Sur Emma & Théo, onglet budget, menu « ⋯ », « Reprendre les prestataires retenus (PDF) ». Choisir fiche-scannee.pdf.",
+      "exigences": ["HUB-14", "UX-10"],
+      "checks": [
+        {"id": "S12.1", "label": "Le PDF scanné est refusé avec la marche à suivre", "expected": "« Erreur : ce PDF est une image, Symbola ne peut pas en lire le texte. Exportez-le de nouveau depuis votre logiciel, au lieu de le scanner. »"}
+      ]
+    }
+  ]
+}

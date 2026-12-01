@@ -1,0 +1,102 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Un invité répond à l'invitation",
+  "description": "Parcours fait pour Julien (les invités n'ont pas de compte). Jeanne Morel, grand-tante du marié, répond depuis son téléphone : présente au dîner, absente au brunch, sans gluten avec son accord ; puis elle modifie sa réponse (scénario SC-07). Le lien arrive dans Mailpit (http://localhost:8025/) après l'étape S8 du parcours « Invités et plan de table », qui a importé recette/invites-lea-maxime.csv. Jouer en largeur de téléphone (360 px) avec un zoom de 130 %. Ouvrir le lien dans une fenêtre privée sans session de l'équipe. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "Julien (tiers sans compte : invités)",
+  "exigences": ["INV-03", "INV-04", "INV-07", "UX-11", "SEC-15", "RGP-06", "NFR-17"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir l'invitation de Jeanne",
+      "url": "http://localhost:8025/",
+      "instructions": "Dans Mailpit, ouvrir l'invitation envoyée au foyer Morel (adresse de Jeanne Morel) et cliquer le bouton de réponse ; ouvrir dans une fenêtre privée en largeur de téléphone.",
+      "exigences": ["INV-03", "UX-11"],
+      "checks": [
+        {"id": "S1.1", "label": "L'e-mail dit qui invite et demande de répondre"},
+        {"id": "S1.2", "label": "La page s'ouvre sans compte et dit qui invite", "expected": "« … vous invitent à leur mariage » (ici : Léa & Maxime)"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Envoyer une réponse incomplète",
+      "instructions": "Dans « Qui sera présent ? », répondre seulement pour Jeanne au dîner, puis « Envoyer ma réponse ».",
+      "exigences": ["INV-04", "UX-10"],
+      "checks": [
+        {"id": "S2.1", "label": "La réponse est refusée tant qu'il manque une réponse", "expected": "« Répondez par oui ou non pour chaque personne et chaque moment. »"},
+        {"id": "S2.2", "label": "Les réponses déjà données sont conservées"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Répondre pour chaque personne et chaque moment",
+      "instructions": "Jeanne et Michel : présents à la cérémonie et au dîner, absents au brunch.",
+      "exigences": ["INV-04"],
+      "checks": [
+        {"id": "S3.1", "label": "Chaque moment a un choix par personne", "expected": "« Oui, présent » / « Non, absent »"},
+        {"id": "S3.2", "label": "Les boutons se touchent sans viser, même avec le zoom à 130 %", "required": false}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Indiquer un régime, avec son accord",
+      "instructions": "Dans « Régimes et allergies », essayer de cocher Sans gluten avant de donner son accord ; puis cocher la case d'accord et Sans gluten pour Jeanne.",
+      "exigences": ["INV-07", "RGP-06"],
+      "checks": [
+        {"id": "S4.1", "label": "Les régimes restent inactifs tant que l'accord n'est pas donné"},
+        {"id": "S4.2", "label": "Le texte d'accord explique à quoi sert le régime"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Envoyer la réponse",
+      "instructions": "Cliquer « Envoyer ma réponse ».",
+      "exigences": ["INV-04"],
+      "checks": [
+        {"id": "S5.1", "label": "La réponse est confirmée", "expected": "« Merci, votre réponse est enregistrée »"},
+        {"id": "S5.2", "label": "Le récapitulatif reprend les présences et le régime de Jeanne", "expected": "« Régime de … : … »"},
+        {"id": "S5.3", "label": "Tout s'est fait en moins d'une minute environ"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Modifier la réponse",
+      "instructions": "Cliquer « Modifier ma réponse », passer Michel à présent au brunch, envoyer.",
+      "exigences": ["INV-04"],
+      "checks": [
+        {"id": "S6.1", "label": "La modification est enregistrée et le récapitulatif est à jour"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Lire la réponse côté planner",
+      "instructions": "Connecté comme Camille Roussel (autre navigateur), fiche Léa & Maxime, onglet « Invités ».",
+      "exigences": ["INV-04", "INV-06"],
+      "checks": [
+        {"id": "S7.1", "label": "Le foyer Morel a répondu, avec les présences par moment"},
+        {"id": "S7.2", "label": "Le régime sans gluten de Jeanne compte dans la synthèse pour le traiteur"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Ouvrir un lien d'invitation abîmé",
+      "instructions": "Dans la fenêtre privée, recoller le lien de Jeanne en changeant ses derniers caractères.",
+      "exigences": ["SEC-15", "SEC-16"],
+      "checks": [
+        {"id": "S8.1", "label": "Le lien est refusé sans rien révéler du mariage", "expected": "« Lien inconnu »"},
+        {"id": "S8.2", "label": "Le message dit à qui demander un nouveau lien", "expected": "« Ce lien ne permet pas, ou plus, de répondre. Si vous pensez qu'il s'agit d'une erreur, demandez un nouveau lien aux personnes qui vous ont invité. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Répondre au lecteur d'écran (facultatif)",
+      "instructions": "Avec VoiceOver (iPhone ou Mac) ou NVDA, rejouer la réponse d'Antoine Leroy (son invitation est dans Mailpit) sans regarder l'écran.",
+      "exigences": ["NFR-17", "INV-04"],
+      "checks": [
+        {"id": "S9.1", "label": "Chaque question et chaque choix est annoncé clairement", "required": false},
+        {"id": "S9.2", "label": "La réponse peut être envoyée sans aide", "required": false}
+      ]
+    }
+  ]
+}

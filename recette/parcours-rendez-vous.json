@@ -1,0 +1,113 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Rendez-vous (côté planner)",
+  "description": "Pour la wedding planner. Elle ouvre sa page de réservation (type de rendez-vous, adresse, disponibilités), vérifie que les jours de mariage sont bloqués, saisit un rendez-vous à la main, le rattache à un mariage et en tire une tâche (scénario SC-02, étape 2). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). Préalable : le module Rendez-vous est fermé par défaut ; le parcours « Compte d'Exploitation » l'ouvre (à faire d'abord). Le parcours « Réserver un rendez-vous » (pour Julien) prolonge celui-ci côté visiteur. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["RDV-01", "RDV-02", "RDV-03", "RDV-04", "EVT-10", "HUB-29"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir les rendez-vous",
+      "url": "rendez-vous",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir l'écran. Si l'écran dit que le module n'est pas activé, s'arrêter et jouer d'abord le parcours « Compte d'Exploitation ».",
+      "exigences": ["RDV-01", "ARC-07"],
+      "checks": [
+        {"id": "S1.1", "label": "Le module est ouvert (sinon ce message s'affiche, sans erreur)", "expected": "Sinon : « Le module Rendez-vous n'est pas activé pour votre organisation. »"},
+        {"id": "S1.2", "label": "L'écran vide propose de démarrer en trois étapes", "expected": "« Ouvrez votre page de réservation en trois étapes »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Créer un type de rendez-vous",
+      "url": "rendez-vous/reglages",
+      "instructions": "Dans « Types et page de réservation » : Nom = Premier rendez-vous, Durée = 60 minutes, puis « Créer le type ».",
+      "exigences": ["RDV-01"],
+      "checks": [
+        {"id": "S2.1", "label": "Le type est créé et déjà proposé sur la page", "expected": "« Type créé : réglez-le si besoin, il est déjà proposé sur votre page. »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Choisir l'adresse de la page de réservation",
+      "instructions": "Dans « Adresse de la page », saisir AB (trop court) et quitter le champ ; puis atelier-camille-recette et quitter le champ. Cocher « Page ouverte aux réservations ».",
+      "exigences": ["RDV-01", "UX-10"],
+      "checks": [
+        {"id": "S3.1", "label": "Une adresse trop courte est refusée", "expected": "« L'adresse doit compter 3 à 60 caractères : lettres minuscules, chiffres et tirets. »"},
+        {"id": "S3.2", "label": "La bonne adresse s'enregistre seule en quittant le champ", "expected": "« Enregistré » avec une coche"},
+        {"id": "S3.3", "label": "Noter l'adresse publique : elle sert au parcours « Réserver un rendez-vous »", "required": false}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Régler ses disponibilités",
+      "url": "rendez-vous/disponibilites",
+      "instructions": "Dans « Ma semaine », ne garder ouverts que le mardi et le jeudi, de 10 h à 18 h (fermer les autres jours s'ils sont ouverts), puis « Enregistrer ma semaine ».",
+      "exigences": ["RDV-02"],
+      "checks": [
+        {"id": "S4.1", "label": "Les disponibilités sont enregistrées", "expected": "« Disponibilités enregistrées. »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Vérifier que les jours de mariage bloquent l'agenda",
+      "url": "events/parametres/plages-occupees",
+      "instructions": "Lire la règle des mariages dans « Plages occupées dans l'agenda ».",
+      "exigences": ["RDV-02", "HUB-29"],
+      "checks": [
+        {"id": "S5.1", "label": "Un mariage occupe toute la journée", "expected": "Le jour même, 8 h → le jour même, 22 h"},
+        {"id": "S5.2", "label": "Le réglage « Les options bloquent aussi mon agenda » est présent", "expected": "« Les options bloquent aussi mon agenda »", "required": false}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Saisir un rendez-vous à la main",
+      "url": "rendez-vous/nouveau",
+      "instructions": "Type = Premier rendez-vous ; Jour et heure = un mardi prochain à 11 h ; Nom = Inès Garnier ; E-mail = ines@ (incomplet) ; valider. Corriger en ines.garnier@exemple.test et « Enregistrer le rendez-vous ».",
+      "exigences": ["RDV-03", "UX-10"],
+      "checks": [
+        {"id": "S6.1", "label": "Une adresse e-mail incomplète est refusée", "expected": "« L'adresse e-mail n'est pas valable. »"},
+        {"id": "S6.2", "label": "Le rendez-vous est enregistré", "expected": "« Rendez-vous enregistré. »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Tirer une tâche d'un rendez-vous non rattaché",
+      "instructions": "Ouvrir le rendez-vous. Dans les actions, Quoi = Envoyer le devis, Pour quand = dans 3 jours, « Ajouter l'action », puis « Faire de « Envoyer le devis » une tâche de l'évènement ».",
+      "exigences": ["EVT-10"],
+      "checks": [
+        {"id": "S7.1", "label": "Sans évènement rattaché, la tâche est refusée avec une explication", "expected": "« Rattachez d'abord ce rendez-vous à un évènement : la tâche sera rangée dans son rétroplanning. »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Rattacher le rendez-vous à un mariage, puis créer la tâche",
+      "instructions": "Rattacher le rendez-vous à Léa & Maxime (bouton « Rattacher »), puis refaire « Faire de « Envoyer le devis » une tâche de l'évènement ».",
+      "exigences": ["EVT-10", "RDV-04"],
+      "checks": [
+        {"id": "S8.1", "label": "Le rattachement est confirmé", "expected": "« Rendez-vous rattaché à l'évènement. »"},
+        {"id": "S8.2", "label": "La tâche est créée dans le rétroplanning", "expected": "« Tâche créée dans le rétroplanning de l'évènement. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Écrire le compte rendu",
+      "instructions": "Dans « Notes », écrire Budget autour de 30 000 €, puis « Enregistrer le compte rendu ».",
+      "exigences": ["RDV-04"],
+      "checks": [
+        {"id": "S9.1", "label": "Le compte rendu est enregistré et relu à l'identique après rechargement"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Retrouver le rendez-vous dans le calendrier de l'accueil",
+      "url": "./",
+      "instructions": "Ouvrir « Aujourd'hui » et naviguer dans le calendrier jusqu'au jour du rendez-vous.",
+      "exigences": ["HUB-08", "RDV-03"],
+      "checks": [
+        {"id": "S10.1", "label": "Le rendez-vous apparaît au bon jour et à la bonne heure"}
+      ]
+    }
+  ]
+}

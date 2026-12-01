@@ -1,0 +1,127 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Le budget d'un mariage",
+  "description": "Pour la wedding planner. Elle lit le budget de Léa & Maxime, ajoute une ligne, rattache le devis du traiteur (9 600 € TTC, acompte de 30 %), ajoute l'échéance de solde, marque l'acompte payé et demande au client de valider une dépense (scénario SC-04). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). Les montants attendus sont ceux du jeu tel que chargé, avant toute modification ; si un autre parcours a déjà changé le budget, comparer les écarts plutôt que les totaux. Prévoir un petit PDF quelconque pour le devis du traiteur. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["BUD-01", "BUD-02", "BUD-03", "BUD-04", "BUD-06", "BUD-09", "PRE-02", "POR-03", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir le budget de Léa et Maxime",
+      "instructions": "Ouvrir « Évènements », cliquer Léa & Maxime, puis l'onglet « Budget et prestataires ». Recharger la page (F5) pour mesurer l'affichage.",
+      "exigences": ["BUD-01", "NFR-01"],
+      "checks": [
+        {"id": "S1.1", "label": "Le budget s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S1.2", "label": "Le total prévu est exact", "expected": "« Prévu » 30 900,00 €"},
+        {"id": "S1.3", "label": "Le total réglé et le reste à payer sont exacts", "expected": "« Réglé » 8 190,00 € ; « Reste à payer » 15 960,00 €"},
+        {"id": "S1.4", "label": "L'en-tête rappelle le budget souhaité du client", "expected": "budget souhaité 35 000,00 €"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Lire la ligne du traiteur",
+      "instructions": "Repérer le poste Traiteur.",
+      "exigences": ["PRE-02", "BUD-03"],
+      "checks": [
+        {"id": "S2.1", "label": "Maison Haddad est retenue, contrat non signé", "expected": "« Retenu, contrat non signé »"},
+        {"id": "S2.2", "label": "La prochaine échéance est l'acompte de 2 880,00 €"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Ouvrir le détail du budget",
+      "instructions": "Dans le menu « Autres actions du budget », choisir « Détail du budget (simulation, HT, exports) ».",
+      "exigences": ["BUD-01", "BUD-02", "BUD-04"],
+      "checks": [
+        {"id": "S3.1", "label": "Les cinq montants sont présentés", "expected": "Estimé, Réel, Engagé, Payé, Reste à payer"},
+        {"id": "S3.2", "label": "L'enveloppe et le seuil d'alerte sont lisibles", "expected": "« Enveloppe et seuil d'alerte » : 35 000,00 €, seuil 31 500,00 € (90 %)"},
+        {"id": "S3.3", "label": "Les montants sont dits TTC pour un client particulier", "expected": "« Montants TTC (client particulier). »", "required": false}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Ajouter une ligne au poste Traiteur",
+      "instructions": "Cliquer « Ajouter une ligne » sur le poste Traiteur. D'abord valider avec un libellé vide ; puis Libellé = Vin d'honneur, Prestataire = Maison Haddad, et valider.",
+      "exigences": ["BUD-03", "UX-10"],
+      "checks": [
+        {"id": "S4.1", "label": "Un libellé vide est refusé", "expected": "« Le libellé de la ligne est obligatoire. »"},
+        {"id": "S4.2", "label": "La ligne est ajoutée", "expected": "« Ligne ajoutée. »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Saisir un montant négatif, puis le corriger",
+      "instructions": "Ouvrir « Modifier « Vin d'honneur » ». Saisir Estimé = -100 et enregistrer ; puis Estimé = 600 et « Enregistrer le budget ».",
+      "exigences": ["BUD-02", "UX-10"],
+      "checks": [
+        {"id": "S5.1", "label": "Un montant négatif est refusé", "expected": "« Le montant doit être positif ou nul. »"},
+        {"id": "S5.2", "label": "Avant d'enregistrer, un bandeau signale la ligne modifiée", "expected": "« 1 ligne modifiée, pas encore enregistrée. »", "required": false},
+        {"id": "S5.3", "label": "L'enregistrement est confirmé", "expected": "« Budget enregistré : 1 ligne. »"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Rattacher le devis du traiteur",
+      "instructions": "Ouvrir « Modifier « Dîner, 120 couverts » ». Nature du document = « Devis », joindre le PDF, cliquer « Joindre le document ».",
+      "exigences": ["BUD-03", "PRE-02"],
+      "checks": [
+        {"id": "S6.1", "label": "Le document est joint à la ligne", "expected": "« Document joint. »"},
+        {"id": "S6.2", "label": "L'échéancier de Maison Haddad affiche l'engagé du traiteur", "expected": "Engagé 9 600,00 € · payé 0,00 € · reste 9 600,00 €"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Ajouter l'échéance de solde du traiteur",
+      "instructions": "Dans la même ligne, ajouter une échéance : Libellé = Solde du traiteur ; Montant en % de l'engagé du prestataire = 120 ; valider. Corriger à 70 % avec une date au 29/05/2027, puis « Ajouter l'échéance ».",
+      "exigences": ["BUD-03", "BUD-06"],
+      "checks": [
+        {"id": "S7.1", "label": "Un pourcentage au-delà de 100 est refusé", "expected": "« Saisissez un montant positif, ou un pourcentage de 0,01 à 100. »"},
+        {"id": "S7.2", "label": "L'échéance est ajoutée", "expected": "« Échéance ajoutée. »"},
+        {"id": "S7.3", "label": "Le solde vaut 6 720,00 € (70 % de 9 600 €)"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Marquer l'acompte du traiteur payé",
+      "instructions": "Dans l'échéancier, cliquer « Marquer « Acompte du traiteur, 30 % » payée ». Revenir sur l'onglet « Budget et prestataires ».",
+      "exigences": ["BUD-06", "BUD-02"],
+      "checks": [
+        {"id": "S8.1", "label": "L'échéance porte sa date de paiement", "expected": "payée le …"},
+        {"id": "S8.2", "label": "L'échéancier du traiteur est à jour", "expected": "Engagé 9 600,00 € · payé 2 880,00 € · reste 6 720,00 €"},
+        {"id": "S8.3", "label": "Le réglé et le reste à payer de tout le budget suivent au centime", "expected": "Réglé 11 070,00 € ; Reste à payer 13 080,00 € (avant la ligne Vin d'honneur, qui ajoute son engagé s'il est saisi)"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Exporter le budget",
+      "instructions": "Sur le détail du budget, cliquer « Exporter en XLSX » puis « Exporter en PDF ».",
+      "exigences": ["BUD-09"],
+      "checks": [
+        {"id": "S9.1", "label": "Les deux fichiers se téléchargent et s'ouvrent"},
+        {"id": "S9.2", "label": "Leurs totaux sont ceux de l'écran, au centime"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Demander aux mariés de valider une dépense",
+      "instructions": "Onglet « Mariés », bloc « Décisions du client ». Cliquer « Demander une décision », Sorte de décision = « Valider une dépense », choisir la ligne Vin d'honneur, puis « Demander la décision ».",
+      "exigences": ["POR-03", "BUD-04"],
+      "checks": [
+        {"id": "S10.1", "label": "La demande est envoyée au portail", "expected": "« Décision demandée : elle apparaît dans le portail. »"},
+        {"id": "S10.2", "label": "La demande apparaît en attente dans « Décisions du client »"}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Régler le seuil d'alerte avec une valeur impossible",
+      "instructions": "Sur le détail du budget, champ du seuil de cet évènement : saisir 600, puis « Enregistrer le seuil ». Corriger à 85.",
+      "exigences": ["BUD-04"],
+      "checks": [
+        {"id": "S11.1", "label": "Un seuil de 600 % est refusé", "expected": "« Le seuil est un nombre entier de 1 à 500 %. »"},
+        {"id": "S11.2", "label": "Le seuil de 85 % est enregistré", "expected": "« Seuil enregistré. »"}
+      ]
+    }
+  ]
+}

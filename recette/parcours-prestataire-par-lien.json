@@ -1,0 +1,117 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Le prestataire par son lien personnel",
+  "description": "Parcours fait pour Julien (les prestataires n'ont pas de compte). Karim Haddad, traiteur retenu, ouvre son lien : il voit le mariage, les lieux et ses horaires, jamais les prix, le budget ni les autres prestataires, et tout ce qui sort de sa portée lui est refusé (scénario SC-S3). Puis une fleuriste répond à un brief : disponible, avec son devis ; une autre répond qu'elle n'est pas disponible (scénario SC-05). Liens : celui de Karim Haddad est dans la partie « Liens personnels » du fichier de comptes du jeu fictif (jamais copié dans le dépôt) ; ceux des fleuristes arrivent dans Mailpit (http://localhost:8025/) après l'étape S7 du parcours « Prestataires et carnet ». Côté planner : Camille Roussel. Ouvrir chaque lien dans une fenêtre privée sans session de l'équipe. Prévoir un petit PDF et un fichier Word quelconques. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "Julien (tiers sans compte : prestataires)",
+  "exigences": ["UX-11", "PRE-03", "PRE-04", "SEC-14", "SEC-17", "SEC-21"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Préparer côté planner : partager le programme",
+      "instructions": "Connecté comme Camille Roussel, fiche Léa & Maxime, onglet « Programme » : partager la version en cours (« Partager… » puis « Partager la version … »). Se déconnecter.",
+      "exigences": ["CHR-07"],
+      "checks": [
+        {"id": "S1.1", "label": "Le programme est partagé (une version numérotée est diffusée)"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Ouvrir le lien de Karim Haddad",
+      "instructions": "Dans une fenêtre privée, coller le lien personnel de Karim Haddad (fichier de comptes).",
+      "exigences": ["UX-11", "SEC-17"],
+      "checks": [
+        {"id": "S2.1", "label": "L'espace s'ouvre sans compte et salue Karim Haddad", "expected": "« Bonjour … » (ici : Bonjour Karim Haddad)"},
+        {"id": "S2.2", "label": "Il voit le mariage, la date et son poste", "expected": "Léa & Maxime ; Maison Haddad — Traiteur"},
+        {"id": "S2.3", "label": "Il voit les lieux (Domaine des Tilleuls) et son contact chez la planner"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Lire ses horaires et télécharger son programme",
+      "instructions": "Lire « Vos horaires », puis télécharger le programme en PDF.",
+      "exigences": ["PRE-04", "CHR-07"],
+      "checks": [
+        {"id": "S3.1", "label": "Ses horaires de traiteur sont listés (mise en place, service…)"},
+        {"id": "S3.2", "label": "Le PDF se télécharge et ne contient que ce qui le concerne"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Vérifier ce qu'il ne voit pas",
+      "instructions": "Parcourir tout l'espace du prestataire.",
+      "exigences": ["SEC-14", "POR-10"],
+      "checks": [
+        {"id": "S4.1", "label": "Aucun prix ni montant n'apparaît"},
+        {"id": "S4.2", "label": "Aucun autre prestataire n'est nommé, hors titres du déroulé du jour"},
+        {"id": "S4.3", "label": "Aucune note interne de la planner n'apparaît"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Essayer d'ouvrir le portail des mariés avec le lien du prestataire",
+      "url": "portail",
+      "instructions": "Dans la même fenêtre, ouvrir l'écran (portail des mariés).",
+      "exigences": ["SEC-14", "SEC-12"],
+      "checks": [
+        {"id": "S5.1", "label": "L'accès est refusé comme si la page n'existait pas", "expected": "« Page introuvable »"},
+        {"id": "S5.2", "label": "Rien du portail des mariés n'est révélé"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Essayer d'ouvrir le budget et les évènements de la planner",
+      "url": "events",
+      "instructions": "Ouvrir l'écran, puis remplacer l'adresse par celle du budget de Léa & Maxime (budget/ suivi de l'identifiant du mariage, noté côté planner).",
+      "exigences": ["SEC-12", "SEC-14"],
+      "checks": [
+        {"id": "S6.1", "label": "Les évènements renvoient vers la connexion de l'équipe, sans rien montrer"},
+        {"id": "S6.2", "label": "Le budget renvoie vers la connexion de l'équipe, sans rien montrer"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Ouvrir le brief reçu par une fleuriste",
+      "url": "http://localhost:8025/",
+      "instructions": "Dans Mailpit, ouvrir la demande de devis reçue par Élodie Perrin Fleurs et cliquer le bouton « disponible » de l'e-mail (ouvrir dans la fenêtre privée).",
+      "exigences": ["PRE-03"],
+      "checks": [
+        {"id": "S7.1", "label": "L'écran reprend le choix fait dans l'e-mail et demande de le confirmer", "expected": "« Vous avez choisi « disponible » dans l'e-mail : confirmez d'un toucher. »"},
+        {"id": "S7.2", "label": "Le brief de la planner est lisible"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Confirmer et joindre son devis, avec des erreurs d'abord",
+      "instructions": "« Confirmer : je suis disponible ». Dans « Votre devis » : joindre un fichier Word et envoyer ; puis le PDF avec Montant TTC = abc et envoyer ; enfin Montant = 1 850 et « Envoyer mon devis ».",
+      "exigences": ["PRE-03", "SEC-21"],
+      "checks": [
+        {"id": "S8.1", "label": "Un fichier Word est refusé", "expected": "« Seules une photo ou un PDF sont acceptés. »"},
+        {"id": "S8.2", "label": "Un montant illisible est refusé", "expected": "« Le montant n'est pas lisible. »"},
+        {"id": "S8.3", "label": "Le devis est transmis", "expected": "« Merci, votre devis est transmis. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Répondre « pas disponible » pour une autre fleuriste",
+      "url": "http://localhost:8025/",
+      "instructions": "Dans Mailpit, ouvrir la demande reçue par une autre fleuriste (Atelier Verveine ou Les Fleurs du Causse), suivre le lien, puis « Je ne suis pas disponible ».",
+      "exigences": ["PRE-03"],
+      "checks": [
+        {"id": "S9.1", "label": "La réponse est enregistrée", "expected": "« Merci de votre réponse : vous n'êtes pas disponible. »"},
+        {"id": "S9.2", "label": "Elle ne voit ni Élodie Perrin Fleurs ni son devis"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Lire les réponses côté planner",
+      "instructions": "Connecté comme Camille, ouvrir la consultation du poste des fleurs de Léa & Maxime.",
+      "exigences": ["PRE-03"],
+      "checks": [
+        {"id": "S10.1", "label": "Élodie Perrin Fleurs est disponible avec un devis de 1 850 € et sa pièce"},
+        {"id": "S10.2", "label": "La fleuriste indisponible est marquée comme telle ; la troisième est sans réponse"}
+      ]
+    }
+  ]
+}

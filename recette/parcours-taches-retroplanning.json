@@ -1,0 +1,119 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Tâches et rétroplanning",
+  "description": "Pour la wedding planner. Elle filtre ses tâches de tous les mariages, en ajoute une hors évènement, la modifie, la coche et la rouvre, change des dates en lot puis lit le rétroplanning d'un mariage. Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif : 42 tâches pour Léa & Maxime, aucune tâche hors évènement ni en retard : le parcours les crée). Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["CHR-01", "CHR-02", "CHR-03", "CHR-04", "CHR-10", "UX-07", "UX-10", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir la liste de toutes les tâches",
+      "url": "taches",
+      "instructions": "Connectée avec le compte de Camille Roussel, ouvrir l'écran avec le bouton « Ouvrir l'écran ».",
+      "exigences": ["CHR-10", "NFR-01"],
+      "checks": [
+        {"id": "S1.1", "label": "La liste s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S1.2", "label": "Le sous-titre explique ce que contient l'écran", "expected": "« Les tâches de tous vos évènements et de l'agence »"},
+        {"id": "S1.3", "label": "Un décompte dit combien de tâches restent à faire", "expected": "« … tâches à faire » sur le nombre total de tâches"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Filtrer sur un mariage et une période",
+      "instructions": "Dans les filtres, choisir Évènement = Léa & Maxime et Période = « Ce mois-ci », puis retirer un filtre avec sa pastille, puis « Effacer les filtres ».",
+      "exigences": ["CHR-10"],
+      "checks": [
+        {"id": "S2.1", "label": "La liste ne garde que les tâches du mariage choisi"},
+        {"id": "S2.2", "label": "Chaque filtre actif a une pastille qui le retire", "expected": "« Retirer le filtre « … » »"},
+        {"id": "S2.3", "label": "« Effacer les filtres » remet toute la liste", "expected": "« Effacer les filtres »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Créer une tâche vide, puis une vraie tâche hors évènement",
+      "instructions": "Cliquer « Nouvelle tâche ». D'abord « Créer la tâche » sans rien remplir. Puis saisir : Tâche = Renouveler l'assurance RC Pro ; Évènement = Aucun évènement ; Échéance = 31/02/2027 (date fausse), valider ; corriger en 15/01/2027 ; Répétition = aucune ; « Créer la tâche ».",
+      "exigences": ["CHR-10", "UX-10"],
+      "checks": [
+        {"id": "S3.1", "label": "Sans nom ni date, les champs manquants sont signalés", "expected": "« Donnez un nom à la tâche, par exemple « Réserver la navette ». »"},
+        {"id": "S3.2", "label": "Une date qui n'existe pas est refusée", "expected": "« Écrivez une date qui existe, au format jj/mm/aaaa. »"},
+        {"id": "S3.3", "label": "L'aide du champ Évènement explique les tâches hors évènement", "expected": "« Ce qui ne dépend d'aucun mariage : TVA, assurance, comptabilité. »", "required": false},
+        {"id": "S3.4", "label": "La création est confirmée", "expected": "« Tâche créée : … » (ici : Renouveler l'assurance RC Pro)"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Modifier la tâche puis fermer sans enregistrer",
+      "instructions": "Cliquer le titre de la tâche, changer l'échéance au 20/01/2027 et cliquer « Enregistrer ». Rouvrir la tâche, changer le nom, puis la fermer sans enregistrer.",
+      "exigences": ["CHR-10", "UX-07"],
+      "checks": [
+        {"id": "S4.1", "label": "L'enregistrement est confirmé", "expected": "« Tâche enregistrée : Renouveler l'assurance RC Pro »"},
+        {"id": "S4.2", "label": "Fermer avec un changement non enregistré demande confirmation", "expected": "« Fermer sans enregistrer ? » avec « Revenir à la tâche »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Cocher la tâche, l'annuler, puis la rouvrir plus tard",
+      "instructions": "Cliquer « Fait » sur la tâche, puis « Annuler » dans le message. La cocher de nouveau et attendre plus de 10 secondes. Filtrer État = « Faites » et cliquer « Rouvrir » sur la ligne.",
+      "exigences": ["UX-07"],
+      "checks": [
+        {"id": "S5.1", "label": "« Annuler » remet la tâche à faire"},
+        {"id": "S5.2", "label": "Après 10 secondes, la tâche reste rouvrable depuis les tâches faites", "expected": "« Tâche remise à faire : Renouveler l'assurance RC Pro »"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Changer la date par le menu de la ligne",
+      "instructions": "Sur la ligne, ouvrir le menu « ⋯ », choisir « Changer la date… » puis « Lundi prochain ». Cliquer « Annuler » dans le message.",
+      "exigences": ["CHR-10", "UX-07"],
+      "checks": [
+        {"id": "S6.1", "label": "Le menu propose Demain, Lundi prochain, Dans une semaine et Autre date"},
+        {"id": "S6.2", "label": "Après « Annuler », la date d'origine revient", "expected": "« C'est rétabli : … » (ici : Renouveler l'assurance RC Pro)"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Décaler deux tâches en une fois",
+      "instructions": "Cliquer « Sélectionner », cocher deux tâches de Léa & Maxime, choisir « Changer la date… ». D'abord demander un décalage de 400 jours, puis de 7 jours, et « Appliquer à 2 tâches ». Enfin « Annuler » dans le message, puis « Terminer ».",
+      "exigences": ["CHR-03", "UX-07"],
+      "checks": [
+        {"id": "S7.1", "label": "Un décalage de 400 jours est refusé", "expected": "« Décalez de 1 à 366 jours (négatif pour avancer). »"},
+        {"id": "S7.2", "label": "Le bouton dit sur combien de tâches porte l'action", "expected": "« Appliquer à 2 tâches »"},
+        {"id": "S7.3", "label": "« Annuler » rétablit les deux tâches", "expected": "« C'est rétabli pour 2 tâches. »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Confier une tâche hors évènement aux mariés",
+      "instructions": "Ouvrir la tâche Renouveler l'assurance RC Pro et essayer de la confier aux mariés (champ « Qui s'en charge »).",
+      "exigences": ["CHR-10"],
+      "checks": [
+        {"id": "S8.1", "label": "Une tâche sans évènement ne peut être confiée qu'à l'agence", "expected": "« Une tâche sans évènement se confie à vous ou à un collègue. »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir le rétroplanning de Léa et Maxime",
+      "instructions": "Ouvrir « Évènements », cliquer Léa & Maxime, puis l'onglet « Tâches ». Recharger la page (F5) pour mesurer l'affichage.",
+      "exigences": ["CHR-01", "CHR-02", "NFR-01"],
+      "checks": [
+        {"id": "S9.1", "label": "Le rétroplanning s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S9.2", "label": "Le résumé compte les tâches faites et les retards", "expected": "« … faites sur 42 · … en retard »"},
+        {"id": "S9.3", "label": "Les dates sont comptées depuis le jour du mariage", "expected": "« dates comptées depuis le 12 juin 2027 »"},
+        {"id": "S9.4", "label": "Les tâches des mariés se lisent « Attend les mariés »", "expected": "« Attend les mariés »", "required": false}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Lire la place d'une tâche dans le rétroplanning",
+      "instructions": "Cliquer le titre de la tâche Organiser la dégustation finale (ou une autre tâche à faire).",
+      "exigences": ["CHR-02", "CHR-04"],
+      "checks": [
+        {"id": "S10.1", "label": "Le panneau dit combien de jours avant le jour J tombe la tâche", "expected": "« Place dans le rétroplanning », « … jours avant le jour J »"},
+        {"id": "S10.2", "label": "Le panneau explique que l'échéance suit la date du mariage", "expected": "« Si la date de l'évènement change, l'échéance suit. »"},
+        {"id": "S10.3", "label": "La tâche peut être marquée comme étape clé", "expected": "« Marquer comme étape clé »", "required": false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Réserver un rendez-vous (visiteur)",
+  "description": "Parcours fait pour Julien (le visiteur n'a pas de compte). Une future mariée réserve un premier rendez-vous sur la page publique de la planner, reçoit la confirmation, reporte puis annule ; deux visiteurs visent le même créneau. À jouer après le parcours « Rendez-vous (côté planner) », qui ouvre la page à l'adresse atelier-camille-recette (si une autre adresse a été choisie, corriger l'adresse des étapes). Les e-mails arrivent dans Mailpit (http://localhost:8025/). Ouvrir la page dans une fenêtre privée sans session de l'équipe. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "Julien (tiers sans compte : visiteur)",
+  "exigences": ["RDV-01", "RDV-02", "RDV-03", "UX-11"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir la page de réservation",
+      "url": "reserver/atelier-camille-recette",
+      "instructions": "Dans une fenêtre privée, ouvrir l'écran.",
+      "exigences": ["RDV-01"],
+      "checks": [
+        {"id": "S1.1", "label": "La page s'ouvre sans compte, au nom de l'agence"},
+        {"id": "S1.2", "label": "Le type « Premier rendez-vous » est proposé"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Choisir un jour et une heure",
+      "instructions": "Choisir un mardi ou un jeudi à venir, puis une heure, puis « Suivant ».",
+      "exigences": ["RDV-02"],
+      "checks": [
+        {"id": "S2.1", "label": "Les créneaux respectent les disponibilités réglées par la planner (mardi et jeudi, 10 h à 18 h)"},
+        {"id": "S2.2", "label": "Les créneaux trop proches (moins de 24 h) ne sont pas proposés", "required": false}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Saisir ses coordonnées avec des erreurs",
+      "instructions": "Dans « Vos coordonnées », laisser le nom vide et saisir clara@ ; valider. Puis Nom = Clara Essai, E-mail = clara.essai@exemple.test.",
+      "exigences": ["RDV-03", "UX-10"],
+      "checks": [
+        {"id": "S3.1", "label": "Le nom est demandé", "expected": "« Indiquez votre nom. »"},
+        {"id": "S3.2", "label": "Une adresse incomplète est refusée et la raison est donnée", "expected": "« Indiquez une adresse e-mail valable : la confirmation y sera envoyée. »"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Vérifier et réserver",
+      "instructions": "Relire le récapitulatif « Vérifiez et réservez », puis « Réserver ce rendez-vous ».",
+      "exigences": ["RDV-03"],
+      "checks": [
+        {"id": "S4.1", "label": "La réservation est confirmée", "expected": "« Votre rendez-vous est confirmé »"},
+        {"id": "S4.2", "label": "La date, l'heure et l'agence sont rappelées"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Lire l'e-mail de confirmation",
+      "url": "http://localhost:8025/",
+      "instructions": "Ouvrir l'e-mail reçu par clara.essai@exemple.test.",
+      "exigences": ["RDV-03"],
+      "checks": [
+        {"id": "S5.1", "label": "L'e-mail confirme le rendez-vous et joint une invitation de calendrier (fichier .ics)"},
+        {"id": "S5.2", "label": "Un bouton permet de reporter ou d'annuler"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Reporter le rendez-vous",
+      "instructions": "Cliquer « Reporter ou annuler » dans l'e-mail (fenêtre privée), « Reporter », choisir un autre créneau, « Confirmer le report ».",
+      "exigences": ["RDV-03"],
+      "checks": [
+        {"id": "S6.1", "label": "Le report est confirmé", "expected": "« C'est noté : votre rendez-vous est déplacé. Un e-mail de confirmation vous est envoyé. »"},
+        {"id": "S6.2", "label": "Côté planner (Camille), « Aujourd'hui » ou les rendez-vous montrent le nouveau créneau"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Deux visiteurs sur le même créneau",
+      "instructions": "Ouvrir la page de réservation dans deux fenêtres privées de navigateurs différents. Choisir le même créneau dans les deux et aller jusqu'au récapitulatif. Réserver dans la première, puis dans la seconde (e-mails fictifs différents).",
+      "exigences": ["RDV-02"],
+      "checks": [
+        {"id": "S7.1", "label": "La seconde réservation est refusée et des créneaux proches sont proposés", "expected": "« Ce créneau vient d'être pris. Voici les créneaux libres les plus proches : »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Annuler le rendez-vous",
+      "instructions": "Rouvrir le lien « Reporter ou annuler » de Clara, « Annuler », motif facultatif, « Confirmer l'annulation ».",
+      "exigences": ["RDV-03"],
+      "checks": [
+        {"id": "S8.1", "label": "L'annulation est confirmée", "expected": "« C'est noté : votre rendez-vous est annulé. »"},
+        {"id": "S8.2", "label": "Le créneau redevient libre sur la page de réservation"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir une page de réservation qui n'existe pas",
+      "url": "reserver/agence-qui-n-existe-pas",
+      "instructions": "Ouvrir l'écran.",
+      "exigences": ["SEC-12"],
+      "checks": [
+        {"id": "S9.1", "label": "La page répond « introuvable », sans erreur technique", "expected": "« Page introuvable »"}
+      ]
+    }
+  ]
+}

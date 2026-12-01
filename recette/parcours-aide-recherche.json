@@ -1,0 +1,120 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Aide et recherche",
+  "description": "Pour la wedding planner. Elle pose une question au centre d'aide, ouvre l'aide d'un écran, suit un tutoriel, puis utilise la recherche globale (⌘K ou Ctrl K) pour trouver un mariage, un prestataire, un réglage et une action (scénario SC-10, étape 5). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["HUB-11", "HUB-12", "UX-08", "UX-14", "NFR-01", "NFR-02"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Poser une question au centre d'aide",
+      "url": "aide",
+      "instructions": "Dans « Votre question », taper importer mes contacts, puis « Chercher ».",
+      "exigences": ["HUB-11"],
+      "checks": [
+        {"id": "S1.1", "label": "Le centre d'aide propose « Pour bien démarrer », « Pour découvrir » et « Par sujet »"},
+        {"id": "S1.2", "label": "L'aide dit ce qu'elle a compris de la question", "expected": "« compris : … » suivi des mots retenus (importer · contacts)", "required": false},
+        {"id": "S1.3", "label": "La meilleure réponse mène à l'écran d'import et à son article", "expected": "« Ouvrir l'écran » et « Lire l'article en entier »"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Poser une question sans réponse",
+      "instructions": "Effacer la recherche (« Effacer la recherche ») et taper parrainer une consœur, puis « Chercher ».",
+      "exigences": ["HUB-11"],
+      "checks": [
+        {"id": "S2.1", "label": "L'aide dit qu'aucun article ne répond et propose une suite", "expected": "« Aucun article ne répond à « parrainer une consœur » »"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Ouvrir l'aide de l'écran Tâches",
+      "url": "taches",
+      "instructions": "Cliquer le bouton « ? » (« Aide sur cet écran ») ou taper ?. Dans « Une autre question ? », chercher ab, puis la refermer avec Échap.",
+      "exigences": ["UX-08", "HUB-11"],
+      "checks": [
+        {"id": "S3.1", "label": "Le panneau d'aide porte le nom de l'écran", "expected": "« Aide · Tâches »"},
+        {"id": "S3.2", "label": "Le panneau dit ce que montre l'écran", "expected": "« Sur cet écran »"},
+        {"id": "S3.3", "label": "Une question de deux lettres est refusée avec une explication", "expected": "« Écrivez au moins trois lettres. »"},
+        {"id": "S3.4", "label": "Échap referme le panneau"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Suivre un tutoriel",
+      "url": "tutoriels",
+      "instructions": "Ouvrir un tutoriel (par exemple celui du programme du jour), cliquer « Aller à l'écran de l'étape », faire l'action demandée, puis « Quitter le tutoriel (l'exemple est supprimé) ».",
+      "exigences": ["HUB-11", "UX-14"],
+      "checks": [
+        {"id": "S4.1", "label": "Le tutoriel mène à l'écran de l'étape", "expected": "« Aller à l'écran de l'étape »"},
+        {"id": "S4.2", "label": "L'étape se coche seule quand l'action est faite", "expected": "« L'étape se coche seule quand l'action est faite. »"},
+        {"id": "S4.3", "label": "Quitter supprime l'exemple créé pour le tutoriel"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Chercher un mariage avec ⌘K",
+      "instructions": "Depuis n'importe quel écran, taper ⌘K (Mac) ou Ctrl K, puis léa, et Entrée.",
+      "exigences": ["HUB-12", "NFR-01", "NFR-02"],
+      "checks": [
+        {"id": "S5.1", "label": "Le champ de recherche prend la main aussitôt (moins de 0,2 seconde ressentie)"},
+        {"id": "S5.2", "label": "Les résultats apparaissent pendant la frappe, sans attente perceptible (moins d'une demi-seconde)"},
+        {"id": "S5.3", "label": "Léa & Maxime vient en tête et Entrée ouvre sa fiche"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Chercher un prestataire et un contact",
+      "instructions": "⌘K, puis haddad.",
+      "exigences": ["HUB-12"],
+      "checks": [
+        {"id": "S6.1", "label": "Les résultats sont groupés par nature", "expected": "« Contacts », « Prestataires »"},
+        {"id": "S6.2", "label": "Maison Haddad est proposée parmi les prestataires"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Chercher un réglage, puis une faute de frappe",
+      "instructions": "⌘K, taper assurance et Entrée sur le résultat du groupe « Réglages ». Puis ⌘K et taper assurence (avec une faute).",
+      "exigences": ["HUB-12", "UX-13"],
+      "checks": [
+        {"id": "S7.1", "label": "Le réglage est proposé avec son chemin dans les Paramètres", "expected": "« Réglages »"},
+        {"id": "S7.2", "label": "Entrée ouvre la rubrique, à la ligne trouvée mise en évidence"},
+        {"id": "S7.3", "label": "Avec la faute, une correction est proposée", "expected": "« Essayez : »"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Lancer une action depuis la recherche",
+      "instructions": "⌘K, taper corbeille.",
+      "exigences": ["HUB-12"],
+      "checks": [
+        {"id": "S8.1", "label": "L'action « Ouvrir la corbeille » vient en premier, dans le groupe « Actions »", "expected": "« Ouvrir la corbeille »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir la page complète des résultats",
+      "url": "recherche?q=TVA",
+      "instructions": "Ouvrir l'écran avec le bouton « Ouvrir l'écran ».",
+      "exigences": ["HUB-12"],
+      "checks": [
+        {"id": "S9.1", "label": "Le titre reprend le mot cherché", "expected": "« Résultats pour « TVA » »"},
+        {"id": "S9.2", "label": "Les réglages liés à la TVA sont listés"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Chercher un mot introuvable puis une seule lettre",
+      "url": "recherche?q=xyzintrouvable",
+      "instructions": "Ouvrir l'écran, lire le message. Puis, avec ⌘K, taper une seule lettre : a.",
+      "exigences": ["HUB-12", "UX-10"],
+      "checks": [
+        {"id": "S10.1", "label": "Le message propose quoi chercher à la place", "expected": "« Aucun résultat pour « xyzintrouvable ». Essayez un nom de client, un numéro de devis ou un mot comme « TVA ». »"},
+        {"id": "S10.2", "label": "Une seule lettre demande d'en taper au moins deux", "expected": "« Tapez au moins 2 caractères. »"}
+      ]
+    }
+  ]
+}

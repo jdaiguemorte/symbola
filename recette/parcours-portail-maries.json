@@ -1,0 +1,136 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Portail des mariés et du payeur (lien personnel)",
+  "description": "Parcours fait pour Julien (les mariés et le payeur n'ont pas de compte). Léa ouvre son lien sans inscription, lit ses prochaines actions, valide une dépense, retrouve le contrat signé, écrit dans le fil « Traiteur » ; Bernard, le père, ne voit que le lieu et le traiteur et déclare un règlement ; un lien renouvelé ne marche plus (scénarios SC-06 et SC-S4). Comptes et liens : ceux du jeu fictif, lignes « Léa Martin » et « Bernard Martin » de la partie « Liens personnels » du fichier de comptes écrit par la commande du jeu (jamais copié dans le dépôt). Côté planner : Camille Roussel. À jouer après les parcours « Budget » (demande de décision) et « Devis, signature, factures et encaissements » (contrat signé). Ouvrir chaque lien dans une fenêtre privée sans session de l'équipe ; un navigateur ne garde qu'un lien ouvert à la fois. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "Julien (tiers sans compte : mariés et payeur)",
+  "exigences": ["UX-11", "POR-01", "POR-02", "POR-03", "POR-04", "POR-05", "POR-06", "POR-10", "SEC-14", "SEC-15", "SEC-17", "NFR-01"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Préparer côté planner : messages et fil « Traiteur »",
+      "instructions": "Connecté comme Camille Roussel, fiche Léa & Maxime, onglet « Mariés », « Liens personnels » : sur le lien de Léa, « Modifier », cocher la rubrique des messages et enregistrer. Puis menu « ⋯ » › « Messages » : créer le sujet Traiteur et envoyer un premier message à Léa. Se déconnecter.",
+      "exigences": ["POR-06", "POR-10"],
+      "checks": [
+        {"id": "S1.1", "label": "Le lien est mis à jour", "expected": "« Lien mis à jour. »"},
+        {"id": "S1.2", "label": "Le sujet Traiteur existe avec un premier message"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Ouvrir le lien de Léa, sans inscription",
+      "instructions": "Dans une fenêtre privée, coller le lien personnel de Léa Martin (fichier de comptes). Lire l'écran d'ouverture.",
+      "exigences": ["UX-11", "POR-01", "SEC-17"],
+      "checks": [
+        {"id": "S2.1", "label": "Aucun mot de passe ni inscription n'est demandé"},
+        {"id": "S2.2", "label": "L'accueil salue Léa par son prénom", "expected": "« Bonjour … » (ici : Bonjour Léa Martin, ou son prénom)"},
+        {"id": "S2.3", "label": "Le secret du lien a disparu de la barre d'adresse après l'ouverture"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Lire ses trois prochaines actions",
+      "url": "portail",
+      "instructions": "Ouvrir l'écran (chargement complet) pour mesurer l'affichage du portail.",
+      "exigences": ["POR-02", "NFR-01"],
+      "checks": [
+        {"id": "S3.1", "label": "Le portail s'affiche en moins de 2,5 secondes", "measure": "page_load", "max_ms": 2500},
+        {"id": "S3.2", "label": "Les prochaines actions sont en tête", "expected": "« Vos trois prochaines actions »"},
+        {"id": "S3.3", "label": "Le compte à rebours et l'avancement des tâches sont lisibles"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Valider la dépense demandée par la planner",
+      "instructions": "Dans les décisions, valider la dépense Vin d'honneur (bouton « Je valide : … »).",
+      "exigences": ["POR-03"],
+      "checks": [
+        {"id": "S4.1", "label": "La dépense est présentée avec son montant"},
+        {"id": "S4.2", "label": "La réponse est enregistrée", "expected": "« Votre réponse est enregistrée. »"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Retrouver le contrat signé",
+      "instructions": "Depuis l'accueil du portail, retrouver le devis signé et ouvrir le contrat en PDF.",
+      "exigences": ["POR-04"],
+      "checks": [
+        {"id": "S5.1", "label": "Le contrat s'ouvre en deux touchers au plus"},
+        {"id": "S5.2", "label": "Le PDF est celui du devis D-2026-0001 signé"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Lire le budget comme les mariés",
+      "instructions": "Ouvrir la partie budget du portail.",
+      "exigences": ["POR-05", "BUD-04"],
+      "checks": [
+        {"id": "S6.1", "label": "Prévu, engagé et reste à payer sont lisibles, avec les échéances à venir"},
+        {"id": "S6.2", "label": "Les honoraires de la planner n'apparaissent pas dans la liste des dépenses"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Écrire dans le fil « Traiteur »",
+      "instructions": "Ouvrir « Messages », puis le sujet Traiteur. Écrire Peut-on ajouter un plat végétarien ? et envoyer.",
+      "exigences": ["POR-06"],
+      "checks": [
+        {"id": "S7.1", "label": "Le message est envoyé", "expected": "« Message envoyé. »"},
+        {"id": "S7.2", "label": "Aucune note interne de la planner n'est visible"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Fermer l'accès de Léa sur cet appareil",
+      "instructions": "Cliquer « Fermer l'accès sur cet appareil ».",
+      "exigences": ["SEC-15"],
+      "checks": [
+        {"id": "S8.1", "label": "L'écran confirme la fermeture et dit comment revenir", "expected": "« Accès fermé sur cet appareil »"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Ouvrir le lien de Bernard, le payeur",
+      "instructions": "Dans la même fenêtre privée, coller le lien personnel de Bernard Martin.",
+      "exigences": ["POR-05", "SEC-14"],
+      "checks": [
+        {"id": "S9.1", "label": "Bernard ne voit que les postes partagés avec lui", "expected": "« Les postes que votre organisateur a partagés avec vous. » : Lieu de réception et Traiteur"},
+        {"id": "S9.2", "label": "Il ne voit ni le budget global ni les autres postes (fleurs, photographe…)"},
+        {"id": "S9.3", "label": "Une rubrique fermée pour lui le dit sans erreur", "expected": "Sur l'adresse portail/questionnaires : « Cette rubrique n'est pas disponible. »"}
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Déclarer un règlement, d'abord à une date future",
+      "instructions": "Sur une échéance du traiteur ou du lieu, « Je l'ai réglée ». Date du règlement = demain, valider. Puis date = aujourd'hui, Moyen = Virement bancaire, « Déclarer le règlement ».",
+      "exigences": ["POR-05", "UX-10"],
+      "checks": [
+        {"id": "S10.1", "label": "Une date future est refusée", "expected": "« Indiquez une date qui n'est pas dans le futur. »"},
+        {"id": "S10.2", "label": "La déclaration est enregistrée", "expected": "« Règlement déclaré. Votre organisateur va le confirmer. »"},
+        {"id": "S10.3", "label": "L'échéance dit qu'elle attend la confirmation", "expected": "« Déclarée réglée le … (…), en attente de confirmation »", "required": false}
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Ouvrir un lien qui a été renouvelé",
+      "instructions": "Côté planner (autre navigateur), sur le lien de Léa, cliquer « Renouveler » et copier le nouveau lien. Dans la fenêtre privée, coller l'ANCIEN lien de Léa. Cliquer « Demander un nouveau lien ».",
+      "exigences": ["SEC-15", "SEC-16"],
+      "checks": [
+        {"id": "S11.1", "label": "L'ancien lien ne s'ouvre plus et ne révèle rien du mariage", "expected": "« Ce lien n'est plus valable »"},
+        {"id": "S11.2", "label": "La demande d'un nouveau lien est transmise", "expected": "« Votre demande est transmise. Si ce lien vous était destiné, votre organisateur vous enverra un nouveau lien. »"},
+        {"id": "S11.3", "label": "Le nouveau lien copié, lui, ouvre bien le portail de Léa"}
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Confirmer le règlement de Bernard côté planner",
+      "instructions": "Connecté comme Camille, ouvrir le détail du budget de Léa & Maxime et confirmer le paiement déclaré par Bernard.",
+      "exigences": ["POR-05", "BUD-06"],
+      "checks": [
+        {"id": "S12.1", "label": "La déclaration de Bernard est visible et se confirme en un geste"},
+        {"id": "S12.2", "label": "Le payé du budget augmente du montant de l'échéance"}
+      ]
+    }
+  ]
+}

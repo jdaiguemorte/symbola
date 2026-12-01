@@ -1,0 +1,107 @@
+{
+  "schema": "recette-scenario/1.0",
+  "title": "Symbola — Clôture d'un mariage et exports comptables",
+  "description": "Pour la wedding planner. Elle suit la liste de clôture de Léa & Maxime : évaluation d'un prestataire, temps passé et leçons, frais propres, bilan, message de remerciement, modèle sans donnée personnelle ; puis elle prépare l'export comptable du trimestre (scénario SC-09). Compte : Camille Roussel, « [Recette] Atelier Camille R. » (jeu fictif). À jouer après le parcours « Devis, signature, factures et encaissements » (il faut un devis signé et une facture). La dernière étape, facultative, clôture le mariage et le fige : la jouer seulement sur une base qu'on remettra à neuf. Adresse : l'app locale ; quand le staging existera, remplacer base_url par l'adresse du staging.",
+  "version": "main du 30/11/2026 (lots 70 à 74)",
+  "base_url": "http://localhost:3000/",
+  "pour": "wedding planner",
+  "exigences": ["PAR-09", "PRE-08", "EVT-08", "FAC-11", "CHR-09"],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ouvrir la liste de clôture",
+      "instructions": "Ouvrir la fiche de Léa & Maxime, copier son adresse et y ajouter /cloture à la fin (avant le 13/06/2027, le lien « Clôture et bilan » peut ne pas être proposé).",
+      "exigences": ["PAR-09", "EVT-08"],
+      "checks": [
+        {"id": "S1.1", "label": "Le titre est « Clôture de l'évènement »", "expected": "« Clôture de l'évènement »", "required": false},
+        {"id": "S1.2", "label": "La liste nomme les étapes de la clôture", "expected": "Facture de solde, Paiements des prestataires, Commissions à facturer, Évaluation des prestataires, Temps passé (facultatif), Trois leçons, Remerciement et demande d'avis"},
+        {"id": "S1.3", "label": "Chaque étape a un état lisible (Fait, À faire, Facultatif ou Indisponible)"}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Évaluer le traiteur sans note, puis avec une note",
+      "instructions": "Dans « Évaluer les prestataires », sur Maison Haddad : d'abord « Enregistrer l'évaluation » sans note ; puis Note = 5, Ponctualité renseignée, Commentaire = Service impeccable, et enregistrer.",
+      "exigences": ["PRE-08"],
+      "checks": [
+        {"id": "S2.1", "label": "Une évaluation sans note est refusée", "expected": "« Choisissez une note de 1 à 5. »"},
+        {"id": "S2.2", "label": "L'évaluation est enregistrée", "expected": "« Évaluation enregistrée. »"},
+        {"id": "S2.3", "label": "La fiche de Maison Haddad montre l'évaluation dans « Avec vous »", "required": false}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Saisir le temps passé et trois leçons",
+      "instructions": "Dans « Temps passé et leçons » : d'abord temps = abc et « Enregistrer » ; puis temps = 42,5 et trois leçons courtes, et « Enregistrer ».",
+      "exigences": ["PAR-09"],
+      "checks": [
+        {"id": "S3.1", "label": "Un temps illisible est refusé avec des exemples", "expected": "« Temps invalide : « 12,5 » ou « 12:30 ». »"},
+        {"id": "S3.2", "label": "Le temps et les leçons sont enregistrés"}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Ajouter des frais propres",
+      "instructions": "Dans « Vos frais propres » : d'abord « Ajouter » sans rien remplir ; puis Libellé = Essence, Montant HT = 120,50 et « Ajouter ».",
+      "exigences": ["PAR-09"],
+      "checks": [
+        {"id": "S4.1", "label": "Des frais vides sont refusés", "expected": "« Libellé requis et montant positif, en euros. »"},
+        {"id": "S4.2", "label": "Les frais apparaissent dans la liste"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Lire le bilan financier",
+      "instructions": "Lire le bloc « Bilan financier ».",
+      "exigences": ["PAR-09", "BUD-02"],
+      "checks": [
+        {"id": "S5.1", "label": "Le budget final du client donne Estimé, Engagé, Payé, Reste à payer et l'écart à l'enveloppe"},
+        {"id": "S5.2", "label": "La marge déduit les frais propres de 120,50 € des honoraires et commissions"},
+        {"id": "S5.3", "label": "Les montants concordent avec l'onglet budget, au centime"}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Préparer le remerciement aux mariés",
+      "instructions": "Ouvrir le remerciement et la demande d'avis. Laisser une variable entre accolades dans le message (par exemple {prenom}) et cliquer « Envoyer » ; puis la remplacer par Léa et Maxime et envoyer.",
+      "exigences": ["PAR-09"],
+      "checks": [
+        {"id": "S6.1", "label": "Une variable oubliée est signalée", "expected": "« Une variable entre accolades reste dans le message : remplacez-la. »"},
+        {"id": "S6.2", "label": "La fenêtre « Préparer l'e-mail » s'ouvre avec le message prêt à copier", "expected": "« Préparer l'e-mail »"}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Faire du mariage un modèle sans donnée personnelle",
+      "instructions": "Dans la partie modèle de la clôture, saisir Nom du modèle = Mariage Martin, « Enregistrer le modèle » ; puis renommer en Mariage champêtre en Dordogne et enregistrer.",
+      "exigences": ["CHR-09", "RGP-05"],
+      "checks": [
+        {"id": "S7.1", "label": "Un nom qui contient le nom d'un client est refusé", "expected": "« Le modèle contient des données personnelles ; retirez-les d'abord : »"},
+        {"id": "S7.2", "label": "Le modèle est enregistré et ne contient ni nom ni e-mail de client"}
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Préparer l'export comptable du trimestre",
+      "url": "devis/exports-comptables",
+      "instructions": "Type de période = Trimestre, choisir le trimestre de la facture d'acompte, cliquer « Afficher ».",
+      "exigences": ["FAC-11"],
+      "checks": [
+        {"id": "S8.1", "label": "Le contrôle de rapprochement est vert", "expected": "« Rapproché au centime : numérotation continue, totaux identiques à vos pièces. »"},
+        {"id": "S8.2", "label": "Le journal des recettes se télécharge en CSV et s'ouvre dans un tableur"},
+        {"id": "S8.3", "label": "Le total du journal égale celui des factures du trimestre"}
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Clôturer le mariage (facultatif, base jetable seulement)",
+      "instructions": "Seulement sur une base qu'on remettra à neuf : cliquer « Clôturer l'évènement », puis « Archiver l'évènement », puis « Désarchiver ».",
+      "exigences": ["EVT-08"],
+      "checks": [
+        {"id": "S9.1", "label": "La clôture est datée", "expected": "« Clôturé le … »", "required": false},
+        {"id": "S9.2", "label": "L'archivage met le mariage en lecture seule", "expected": "« Évènement archivé : lecture seule. »", "required": false},
+        {"id": "S9.3", "label": "« Désarchiver » le rend modifiable", "required": false}
+      ]
+    }
+  ]
+}

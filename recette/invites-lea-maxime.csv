@@ -1,0 +1,24 @@
+Foyer;Prénom;Nom;E-mail;Téléphone;Enfant;Côté;Régime
+Foyer Morel;Jeanne;Morel;jeanne.morel.1@exemple.test;06 39 98 10 01;non;Maxime;sans gluten
+Foyer Morel;Michel;Morel;michel.morel.2@exemple.test;06 39 98 10 02;non;Maxime;
+Foyer Leroy;Antoine;Leroy;antoine.leroy.3@exemple.test;06 39 98 10 03;non;Léa;végétarien
+Foyer Martin;Lucie;Martin;lucie.martin.4@exemple.test;06 39 98 10 04;non;Léa;
+Foyer Martin;Julien;Martin;julien.martin.5@exemple.test;06 39 98 10 05;non;Léa;
+Foyer Dubois;Camille;Dubois;camille.dubois.6@exemple.test;06 39 98 10 06;non;Maxime;
+Foyer Dubois;Yanis;Dubois;yanis.dubois.7@exemple.test;06 39 98 10 07;non;Maxime;
+Foyer Bernard;Sarah;Bernard;sarah.bernard.8@exemple.test;06 39 98 10 08;non;Léa;
+Foyer Bernard;Benoît;Bernard;benoit.bernard.9@exemple.test;06 39 98 10 09;non;Léa;
+Foyer Petit;Sophie;Petit;sophie.petit.10@exemple.test;06 39 98 10 10;non;Léa;
+Foyer Petit;Clément;Petit;clement.petit.11@exemple.test;06 39 98 10 11;non;Léa;végétarien
+Foyer Petit;Léo;;;;oui;Léa;
+Foyer Robert;Isabelle;Robert;isabelle.robert.13@exemple.test;06 39 98 10 13;non;Maxime;
+Foyer Robert;Pierre;Robert;pierre.robert.14@exemple.test;06 39 98 10 14;non;Maxime;
+Foyer Richard;Anne;Richard;anne.richard.15@exemple.test;06 39 98 10 15;non;Maxime;allergie aux fruits à coque
+Foyer Richard;Hugo;Richard;hugo.richard.16@exemple.test;06 39 98 10 16;non;Maxime;
+Foyer Durand;Lucie;Durand;lucie.durand.17@exemple.test;06 39 98 10 17;non;Maxime;
+Foyer Durand;Karim;Durand;karim.durand.18@exemple.test;06 39 98 10 18;non;Maxime;
+Foyer Durand;Emma;;;;oui;Maxime;
+Foyer Durand;Jules;;;;oui;Maxime;
+Foyer Moreau;Marie;Moreau;marie.moreau.21@exemple.test;06 39 98 10 21;non;Maxime;
+Foyer Moreau;Benoît;Moreau;benoit.moreau.22@exemple.test;06 39 98 10 22;non;Maxime;
+Foyer Morel;Jeanne;Morel;jeanne.morel.1@exemple.test;06 39 98 10 01;non;Maxime;sans gluten
