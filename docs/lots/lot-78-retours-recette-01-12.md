@@ -67,9 +67,12 @@ Ordre : 78a et 78b, indépendants et sans migration ; puis 78c (migration 0248).
 **EVT-02 — L'en-tête d'un mariage repris sans point orphelin (R04, partie a)**
 (`apps/symbola/app/events/[id]/page.tsx`, `apps/symbola/app/styles/lot-72d-entete.css`)
 
-- Le lieu rejoint la ligne des faits (type, date, compte à rebours) ; « Repris le … de N fichiers · Voir la
-  reprise » prend sa propre ligne. Aucune ligne ne commence par « · », à toutes les largeurs (test
-  Playwright en taille ordinateur et en 375 px).
+- Le point suit chaque fait au lieu de précéder le suivant : quand la ligne des faits passe à la ligne, le
+  point reste au bout de la première, et aucune ligne ne commence par « · », à toutes les largeurs.
+- Précision du 02/12, après la CI de `main` : « Repris le … · Voir la reprise » reste au bout de la ligne de
+  faits. Sur sa propre ligne, il faisait passer l'en-tête à 207 px à 1 440 px de large, au-delà des 200 px du
+  lot 72d (maquette 15 du lot 68) ; au bout de la ligne, l'en-tête fait 178 px, et le défaut signalé (« · »
+  en début de ligne) ne peut plus revenir.
 
 Tests : parcours Playwright de l'étape « Doublons » (bouton choisi), de « Reprendre et importer » (Retour,
 selon la provenance) ; axe-core sur les trois écrans.

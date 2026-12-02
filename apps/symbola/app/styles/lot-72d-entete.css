@@ -54,16 +54,18 @@
   .object-header-venue {
     @apply inline-flex flex-wrap items-center gap-x-2;
   }
-  .object-header-venue > span + span::before {
+  /* Lot 78a (R04) : dans le groupe lieu et reprise aussi, le point suit le lieu ; « Repris le … » passé à la
+     ligne ne commence pas par « · ». */
+  .object-header-venue > span:not(:last-child)::after {
     content: "·";
-    @apply mr-2;
+    @apply ml-2;
   }
-  /* Lot 71f, lot 78a (R04) : « Repris le … · Voir la reprise » sur sa propre ligne, sous les faits ; le lien
-     garde 44 px de cible sans hausser la ligne. */
-  .object-header-origin {
-    @apply m-0 mt-1 flex flex-wrap items-center gap-1 text-body text-ink-muted;
+  /* Lot 71f : « Repris le … · Voir la reprise » au bout de la ligne de faits ; le lien garde 44 px de cible
+     sans hausser la ligne. */
+  .object-header-facts .takeover-origin {
+    @apply m-0 inline-flex items-center gap-1 text-body;
   }
-  .object-header-origin a {
+  .object-header-facts .takeover-origin a {
     @apply -my-3;
   }
   .object-header-actions {
@@ -280,10 +282,10 @@
       @apply inline;
     }
     /* Lot 71f sur téléphone : la mention de la reprise en petit, sans son icône (onglets à 224 px au plus). */
-    .object-header-origin {
+    .object-header-facts .takeover-origin {
       @apply text-label leading-4;
     }
-    .object-header-origin svg {
+    .object-header-facts .takeover-origin svg {
       @apply hidden;
     }
     .event-sheet .object-header-facts {
