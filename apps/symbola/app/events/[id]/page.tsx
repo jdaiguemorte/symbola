@@ -790,16 +790,22 @@ export default async function EventDetailPage({
                   <span className="object-header-date-short">{dateWords({ day: "numeric", month: "long", year: "numeric" })}</span>
                 </span>
                 {countdownWords ? <span className="countdown">{countdownWords}</span> : null}
-                {/* Lot 78a (recette du 01/12, R04) : le lieu au bout de la ligne de faits ; « Repris le … · Voir la
-                    reprise » (lot 71f, P-06, C-55) sur sa propre ligne, dessous : aucune ligne ne commence par « · ». */}
-                {venueWords ? <span className="object-header-venue">{venueWords}</span> : null}
+                {/* Le lieu et, pour un mariage repris (lot 71f, P-06, C-55), « Repris le … · Voir la reprise » : un seul
+                    groupe, au bout de la ligne de faits ou sur la seconde ligne, sans faire reculer le contenu (l'en-tête
+                    tient en 200 px, lot 72d). Lot 78a (recette du 01/12, R04) : le point suit chaque fait au lieu de
+                    précéder le suivant ; à la ligne, il reste au bout de la première : aucune ligne ne commence par « · ». */}
+                {venueWords || checklist ? (
+                  <span className="object-header-venue">
+                    {venueWords ? <span>{venueWords}</span> : null}
+                    {checklist ? (
+                      <span className="takeover-origin">
+                        <FileText size={16} aria-hidden="true" /> {tSheet("origin", { date: formatCalendarDate(parisToday(checklist.takeover.createdAt), locale), files: checklist.fileCount }).trim()} ·{" "}
+                        <Link href={`/reprise/${checklist.takeover.id}`}>{tSheet("originLink")}</Link>
+                      </span>
+                    ) : null}
+                  </span>
+                ) : null}
               </p>
-              {checklist ? (
-                <p className="object-header-origin takeover-origin">
-                  <FileText size={16} aria-hidden="true" /> {tSheet("origin", { date: formatCalendarDate(parisToday(checklist.takeover.createdAt), locale), files: checklist.fileCount }).trim()} ·{" "}
-                  <Link href={`/reprise/${checklist.takeover.id}`}>{tSheet("originLink")}</Link>
-                </p>
-              ) : null}
             </div>
             <div className="object-header-actions">
               {shownAction === "day_of" && dayOf ? (

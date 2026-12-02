@@ -73,9 +73,11 @@ test.describe("EVT-02 — « À compléter après la reprise », une question à
     const setup = await nadegeValentin(page);
     await page.goto(`/events/${setup.eventId}`);
 
-    // L'en-tête (R04 a) : « Repris le … » sur sa propre ligne, hors de la ligne des faits.
-    await expect(page.locator(".object-header-origin")).toContainText(/Repris le .+ · Voir la reprise/);
-    await expect(page.locator(".object-header-facts .takeover-origin")).toHaveCount(0);
+    // L'en-tête (R04 a) : « Repris le … » au bout de la ligne de faits (l'en-tête tient en 200 px, lot 72d) ; le
+    // point suit chaque fait, aucun n'en précède un : passée à la ligne, aucune ligne ne commence par « · ».
+    await expect(page.locator(".object-header-facts .takeover-origin")).toContainText(/Repris le .+ · Voir la reprise/);
+    const leadingDots = await page.locator(".object-header-facts span").evaluateAll((spans) => spans.filter((span) => !["none", "normal"].includes(getComputedStyle(span, "::before").content)).length);
+    expect(leadingDots).toBe(0);
     // Point tranché 4 : pas de bandeau « Découvrir cet écran » pendant les questions.
     await expect(page.locator(".tour-line")).toHaveCount(0);
 
